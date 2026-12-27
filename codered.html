@@ -2964,7 +2964,7 @@ function showDebriefModal(isGood, badgeText, titleText, metaText, bodyText, copy
 }
 
 function exitToLobby() {
-  clearInterval(state.timerInterval); clearInterval(state.arcadeInterval);
+  clearInterval(state.timerInterval); cancelAnimationFrame(arcadeRafId); arcadeRafId = null; clearInterval(state.arcadeInterval);
    clearInterval(examTimerInterval);
   examSession = null;
   if ('speechSynthesis' in window) window.speechSynthesis.cancel();
@@ -3132,7 +3132,7 @@ function drawWorldMap() {
   requestAnimationFrame(drawWorldMap);
 }
 
-resizeCanvases(); renderLobby(); drawWorldMap(); animate3D(); updateAndDrawArcade();
+resizeCanvases(); renderLobby(); drawWorldMap(); animate3D();
 </script>
 </body>
 </html>
