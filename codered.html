@@ -1205,6 +1205,16 @@ function init3DWorld() {
     if (state.nearStation && Math.hypot(worldX - state.nearStation.x, worldZ - state.nearStation.z) < 2.6) tryInteract();
   });
 }
+  isoCanvas.addEventListener('touchmove', e => {
+  if (!state.activeStory || state.dialogOpen) return;
+  e.preventDefault();
+  const touch = e.touches[0];
+  const rect = isoCanvas.getBoundingClientRect();
+  const dx = ((touch.clientX - rect.left) * (960 / rect.width) - 480) / 26;
+  const dz = ((touch.clientY - rect.top) * (500 / rect.height) - 255) / 14;
+  state.playerPos.tx = Math.max(-12, Math.min(12, (dx + dz) / 2));
+  state.playerPos.tz = Math.max(-7, Math.min(7, (dz - dx) / 2));
+}, { passive: false });
 
 function startStory(story) {
   AudioEngine.play('good');
@@ -1460,6 +1470,20 @@ arcadeCanvas.addEventListener('mousedown', e => {
     state.playerPos.tz = my;
   }
 });
+  arcadeCanvas.addEventListener('touchmove', e => {
+  if (!state.arcadeMode || state.arcadeMode === 'decoder') return;
+  e.preventDefault();
+  const touch = e.touches[0];
+  const rect = arcadeCanvas.getBoundingClientRect();
+  const mx = (touch.clientX - rect.left) * (960 / rect.width);
+  const my = (touch.clientY - rect.top) * (490 / rect.height);
+  arcMouse.x = mx;
+  arcMouse.y = my;
+  if (state.arcadeMode === 'runner') {
+    state.playerPos.tx = mx;
+    state.playerPos.tz = my;
+  }
+}, { passive: false });
 
 function startDecoderRound() {
   const grid = document.getElementById('decodergrid');
@@ -1854,7 +1878,10 @@ function renderPbqWorkspace() {
     const thead = '<thead><tr>' + q.columns.map(c => '<th>' + c + '</th>').join('') + '</tr></thead>';
     const tbody = '<tbody>' + q.rows.map(r => '<tr>' + r.cells.map(c => '<td>' + c + '</td>').join('') + '<td><select class="pbqselect" data-rowid="' + r.id + '"><option value="">SELECT...</option>' + r.options.map(o => '<option value="' + o + '">' + o + '</option>').join('') + '</select></td></tr>').join('') + '</tbody>';
     tbl.innerHTML = thead + tbody;
-    ws.appendChild(tbl);
+     const wrap = document.createElement('div');
+    wrap.className = 'pbqtablewrap';
+    wrap.appendChild(tbl);
+    ws.appendChild(wrap);
   } else {
     state.selectedFlags = [];
     ws.innerHTML = `<div class="clipreview" id="nmapcmdpreview">nmap ${q.targetIp}</div><div class="flagbank" id="flagbank"></div>`;
