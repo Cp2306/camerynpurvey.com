@@ -1782,12 +1782,16 @@ function renderLobby() {
     pbqContainer.appendChild(card);
   });
 
-  document.getElementById('clearedstat').textContent = `${clearedCount} / 64`;
+  document.getElementById('clearedstat').textContent = `${clearedCount} / 94`;
   document.getElementById('arcadebeststat').textContent = state.arcadeBest;
 }
   
 document.getElementById('pbqfiltergroup').addEventListener('click', e => {
   if (!e.target.classList.contains('filterbtn')) return;
+  if (e.target.id === 'startexammodebtn') {
+    startTimedExamMode();
+    return;
+  }
   AudioEngine.play('click');
   document.querySelectorAll('#pbqfiltergroup .filterbtn').forEach(b => b.classList.remove('active'));
   e.target.classList.add('active');
@@ -2672,11 +2676,70 @@ function endArcade() {
   );
 }
 
+let examSession = null;
+let examTimerInterval = null;
+
+function startTimedExamMode() {
+  AudioEngine.play('good');
+  const pool = [];
+  PBQ_LABS.forEach((lab, li) => {
+    if (state.pbqFilter !== 'ALL' && lab.track !== state.pbqFilter) return;
+    lab.questions.forEach((q, qi) => pool.push({ labIdx: li, qIdx: qi, lab, q }));
+  });
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  examSession = {
+    items: pool.slice(0, 5),
+    current: 0,
+    results: {},
+    timeLeft: 900
+  };
+  document.getElementById('lobbyview').classList.add('hidden');
+  document.getElementById('navtabsbar').classList.add('hidden');
+  document.getElementById('pbqview').classList.remove('hidden');
+  document.getElementById('abortbtn').classList.remove('hidden');
+
+  clearInterval(examTimerInterval);
+  examTimerInterval = setInterval(() => {
+    if (!examSession) return;
+    examSession.timeLeft--;
+    const mins = String(Math.floor(examSession.timeLeft / 60)).padStart(2, '0');
+    const secs = String(examSession.timeLeft % 60).padStart(2, '0');
+    document.getElementById('pbqstatuslbl').textContent = `EXAM CLOCK // ${mins}:${secs}`;
+    if (examSession.timeLeft <= 0) finishTimedExam();
+  }, 1000);
+
+  renderPbqWorkspace();
+}
+
+function finishTimedExam() {
+  clearInterval(examTimerInterval);
+  const passedCount = Object.values(examSession.results).filter(Boolean).length;
+  const scaled = Math.round(100 + (passedCount / 5) * 800);
+  const passedExam = scaled >= 750;
+  examSession = null;
+  showDebriefModal(
+    passedExam,
+    `EXAM SCORE: ${scaled} / 900`,
+    passedExam ? 'PBQ Exam Simulation Passed!' : 'PBQ Exam Simulation Complete',
+    `PASSED: ${passedCount} OF 5 PBQS // PASSING TARGET: 750`,
+    'Pearson VUE style timed PBQ simulation complete. Review any missed configurations in the 90-PBQ practice labs!',
+    `CODE//RED Timed PBQ Exam Score: ${scaled}/900 (${passedCount}/5 PBQs passed)`
+  );
+}
+
 function openPbqLab(labIdx, qIdx = 0) {
   AudioEngine.play('click');
-  state.activePbqIdx = labIdx;
-  state.activeQIdx = qIdx;
+  if (examSession) {
+    examSession.current = qIdx;
+  } else {
+    state.activePbqIdx = labIdx;
+    state.activeQIdx = qIdx;
+  }
   state.selectedFlags = [];
+  state.selectedPcapId = null;
   document.getElementById('lobbyview').classList.add('hidden');
   document.getElementById('navtabsbar').classList.add('hidden');
   document.getElementById('pbqview').classList.remove('hidden');
@@ -2685,20 +2748,31 @@ function openPbqLab(labIdx, qIdx = 0) {
 }
 
 function renderPbqWorkspace() {
-  const lab = PBQ_LABS[state.activePbqIdx];
-  const q = lab.questions[state.activeQIdx];
-  const qKey = `${lab.id}_${state.activeQIdx}`;
+  const isExam = Boolean(examSession);
+  const lab = isExam ? examSession.items[examSession.current].lab : PBQ_LABS[state.activePbqIdx];
+  const q = isExam ? examSession.items[examSession.current].q : lab.questions[state.activeQIdx];
+  const totalQ = isExam ? examSession.items.length : lab.questions.length;
+  const curIdx = isExam ? examSession.current : state.activeQIdx;
+  const qKey = isExam ? `exam_${curIdx}` : `${lab.id}_${state.activeQIdx}`;
 
-  document.getElementById('pbqpills').innerHTML = lab.questions.map((_, i) => {
-    const k = `${lab.id}_${i}`;
-    return `<button class="pbqnum ${i === state.activeQIdx ? 'active' : ''} ${state.pbqFlags[k] ? 'flagged' : ''} ${state.pbqSolved[k] ? 'solved' : ''}" onclick="openPbqLab(${state.activePbqIdx}, ${i})">PBQ ${i + 1}</button>`;
+  document.getElementById('pbqpills').innerHTML = Array.from({ length: totalQ }, (_, i) => {
+    const k = isExam ? `exam_${i}` : `${lab.id}_${i}`;
+    const solved = isExam ? examSession.results[i] : state.pbqSolved[k];
+    return `<button class="pbqnum ${i === curIdx ? 'active' : ''} ${state.pbqFlags[k] ? 'flagged' : ''} ${solved ? 'solved' : ''}" onclick="openPbqLab(${state.activePbqIdx}, ${i})">PBQ ${i + 1}</button>`;
   }).join('');
 
-  document.getElementById('pbqtracklbl').textContent = `${lab.trackLabel} // ${lab.title.toUpperCase()} (${state.activeQIdx + 1} OF 10)`;
-  document.getElementById('pbqstatuslbl').textContent = state.pbqSolved[qKey] ? 'PASSED' : (state.pbqFlags[qKey] ? 'FLAGGED' : 'IN PROGRESS');
+  document.getElementById('pbqtracklbl').textContent = isExam
+    ? `TIMED EXAM MODE // PBQ ${curIdx + 1} OF 5 (${lab.trackLabel})`
+    : `${lab.trackLabel} // ${lab.title.toUpperCase()} (${curIdx + 1} OF 10)`;
+
+  if (!isExam) {
+    document.getElementById('pbqstatuslbl').textContent = state.pbqSolved[qKey] ? 'PASSED' : (state.pbqFlags[qKey] ? 'FLAGGED' : 'IN PROGRESS');
+  }
+
   document.getElementById('pbqtitle').textContent = q.title;
   document.getElementById('pbqprompt').textContent = q.prompt;
   document.getElementById('pbqfeedback').classList.add('hidden');
+  document.getElementById('submitpbqbtn').textContent = isExam && curIdx === 4 ? 'SUBMIT & FINISH EXAM' : 'SUBMIT & GRADE PBQ';
 
   const ws = document.getElementById('pbqworkspace');
   ws.innerHTML = '';
@@ -2736,10 +2810,44 @@ function renderPbqWorkspace() {
     const thead = '<thead><tr>' + q.columns.map(c => '<th>' + c + '</th>').join('') + '</tr></thead>';
     const tbody = '<tbody>' + q.rows.map(r => '<tr>' + r.cells.map(c => '<td>' + c + '</td>').join('') + '<td><select class="pbqselect" data-rowid="' + r.id + '"><option value="">SELECT...</option>' + r.options.map(o => '<option value="' + o + '">' + o + '</option>').join('') + '</select></td></tr>').join('') + '</tbody>';
     tbl.innerHTML = thead + tbody;
-     const wrap = document.createElement('div');
+    const wrap = document.createElement('div');
     wrap.className = 'pbqtablewrap';
     wrap.appendChild(tbl);
     ws.appendChild(wrap);
+  } else if (q.type === 'cli') {
+    ws.innerHTML = `
+      <pre style="background:#050305;border:1px solid var(--borderbright);border-radius:8px;padding:14px;font-family:var(--fontmono);font-size:13px;color:#00ff88;overflow-x:auto;margin-bottom:12px;line-height:1.5">${q.terminalOutput}</pre>
+      <div style="display:flex;gap:10px;align-items:center;background:#08060a;border:1px solid var(--cyan);border-radius:6px;padding:10px 14px;margin-bottom:10px">
+        <span style="font-family:var(--fontmono);font-weight:800;color:var(--cyan)">&gt;_</span>
+        <input id="cliinputbox" type="text" placeholder="Type exact IR command here..." autocomplete="off" style="flex:1;background:transparent;border:none;outline:none;color:#fff;font-family:var(--fontmono);font-size:14px">
+      </div>
+      <div style="font-family:var(--fontmono);font-size:12px;color:var(--amber)">HINT: ${q.hint}</div>
+    `;
+    const inp = document.getElementById('cliinputbox');
+    inp.focus();
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('submitpbqbtn').click(); });
+  } else if (q.type === 'pcap') {
+    state.selectedPcapId = null;
+    const list = document.createElement('div');
+    list.style.display = 'grid';
+    list.style.gap = '8px';
+    q.packets.forEach(pkt => {
+      const row = document.createElement('button');
+      row.className = 'choicebtn';
+      row.style.fontFamily = 'var(--fontmono)';
+      row.style.fontSize = '13px';
+      row.style.overflowX = 'auto';
+      row.textContent = pkt.text;
+      row.onclick = () => {
+        AudioEngine.play('click');
+        state.selectedPcapId = pkt.id;
+        list.querySelectorAll('button').forEach(b => { b.style.borderColor = 'var(--borderbright)'; b.style.background = 'var(--panel2)'; });
+        row.style.borderColor = 'var(--amber)';
+        row.style.background = 'rgba(255, 170, 0, 0.16)';
+      };
+      list.appendChild(row);
+    });
+    ws.appendChild(list);
   } else {
     state.selectedFlags = [];
     ws.innerHTML = `<div class="clipreview" id="nmapcmdpreview">nmap ${q.targetIp}</div><div class="flagbank" id="flagbank"></div>`;
@@ -2757,21 +2865,33 @@ function renderPbqWorkspace() {
 }
 
 document.getElementById('flagpbqbtn').addEventListener('click', () => {
-  const lab = PBQ_LABS[state.activePbqIdx];
-  const k = `${lab.id}_${state.activeQIdx}`;
+  const isExam = Boolean(examSession);
+  const lab = isExam ? examSession.items[examSession.current].lab : PBQ_LABS[state.activePbqIdx];
+  const k = isExam ? `exam_${examSession.current}` : `${lab.id}_${state.activeQIdx}`;
   state.pbqFlags[k] = !state.pbqFlags[k];
   renderPbqWorkspace();
 });
+
 document.getElementById('nextpbqbtn').addEventListener('click', () => {
-  const lab = PBQ_LABS[state.activePbqIdx];
-  openPbqLab(state.activePbqIdx, (state.activeQIdx + 1) % lab.questions.length);
+  if (examSession) {
+    if (examSession.current < 4) openPbqLab(0, examSession.current + 1);
+    else finishTimedExam();
+  } else {
+    const lab = PBQ_LABS[state.activePbqIdx];
+    openPbqLab(state.activePbqIdx, (state.activeQIdx + 1) % lab.questions.length);
+  }
 });
-document.getElementById('resetpbqbtn').addEventListener('click', () => openPbqLab(state.activePbqIdx, state.activeQIdx));
+
+document.getElementById('resetpbqbtn').addEventListener('click', () => {
+  openPbqLab(state.activePbqIdx, examSession ? examSession.current : state.activeQIdx);
+});
 
 document.getElementById('submitpbqbtn').addEventListener('click', () => {
-  const lab = PBQ_LABS[state.activePbqIdx];
-  const q = lab.questions[state.activeQIdx];
-  const k = `${lab.id}_${state.activeQIdx}`;
+  const isExam = Boolean(examSession);
+  const lab = isExam ? examSession.items[examSession.current].lab : PBQ_LABS[state.activePbqIdx];
+  const q = isExam ? examSession.items[examSession.current].q : lab.questions[state.activeQIdx];
+  const curIdx = isExam ? examSession.current : state.activeQIdx;
+  const k = `${lab.id}_${curIdx}`;
   let passed = false;
 
   if (q.type === 'zones') passed = q.zones.every(z => {
@@ -2779,7 +2899,23 @@ document.getElementById('submitpbqbtn').addEventListener('click', () => {
     return placed.length === z.expected.length && z.expected.every(exp => placed.includes(exp));
   });
   else if (q.type === 'table') passed = q.rows.every(r => document.querySelector(`.pbqselect[data-rowid="${r.id}"]`).value === r.answer);
+  else if (q.type === 'cli') {
+    const typed = (document.getElementById('cliinputbox').value || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    passed = q.expectedCmds.includes(typed);
+  }
+  else if (q.type === 'pcap') {
+    const target = q.packets.find(p => p.malicious);
+    passed = target && state.selectedPcapId === target.id;
+  }
   else passed = state.selectedFlags.length === q.expectedFlags.length && q.expectedFlags.every(f => state.selectedFlags.includes(f));
+
+  if (isExam) {
+    examSession.results[curIdx] = passed;
+    AudioEngine.play(passed ? 'good' : 'bad');
+    if (curIdx < 4) openPbqLab(0, curIdx + 1);
+    else finishTimedExam();
+    return;
+  }
 
   const fb = document.getElementById('pbqfeedback');
   fb.classList.remove('hidden');
@@ -2791,7 +2927,7 @@ document.getElementById('submitpbqbtn').addEventListener('click', () => {
     const fbAfter = document.getElementById('pbqfeedback');
     fbAfter.classList.remove('hidden');
     fbAfter.style.borderLeftColor = 'var(--green)';
-    fbAfter.innerHTML = `<strong style="color:var(--green)">PBQ ${state.activeQIdx + 1} / 10 PASSED!</strong><br><br>${q.explanation}`;
+    fbAfter.innerHTML = `<strong style="color:var(--green)">PBQ ${curIdx + 1} / 10 PASSED!</strong><br><br>${q.explanation}`;
   } else {
     AudioEngine.play('bad');
     triggerDamageEffect();
@@ -2810,6 +2946,8 @@ function showDebriefModal(isGood, badgeText, titleText, metaText, bodyText, copy
 
 function exitToLobby() {
   clearInterval(state.timerInterval); clearInterval(state.arcadeInterval);
+   clearInterval(examTimerInterval);
+  examSession = null;
   if ('speechSynthesis' in window) window.speechSynthesis.cancel();
    if (threeRenderer) {
     threeRenderer.dispose();
