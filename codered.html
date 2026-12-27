@@ -356,7 +356,7 @@
   <button class="navtab active" data-view="all">COMMAND CENTER</button>
   <button class="navtab" data-view="storyonly">3D STORY MODE (4)</button>
   <button class="navtab" data-view="arcadeonly">QUICK ARCADE (3)</button>
-  <button class="navtab" data-view="pbqonly">EXAM PBQ LABS (6)</button>
+  <button class="navtab" data-view="pbqonly">EXAM PBQ LABS (9)</button>
  
 </div>
 
@@ -436,7 +436,7 @@
           <button class="filterbtn" data-filter="CYSA+">CYSA+ CS0 004</button>
           <button class="filterbtn" data-filter="PENTEST+">PENTEST+ PT0 003</button>
           <button class="filterbtn" data-filter="OPS">PRACTICAL OPS (3)</button>
-          <button class="filterbtn" id="startexammodebtn" style="border-color:var(--amber);color:var(--amber)">TIMED EXAM (5 PBQS // 15:00)</button>
+          <button class="filterbtn" id="startexammodebtn" style="border-color:var(--amber);color:var(--amber)">TIMED EXAM (5 PBQS // 10:00)</button>
         </div>
       </div>
       <div class="pbqgrid" id="pbqgrid"></div>
@@ -2694,7 +2694,7 @@ function startTimedExamMode() {
     items: pool.slice(0, 5),
     current: 0,
     results: {},
-    timeLeft: 900
+    timeLeft: 600
   };
   document.getElementById('lobbyview').classList.add('hidden');
   document.getElementById('navtabsbar').classList.add('hidden');
@@ -2932,7 +2932,7 @@ document.getElementById('submitpbqbtn').addEventListener('click', () => {
     AudioEngine.play('bad');
     triggerDamageEffect();
     fb.style.borderLeftColor = 'var(--red)';
-    fb.innerHTML = `<strong style="color:var(--red)">INCORRECT CONFIGURATION:</strong><br><br>${q.explanation}`;
+    fb.innerHTML = `<strong style="color:var(--red)">INCORRECT CONFIGURATION:</strong><br><br>Review the scenario requirements and inspect your entries carefully before resubmitting.`;
   }
 });
 
