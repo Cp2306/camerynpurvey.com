@@ -536,62 +536,440 @@ const STORIES = [
 ];
 
 const PBQ_LABS = [
-  { id: 'pbq_zones', code: 'PBQ // 01', track: 'SEC+', trackLabel: 'SEC+ SY0 801', type: 'zones', title: 'Network Architecture Zone Placement',
-    prompt: 'Drag and drop (or click) each security appliance into the correct network security zone.',
-    items: ['Web Application Firewall (WAF)', 'Internal SQL Database', 'SIEM Log Collector', 'Public Bastion Jump Host'],
-    zones: [
-      { id: 'DMZ', name: 'PERIMETER DMZ', expected: ['Web Application Firewall (WAF)', 'Public Bastion Jump Host'] },
-      { id: 'LAN', name: 'INTERNAL TRUSTED LAN', expected: ['Internal SQL Database'] },
-      { id: 'MGMT', name: 'SECURITY MANAGEMENT VLAN', expected: ['SIEM Log Collector'] }
-    ],
-    explanation: 'CompTIA Security+ SY0 801: WAFs and jump hosts belong in the DMZ, databases stay in the trusted LAN, and SIEM collectors sit on a dedicated management VLAN.' },
-  { id: 'pbq_acl', code: 'PBQ // 02', track: 'SEC+', trackLabel: 'SEC+ SY0 801', type: 'table', title: 'Firewall ACL Rule Configuration',
-    prompt: 'Configure the firewall ACL so external users reach HTTPS 443 while blocking external RDP and SSH.',
-    columns: ['Rule #', 'Source', 'Destination', 'Port', 'Action'],
-    rows: [
-      { id: 'r1', cells: ['10', 'ANY EXTERNAL', 'WEB01 (DMZ)', 'TCP 443'], options: ['ALLOW', 'DENY'], answer: 'ALLOW' },
-      { id: 'r2', cells: ['20', 'ANY EXTERNAL', 'ADDC01 (LAN)', 'TCP 3389'], options: ['ALLOW', 'DENY'], answer: 'DENY' },
-      { id: 'r3', cells: ['30', 'ANY EXTERNAL', 'WEB01 (DMZ)', 'TCP 22'], options: ['ALLOW', 'DENY'], answer: 'DENY' },
-      { id: 'r4', cells: ['40', 'ADMIN JUMP HOST', 'WEB01 (DMZ)', 'TCP 22'], options: ['ALLOW', 'DENY'], answer: 'ALLOW' }
-    ],
-    explanation: 'CompTIA Security+ SY0 801: Never expose RDP 3389 or SSH 22 directly to the internet; restrict SSH to the internal jump host.' },
-  { id: 'pbq_cvss', code: 'PBQ // 03', track: 'CYSA+', trackLabel: 'CYSA+ CS0 004', type: 'table', title: 'Vulnerability Scan Prioritization (CVSS & EPSS)',
-    prompt: 'Weigh CVSS severity, EPSS exploit probability, and asset exposure to assign remediation priority.',
-    columns: ['Asset', 'CVSS', 'EPSS Prob', 'Exposure', 'Action'],
-    rows: [
-      { id: 'v1', cells: ['Payment API', '9.8', '94.2% Active', 'Internet Facing'], options: ['PATCH IMMEDIATELY', 'COMPENSATING CONTROL', 'LOW PRIORITY'], answer: 'PATCH IMMEDIATELY' },
-      { id: 'v2', cells: ['Lab Scanner', '8.1', '1.2% Low', 'Airgapped VLAN'], options: ['PATCH IMMEDIATELY', 'COMPENSATING CONTROL', 'LOW PRIORITY'], answer: 'COMPENSATING CONTROL' },
-      { id: 'v3', cells: ['Print Spooler', '4.3', '0.4% Rare', 'Internal Only'], options: ['PATCH IMMEDIATELY', 'COMPENSATING CONTROL', 'LOW PRIORITY'], answer: 'LOW PRIORITY' }
-    ],
-    explanation: 'CompTIA CySA+ CS0 004: Internet facing critical assets with active exploits get patched immediately; airgapped systems use compensating controls.' },
-  { id: 'pbq_email', code: 'PBQ // 04', track: 'CYSA+', trackLabel: 'CYSA+ CS0 004', type: 'table', title: 'Suspicious Email Header Triage',
-    prompt: 'Classify each quarantined email header and artifact indicator.',
-    columns: ['Field', 'Observed Value', 'Classification'],
-    rows: [
-      { id: 'e1', cells: ['Auth Results', 'SPF: FAIL // DMARC: FAIL'], options: ['SPOOFED SENDER', 'LEGITIMATE RELAY'], answer: 'SPOOFED SENDER' },
-      { id: 'e2', cells: ['Reply To', 'ceo@paypa1verify.com'], options: ['TYPOSQUATTED DOMAIN', 'CORPORATE'], answer: 'TYPOSQUATTED DOMAIN' },
-      { id: 'e3', cells: ['Attachment', 'Invoice.pdf.exe'], options: ['MALICIOUS EXECUTABLE', 'SAFE PDF'], answer: 'MALICIOUS EXECUTABLE' }
-    ],
-    explanation: 'CompTIA CySA+ CS0 004: Failed SPF/DMARC alignment, lookalike domains, and double extensions indicate phishing malware delivery.' },
-  { id: 'pbq_nmap', code: 'PBQ // 05', track: 'PENTEST+', trackLabel: 'PENTEST+ PT0 003', type: 'flags', title: 'Nmap Reconnaissance Flag Builder',
-    prompt: 'Select the 4 flags for a SYN stealth scan, service version detection, OS fingerprinting, and skipping ping discovery against 10.10.20.5.',
-    availableFlags: ['sS', 'sU', 'sV', 'O', 'Pn', 'A', 'sn'], expectedFlags: ['sS', 'sV', 'O', 'Pn'], targetIp: '10.10.20.5',
-    explanation: 'CompTIA PenTest+ PT0 003: sS (SYN scan), sV (version detection), O (OS detection), and Pn (skip ping discovery).' },
-  { id: 'pbq_http', code: 'PBQ // 06', track: 'PENTEST+', trackLabel: 'PENTEST+ PT0 003', type: 'table', title: 'Web Exploit & Remediation Matcher',
-    prompt: 'Select the primary code remediation for each captured HTTP attack payload.',
-    columns: ['HTTP Request', 'Attack', 'Remediation'],
-    rows: [
-      { id: 'h1', cells: ['GET /login?user=admin OR 1=1', 'SQL Injection'], options: ['Parameterized Queries', 'Context Output Encoding', 'Path Canonicalization'], answer: 'Parameterized Queries' },
-      { id: 'h2', cells: ['GET /search?q=script alert(1)', 'Reflected XSS'], options: ['Parameterized Queries', 'Context Output Encoding', 'Path Canonicalization'], answer: 'Context Output Encoding' },
-      { id: 'h3', cells: ['GET /file=../../etc/passwd', 'Directory Traversal'], options: ['Parameterized Queries', 'Context Output Encoding', 'Path Canonicalization'], answer: 'Path Canonicalization' }
-    ],
-    explanation: 'CompTIA PenTest+ PT0 003: Parameterized queries stop SQLi, output encoding stops XSS, and path canonicalization stops traversal.' }
+  {
+    id: 'lab_zones', code: 'LAB // 01', track: 'SEC+', trackLabel: 'SEC+ SY0 801',
+    title: 'Network Architecture Zone Placement',
+    desc: '10 hands-on drag-and-drop architecture PBQs covering DMZ, Trusted LAN, Management VLAN, Zero Trust, Cloud VPC, and PKI segmentation.',
+    questions: [
+      { type: 'zones', title: 'Perimeter DMZ & Internal Segmentation', prompt: 'Place each security appliance into the correct network zone.',
+        items: ['Web Application Firewall (WAF)', 'Internal SQL Database', 'SIEM Log Collector', 'Public Bastion Jump Host'],
+        zones: [{ id: 'DMZ', name: 'PERIMETER DMZ', expected: ['Web Application Firewall (WAF)', 'Public Bastion Jump Host'] }, { id: 'LAN', name: 'TRUSTED LAN', expected: ['Internal SQL Database'] }, { id: 'MGMT', name: 'MANAGEMENT VLAN', expected: ['SIEM Log Collector'] }],
+        explanation: 'SY0-801 Domain 3.0: WAFs and jump hosts reside in the DMZ, databases stay in the trusted LAN, and SIEM collectors sit on a dedicated management VLAN.' },
+      { type: 'zones', title: 'Zero Trust Control vs. Data Plane', prompt: 'Assign each Zero Trust component to its architectural plane.',
+        items: ['Policy Decision Point (PDP)', 'Next-Gen Firewall Enforcement', 'Identity Provider (IdP)', 'Endpoint Telemetry Agent'],
+        zones: [{ id: 'CTRL', name: 'CONTROL PLANE', expected: ['Policy Decision Point (PDP)', 'Identity Provider (IdP)'] }, { id: 'DATA', name: 'DATA PLANE', expected: ['Next-Gen Firewall Enforcement'] }, { id: 'ENDP', name: 'SUBJECT / ENDPOINT', expected: ['Endpoint Telemetry Agent'] }],
+        explanation: 'SY0-801 Domain 1.0: Zero Trust separates policy evaluation (PDP/IdP) from traffic enforcement (PEP/NGFW).' },
+      { type: 'zones', title: 'Enterprise Wireless & IoT Isolation', prompt: 'Place each wireless device into its proper VLAN segment.',
+        items: ['Visitor Smartphone BYOD', 'RADIUS Authentication Server', 'Corporate Laptop (802.1X)', 'Smart HVAC Sensor'],
+        zones: [{ id: 'GUEST', name: 'CAPTIVE GUEST VLAN', expected: ['Visitor Smartphone BYOD'] }, { id: 'CORP', name: '802.1X CORP VLAN', expected: ['Corporate Laptop (802.1X)', 'RADIUS Authentication Server'] }, { id: 'IOT', name: 'ISOLATED IOT VLAN', expected: ['Smart HVAC Sensor'] }],
+        explanation: 'SY0-801 Domain 3.0: Guest BYOD and IoT sensors must be segmented away from corporate 802.1X authentication servers.' },
+      { type: 'zones', title: 'Cloud VPC Subnet Architecture', prompt: 'Assign each cloud workload to the proper VPC subnet tier.',
+        items: ['Application Load Balancer', 'Private App Containers', 'NAT Gateway', 'Encrypted RDS Database'],
+        zones: [{ id: 'PUB', name: 'PUBLIC SUBNET', expected: ['Application Load Balancer', 'NAT Gateway'] }, { id: 'PRIV', name: 'PRIVATE APP SUBNET', expected: ['Private App Containers'] }, { id: 'ISO', name: 'ISOLATED DATA SUBNET', expected: ['Encrypted RDS Database'] }],
+        explanation: 'SY0-801 Domain 3.0: Load balancers and NAT gateways sit in public subnets; app nodes and databases stay isolated in private subnets.' },
+      { type: 'zones', title: 'PKI & Cryptographic Key Storage', prompt: 'Place each cryptographic asset into its highest-assurance security boundary.',
+        items: ['Root CA Offline Signing Key', 'TLS Edge Termination Cert', 'FIPS 140-3 HSM', 'Developer Sandbox Key'],
+        zones: [{ id: 'AIR', name: 'AIR-GAPPED VAULT', expected: ['Root CA Offline Signing Key', 'FIPS 140-3 HSM'] }, { id: 'EDGE', name: 'EDGE REVERSE PROXY', expected: ['TLS Edge Termination Cert'] }, { id: 'DEV', name: 'NON-PROD SANDBOX', expected: ['Developer Sandbox Key'] }],
+        explanation: 'SY0-801 Domain 1.0: Root CA private keys and HSMs remain offline/air-gapped to prevent total PKI compromise.' },
+      { type: 'zones', title: 'OT / ICS Purdue Model Segmentation', prompt: 'Assign each industrial control system asset to its proper Purdue level.',
+        items: ['Factory Floor PLC', 'SCADA HMI Workstation', 'Corporate ERP Billing Server', 'Industrial Data Diode'],
+        zones: [{ id: 'OT', name: 'OT CONTROL ZONE', expected: ['Factory Floor PLC', 'SCADA HMI Workstation'] }, { id: 'IDMZ', name: 'INDUSTRIAL DMZ', expected: ['Industrial Data Diode'] }, { id: 'IT', name: 'ENTERPRISE IT LAN', expected: ['Corporate ERP Billing Server'] }],
+        explanation: 'SY0-801 Domain 3.0: An industrial DMZ with unidirectional data diodes isolates critical PLCs/SCADA from enterprise IT networks.' },
+      { type: 'zones', title: 'SOC Monitoring & Sensor Placement', prompt: 'Place each monitoring tool in the optimal network location.',
+        items: ['External Honeypot', 'Network TAP / SPAN Mirror', 'Offline Cold Backup Vault', 'Endpoint EDR Agent'],
+        zones: [{ id: 'PERIM', name: 'PERIMETER DECEPTION', expected: ['External Honeypot'] }, { id: 'CORE', name: 'CORE SWITCH TAP', expected: ['Network TAP / SPAN Mirror'] }, { id: 'VAULT', name: 'IMMUTABLE STORAGE', expected: ['Offline Cold Backup Vault', 'Endpoint EDR Agent'] }],
+        explanation: 'SY0-801 Domain 4.0: Honeypots lure external scanners at the perimeter, TAPs mirror core switch traffic, and backups stay air-gapped.' },
+      { type: 'zones', title: 'Physical Security Defense-in-Depth', prompt: 'Assign each physical control to its facility security ring.',
+        items: ['Concrete Vehicle Bollards', 'Mantrap Access Vestibule', 'Biometric Server Cage Lock', 'Visitor Sign-In Kiosk'],
+        zones: [{ id: 'EXT', name: 'EXTERIOR PERIMETER', expected: ['Concrete Vehicle Bollards'] }, { id: 'LOBBY', name: 'ENTRY CHECKPOINT', expected: ['Mantrap Access Vestibule', 'Visitor Sign-In Kiosk'] }, { id: 'DC', name: 'DATA CENTER CORE', expected: ['Biometric Server Cage Lock'] }],
+        explanation: 'SY0-801 Domain 2.0: Bollards stop vehicle ramming outside, mantraps prevent tailgating at entry, and biometrics guard server cages.' },
+      { type: 'zones', title: 'Authentication & AAA Architecture', prompt: 'Map each identity protocol to its primary enterprise use case.',
+        items: ['TACACS+ Router Admin', 'Kerberos AD Ticket Granting', 'SAML 2.0 Cloud SSO', 'RADIUS Wi-Fi Auth'],
+        zones: [{ id: 'NET', name: 'NETWORK INFRASTRUCTURE', expected: ['TACACS+ Router Admin', 'RADIUS Wi-Fi Auth'] }, { id: 'ONPREM', name: 'ON-PREM WINDOWS AD', expected: ['Kerberos AD Ticket Granting'] }, { id: 'CLOUD', name: 'FEDERATED SAAS', expected: ['SAML 2.0 Cloud SSO'] }],
+        explanation: 'SY0-801 Domain 4.0: TACACS+/RADIUS secure network access, Kerberos powers on-prem AD, and SAML 2.0 federates cloud SSO.' },
+      { type: 'zones', title: 'Disaster Recovery Site Tiers', prompt: 'Match each recovery capability with the proper DR site classification.',
+        items: ['Real-Time Synchronous Mirroring', 'Racks & Power Ready (No Live Data)', 'Empty Building With HVAC Only', 'Automated DNS Failover'],
+        zones: [{ id: 'HOT', name: 'HOT SITE (< 1 HR RTO)', expected: ['Real-Time Synchronous Mirroring', 'Automated DNS Failover'] }, { id: 'WARM', name: 'WARM SITE (1-3 DAYS)', expected: ['Racks & Power Ready (No Live Data)'] }, { id: 'COLD', name: 'COLD SITE (1-2 WEEKS)', expected: ['Empty Building With HVAC Only'] }],
+        explanation: 'SY0-801 Domain 3.0: Hot sites mirror live data for near-zero RTO, warm sites hold pre-wired hardware, and cold sites provide raw space.' }
+    ]
+  },
+  {
+    id: 'lab_acl', code: 'LAB // 02', track: 'SEC+', trackLabel: 'SEC+ SY0 801',
+    title: 'Firewall ACL Rule Configuration',
+    desc: '10 interactive Security+ configuration tables covering Firewall ACLs, Egress Rules, 802.1X NAC, IPsec VPN, DLP, DNSSEC, and Hardening.',
+    questions: [
+      { type: 'table', title: 'Perimeter Firewall Ingress ACL', prompt: 'Allow external HTTPS 443 to WEB01 while blocking external RDP and SSH.',
+        columns: ['Rule #', 'Source', 'Destination', 'Port', 'Action'],
+        rows: [
+          { id: 'r1', cells: ['10', 'ANY EXTERNAL', 'WEB01 (DMZ)', 'TCP 443'], options: ['ALLOW', 'DENY'], answer: 'ALLOW' },
+          { id: 'r2', cells: ['20', 'ANY EXTERNAL', 'ADDC01 (LAN)', 'TCP 3389'], options: ['ALLOW', 'DENY'], answer: 'DENY' },
+          { id: 'r3', cells: ['30', 'ANY EXTERNAL', 'WEB01 (DMZ)', 'TCP 22'], options: ['ALLOW', 'DENY'], answer: 'DENY' },
+          { id: 'r4', cells: ['40', 'ADMIN JUMP HOST', 'WEB01 (DMZ)', 'TCP 22'], options: ['ALLOW', 'DENY'], answer: 'ALLOW' }
+        ],
+        explanation: 'SY0-801 Domain 4.0: Never expose RDP 3389 or SSH 22 to the public internet; restrict SSH to the internal jump host.' },
+      { type: 'table', title: 'Outbound Egress Malware Containment', prompt: 'Block C2 and plaintext protocols while allowing internal DNS and HTTPS patching.',
+        columns: ['Rule #', 'Source', 'Destination', 'Port / Protocol', 'Action'],
+        rows: [
+          { id: 'e1', cells: ['10', 'WORKSTATIONS', 'INTERNAL DNS', 'UDP 53'], options: ['ALLOW', 'DENY'], answer: 'ALLOW' },
+          { id: 'e2', cells: ['20', 'WORKSTATIONS', 'ANY EXTERNAL', 'TCP 4444 (C2)'], options: ['ALLOW', 'DENY'], answer: 'DENY' },
+          { id: 'e3', cells: ['30', 'WORKSTATIONS', 'ANY EXTERNAL', 'TCP 23 (Telnet)'], options: ['ALLOW', 'DENY'], answer: 'DENY' },
+          { id: 'e4', cells: ['40', 'PATCH SERVER', 'VENDOR CDN', 'TCP 443'], options: ['ALLOW', 'DENY'], answer: 'ALLOW' }
+        ],
+        explanation: 'SY0-801 Domain 4.0: Egress filtering blocks unencrypted Telnet and C2 ports while permitting approved HTTPS updates.' },
+      { type: 'table', title: '802.1X NAC Posture Enforcement', prompt: 'Assign each endpoint to its proper NAC VLAN based on health posture.',
+        columns: ['Device', 'Posture Check Result', 'Assigned Action'],
+        rows: [
+          { id: 'n1', cells: ['HR Laptop', 'Valid Cert + Active EDR'], options: ['CORPORATE VLAN', 'QUARANTINE VLAN', 'BLOCK PORT'], answer: 'CORPORATE VLAN' },
+          { id: 'n2', cells: ['Sales Laptop', 'Valid Cert + Missing OS Patch'], options: ['CORPORATE VLAN', 'QUARANTINE VLAN', 'BLOCK PORT'], answer: 'QUARANTINE VLAN' },
+          { id: 'n3', cells: ['Rogue Switch', 'Failed 802.1X + BPDU Trip'], options: ['CORPORATE VLAN', 'QUARANTINE VLAN', 'BLOCK PORT'], answer: 'BLOCK PORT' }
+        ],
+        explanation: 'SY0-801 Domain 3.0: Non-compliant laptops go to a remediation VLAN; unauthorized switches trigger port shutdown.' },
+      { type: 'table', title: 'Site-to-Site IPsec VPN Hardening', prompt: 'Select the strongest cryptographic setting for each VPN parameter.',
+        columns: ['VPN Parameter', 'Deprecated Setting', 'Secure Standard'],
+        rows: [
+          { id: 'v1', cells: ['Key Exchange', 'IKEv1'], options: ['IKEv2', 'PPTP'], answer: 'IKEv2' },
+          { id: 'v2', cells: ['Encryption', '3DES'], options: ['AES-256-GCM', 'RC4'], answer: 'AES-256-GCM' },
+          { id: 'v3', cells: ['Hashing', 'MD5'], options: ['SHA-384', 'SHA-1'], answer: 'SHA-384' }
+        ],
+        explanation: 'SY0-801 Domain 1.0: IKEv2 with AES-256-GCM and SHA-384 eliminates weak MD5 and 3DES ciphers.' },
+      { type: 'table', title: 'Outbound DLP Policy Configuration', prompt: 'Select the proper DLP gateway action for each outbound transfer.',
+        columns: ['Channel', 'Detected Content', 'DLP Action'],
+        rows: [
+          { id: 'd1', cells: ['Email', '500 Customer SSNs'], options: ['BLOCK & ALERT', 'ENCRYPT & ALLOW', 'LOG ONLY'], answer: 'BLOCK & ALERT' },
+          { id: 'd2', cells: ['Email', '1 Insured Claim PDF to Partner'], options: ['BLOCK & ALERT', 'ENCRYPT & ALLOW', 'LOG ONLY'], answer: 'ENCRYPT & ALLOW' },
+          { id: 'd3', cells: ['USB Drive', 'Public Press Release'], options: ['BLOCK & ALERT', 'ENCRYPT & ALLOW', 'LOG ONLY'], answer: 'LOG ONLY' }
+        ],
+        explanation: 'SY0-801 Domain 4.0: Bulk PII exfiltration is blocked, authorized partner files are auto-encrypted, and public files are logged.' },
+      { type: 'table', title: 'Email Authentication (SPF, DKIM, DMARC)', prompt: 'Configure DNS email security records to stop domain spoofing.',
+        columns: ['Record Type', 'Purpose', 'Required Setting'],
+        rows: [
+          { id: 'm1', cells: ['SPF', 'Authorize sending mail server IPs'], options: ['v=spf1 include:mail.corp -all', 'v=spf1 +all'], answer: 'v=spf1 include:mail.corp -all' },
+          { id: 'm2', cells: ['DKIM', 'Cryptographic message signature'], options: ['2048-bit RSA Public Key', 'Plaintext Header Tag'], answer: '2048-bit RSA Public Key' },
+          { id: 'm3', cells: ['DMARC', 'Enforce strict rejection on failure'], options: ['p=reject', 'p=none'], answer: 'p=reject' }
+        ],
+        explanation: 'SY0-801 Domain 4.0: Hard-fail SPF (-all), 2048-bit DKIM keys, and DMARC p=reject stop spoofed phishing emails.' },
+      { type: 'table', title: 'Switch Layer 2 Security Hardening', prompt: 'Enable the exact Layer 2 defense against each switch attack.',
+        columns: ['Switch Attack', 'Layer 2 Mitigation'],
+        rows: [
+          { id: 's1', cells: ['Rogue DHCP Server Spoofing'], options: ['DHCP Snooping', 'PortFast'], answer: 'DHCP Snooping' },
+          { id: 's2', cells: ['Gratuitous ARP Cache Poisoning'], options: ['Dynamic ARP Inspection (DAI)', 'Spanning Tree Root Guard'], answer: 'Dynamic ARP Inspection (DAI)' },
+          { id: 's3', cells: ['CAM Table MAC Flooding'], options: ['Port Security (Sticky MAC)', 'Jumbo Frames'], answer: 'Port Security (Sticky MAC)' }
+        ],
+        explanation: 'SY0-801 Domain 3.0: DHCP Snooping, DAI, and Port Security prevent rogue DHCP, ARP spoofing, and MAC flooding.' },
+      { type: 'table', title: 'Cryptographic Hashing & Password Storage', prompt: 'Select the modern secure algorithm for each security task.',
+        columns: ['Use Case', 'Secure Algorithm'],
+        rows: [
+          { id: 'h1', cells: ['Salted Password Hashing'], options: ['Argon2id / bcrypt', 'MD5'], answer: 'Argon2id / bcrypt' },
+          { id: 'h2', cells: ['ISO File Integrity Verification'], options: ['SHA-256', 'CRC32'], answer: 'SHA-256' },
+          { id: 'h3', cells: ['TLS 1.3 Ephemeral Key Exchange'], options: ['ECDHE', 'Static RSA'], answer: 'ECDHE' }
+        ],
+        explanation: 'SY0-801 Domain 1.0: Argon2id/bcrypt resist GPU password cracking, SHA-256 verifies file integrity, and ECDHE provides forward secrecy.' },
+      { type: 'table', title: 'Identity & Access Control Models', prompt: 'Match each access control requirement to the right model.',
+        columns: ['Scenario', 'Access Control Model'],
+        rows: [
+          { id: 'a1', cells: ['Top Secret clearance labels enforced by OS kernel'], options: ['Mandatory Access Control (MAC)', 'Discretionary Access Control (DAC)'], answer: 'Mandatory Access Control (MAC)' },
+          { id: 'a2', cells: ['Allow access only during 9AM-5PM from corporate IP'], options: ['Attribute-Based Access Control (ABAC)', 'Role-Based Access Control (RBAC)'], answer: 'Attribute-Based Access Control (ABAC)' },
+          { id: 'a3', cells: ['Permissions assigned by job title (e.g., SOC Analyst)'], options: ['Role-Based Access Control (RBAC)', 'Rule-Based ACL'], answer: 'Role-Based Access Control (RBAC)' }
+        ],
+        explanation: 'SY0-801 Domain 4.0: MAC enforces clearance labels, ABAC evaluates contextual attributes (time/IP), and RBAC maps to job roles.' },
+      { type: 'table', title: 'Cloud Shared Responsibility Matrix', prompt: 'Assign primary security ownership under an AWS IaaS (EC2) deployment.',
+        columns: ['Control Layer', 'Primary Owner'],
+        rows: [
+          { id: 'c1', cells: ['Guest OS Patching & EC2 Security Groups'], options: ['Customer', 'Cloud Provider'], answer: 'Customer' },
+          { id: 'c2', cells: ['Physical Data Center Guards & Hypervisor'], options: ['Customer', 'Cloud Provider'], answer: 'Cloud Provider' },
+          { id: 'c3', cells: ['Customer S3 Data Encryption & IAM Keys'], options: ['Customer', 'Cloud Provider'], answer: 'Customer' }
+        ],
+        explanation: 'SY0-801 Domain 3.0: In IaaS, the provider secures the physical facility and hypervisor while the customer secures OS, IAM, and data.' }
+    ]
+  },
+    {
+    id: 'lab_cvss', code: 'LAB // 03', track: 'CYSA+', trackLabel: 'CYSA+ CS0 004',
+    title: 'Vulnerability Scan Prioritization (CVSS & EPSS)',
+    desc: '10 CySA+ vulnerability management labs covering CVSS + EPSS triage, vector strings, containers, credentialed scans, SBOM, and EOL mitigations.',
+    questions: [
+      { type: 'table', title: 'CVSS + EPSS + Exposure Triage', prompt: 'Weigh CVSS severity, EPSS exploit probability, and asset exposure to set remediation priority.',
+        columns: ['Asset', 'CVSS', 'EPSS Prob', 'Exposure', 'Action'],
+        rows: [
+          { id: 'v1', cells: ['Payment API', '9.8', '94.2% Active', 'Internet Facing'], options: ['PATCH IMMEDIATELY', 'COMPENSATING CONTROL', 'LOW PRIORITY'], answer: 'PATCH IMMEDIATELY' },
+          { id: 'v2', cells: ['Lab Scanner', '8.1', '1.2% Low', 'Airgapped VLAN'], options: ['PATCH IMMEDIATELY', 'COMPENSATING CONTROL', 'LOW PRIORITY'], answer: 'COMPENSATING CONTROL' },
+          { id: 'v3', cells: ['Print Spooler', '4.3', '0.4% Rare', 'Internal Only'], options: ['PATCH IMMEDIATELY', 'COMPENSATING CONTROL', 'LOW PRIORITY'], answer: 'LOW PRIORITY' }
+        ],
+        explanation: 'CS0-004 Domain 1.0: Internet-facing critical vulnerabilities with high EPSS exploit probability are patched first.' },
+      { type: 'table', title: 'CVSS v3.1 Base Vector Analysis', prompt: 'Interpret each CVSS base metric to determine attacker requirements.',
+        columns: ['CVSS Vector Segment', 'Meaning', 'Risk Implication'],
+        rows: [
+          { id: 'c1', cells: ['AV:N / AC:L', 'Network Vector / Low Complexity'], options: ['Remotely Exploitable Without Auth', 'Requires Physical Console'], answer: 'Remotely Exploitable Without Auth' },
+          { id: 'c2', cells: ['PR:N / UI:N', 'No Privileges / No User Interaction'], options: ['Zero-Click Wormable Risk', 'Requires Admin Click'], answer: 'Zero-Click Wormable Risk' },
+          { id: 'c3', cells: ['C:H / I:H / A:H', 'High Confidentiality, Integrity, Availability'], options: ['Full System Compromise', 'Minor Info Disclosure'], answer: 'Full System Compromise' }
+        ],
+        explanation: 'CS0-004 Domain 1.0: AV:N/AC:L/PR:N/UI:N with C:H/I:H/A:H represents a 9.8–10.0 remotely exploitable zero-click critical flaw.' },
+      { type: 'table', title: 'Container & CI/CD Image Scanning', prompt: 'Select the right DevSecOps remediation for each container vulnerability finding.',
+        columns: ['Pipeline Finding', 'Severity', 'DevSecOps Fix'],
+        rows: [
+          { id: 'k1', cells: ['Outdated OpenSSL in Alpine Base Image', 'Critical'], options: ['Rebuild From Patched Base Image', 'SSH Into Container & Patch'], answer: 'Rebuild From Patched Base Image' },
+          { id: 'k2', cells: ['Container Running as UID 0 (root)', 'High'], options: ['Set Non-Root USER in Dockerfile', 'Disable Container Logging'], answer: 'Set Non-Root USER in Dockerfile' },
+          { id: 'k3', cells: ['AWS Secret Key in Build Layer', 'Critical'], options: ['Revoke Key & Use Runtime Secrets', 'Delete Local Git Branch Only'], answer: 'Revoke Key & Use Runtime Secrets' }
+        ],
+        explanation: 'CS0-004 Domain 1.0: Containers are immutable—rebuild from clean base images and enforce non-root execution.' },
+      { type: 'table', title: 'Credentialed vs. Non-Credentialed Scans', prompt: 'Match each scanning scenario with the required scan type.',
+        columns: ['Assessment Goal', 'Required Scan Configuration'],
+        rows: [
+          { id: 's1', cells: ['Audit missing Windows registry patches & local DLLs'], options: ['Credentialed Agent/Auth Scan', 'External Unauthenticated Scan'], answer: 'Credentialed Agent/Auth Scan' },
+          { id: 's2', cells: ['Verify external perimeter attack surface as seen by attackers'], options: ['Credentialed Agent/Auth Scan', 'External Unauthenticated Scan'], answer: 'External Unauthenticated Scan' },
+          { id: 's3', cells: ['Scan fragile OT/ICS PLC controllers without crashing them'], options: ['Passive Network Traffic Monitoring', 'Aggressive Active Port Flood'], answer: 'Passive Network Traffic Monitoring' }
+        ],
+        explanation: 'CS0-004 Domain 1.0: Credentialed scans inspect internal patch state; passive monitoring protects fragile ICS/SCADA devices.' },
+      { type: 'table', title: 'End-of-Life (EOL) System Risk Mitigation', prompt: 'Choose the strongest compensating control when a critical medical device runs an EOL OS.',
+        columns: ['Constraint', 'Primary Compensating Control'],
+        rows: [
+          { id: 'o1', cells: ['Vendor prohibits OS upgrades on MRI controller'], options: ['Micro-Segment VLAN + Strict ACLs', 'Connect Directly to Guest Wi-Fi'], answer: 'Micro-Segment VLAN + Strict ACLs' },
+          { id: 'o2', cells: ['Legacy web portal vulnerable to SQLi before vendor patch'], options: ['Deploy Virtual Patching via WAF', 'Disable HTTPS Encryption'], answer: 'Deploy Virtual Patching via WAF' }
+        ],
+        explanation: 'CS0-004 Domain 1.0: Micro-segmentation and WAF virtual patching isolate unpatchable legacy assets until replacement.' },
+      { type: 'table', title: 'Software Bill of Materials (SBOM) Supply Chain Audit', prompt: 'Respond to an urgent zero-day disclosure in a third-party open-source library.',
+        columns: ['Supply Chain Step', 'Analyst Action'],
+        rows: [
+          { id: 'b1', cells: ['Identify which internal apps bundle vulnerable Log4j/XZ'], options: ['Query CycloneDX / SPDX SBOM Inventory', 'Manually Reboot All Firewalls'], answer: 'Query CycloneDX / SPDX SBOM Inventory' },
+          { id: 'b2', cells: ['Verify build artifact has not been tampered with'], options: ['Validate Cryptographic Sigstore/SHA Digest', 'Check File Creation Timestamp'], answer: 'Validate Cryptographic Sigstore/SHA Digest' }
+        ],
+        explanation: 'CS0-004 Domain 1.0: Machine-readable SBOMs (CycloneDX/SPDX) allow instant identification of vulnerable transitive dependencies.' },
+      { type: 'table', title: 'Static (SAST) vs. Dynamic (DAST) Application Testing', prompt: 'Match each application security testing method to its CI/CD stage.',
+        columns: ['Testing Requirement', 'AppSec Tool Type'],
+        rows: [
+          { id: 'd1', cells: ['Find hardcoded API keys & SQLi in uncompiled source code'], options: ['SAST (Static Analysis)', 'DAST (Dynamic Analysis)'], answer: 'SAST (Static Analysis)' },
+          { id: 'd2', cells: ['Test running staging web app for auth bypass & XSS'], options: ['DAST (Dynamic Analysis)', 'SAST (Static Analysis)'], answer: 'DAST (Dynamic Analysis)' },
+          { id: 'd3', cells: ['Flag known CVEs in open-source npm/pip packages'], options: ['SCA (Software Composition Analysis)', 'Fuzzing'], answer: 'SCA (Software Composition Analysis)' }
+        ],
+        explanation: 'CS0-004 Domain 1.0: SAST inspects source code, SCA audits open-source dependencies, and DAST tests running applications.' },
+      { type: 'table', title: 'Vulnerability Scan False Positive Validation', prompt: 'Determine whether each scanner finding is a true positive or false positive.',
+        columns: ['Scanner Finding', 'Manual Verification Evidence', 'Disposition'],
+        rows: [
+          { id: 'f1', cells: ['OpenSSH 7.4 RCE Flagged on RHEL'], options: ['False Positive (Vendor Backported Fix)', 'True Positive (Patch Now)'], answer: 'False Positive (Vendor Backported Fix)' },
+          { id: 'f2', cells: ['SMBv1 Enabled on File Server'], options: ['True Positive (Patch Now)', 'False Positive (Vendor Backported Fix)'], answer: 'True Positive (Patch Now)' }
+        ],
+        explanation: 'CS0-004 Domain 1.0: Enterprise Linux distros backport security patches without bumping banner version numbers, creating banner-grab false positives.' },
+      { type: 'table', title: 'Cloud Posture Management (CSPM) Findings', prompt: 'Remediate each cloud misconfiguration flagged by CSPM.',
+        columns: ['CSPM Alert', 'Cloud Remediation'],
+        rows: [
+          { id: 'm1', cells: ['S3 Bucket Policy Allows s3:GetObject to Principal "*"'], options: ['Enable Block Public Access & Least Privilege Policy', 'Enable Bucket Versioning Only'], answer: 'Enable Block Public Access & Least Privilege Policy' },
+          { id: 'm2', cells: ['EC2 Instance Metadata Service v1 (IMDSv1) Enabled'], options: ['Enforce IMDSv2 Session Tokens', 'Disable Security Groups'], answer: 'Enforce IMDSv2 Session Tokens' }
+        ],
+        explanation: 'CS0-004 Domain 1.0: Blocking public S3 principals and enforcing IMDSv2 prevents SSRF credential theft.' },
+      { type: 'table', title: 'Patch Management SLA & Maintenance Windows', prompt: 'Assign the proper SLA timeline based on organizational risk policy.',
+        columns: ['Vulnerability Tier', 'Standard Remediation SLA'],
+        rows: [
+          { id: 'p1', cells: ['Zero-Day CISA KEV Actively Exploited on Edge'], options: ['Emergency Out-of-Band (< 24-48 Hours)', 'Next Quarterly Cycle'], answer: 'Emergency Out-of-Band (< 24-48 Hours)' },
+          { id: 'p2', cells: ['Medium Severity Internal Workstation Bug'], options: ['Standard Monthly Patch Tuesday Cycle', 'Emergency Out-of-Band (< 24-48 Hours)'], answer: 'Standard Monthly Patch Tuesday Cycle' }
+        ],
+        explanation: 'CS0-004 Domain 1.0: CISA KEV active exploits require emergency out-of-band patching rather than waiting for monthly cycles.' }
+    ]
+  },
+  {
+    id: 'lab_email', code: 'LAB // 04', track: 'CYSA+', trackLabel: 'CYSA+ CS0 004',
+    title: 'Suspicious Email Header & SOC Log Triage',
+    desc: '10 CySA+ incident response labs covering Email Headers, EDR Process Trees, SIEM Auth Logs, NIST IR, HTTP Logs, DNS Tunneling, and Forensics.',
+    questions: [
+      { type: 'table', title: 'Suspicious Email Header Triage', prompt: 'Classify each quarantined email header and artifact indicator.',
+        columns: ['Field', 'Observed Value', 'Classification'],
+        rows: [
+          { id: 'e1', cells: ['Auth Results', 'SPF: FAIL // DMARC: FAIL'], options: ['SPOOFED SENDER', 'LEGITIMATE RELAY'], answer: 'SPOOFED SENDER' },
+          { id: 'e2', cells: ['Reply To', 'ceo@paypa1verify.com'], options: ['TYPOSQUATTED DOMAIN', 'CORPORATE'], answer: 'TYPOSQUATTED DOMAIN' },
+          { id: 'e3', cells: ['Attachment', 'Invoice.pdf.exe'], options: ['MALICIOUS EXECUTABLE', 'SAFE PDF'], answer: 'MALICIOUS EXECUTABLE' }
+        ],
+        explanation: 'CS0-004 Domain 2.0: Failed SPF/DMARC alignment, lookalike domains, and double extensions indicate phishing malware delivery.' },
+      { type: 'table', title: 'Windows Process Tree Anomaly Hunting', prompt: 'Identify the malicious behavior shown in each EDR parent-child process chain.',
+        columns: ['Parent -> Child Process', 'MITRE ATT&CK Technique'],
+        rows: [
+          { id: 'p1', cells: ['winword.exe -> powershell.exe -enc ...'], options: ['Phishing Macro Execution', 'Normal Windows Update'], answer: 'Phishing Macro Execution' },
+          { id: 'p2', cells: ['rundll32.exe -> lsass.exe memory read'], options: ['OS Credential Dumping', 'Printer Spooling'], answer: 'OS Credential Dumping' },
+          { id: 'p3', cells: ['cmd.exe -> vssadmin delete shadows /all'], options: ['Inhibit System Recovery (Ransomware)', 'Disk Defragmentation'], answer: 'Inhibit System Recovery (Ransomware)' }
+        ],
+        explanation: 'CS0-004 Domain 2.0: Office spawning PowerShell, LSASS memory access, and shadow copy deletion are high-confidence ransomware indicators.' },
+      { type: 'table', title: 'SIEM Authentication & Cloud Log Triage', prompt: 'Classify each SIEM identity alert.',
+        columns: ['Log Telemetry', 'Threat Classification'],
+        rows: [
+          { id: 'l1', cells: ['450 failed logins across 450 users in 2 mins (1 password)'], options: ['Password Spraying Attack', 'Account Lockout Typo'], answer: 'Password Spraying Attack' },
+          { id: 'l2', cells: ['Login from Dallas TX and London UK 3 mins apart'], options: ['Impossible Travel / Token Replay', 'Normal VPN Roaming'], answer: 'Impossible Travel / Token Replay' },
+          { id: 'l3', cells: ['Service account executing interactive RDP at 3:00 AM'], options: ['Compromised Service Account', 'Scheduled Backup'], answer: 'Compromised Service Account' }
+        ],
+        explanation: 'CS0-004 Domain 2.0: Low-and-slow spraying avoids lockouts; impossible travel and interactive service-account logons signal compromise.' },
+      { type: 'table', title: 'NIST Incident Response Lifecycle Order', prompt: 'Map each SOC action to its proper NIST SP 800-61 phase.',
+        columns: ['SOC Action', 'NIST IR Phase'],
+        rows: [
+          { id: 'i1', cells: ['Isolate infected host VLAN to stop lateral SMB spread'], options: ['Containment', 'Lessons Learned'], answer: 'Containment' },
+          { id: 'i2', cells: ['Delete malicious scheduled tasks & reimage from golden ISO'], options: ['Eradication & Recovery', 'Preparation'], answer: 'Eradication & Recovery' },
+          { id: 'i3', cells: ['Conduct blameless post-mortem & update SIEM detection rules'], options: ['Post-Incident Activity', 'Detection & Analysis'], answer: 'Post-Incident Activity' }
+        ],
+        explanation: 'CS0-004 Domain 3.0: Containment stops spread immediately before eradication/recovery and post-incident lessons learned.' },
+      { type: 'table', title: 'HTTP Access Log Attack Correlation', prompt: 'Analyze the web server access log pattern to identify the attack.',
+        columns: ['Web Server Access Log Pattern', 'Attack Type'],
+        rows: [
+          { id: 'w1', cells: ['10,000 POST /login HTTP 401 -> 1 HTTP 200'], options: ['Successful Credential Brute Force', 'DDoS SYN Flood'], answer: 'Successful Credential Brute Force' },
+          { id: 'w2', cells: ['GET /item?id=1 UNION SELECT user,pass FROM users'], options: ['SQL Injection Data Extraction', 'Cross-Site Request Forgery'], answer: 'SQL Injection Data Extraction' }
+        ],
+        explanation: 'CS0-004 Domain 2.0: Repeated HTTP 401 failures followed by HTTP 200 indicates a successful login brute-force compromise.' },
+      { type: 'table', title: 'DNS Tunneling & Covert C2 Detection', prompt: 'Identify covert command-and-control indicators in DNS telemetry.',
+        columns: ['DNS Telemetry Observation', 'C2 Indicator'],
+        rows: [
+          { id: 'd1', cells: ['Thousands of 180-char high-entropy TXT queries to evil.xyz'], options: ['DNS Data Exfiltration Tunnel', 'Normal CDN Caching'], answer: 'DNS Data Exfiltration Tunnel' },
+          { id: 'd2', cells: ['Exact 60.0-second HTTPS POST beacons every hour for 7 days'], options: ['Automated Malware C2 Beaconing', 'Human Web Browsing'], answer: 'Automated Malware C2 Beaconing' }
+        ],
+        explanation: 'CS0-004 Domain 2.0: Long base64-encoded DNS subdomains and fixed-interval jitterless beacons signal covert C2.' },
+      { type: 'table', title: 'Digital Forensics Order of Volatility', prompt: 'Prioritize evidence collection from most volatile to least volatile.',
+        columns: ['Forensic Artifact', 'Volatility Priority'],
+        rows: [
+          { id: 'f1', cells: ['CPU Registers, Cache & Live RAM Memory Dump'], options: ['1st (Collect First Before Power Off)', '3rd (Collect Last)'], answer: '1st (Collect First Before Power Off)' },
+          { id: 'f2', cells: ['Active Network Connections & Routing Tables'], options: ['2nd (Live Network State)', '3rd (Collect Last)'], answer: '2nd (Live Network State)' },
+          { id: 'f3', cells: ['SSD Disk Image & Archived Tape Backups'], options: ['3rd (Non-Volatile Storage)', '1st (Collect First Before Power Off)'], answer: '3rd (Non-Volatile Storage)' }
+        ],
+        explanation: 'CS0-004 Domain 3.0: Always capture live RAM and active network sockets before powering down or imaging non-volatile disks.' },
+      { type: 'table', title: 'Windows Event ID Threat Hunting', prompt: 'Match each critical Windows Security Event ID to its forensic meaning.',
+        columns: ['Windows Event ID', 'Security Event Meaning'],
+        rows: [
+          { id: 'ev1', cells: ['Event ID 4625'], options: ['Failed Account Logon', 'Audit Log Cleared'], answer: 'Failed Account Logon' },
+          { id: 'ev2', cells: ['Event ID 1102'], options: ['Audit Log Cleared (Anti-Forensics)', 'New Service Installed'], answer: 'Audit Log Cleared (Anti-Forensics)' },
+          { id: 'ev3', cells: ['Event ID 7045'], options: ['New Windows Service Installed', 'Failed Account Logon'], answer: 'New Windows Service Installed' }
+        ],
+        explanation: 'CS0-004 Domain 2.0: Event 4625 tracks failed logins, 7045 tracks new service persistence, and 1102 alerts on log clearing.' },
+      { type: 'table', title: 'Threat Intelligence & IOC Enrichment', prompt: 'Classify each indicator of compromise (IOC) by its Pyramid of Pain tier.',
+        columns: ['Threat Intel Artifact', 'Pyramid of Pain Tier'],
+        rows: [
+          { id: 't1', cells: ['SHA-256 Malware File Hash'], options: ['Trivial (Changes on 1-bit recompile)', 'Tough (TTPs & Behavioral Chains)'], answer: 'Trivial (Changes on 1-bit recompile)' },
+          { id: 't2', cells: ['Custom MITRE ATT&CK Lateral Movement TTPs'], options: ['Tough (Hardest for Adversary to Change)', 'Trivial (Changes on 1-bit recompile)'], answer: 'Tough (Hardest for Adversary to Change)' }
+        ],
+        explanation: 'CS0-004 Domain 2.0: File hashes and IPs are easy for attackers to rotate, whereas behavioral TTPs are the hardest to change.' },
+      { type: 'table', title: 'SOAR Automated Playbook Design', prompt: 'Select the safest automated SOAR response action for each alert confidence level.',
+        columns: ['Alert Scenario', 'SOAR Playbook Action'],
+        rows: [
+          { id: 'so1', cells: ['Confirmed Ransomware Canary File Encrypted on Endpoint'], options: ['Auto-Isolate Host via EDR + Page On-Call', 'Send Weekly Summary Email'], answer: 'Auto-Isolate Host via EDR + Page On-Call' },
+          { id: 'so2', cells: ['User Reported Phishing Email (Unverified)'], options: ['Auto-Enrich URL/Hash & Sandbox Detonate', 'Delete User AD Account Immediately'], answer: 'Auto-Enrich URL/Hash & Sandbox Detonate' }
+        ],
+        explanation: 'CS0-004 Domain 2.0: High-confidence ransomware triggers immediate host isolation, while unverified phishing undergoes automated enrichment.' }
+    ]
+  },
+   {
+    id: 'lab_nmap', code: 'LAB // 05', track: 'PENTEST+', trackLabel: 'PENTEST+ PT0 003',
+    title: 'Nmap Reconnaissance Flag Builder',
+    desc: '10 PenTest+ interactive command-builder PBQs covering Stealth SYN Scans, UDP Discovery, SMB/Vuln NSE Scripts, Evasion, and Recon.',
+    questions: [
+      { type: 'flags', title: 'Stealth SYN Scan + OS & Version Fingerprinting',
+        prompt: 'Select the 4 flags for a SYN stealth scan, service version detection, OS fingerprinting, and skipping ping discovery against 10.10.20.5.',
+        availableFlags: ['sS', 'sU', 'sV', 'O', 'Pn', 'A', 'sn'], expectedFlags: ['sS', 'sV', 'O', 'Pn'], targetIp: '10.10.20.5',
+        explanation: 'PT0-003 Domain 2.0: sS (SYN scan), sV (version detection), O (OS fingerprinting), and Pn (skip ping discovery).' },
+      { type: 'flags', title: 'Host Discovery Ping Sweep (No Port Scan)',
+        prompt: 'Select the 2 flags to run a fast ICMP/ARP live host discovery sweep without scanning any ports on 192.168.10.0/24.',
+        availableFlags: ['sn', 'n', 'sS', 'sV', 'O', 'p-'], expectedFlags: ['sn', 'n'], targetIp: '192.168.10.0/24',
+        explanation: 'PT0-003 Domain 2.0: sn disables port scanning for host discovery, and n skips reverse DNS resolution for speed.' },
+      { type: 'flags', title: 'UDP Service Enumeration (DNS & SNMP)',
+        prompt: 'Select the 3 flags to scan UDP ports with service version detection and skip host ping discovery on 10.10.50.12.',
+        availableFlags: ['sU', 'sV', 'Pn', 'sS', 'O', 'sn'], expectedFlags: ['sU', 'sV', 'Pn'], targetIp: '10.10.50.12',
+        explanation: 'PT0-003 Domain 2.0: sU performs UDP scanning, sV probes UDP service banners (DNS/SNMP), and Pn bypasses ICMP blocking.' },
+      { type: 'flags', title: 'Full 65,535 TCP Port Scan with Default Scripts',
+        prompt: 'Select the 3 flags to scan all 65,535 TCP ports using a SYN scan and default safe NSE scripts against 10.10.30.8.',
+        availableFlags: ['sS', 'p-', 'sC', 'sU', 'sn', 'O'], expectedFlags: ['sS', 'p-', 'sC'], targetIp: '10.10.30.8',
+        explanation: 'PT0-003 Domain 2.0: p- scans ports 1–65535, sS runs stealth SYN probes, and sC executes default NSE scripts.' },
+      { type: 'flags', title: 'Unprivileged TCP Connect Scan (Non-Root Shell)',
+        prompt: 'You popped a low-privilege www-data shell without raw socket permissions. Select the 3 flags for a full TCP connect scan with version detection and no ping.',
+        availableFlags: ['sT', 'sV', 'Pn', 'sS', 'O', 'sU'], expectedFlags: ['sT', 'sV', 'Pn'], targetIp: '172.16.5.20',
+        explanation: 'PT0-003 Domain 2.0: sT completes the full 3-way TCP handshake when root raw-packet privileges (sS/O) are unavailable.' },
+      { type: 'flags', title: 'Firewall & IDS Evasion Fragmented Scan',
+        prompt: 'Select the 3 flags to fragment probe packets, spoof a source port 53, and skip ping discovery on 10.10.99.4.',
+        availableFlags: ['f', 'g 53', 'Pn', 'A', 'sC', 'sn'], expectedFlags: ['f', 'g 53', 'Pn'], targetIp: '10.10.99.4',
+        explanation: 'PT0-003 Domain 2.0: f fragments IP headers, g 53 sets source port 53 (DNS) to bypass stateless ACLs, and Pn skips ping.' },
+      { type: 'flags', title: 'NSE Vulnerability Script Audit',
+        prompt: 'Select the 3 flags to run the NSE vuln script category with version detection and no ping against 10.10.40.15.',
+        availableFlags: ['script=vuln', 'sV', 'Pn', 'sn', 'sU', 'O'], expectedFlags: ['script=vuln', 'sV', 'Pn'], targetIp: '10.10.40.15',
+        explanation: 'PT0-003 Domain 2.0: script=vuln checks discovered service versions against known CVE/NSE vulnerability signatures.' },
+      { type: 'flags', title: 'Aggressive Enumeration & Traceroute',
+        prompt: 'Rules of Engagement permit noisy enumeration. Select the 3 flags for aggressive detection (OS, version, scripts, traceroute), all ports, and XML/all-format output.',
+        availableFlags: ['A', 'p-', 'oA scan', 'sn', 'sU', 'f'], expectedFlags: ['A', 'p-', 'oA scan'], targetIp: '10.10.15.9',
+        explanation: 'PT0-003 Domain 2.0: A enables OS/version/script/traceroute, p- checks all ports, and oA saves .nmap/.xml/.gnmap evidence.' },
+      { type: 'flags', title: 'Slow Stealthy IDS Timing Template',
+        prompt: 'Select the 3 flags to run a SYN scan with polite/sneaky T2 timing and no DNS resolution on 10.10.80.3.',
+        availableFlags: ['sS', 'T2', 'n', 'T5', 'A', 'sn'], expectedFlags: ['sS', 'T2', 'n'], targetIp: '10.10.80.3',
+        explanation: 'PT0-003 Domain 2.0: T2 slows packet transmission to avoid IDS rate-threshold alerts while n prevents DNS leaks.' },
+      { type: 'flags', title: 'Targeted SMB & RDP Enumeration',
+        prompt: 'Select the 3 flags to scan ports 139, 445, and 3389 with service detection and skip ping on 10.10.12.7.',
+        availableFlags: ['p 139,445,3389', 'sV', 'Pn', 'sn', 'sU', 'f'], expectedFlags: ['p 139,445,3389', 'sV', 'Pn'], targetIp: '10.10.12.7',
+        explanation: 'PT0-003 Domain 2.0: Targeting specific SMB/RDP ports with sV quickly identifies Windows domain targets without noisy full sweeps.' }
+    ]
+  },
+  {
+    id: 'lab_http', code: 'LAB // 06', track: 'PENTEST+', trackLabel: 'PENTEST+ PT0 003',
+    title: 'Web Exploit & Remediation Matcher',
+    desc: '10 PenTest+ exploitation and remediation labs covering SQLi, XSS, Directory Traversal, SSRF, Kerberoasting, Reverse Shells, and RoE.',
+    questions: [
+      { type: 'table', title: 'Web Exploit & Code Remediation', prompt: 'Select the primary code remediation for each captured HTTP attack payload.',
+        columns: ['HTTP Request', 'Attack', 'Remediation'],
+        rows: [
+          { id: 'h1', cells: ['GET /login?user=admin OR 1=1', 'SQL Injection'], options: ['Parameterized Queries', 'Context Output Encoding', 'Path Canonicalization'], answer: 'Parameterized Queries' },
+          { id: 'h2', cells: ['GET /search?q=script alert(1)', 'Reflected XSS'], options: ['Parameterized Queries', 'Context Output Encoding', 'Path Canonicalization'], answer: 'Context Output Encoding' },
+          { id: 'h3', cells: ['GET /file=../../etc/passwd', 'Directory Traversal'], options: ['Parameterized Queries', 'Context Output Encoding', 'Path Canonicalization'], answer: 'Path Canonicalization' }
+        ],
+        explanation: 'PT0-003 Domain 3.0 & 4.0: Parameterized queries stop SQLi, output encoding stops XSS, and path canonicalization stops traversal.' },
+      { type: 'table', title: 'Server-Side Request Forgery (SSRF) & XXE', prompt: 'Match each advanced web exploit payload with its root defense.',
+        columns: ['Exploit Payload', 'Vulnerability', 'Primary Defense'],
+        rows: [
+          { id: 's1', cells: ['POST /fetch?url=http://169.254.169', 'Cloud SSRF'], options: ['Allowlist URLs + Enforce IMDSv2', 'Disable Cookies'], answer: 'Allowlist URLs + Enforce IMDSv2' },
+          { id: 's2', cells: ['!DOCTYPE foo [ !ENTITY xxe SYSTEM "file:///etc/shadow" ]', 'XML External Entity (XXE)'], options: ['Disable External DTDs in XML Parser', 'Add CAPTCHA to Login'], answer: 'Disable External DTDs in XML Parser' }
+        ],
+        explanation: 'PT0-003 Domain 3.0: Disabling external XML DTDs stops XXE file reads; domain allowlists and IMDSv2 stop cloud SSRF.' },
+      { type: 'table', title: 'Active Directory Post-Exploitation Attacks', prompt: 'Identify the Windows AD attack technique and its remediation.',
+        columns: ['AD Attack Behavior', 'Technique', 'Remediation'],
+        rows: [
+          { id: 'a1', cells: ['Requesting TGS tickets for SPNs & cracking offline'], options: ['Kerberoasting -> 25+ Char gMSA Passwords', 'ARP Spoofing -> Port Security'], answer: 'Kerberoasting -> 25+ Char gMSA Passwords' },
+          { id: 'a2', cells: ['Capturing NetNTLMv2 hashes via multicast broadcast'], options: ['LLMNR/NBT-NS Poisoning -> Disable LLMNR & Enforce SMB Signing', 'SQLi -> Prepared Statements'], answer: 'LLMNR/NBT-NS Poisoning -> Disable LLMNR & Enforce SMB Signing' }
+        ],
+        explanation: 'PT0-003 Domain 3.0: Managed gMSA accounts defeat Kerberoasting, and disabling LLMNR/NBT-NS stops Responder relay attacks.' },
+      { type: 'table', title: 'Reverse Shell & Post-Exploitation Cleanup', prompt: 'Select the required tester action at the end of a penetration test engagement.',
+        columns: ['Post-Exploitation Artifact', 'Required Engagement Cleanup'],
+        rows: [
+          { id: 'c1', cells: ['Temporary test admin account & web shell uploaded to /tmp'], options: ['Remove All Test Accounts, Shells & Payloads', 'Leave Backdoor for Next Year'], answer: 'Remove All Test Accounts, Shells & Payloads' },
+          { id: 'c2', cells: ['Critical RCE discovered mid-test on production billing DB'], options: ['Immediately Notify Emergency Client Contact', 'Exploit & Dump All Customer Cards'], answer: 'Immediately Notify Emergency Client Contact' }
+        ],
+        explanation: 'PT0-003 Domain 1.0 & 4.0: Testers must immediately report critical active vulnerabilities and remove all artifacts upon completion.' },
+      { type: 'table', title: 'Pre-Engagement Rules of Engagement (RoE)', prompt: 'Match each pre-engagement legal document to its exact purpose.',
+        columns: ['Document', 'Legal & Operational Purpose'],
+        rows: [
+          { id: 'r1', cells: ['Rules of Engagement (RoE)'], options: ['Defines Allowed IPs, Testing Hours & Exploits', 'Protects Confidential Client Findings'], answer: 'Defines Allowed IPs, Testing Hours & Exploits' },
+          { id: 'r2', cells: ['Statement of Work (SOW)'], options: ['Defines Deliverables, Timeline & Payment', 'Authorizes Cloud Provider Third-Party Test'], answer: 'Defines Deliverables, Timeline & Payment' },
+          { id: 'r3', cells: ['Non-Disclosure Agreement (NDA)'], options: ['Protects Confidential Client Findings', 'Defines Allowed IPs & Exploits'], answer: 'Protects Confidential Client Findings' }
+        ],
+        explanation: 'PT0-003 Domain 1.0: SOW covers business deliverables, NDA protects confidentiality, and RoE sets technical scope boundaries.' },
+      { type: 'table', title: 'Linux Privilege Escalation Vectors', prompt: 'Identify the privilege escalation path from each enumeration finding.',
+        columns: ['Linux Enumeration Finding', 'Privilege Escalation Vector'],
+        rows: [
+          { id: 'l1', cells: ['find / -perm -4000 shows /usr/bin/vim with SUID bit'], options: ['GTFOBins SUID Root Shell Spawn', 'DNS Zone Transfer'], answer: 'GTFOBins SUID Root Shell Spawn' },
+          { id: 'l2', cells: ['sudo -l shows (ALL) NOPASSWD: /usr/bin/python3'], options: ['Sudoers Binary Escape to Root', 'ARP Cache Poisoning'], answer: 'Sudoers Binary Escape to Root' },
+          { id: 'l3', cells: ['/etc/crontab runs world-writable /opt/backup.sh as root'], options: ['Cron Job Script Injection', 'XSS Cookie Theft'], answer: 'Cron Job Script Injection' }
+        ],
+        explanation: 'PT0-003 Domain 3.0: SUID binaries, NOPASSWD sudo interpreters, and world-writable root cron scripts allow local root escalation.' },
+      { type: 'table', title: 'Authentication & Session Token Flaws', prompt: 'Match each broken authentication vulnerability with its fix.',
+        columns: ['Vulnerability', 'Secure Remediation'],
+        rows: [
+          { id: 't1', cells: ['JWT Token Accepts "alg": "none" Without Signature'], options: ['Enforce RS256 Signature Verification', 'Store JWT in URL Query String'], answer: 'Enforce RS256 Signature Verification' },
+          { id: 't2', cells: ['IDOR: Changing /api/invoice/104 to /api/invoice/105'], options: ['Enforce Server-Side Object Ownership Checks', 'Base64 Encode Invoice IDs'], answer: 'Enforce Server-Side Object Ownership Checks' }
+        ],
+        explanation: 'PT0-003 Domain 3.0: Never trust unsigned JWT algorithms or rely on obscurity for IDOR—always validate server-side ownership.' },
+      { type: 'table', title: 'Wireless Penetration Testing Attacks', prompt: 'Identify the Wi-Fi attack and its WPA3 mitigation.',
+        columns: ['Wireless Attack', 'WPA3 Security Defense'],
+        rows: [
+          { id: 'w1', cells: ['Capturing 4-Way Handshake for Offline Dictionary Cracking'], options: ['SAE (Simultaneous Authentication of Equals)', 'WEP 128-bit Key'], answer: 'SAE (Simultaneous Authentication of Equals)' },
+          { id: 'w2', cells: ['Deauthentication Frame Flood Disconnecting Clients'], options: ['Protected Management Frames (802.11w)', 'Hide SSID Broadcast'], answer: 'Protected Management Frames (802.11w)' }
+        ],
+        explanation: 'PT0-003 Domain 3.0: WPA3 SAE defeats offline dictionary attacks, and 802.11w Protected Management Frames stop deauth floods.' },
+      { type: 'table', title: 'Cross-Site Request Forgery (CSRF) vs. CORS', prompt: 'Select the proper browser security control for each scenario.',
+        columns: ['Browser Security Scenario', 'Required Defense'],
+        rows: [
+          { id: 'b1', cells: ['Malicious site submits hidden POST /transfer form using victim cookie'], options: ['Anti-CSRF Token + SameSite=Strict Cookie', 'Set Access-Control-Allow-Origin: *'], answer: 'Anti-CSRF Token + SameSite=Strict Cookie' },
+          { id: 'b2', cells: ['Prevent untrusted domains from reading authenticated API responses'], options: ['Restrict CORS Allow-Origin to Trusted Domains', 'Disable TLS Certificates'], answer: 'Restrict CORS Allow-Origin to Trusted Domains' }
+        ],
+        explanation: 'PT0-003 Domain 3.0: Anti-CSRF tokens and SameSite cookies prevent forged cross-site actions; strict CORS stops cross-origin reads.' },
+      { type: 'table', title: 'PenTest Report Executive vs. Technical Sections', prompt: 'Place each reporting element into the proper section of the final report.',
+        columns: ['Report Content', 'Target Report Section'],
+        rows: [
+          { id: 'p1', cells: ['Overall business risk rating, ROI, and strategic roadmap'], options: ['Executive Summary (C-Suite)', 'Technical Findings Appendix'], answer: 'Executive Summary (C-Suite)' },
+          { id: 'p2', cells: ['Step-by-step PoC exploit payloads, CVE IDs, and patch diffs'], options: ['Technical Findings Appendix', 'Executive Summary (C-Suite)'], answer: 'Technical Findings Appendix' }
+        ],
+        explanation: 'PT0-003 Domain 4.0: Executive summaries translate risk for leadership, while technical sections give engineers reproducible PoCs and fixes.' }
+    ]
+  }
 ];
   let state = {
   pbqFilter: 'ALL', activeStory: null, chapterIndex: 0, integrity: 100, timeLeft: 240, timerInterval: null, dialogOpen: false, nearStation: null,
   playerPos: { x: -7, z: 0, tx: -7, tz: 0, invuln: 0 }, keys: {},
   arcadeMode: null, arcadeScore: 0, arcadeHp: 100, arcadeTime: 45, arcadeInterval: null, fallingItems: [], decoderSeq: [], decoderUser: [], decoderLocked: true,
-  activePbqIdx: 0, pbqFlags: {}, pbqSolved: JSON.parse(localStorage.getItem('coderedpbqsolved') || '{}'),
+  activePbqIdx: 0, activeQIdx: 0, pbqFlags: {}, pbqSolved: JSON.parse(localStorage.getItem('coderedpbqsolved') || '{}'),
   storyProgress: JSON.parse(localStorage.getItem('coderedstoryprogress') || '{}'), arcadeBest: Number(localStorage.getItem('coderedarcadebest') || 0),
   selectedFlags: [], draggedChip: null
 };
@@ -635,23 +1013,26 @@ function renderLobby() {
     drawCharacterAvatar(card.querySelector('canvas'), s.charId);
   });
 
-  const pbqContainer = document.getElementById('pbqgrid');
+   const pbqContainer = document.getElementById('pbqgrid');
   pbqContainer.innerHTML = '';
   PBQ_LABS.forEach((lab, index) => {
-    if (state.pbqSolved[lab.id]) clearedCount++;
+    let solvedInLab = 0;
+    lab.questions.forEach((_, qi) => {
+      if (state.pbqSolved[`${lab.id}_${qi}`]) { solvedInLab++; clearedCount++; }
+    });
     if (state.pbqFilter !== 'ALL' && lab.track !== state.pbqFilter) return;
-    const isDone = Boolean(state.pbqSolved[lab.id]);
+    const isComplete = solvedInLab === lab.questions.length;
     const card = document.createElement('div');
     card.className = 'pbqcard';
-    card.innerHTML = `<div><div class="mtop"><span class="mcode">${lab.code}</span><span class="mrank ${isDone ? 'cleared' : ''}">${isDone ? 'PASSED' : 'SIMULATION'}</span></div><div class="mtitle">${lab.title}</div><div class="mdesc">${lab.prompt}</div><div class="mtags"><span class="mtag">${lab.trackLabel}</span><span class="mtag">INTERACTIVE PBQ</span></div></div><button class="launchbtn">LAUNCH PBQ LAB &rarr;</button>`;
-    card.addEventListener('click', () => openPbqLab(index));
+    card.innerHTML = `<div><div class="mtop"><span class="mcode">${lab.code} // 10 PBQS</span><span class="mrank ${solvedInLab > 0 ? 'cleared' : ''}">${isComplete ? '10 / 10 PASSED' : solvedInLab + ' / 10 DONE'}</span></div><div class="mtitle">${lab.title}</div><div class="mdesc">${lab.desc}</div><div class="mtags"><span class="mtag">${lab.trackLabel}</span><span class="mtag" style="border-color:var(--cyan);color:var(--cyan)">10 PBQS INSIDE</span></div></div><button class="launchbtn">START 10-PBQ LAB &rarr;</button>`;
+    card.addEventListener('click', () => openPbqLab(index, 0));
     pbqContainer.appendChild(card);
   });
 
-  document.getElementById('clearedstat').textContent = `${clearedCount} / 10`;
+  document.getElementById('clearedstat').textContent = `${clearedCount} / 64`;
   document.getElementById('arcadebeststat').textContent = state.arcadeBest;
 }
-
+  
 document.getElementById('pbqfiltergroup').addEventListener('click', e => {
   if (!e.target.classList.contains('filterbtn')) return;
   AudioEngine.play('click');
@@ -950,56 +1331,129 @@ function updateAndDrawArcade() {
 }
 function endArcade() { clearInterval(state.arcadeInterval); const score = state.arcadeScore; if (score > state.arcadeBest) { state.arcadeBest = score; localStorage.setItem('coderedarcadebest', String(score)); } state.arcadeMode = null; showDebriefModal(true, `ARCADE SCORE: ${score}`, 'Arcade Run Complete!', `BEST: ${state.arcadeBest}`, 'Play 600+ more drills in CYBER//ARCADE or train on SEC//DRILL using the buttons below!', `CODE//RED Arcade Score: ${score}`); }
 
-function openPbqLab(idx) {
-  AudioEngine.play('click'); state.activePbqIdx = idx; state.selectedFlags = [];
-  document.getElementById('lobbyview').classList.add('hidden'); document.getElementById('navtabsbar').classList.add('hidden');
-  document.getElementById('pbqview').classList.remove('hidden'); document.getElementById('abortbtn').classList.remove('hidden');
+function openPbqLab(labIdx, qIdx = 0) {
+  AudioEngine.play('click');
+  state.activePbqIdx = labIdx;
+  state.activeQIdx = qIdx;
+  state.selectedFlags = [];
+  document.getElementById('lobbyview').classList.add('hidden');
+  document.getElementById('navtabsbar').classList.add('hidden');
+  document.getElementById('pbqview').classList.remove('hidden');
+  document.getElementById('abortbtn').classList.remove('hidden');
   renderPbqWorkspace();
 }
+
 function renderPbqWorkspace() {
   const lab = PBQ_LABS[state.activePbqIdx];
-  document.getElementById('pbqpills').innerHTML = PBQ_LABS.map((item, i) => `<button class="pbqnum ${i === state.activePbqIdx ? 'active' : ''} ${state.pbqFlags[item.id] ? 'flagged' : ''} ${state.pbqSolved[item.id] ? 'solved' : ''}" onclick="openPbqLab(${i})">PBQ ${i + 1}</button>`).join('');
-  document.getElementById('pbqtracklbl').textContent = `${lab.trackLabel} // ${lab.code}`; document.getElementById('pbqtitle').textContent = lab.title; document.getElementById('pbqprompt').textContent = lab.prompt;
+  const q = lab.questions[state.activeQIdx];
+  const qKey = `${lab.id}_${state.activeQIdx}`;
+
+  document.getElementById('pbqpills').innerHTML = lab.questions.map((_, i) => {
+    const k = `${lab.id}_${i}`;
+    return `<button class="pbqnum ${i === state.activeQIdx ? 'active' : ''} ${state.pbqFlags[k] ? 'flagged' : ''} ${state.pbqSolved[k] ? 'solved' : ''}" onclick="openPbqLab(${state.activePbqIdx}, ${i})">PBQ ${i + 1}</button>`;
+  }).join('');
+
+  document.getElementById('pbqtracklbl').textContent = `${lab.trackLabel} // ${lab.title.toUpperCase()} (${state.activeQIdx + 1} OF 10)`;
+  document.getElementById('pbqstatuslbl').textContent = state.pbqSolved[qKey] ? 'PASSED' : (state.pbqFlags[qKey] ? 'FLAGGED' : 'IN PROGRESS');
+  document.getElementById('pbqtitle').textContent = q.title;
+  document.getElementById('pbqprompt').textContent = q.prompt;
   document.getElementById('pbqfeedback').classList.add('hidden');
-  const ws = document.getElementById('pbqworkspace'); ws.innerHTML = '';
-  if (lab.type === 'zones') {
-    const bank = document.createElement('div'); bank.className = 'dragbank'; bank.id = 'dragbank';
-    lab.items.forEach(item => {
-      const chip = document.createElement('div'); chip.className = 'dragchip'; chip.draggable = true; chip.textContent = item;
+
+  const ws = document.getElementById('pbqworkspace');
+  ws.innerHTML = '';
+
+  if (q.type === 'zones') {
+    const bank = document.createElement('div');
+    bank.className = 'dragbank'; bank.id = 'dragbank';
+    q.items.forEach(item => {
+      const chip = document.createElement('div');
+      chip.className = 'dragchip'; chip.draggable = true; chip.textContent = item;
       chip.addEventListener('dragstart', () => { state.draggedChip = chip; });
-      chip.addEventListener('click', () => { const zones = Array.from(document.querySelectorAll('.zonebox')); if (chip.parentElement.id === 'dragbank') zones[0].appendChild(chip); else { const zIdx = zones.indexOf(chip.parentElement); if (zIdx < zones.length - 1) zones[zIdx + 1].appendChild(chip); else bank.appendChild(chip); } });
+      chip.addEventListener('click', () => {
+        const zones = Array.from(document.querySelectorAll('.zonebox'));
+        if (chip.parentElement.id === 'dragbank') zones[0].appendChild(chip);
+        else { const zIdx = zones.indexOf(chip.parentElement); if (zIdx < zones.length - 1) zones[zIdx + 1].appendChild(chip); else bank.appendChild(chip); }
+      });
       bank.appendChild(chip);
     });
     ws.appendChild(bank);
-    const zGrid = document.createElement('div'); zGrid.className = 'zonegrid';
-    lab.zones.forEach(z => { const box = document.createElement('div'); box.className = 'zonebox'; box.dataset.zoneid = z.id; box.innerHTML = `<div class="zonetitle">${z.name}</div>`; box.addEventListener('dragover', e => e.preventDefault()); box.addEventListener('drop', e => { e.preventDefault(); if (state.draggedChip) box.appendChild(state.draggedChip); }); zGrid.appendChild(box); });
+
+    const zGrid = document.createElement('div');
+    zGrid.className = 'zonegrid';
+    q.zones.forEach(z => {
+      const box = document.createElement('div');
+      box.className = 'zonebox'; box.dataset.zoneid = z.id;
+      box.innerHTML = `<div class="zonetitle">${z.name}</div>`;
+      box.addEventListener('dragover', e => e.preventDefault());
+      box.addEventListener('drop', e => { e.preventDefault(); if (state.draggedChip) box.appendChild(state.draggedChip); });
+      zGrid.appendChild(box);
+    });
     ws.appendChild(zGrid);
-  } else if (lab.type === 'table') {
-    const tbl = document.createElement('table'); tbl.className = 'pbqtable';
-    const thead = '<thead><tr>' + lab.columns.map(c => '<th>' + c + '</th>').join('') + '</tr></thead>';
-    const tbody = '<tbody>' + lab.rows.map(r => '<tr>' + r.cells.map(c => '<td>' + c + '</td>').join('') + '<td><select class="pbqselect" data-rowid="' + r.id + '"><option value="">SELECT...</option>' + r.options.map(o => '<option value="' + o + '">' + o + '</option>').join('') + '</select></td></tr>').join('') + '</tbody>';
+  } else if (q.type === 'table') {
+    const tbl = document.createElement('table');
+    tbl.className = 'pbqtable';
+    const thead = '<thead><tr>' + q.columns.map(c => '<th>' + c + '</th>').join('') + '</tr></thead>';
+    const tbody = '<tbody>' + q.rows.map(r => '<tr>' + r.cells.map(c => '<td>' + c + '</td>').join('') + '<td><select class="pbqselect" data-rowid="' + r.id + '"><option value="">SELECT...</option>' + r.options.map(o => '<option value="' + o + '">' + o + '</option>').join('') + '</select></td></tr>').join('') + '</tbody>';
     tbl.innerHTML = thead + tbody;
     ws.appendChild(tbl);
   } else {
-    state.selectedFlags = []; ws.innerHTML = `<div class="clipreview" id="nmapcmdpreview">nmap ${lab.targetIp}</div><div class="flagbank" id="flagbank"></div>`;
-    lab.availableFlags.forEach(flag => {
-      const btn = document.createElement('button'); btn.className = 'flagbtn'; btn.textContent = flag;
-      btn.onclick = () => { if (state.selectedFlags.includes(flag)) { state.selectedFlags = state.selectedFlags.filter(f => f !== flag); btn.classList.remove('selected'); } else { state.selectedFlags.push(flag); btn.classList.add('selected'); } document.getElementById('nmapcmdpreview').textContent = `nmap ${state.selectedFlags.join(' ')} ${lab.targetIp}`; };
+    state.selectedFlags = [];
+    ws.innerHTML = `<div class="clipreview" id="nmapcmdpreview">nmap ${q.targetIp}</div><div class="flagbank" id="flagbank"></div>`;
+    q.availableFlags.forEach(flag => {
+      const btn = document.createElement('button');
+      btn.className = 'flagbtn'; btn.textContent = flag;
+      btn.onclick = () => {
+        if (state.selectedFlags.includes(flag)) { state.selectedFlags = state.selectedFlags.filter(f => f !== flag); btn.classList.remove('selected'); }
+        else { state.selectedFlags.push(flag); btn.classList.add('selected'); }
+        document.getElementById('nmapcmdpreview').textContent = `nmap ${state.selectedFlags.join(' ')} ${q.targetIp}`;
+      };
       document.getElementById('flagbank').appendChild(btn);
     });
   }
 }
-document.getElementById('flagpbqbtn').addEventListener('click', () => { const lab = PBQ_LABS[state.activePbqIdx]; state.pbqFlags[lab.id] = !state.pbqFlags[lab.id]; renderPbqWorkspace(); });
-document.getElementById('nextpbqbtn').addEventListener('click', () => openPbqLab((state.activePbqIdx + 1) % PBQ_LABS.length));
-document.getElementById('resetpbqbtn').addEventListener('click', () => openPbqLab(state.activePbqIdx));
+
+document.getElementById('flagpbqbtn').addEventListener('click', () => {
+  const lab = PBQ_LABS[state.activePbqIdx];
+  const k = `${lab.id}_${state.activeQIdx}`;
+  state.pbqFlags[k] = !state.pbqFlags[k];
+  renderPbqWorkspace();
+});
+document.getElementById('nextpbqbtn').addEventListener('click', () => {
+  const lab = PBQ_LABS[state.activePbqIdx];
+  openPbqLab(state.activePbqIdx, (state.activeQIdx + 1) % lab.questions.length);
+});
+document.getElementById('resetpbqbtn').addEventListener('click', () => openPbqLab(state.activePbqIdx, state.activeQIdx));
+
 document.getElementById('submitpbqbtn').addEventListener('click', () => {
-  const lab = PBQ_LABS[state.activePbqIdx]; let passed = false;
-  if (lab.type === 'zones') passed = lab.zones.every(z => { const placed = Array.from(document.querySelector(`.zonebox[data-zoneid="${z.id}"]`).querySelectorAll('.dragchip')).map(c => c.textContent); return placed.length === z.expected.length && z.expected.every(exp => placed.includes(exp)); });
-  else if (lab.type === 'table') passed = lab.rows.every(r => document.querySelector(`.pbqselect[data-rowid="${r.id}"]`).value === r.answer);
-  else passed = state.selectedFlags.length === lab.expectedFlags.length && lab.expectedFlags.every(f => state.selectedFlags.includes(f));
-  const fb = document.getElementById('pbqfeedback'); fb.classList.remove('hidden');
-  if (passed) { AudioEngine.play('good'); state.pbqSolved[lab.id] = true; localStorage.setItem('coderedpbqsolved', JSON.stringify(state.pbqSolved)); fb.style.borderLeftColor = 'var(--green)'; fb.innerHTML = `<strong style="color:var(--green)">PBQ PASSED!</strong><br><br>${lab.explanation}`; renderPbqWorkspace(); document.getElementById('pbqfeedback').classList.remove('hidden'); }
-  else { AudioEngine.play('bad'); triggerDamageEffect(); fb.style.borderLeftColor = 'var(--red)'; fb.innerHTML = `<strong style="color:var(--red)">INCORRECT CONFIGURATION:</strong><br><br>${lab.explanation}`; }
+  const lab = PBQ_LABS[state.activePbqIdx];
+  const q = lab.questions[state.activeQIdx];
+  const k = `${lab.id}_${state.activeQIdx}`;
+  let passed = false;
+
+  if (q.type === 'zones') passed = q.zones.every(z => {
+    const placed = Array.from(document.querySelector(`.zonebox[data-zoneid="${z.id}"]`).querySelectorAll('.dragchip')).map(c => c.textContent);
+    return placed.length === z.expected.length && z.expected.every(exp => placed.includes(exp));
+  });
+  else if (q.type === 'table') passed = q.rows.every(r => document.querySelector(`.pbqselect[data-rowid="${r.id}"]`).value === r.answer);
+  else passed = state.selectedFlags.length === q.expectedFlags.length && q.expectedFlags.every(f => state.selectedFlags.includes(f));
+
+  const fb = document.getElementById('pbqfeedback');
+  fb.classList.remove('hidden');
+  if (passed) {
+    AudioEngine.play('good');
+    state.pbqSolved[k] = true;
+    localStorage.setItem('coderedpbqsolved', JSON.stringify(state.pbqSolved));
+    renderPbqWorkspace();
+    const fbAfter = document.getElementById('pbqfeedback');
+    fbAfter.classList.remove('hidden');
+    fbAfter.style.borderLeftColor = 'var(--green)';
+    fbAfter.innerHTML = `<strong style="color:var(--green)">PBQ ${state.activeQIdx + 1} / 10 PASSED!</strong><br><br>${q.explanation}`;
+  } else {
+    AudioEngine.play('bad');
+    triggerDamageEffect();
+    fb.style.borderLeftColor = 'var(--red)';
+    fb.innerHTML = `<strong style="color:var(--red)">INCORRECT CONFIGURATION:</strong><br><br>${q.explanation}`;
+  }
 });
 
 function showDebriefModal(isGood, badgeText, titleText, metaText, bodyText, copyText) {
