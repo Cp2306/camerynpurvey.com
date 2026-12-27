@@ -330,10 +330,10 @@
   <div class="tickertrack">
     [3D STORY MODE] 4 PLAYABLE OPERATIVES // WALK 3D SOC HQ &amp; SERVER VAULT &nbsp;//&nbsp;
     [EXAM PBQ LABS] DRAG &amp; DROP ZONES // ACL RULES // CVSS TRIAGE // NMAP BUILDER &nbsp;//&nbsp;
-    [ECOSYSTEM] CODE//RED &middot; CYBER//ARCADE (600 DRILLS) &middot; SEC//DRILL &nbsp;//&nbsp;
+    [ECOSYSTEM] RED//OPS &middot; CYBER//ARCADE (600 DRILLS) &middot; SEC//DRILL &nbsp;//&nbsp;
     [3D STORY MODE] 4 PLAYABLE OPERATIVES // WALK 3D SOC HQ &amp; SERVER VAULT &nbsp;//&nbsp;
     [EXAM PBQ LABS] DRAG &amp; DROP ZONES // ACL RULES // CVSS TRIAGE // NMAP BUILDER &nbsp;//&nbsp;
-    [ECOSYSTEM] CODE//RED &middot; CYBER//ARCADE (600 DRILLS) &middot; SEC//DRILL
+    [ECOSYSTEM] RED//OPS &middot; CYBER//ARCADE (600 DRILLS) &middot; SEC//DRILL
   </div>
 </div>
 
@@ -2148,7 +2148,7 @@ function endStory(won) {
     won ? `${s.title} Complete` : `${s.title} Failed`,
     `INTEGRITY: ${state.integrity}% // TIME LEFT: ${timeStr}`,
     won ? s.debrief : 'Network Integrity dropped to 0% before containment finished. Review the mission logs and try again!',
-    `CODE//RED 3D Story: ${s.charName} | ${rank}`
+    `RED//OPS 3D Story: ${s.charName} | ${rank}`
   );
 }
 function animate3D() {
@@ -2672,7 +2672,7 @@ function endArcade() {
     'Quick Arcade Run Complete!',
     `PERSONAL BEST: ${state.arcadeBest}`,
     'Ready for 60 hands-on CompTIA PBQs or 3D SOC Story Mode? Jump back to the lobby or launch CYBER//ARCADE & SEC//DRILL from the top bar!',
-    `CODE//RED Arcade Score: ${score} pts! Play free at camerynpurvey.com`
+    `RED//OPS Arcade Score: ${score} pts! Play free at camerynpurvey.com`
   );
 }
 
@@ -2726,7 +2726,7 @@ function finishTimedExam() {
     passedExam ? 'PBQ Exam Simulation Passed!' : 'PBQ Exam Simulation Complete',
     `PASSED: ${passedCount} OF 5 PBQS // PASSING TARGET: 750`,
     'Pearson VUE style timed PBQ simulation complete. Review any missed configurations in the 90-PBQ practice labs!',
-    `CODE//RED Timed PBQ Exam Score: ${scaled}/900 (${passedCount}/5 PBQs passed)`
+    `RED//OPS Timed PBQ Exam Score: ${scaled}/900 (${passedCount}/5 PBQs passed)`
   );
 }
 
