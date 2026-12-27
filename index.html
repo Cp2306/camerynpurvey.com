@@ -3,15 +3,602 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cameryn Purvey</title>
+  <title>Cameryn Purvey | Cybersecurity Analyst &amp; Builder</title>
+  <meta name="description" content="Cameryn Purvey — Cybersecurity Analyst holding CompTIA Security+, CySA+, PenTest+, and AWS CCP. Creator of SEC//DRILL and CYBER//ARCADE." />
   <style>
-    body { margin: 0; height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #0b0f17; color: #f8fafc; font-family: system-ui, sans-serif; text-align: center; }
-    h1 { margin: 0 0 8px; font-size: 2rem; }
-    p { margin: 0; color: #94a3b8; }
+    :root {
+      --bg: #070b12;
+      --surface: #0e1522;
+      --surface-hover: #131c2e;
+      --border: #1e293b;
+      --border-glow: rgba(16, 185, 129, 0.35);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.12);
+      --cyan: #38bdf8;
+      --cyan-soft: rgba(56, 189, 248, 0.12);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(16, 185, 129, 0.08), transparent 35%),
+        radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.07), transparent 35%),
+        linear-gradient(rgba(30, 41, 59, 0.25) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(30, 41, 59, 0.25) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 20px 72px;
+    }
+
+    /* Top Nav */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 48px;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .brand {
+      font-family: var(--mono);
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 12px 0 44px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.35rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      margin-bottom: 14px;
+    }
+
+    .subtitle {
+      font-size: 1.12rem;
+      color: var(--muted);
+      max-width: 660px;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
+      font-family: var(--sans);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #04130d;
+    }
+
+    .btn-primary:hover {
+      background: #34d399;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+      border-color: #334155;
+      transform: translateY(-1px);
+    }
+
+    /* Section Headings */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin: 44px 0 18px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .section-head h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .section-tag {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* App Showroom Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-glow);
+      background: var(--surface-hover);
+      transform: translateY(-2px);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+
+    .app-title {
+      font-family: var(--mono);
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: 0.02em;
+    }
+
+    .badge {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .badge-green {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+    }
+
+    .badge-cyan {
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 16px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 20px;
+    }
+
+    .pill {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: #cbd5e1;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border);
+      padding: 4px 9px;
+      border-radius: 6px;
+    }
+
+    .builder-note {
+      background: rgba(7, 11, 18, 0.65);
+      border-left: 2px solid var(--accent);
+      padding: 10px 12px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      margin-bottom: 20px;
+    }
+
+    .builder-note strong {
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      display: block;
+      margin-bottom: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .card-link:hover {
+      background: var(--accent);
+      color: #04130d;
+    }
+
+    /* Interactive Capability Matrix */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--accent-soft);
+      border-color: rgba(16, 185, 129, 0.4);
+      color: var(--accent);
+    }
+
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 14px;
+    }
+
+    .cert-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      transition: all 0.18s ease;
+    }
+
+    .cert-card.highlight {
+      border-color: var(--accent);
+      background: rgba(16, 185, 129, 0.07);
+    }
+
+    .cert-card.dim {
+      opacity: 0.38;
+    }
+
+    .cert-issuer {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+
+    .cert-name {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .cert-focus {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
   </style>
 </head>
 <body>
-  <h1>Cameryn Purvey</h1>
-  <p>Cybersecurity Analyst · Security+ · CySA+ · PenTest+ · AWS CCP</p>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <span class="status-dot"></span>
+        <span>CAMERYNPURVEY.COM</span>
+      </div>
+      <nav>
+        <a href="#apps">Live Apps</a>
+        <a href="#capabilities">Certifications</a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">SEC+ · CYSA+ · PENTEST+ · AWS CCP</div>
+      <h1>Cameryn Purvey</h1>
+      <p class="subtitle">
+        Cybersecurity Analyst &amp; builder based in the Charlotte, NC area. I design fast, browser-based security simulators and exam prep platforms used by students, engineers, and practitioners.
+      </p>
+      <div class="hero-actions">
+        <a href="#apps" class="btn btn-primary">Explore Live Tools</a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener" class="btn btn-secondary">LinkedIn Profile ↗</a>
+        <button type="button" class="btn btn-secondary" id="copyEmailBtn">Copy Email</button>
+      </div>
+    </section>
+
+    <div class="section-head" id="apps">
+      <h2>Interactive Product Showroom</h2>
+      <span class="section-tag">ZERO INSTALL · 100% BROWSER-BASED</span>
+    </div>
+
+    <div class="grid-2">
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <span class="app-title">CYBER//ARCADE</span>
+            <span class="badge badge-green">600 SCENARIOS</span>
+          </div>
+          <p>
+            Fast-paced cybersecurity triage arcade built around defensive instincts, rapid decision-making, and instant post-round technical explanations.
+          </p>
+          <div class="pill-row">
+            <span class="pill">LOG//HUNT</span>
+            <span class="pill">BREACH//SIM</span>
+            <span class="pill">PHISH//BLITZ</span>
+            <span class="pill">PORT//CALL</span>
+            <span class="pill">URL//TRAP</span>
+            <span class="pill">AUTH//CHECK</span>
+          </div>
+          <div class="builder-note">
+            <strong>Under the Hood</strong>
+            Structured 100 randomized scenarios per mode plus a MIXED//BLITZ engine, 30-second countdown timers, 3-Lives survival mode, and streak multipliers in a single zero-latency client build.
+          </div>
+        </div>
+        <a href="https://github.io" target="_blank" rel="noopener" class="card-link">
+          Launch CYBER//ARCADE ↗
+        </a>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <span class="app-title">SEC//DRILL</span>
+            <span class="badge badge-cyan">900 QUESTIONS</span>
+          </div>
+          <p>
+            Free, interactive CompTIA certification exam trainer covering Security+, CySA+, and PenTest+ with domain-level analytics and exam simulation modes.
+          </p>
+          <div class="pill-row">
+            <span class="pill">SY0-801</span>
+            <span class="pill">CS0-004</span>
+            <span class="pill">PT0-003</span>
+            <span class="pill">Weakest-Domain Focus</span>
+            <span class="pill">Timed Exam Mode</span>
+          </div>
+          <div class="builder-note">
+            <strong>Under the Hood</strong>
+            Built to eliminate paywalls for exam candidates—pairing domain-weighted question banks, log-reading drills, and detailed answer rationales with instant local progress tracking.
+          </div>
+        </div>
+        <a href="https://github.io" target="_blank" rel="noopener" class="card-link">
+          Launch SEC//DRILL ↗
+        </a>
+      </article>
+    </div>
+
+    <div class="section-head" id="capabilities">
+      <h2>Verified Credentials &amp; Capability Filter</h2>
+      <span class="section-tag">CLICK A DOMAIN TO FILTER</span>
+    </div>
+
+    <div class="filter-bar" id="filterBar">
+      <button type="button" class="filter-btn active" data-filter="all">All Credentials (4)</button>
+      <button type="button" class="filter-btn" data-filter="triage">Threat Triage &amp; Logs</button>
+      <button type="button" class="filter-btn" data-filter="offense">Offensive &amp; Web Security</button>
+      <button type="button" class="filter-btn" data-filter="cloud">Cloud &amp; Infrastructure</button>
+      <button type="button" class="filter-btn" data-filter="grc">Governance, Risk &amp; IAM</button>
+    </div>
+
+    <div class="cert-grid" id="certGrid">
+      <div class="cert-card" data-tags="triage offense cloud grc">
+        <div class="cert-issuer">CompTIA</div>
+        <div class="cert-name">Security+</div>
+        <div class="cert-focus">Core security architecture, IAM, cryptography, network defense, and risk fundamentals.</div>
+      </div>
+      <div class="cert-card" data-tags="triage grc">
+        <div class="cert-issuer">CompTIA</div>
+        <div class="cert-name">CySA+</div>
+        <div class="cert-focus">Security operations, SIEM log analysis, vulnerability management, and incident response.</div>
+      </div>
+      <div class="cert-card" data-tags="offense triage">
+        <div class="cert-issuer">CompTIA</div>
+        <div class="cert-name">PenTest+</div>
+        <div class="cert-focus">Reconnaissance, web/network exploitation concepts, attack vectors, and remediation reporting.</div>
+      </div>
+      <div class="cert-card" data-tags="cloud grc">
+        <div class="cert-issuer">Amazon Web Services</div>
+        <div class="cert-name">AWS Cloud Practitioner</div>
+        <div class="cert-focus">AWS shared responsibility model, cloud IAM, core compute/storage, and cloud security posture.</div>
+      </div>
+    </div>
+
+    <footer>
+      <div>© 2026 Cameryn Purvey · Charlotte, NC</div>
+      <div class="footer-links">
+        <a href="mailto:camerynpurvey1@gmail.com">camerynpurvey1@gmail.com</a>
+        <span>·</span>
+        <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+        <span>·</span>
+        <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const copyBtn = document.getElementById("copyEmailBtn");
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText("camerynpurvey1@gmail.com");
+        copyBtn.textContent = "Copied: camerynpurvey1@gmail.com";
+        setTimeout(() => {
+          copyBtn.textContent = "Copy Email";
+        }, 2500);
+      } catch (e) {
+        window.location.href = "mailto:camerynpurvey1@gmail.com";
+      }
+    });
+
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const certCards = document.querySelectorAll(".cert-card");
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.dataset.filter;
+
+        certCards.forEach((card) => {
+          if (filter === "all") {
+            card.classList.remove("highlight", "dim");
+          } else {
+            const tags = card.dataset.tags.split(" ");
+            if (tags.includes(filter)) {
+              card.classList.add("highlight");
+              card.classList.remove("dim");
+            } else {
+              card.classList.remove("highlight");
+              card.classList.add("dim");
+            }
+          }
+        });
+      });
+    });
+  </script>
 </body>
 </html>
