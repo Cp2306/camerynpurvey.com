@@ -447,7 +447,7 @@
       <div class="hudbox"><div class="hudlbl">OPERATIVE &amp; 3D CAMPAIGN</div><div class="hudval" id="hudtitle" style="font-size:16px;color:#fff">MAYA LIN</div></div>
       <div class="hudbox"><div class="hudlbl">NETWORK INTEGRITY</div><div class="hudval" id="hudintegrity" style="color:var(--green)">100%</div><div class="integritytrack"><div class="integrityfill" id="integrityfill"></div></div></div>
       <div class="hudbox"><div class="hudlbl">MISSION CLOCK</div><div class="hudval" id="hudtimer" style="color:var(--amber)">04:00</div></div>
-      <div class="hudbox"><div class="hudlbl">STORY CHAPTER</div><div class="hudval" id="hudphase" style="color:var(--cyan)">1 / 5</div></div>
+      <div class="hudbox"><div class="hudlbl">MISSION OBJECTIVE</div><div class="hudval" id="hudphase" style="color:var(--cyan)">1 / 5</div></div>
     </div>
 
     <div class="objectivebanner">
@@ -1782,7 +1782,7 @@ function openChapterDialogue(ch) {
           endStory(true);
         } else {
           document.getElementById('dialogtext').textContent = choice.reply;
-          list.innerHTML = `<button class="choicebtn" id="nextchbtn" style="border-color:var(--green);color:var(--green)">NEXT OBJECTIVE (CHAPTER ${state.chapterIndex + 1} OF ${totalCh}) &rarr;</button>`;
+          list.innerHTML = `<button class="choicebtn" id="nextchbtn" style="border-color:var(--green);color:var(--green)">NEXT OBJECTIVE (NEXT OBJECTIVE ${state.chapterIndex + 1} OF ${totalCh}) &rarr;</button>`;
           document.getElementById('nextchbtn').onclick = () => {
             AudioEngine.play('click');
             state.dialogOpen = false;
