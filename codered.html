@@ -1674,7 +1674,12 @@ function startStory(story) {
   document.getElementById('scriptoverlay').classList.add('hidden');
   document.getElementById('defcontext').textContent = 'CONDITION 1 // 3D STORY';
 
-  init3DWorld();
+ requestAnimationFrame(() => {
+    init3DWorld();
+    if (threeRenderer && threeScene && threeCamera) {
+      threeRenderer.render(threeScene, threeCamera);
+    }
+  });
   updateQuestHUD();
 
   clearInterval(state.timerInterval);
