@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CODE//RED | Interactive 2D Cyber Adventure &amp; Story Simulator</title>
+<title>CODE//RED | 2D Cyber Story Mode, Quick Arcade &amp; Exam PBQ Labs</title>
 <style>
   :root {
     --bg: #070508;
@@ -218,6 +218,7 @@
     display: flex;
     gap: 8px;
     overflow-x: auto;
+    align-items: center;
   }
 
   .navtab {
@@ -232,6 +233,7 @@
     cursor: pointer;
     white-space: nowrap;
     transition: 0.2s;
+    text-decoration: none;
   }
 
   .navtab:hover {
@@ -242,6 +244,20 @@
     color: #fff;
     border-bottom-color: var(--red);
     background: linear-gradient(180deg, transparent, rgba(255, 42, 75, 0.1));
+  }
+
+  .navtab.extarcade {
+    color: var(--green);
+    margin-left: auto;
+  }
+
+  .navtab.extdrill {
+    color: var(--cyan);
+  }
+
+  .navtab.extarcade:hover, .navtab.extdrill:hover {
+    color: #fff;
+    background: rgba(0, 229, 255, 0.12);
   }
 
   .container {
@@ -274,7 +290,7 @@
     display: grid;
     grid-template-columns: 1.4fr 1fr;
     gap: 22px;
-    margin-bottom: 30px;
+    margin-bottom: 32px;
   }
 
   @media (max-width: 1024px) {
@@ -402,7 +418,7 @@
 
   .sectiontitle {
     font-family: var(--fontmono);
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 800;
     letter-spacing: 1.2px;
     color: var(--red);
@@ -412,7 +428,7 @@
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 16px;
-    margin-bottom: 34px;
+    margin-bottom: 36px;
   }
 
   @media (max-width: 1160px) {
@@ -507,101 +523,155 @@
     color: #050305;
   }
 
-  /* Secondary Tabs */
-  .intelgrid {
-    display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: 20px;
-  }
-
-  @media (max-width: 960px) {
-    .intelgrid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .vectorrow {
-    margin-bottom: 16px;
-  }
-
-  .vectorhead {
-    display: flex;
-    justify-content: space-between;
-    font-family: var(--fontmono);
-    font-size: 14px;
-    margin-bottom: 6px;
-  }
-
-  .vectortrack {
-    height: 12px;
-    background: #1a0d14;
-    border-radius: 6px;
-    overflow: hidden;
-    border: 1px solid var(--border);
-  }
-
-  .vectorfill {
-    height: 100%;
-    background: linear-gradient(90deg, #b81430, #ff2a4b);
-  }
-
-  .matrixgrid {
+  .arcadegrid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
+    gap: 18px;
+    margin-bottom: 18px;
   }
 
   @media (max-width: 960px) {
-    .matrixgrid {
+    .arcadegrid {
       grid-template-columns: 1fr;
     }
   }
 
-  .matrixcard {
-    background: var(--panel2);
-    border: 1px solid var(--borderbright);
-    border-radius: 8px;
-    padding: 18px;
+  .arcadecard {
+    background: linear-gradient(165deg, #0c171c, #0a080d);
+    border: 1px solid rgba(0, 229, 255, 0.35);
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: 0.2s;
   }
 
-  .matrixtactic {
+  .arcadecard:hover {
+    transform: translateY(-3px);
+    border-color: var(--green);
+    box-shadow: 0 10px 26px rgba(0, 255, 136, 0.16);
+  }
+
+  .arcadebanner {
+    background: linear-gradient(90deg, rgba(0, 255, 136, 0.12), rgba(0, 229, 255, 0.12));
+    border: 1px solid var(--green);
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin-bottom: 36px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .arcadebannerbtn {
+    background: var(--green);
+    color: #050305;
+    text-decoration: none;
     font-family: var(--fontmono);
-    font-size: 12px;
-    color: var(--cyan);
-    font-weight: 800;
-    margin-bottom: 6px;
-  }
-
-  .matrixtech {
-    font-size: 18px;
-    font-weight: 800;
-    margin-bottom: 8px;
-  }
-
-  .matrixdesc {
     font-size: 14px;
-    color: var(--muted);
-    line-height: 1.5;
+    font-weight: 900;
+    padding: 12px 20px;
+    border-radius: 6px;
+    transition: 0.2s;
   }
 
-  .manualgrid {
+  .arcadebannerbtn:hover {
+    filter: brightness(1.12);
+    box-shadow: 0 0 18px rgba(0, 255, 136, 0.4);
+  }
+
+  .filtergroup {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .filterbtn {
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: var(--fontmono);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 14px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .filterbtn.active, .filterbtn:hover {
+    border-color: var(--red);
+    color: #fff;
+    background: rgba(255, 42, 75, 0.18);
+  }
+
+  .pbqgrid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 18px;
   }
 
-  @media (max-width: 900px) {
-    .manualgrid {
+  @media (max-width: 1080px) {
+    .pbqgrid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 720px) {
+    .pbqgrid {
       grid-template-columns: 1fr;
     }
   }
 
-  .stepnum {
+  .pbqcard {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: 0.2s;
+    cursor: pointer;
+  }
+
+  .pbqcard:hover {
+    transform: translateY(-3px);
+    border-color: var(--red);
+    box-shadow: 0 10px 28px rgba(255, 42, 75, 0.18);
+  }
+
+  .mtop {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .mcode {
     font-family: var(--fontmono);
-    font-size: 14px;
-    font-weight: 800;
+    font-size: 13px;
     color: var(--amber);
-    margin-bottom: 8px;
+    font-weight: 800;
+  }
+
+  .mrank {
+    font-family: var(--fontmono);
+    font-size: 12px;
+    padding: 3px 9px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--muted);
+  }
+
+  .mrank.cleared {
+    background: rgba(0, 255, 136, 0.14);
+    color: var(--green);
+    border: 1px solid rgba(0, 255, 136, 0.4);
   }
 
   .mtitle {
@@ -615,9 +685,46 @@
     font-size: 15px;
     color: var(--muted);
     line-height: 1.5;
+    margin-bottom: 16px;
   }
 
-  /* Walkable 2D Office Adventure View */
+  .mtags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .mtag {
+    font-family: var(--fontmono);
+    font-size: 12px;
+    padding: 4px 9px;
+    border-radius: 4px;
+    background: rgba(255, 42, 75, 0.12);
+    border: 1px solid rgba(255, 42, 75, 0.34);
+    color: #ffadc0;
+  }
+
+  .launchbtn {
+    width: 100%;
+    background: linear-gradient(90deg, #b81430, #ff2a4b);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 12px;
+    font-family: var(--fontmono);
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .launchbtn:hover {
+    filter: brightness(1.15);
+    box-shadow: 0 0 18px var(--redglow);
+  }
+
   .hidden {
     display: none !important;
   }
@@ -705,7 +812,7 @@
     margin-bottom: 14px;
   }
 
-  #officecanvas {
+  #officecanvas, #arcadecanvas {
     width: 100%;
     height: 490px;
     display: block;
@@ -752,7 +859,6 @@
     transform: scale(1.03);
   }
 
-  /* RPG Script & Choice Overlay Modal */
   .scriptoverlay {
     position: absolute;
     inset: 0;
@@ -825,7 +931,172 @@
     background: rgba(0, 229, 255, 0.16);
   }
 
-  /* Debrief Modal */
+  .pbqnavstrip {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--panel2);
+    border: 1px solid var(--borderbright);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .pbqpills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .pbqnum {
+    background: #090609;
+    border: 1px solid var(--borderbright);
+    color: var(--text);
+    font-family: var(--fontmono);
+    font-size: 13px;
+    font-weight: 800;
+    padding: 6px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  .pbqnum.active {
+    border-color: var(--cyan);
+    color: var(--cyan);
+  }
+
+  .pbqnum.flagged {
+    border-color: var(--amber);
+    background: rgba(255, 170, 0, 0.18);
+    color: var(--amber);
+  }
+
+  .pbqnum.solved {
+    border-color: var(--green);
+    background: rgba(0, 255, 136, 0.16);
+    color: var(--green);
+  }
+
+  .zonegrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin: 16px 0;
+  }
+
+  @media (max-width: 820px) {
+    .zonegrid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .zonebox {
+    background: #08060a;
+    border: 2px dashed var(--borderbright);
+    border-radius: 8px;
+    padding: 14px;
+    min-height: 150px;
+  }
+
+  .zonetitle {
+    font-family: var(--fontmono);
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--cyan);
+    margin-bottom: 10px;
+  }
+
+  .dragbank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px;
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 16px;
+  }
+
+  .dragchip {
+    background: #1c121b;
+    border: 1px solid var(--amber);
+    color: #fff;
+    font-family: var(--fontmono);
+    font-size: 13px;
+    font-weight: 800;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: grab;
+    user-select: none;
+  }
+
+  .pbqtable {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-family: var(--fontmono);
+    font-size: 13px;
+  }
+
+  .pbqtable th, .pbqtable td {
+    border: 1px solid var(--borderbright);
+    padding: 10px 12px;
+    text-align: left;
+  }
+
+  .pbqtable th {
+    background: var(--panel2);
+    color: var(--cyan);
+  }
+
+  .pbqselect {
+    background: #08060a;
+    color: #fff;
+    border: 1px solid var(--cyan);
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-family: var(--fontmono);
+    font-size: 13px;
+  }
+
+  .flagbank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 14px 0;
+  }
+
+  .flagbtn {
+    background: var(--panel2);
+    border: 1px solid var(--borderbright);
+    color: #fff;
+    font-family: var(--fontmono);
+    font-size: 14px;
+    font-weight: 800;
+    padding: 10px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .flagbtn.selected {
+    background: rgba(0, 255, 136, 0.18);
+    border-color: var(--green);
+    color: var(--green);
+  }
+
+  .clipreview {
+    background: #050305;
+    border: 1px solid var(--cyan);
+    border-radius: 6px;
+    padding: 14px;
+    font-family: var(--fontmono);
+    font-size: 15px;
+    color: var(--green);
+    margin: 12px 0;
+  }
+
   .modalbackdrop {
     position: fixed;
     inset: 0;
@@ -842,7 +1113,7 @@
     background: var(--panel);
     border: 1px solid var(--red);
     border-radius: 10px;
-    max-width: 680px;
+    max-width: 720px;
     width: 100%;
     padding: 28px;
     box-shadow: 0 0 44px rgba(255, 42, 75, 0.3);
@@ -887,10 +1158,10 @@
 
   .modalactions button, .modalactions a {
     flex: 1;
-    min-width: 170px;
+    min-width: 160px;
     text-align: center;
     text-decoration: none;
-    padding: 13px 16px;
+    padding: 13px 14px;
     border-radius: 6px;
     font-family: var(--fontmono);
     font-size: 13px;
@@ -918,12 +1189,12 @@
 <div class="tickerbar">
   <div class="tickerbadge">LIVE SOC WORLD</div>
   <div class="tickertrack" id="tickertrack">
-    [SOC FLOOR 04] OPERATIVES ON DUTY: MAYA LIN // MARCUS VANCE // ZARA COLE // DEVON BROOKS &nbsp;//&nbsp;
-    [SERVER VAULT] HIGH ALERT ACTIVE ACROSS WEB01 ADDC01 DBPROD AWSIAM EDGEFW &nbsp;//&nbsp;
-    [CONTROLS] WALK WITH WASD OR ARROW KEYS // CLICK ANYWHERE TO MOVE // PRESS E TO INTERACT &nbsp;//&nbsp;
-    [SOC FLOOR 04] OPERATIVES ON DUTY: MAYA LIN // MARCUS VANCE // ZARA COLE // DEVON BROOKS &nbsp;//&nbsp;
-    [SERVER VAULT] HIGH ALERT ACTIVE ACROSS WEB01 ADDC01 DBPROD AWSIAM EDGEFW &nbsp;//&nbsp;
-    [CONTROLS] WALK WITH WASD OR ARROW KEYS // CLICK ANYWHERE TO MOVE // PRESS E TO INTERACT
+    [2D STORY MODE] 4 PLAYABLE OPERATIVES // WALK SOC HQ &amp; SERVER VAULT &nbsp;//&nbsp;
+    [EXAM PBQ LABS] DRAG &amp; DROP ZONES // ACL RULES // CVSS TRIAGE // NMAP BUILDER &nbsp;//&nbsp;
+    [ECOSYSTEM] CODE//RED &middot; CYBER//ARCADE (600 DRILLS) &middot; SEC//DRILL &nbsp;//&nbsp;
+    [2D STORY MODE] 4 PLAYABLE OPERATIVES // WALK SOC HQ &amp; SERVER VAULT &nbsp;//&nbsp;
+    [EXAM PBQ LABS] DRAG &amp; DROP ZONES // ACL RULES // CVSS TRIAGE // NMAP BUILDER &nbsp;//&nbsp;
+    [ECOSYSTEM] CODE//RED &middot; CYBER//ARCADE (600 DRILLS) &middot; SEC//DRILL
   </div>
 </div>
 
@@ -939,157 +1210,143 @@
     </div>
     <button class="btnicon" id="soundtoggle">SFX: ON</button>
     <button class="btnicon" id="voicetoggle">VOICE: ON</button>
-    <button class="btnicon hidden" id="abortbtn">EXIT STORY</button>
+    <button class="btnicon hidden" id="abortbtn">EXIT TO LOBBY</button>
   </div>
 </header>
 
 <div class="navtabsbar" id="navtabsbar">
-  <button class="navtab active" data-view="command">STORY CAMPAIGNS (4)</button>
-  <button class="navtab" data-view="intel">LIVE THREAT INTEL</button>
-  <button class="navtab" data-view="matrix">ATTACK MATRIX</button>
-  <button class="navtab" data-view="manual">CONTROLS &amp; GUIDE</button>
+  <button class="navtab active" data-view="all">COMMAND CENTER</button>
+  <button class="navtab" data-view="storyonly">2D STORY MODE (4)</button>
+  <button class="navtab" data-view="arcadeonly">QUICK ARCADE (3)</button>
+  <button class="navtab" data-view="pbqonly">EXAM PBQ LABS (6)</button>
+  <a href="https://github.io" target="_blank" rel="noopener noreferrer" class="navtab extarcade">CYBER//ARCADE &nearr;</a>
+  <a href="https://cp2306.github.io/comptia-trainer/" target="_blank" rel="noopener noreferrer" class="navtab extdrill">SEC//DRILL &nearr;</a>
 </div>
-
 <div class="container">
 
   <div id="lobbyview">
-    <div id="tabcommand">
-      <div class="herogrid">
-        <div class="card">
-          <div class="mapwrap">
-            <canvas id="worldcanvas"></canvas>
-            <div class="mapoverlaytext">LIVE CYBER THREAT MAP // GLOBAL TELEMETRY</div>
-            <div class="mapstats">
-              <span>ACTIVE C2 NODES: 14</span>
-              <span>PACKETS INTERCEPTED: <strong id="pktcount" style="color:#fff">1,408</strong></span>
-              <span style="color:var(--green)">2D OFFICE ADVENTURE // FREE</span>
-            </div>
-          </div>
-        </div>
 
-        <div class="card briefbox">
-          <h1>Walkable 2D Cyber Story Mode</h1>
-          <p>Pick one of 4 operatives and physically walk around SOC Headquarters and the Server Vault. Talk to coworkers, make branching dialogue choices, dodge malware sparks, and contain live breaches.</p>
-          <div class="certstrip">
-            <span class="certpill">WASD / CLICK TO WALK</span>
-            <span class="certpill">SEC+ SY0 801</span>
-            <span class="certpill">CYSA+ CS0 004</span>
-            <span class="certpill">PENTEST+ PT0 003</span>
-            <span class="certpill">AWS CCP</span>
-          </div>
-          <div class="statrow">
-            <div class="statbox">
-              <div class="statval" id="clearedstat">0 / 4</div>
-              <div class="statlbl">CAMPAIGNS CLEARED</div>
-            </div>
-            <div class="statbox">
-              <div class="statval" id="srankstat">0</div>
-              <div class="statlbl">S RANKS EARNED</div>
-            </div>
-            <div class="statbox">
-              <div class="statval" style="color:var(--cyan)">4 MIN</div>
-              <div class="statlbl">PER STORY ARC</div>
-            </div>
+    <div class="herogrid" id="herosection">
+      <div class="card">
+        <div class="mapwrap">
+          <canvas id="worldcanvas"></canvas>
+          <div class="mapoverlaytext">LIVE CYBER THREAT MAP // GLOBAL TELEMETRY</div>
+          <div class="mapstats">
+            <span>ACTIVE C2 NODES: 14</span>
+            <span>PACKETS INTERCEPTED: <strong id="pktcount" style="color:#fff">1,408</strong></span>
+            <span style="color:var(--green)">STORY &middot; ARCADE &middot; PBQ LABS</span>
           </div>
         </div>
       </div>
 
+      <div class="card briefbox">
+        <h1>2D Cyber Story, Arcade &amp; PBQ Command</h1>
+        <p>Walk around a 2D SOC office in Story Mode, blast falling malware in the Quick Arcade, or train on real CompTIA style PBQ simulations—built for everyone from casual players to certification candidates.</p>
+        <div class="certstrip">
+          <span class="certpill">2D STORY ADVENTURE</span>
+          <span class="certpill">QUICK ARCADE</span>
+          <span class="certpill">SEC+ SY0 801</span>
+          <span class="certpill">CYSA+ CS0 004</span>
+          <span class="certpill">PENTEST+ PT0 003</span>
+        </div>
+        <div class="statrow">
+          <div class="statbox">
+            <div class="statval" id="clearedstat">0 / 10</div>
+            <div class="statlbl">OPS COMPLETED</div>
+          </div>
+          <div class="statbox">
+            <div class="statval" id="arcadebeststat">0</div>
+            <div class="statlbl">ARCADE HIGH SCORE</div>
+          </div>
+          <div class="statbox">
+            <div class="statval" style="color:var(--cyan)">FREE</div>
+            <div class="statlbl">NO LOGIN REQUIRED</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 1: 2D STORY CAMPAIGNS -->
+    <div id="sectionstory">
       <div class="sectionhead">
-        <div class="sectiontitle">CHOOSE YOUR CHARACTER // PLAYABLE 2D OFFICE CAMPAIGNS</div>
+        <div class="sectiontitle">01 // WALKABLE 2D OFFICE STORY CAMPAIGNS (4 OPERATIVES)</div>
       </div>
       <div class="storygrid" id="storygridmain"></div>
     </div>
 
-    <div id="tabintel" class="hidden">
-      <div class="intelgrid">
-        <div class="card">
-          <div class="sectiontitle" style="margin-bottom:16px">GLOBAL ATTACK VECTOR TELEMETRY (24H SENSOR STREAM)</div>
-          <div class="vectorrow">
-            <div class="vectorhead"><span>CREDENTIAL &amp; OAUTH TOKEN REPLAY</span><span style="color:var(--red)">38%</span></div>
-            <div class="vectortrack"><div class="vectorfill" style="width:38%"></div></div>
-          </div>
-          <div class="vectorrow">
-            <div class="vectorhead"><span>RANSOMWARE &amp; ENCODED POWERSHELL</span><span style="color:var(--red)">27%</span></div>
-            <div class="vectortrack"><div class="vectorfill" style="width:27%"></div></div>
-          </div>
-          <div class="vectorrow">
-            <div class="vectorhead"><span>PERIMETER ZERO DAY &amp; WEB SHELLS</span><span style="color:var(--amber)">19%</span></div>
-            <div class="vectortrack"><div class="vectorfill" style="width:19%;background:var(--amber)"></div></div>
-          </div>
-          <div class="vectorrow">
-            <div class="vectorhead"><span>COVERT DNS TUNNEL EXFILTRATION</span><span style="color:var(--cyan)">16%</span></div>
-            <div class="vectortrack"><div class="vectorfill" style="width:16%;background:var(--cyan)"></div></div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="sectiontitle" style="margin-bottom:14px">SOC FLOOR &amp; SERVER VAULT STATIONS</div>
-          <div class="matrixcard" style="margin-bottom:12px">
-            <div class="matrixtactic">COMMAND DESK &amp; SIEM WALL</div>
-            <div class="matrixdesc">Walk up to your coworkers on the main SOC floor to get live incident briefings and choose response tactics.</div>
-          </div>
-          <div class="matrixcard">
-            <div class="matrixtactic">HIGH SECURITY SERVER VAULT</div>
-            <div class="matrixdesc">Sprint past patrolling malware sparks to reach WEB01, ADDC01, DBPROD, AWSIAM, and EDGEFW racks.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div id="tabmatrix" class="hidden">
+    <!-- SECTION 2: QUICK ARCADE + CYBER//ARCADE & SEC//DRILL ECOSYSTEM BANNER -->
+    <div id="sectionarcade">
       <div class="sectionhead">
-        <div class="sectiontitle">ADVERSARY TACTICS &amp; EXAM DOMAINS IN STORY MODE</div>
+        <div class="sectiontitle">02 // QUICK CYBER ARCADE (45 SECOND MINI GAMES FOR EVERYONE)</div>
       </div>
-      <div class="matrixgrid">
-        <div class="matrixcard">
-          <div class="matrixtactic">SEC+ SY0 801 // THE NIGHT SHIFT</div>
-          <div class="matrixtech">Maya Lin (Tier 1 SOC Analyst)</div>
-          <div class="matrixdesc">Defend Metro General Hospital from a 2 AM phishing dropper, isolate Active Directory, and block C2 beacons.</div>
+      <div class="arcadegrid">
+        <div class="arcadecard" onclick="startArcade('defender')">
+          <div>
+            <div class="mtop">
+              <span class="mcode">ARCADE // 01</span>
+              <span class="mrank cleared">REFLEX DEFENSE</span>
+            </div>
+            <div class="mtitle">Firewall Defender</div>
+            <div class="mdesc">Click falling red virus blocks before they breach your server core while letting green legitimate user packets pass safely.</div>
+          </div>
+          <button class="storybtn" style="border-color:var(--green)">PLAY FIREWALL DEFENDER &rarr;</button>
         </div>
-        <div class="matrixcard">
-          <div class="matrixtactic">CYSA+ CS0 004 // GHOST IN THE SIEM</div>
-          <div class="matrixtech">Marcus Vance (Lead Threat Hunter)</div>
-          <div class="matrixdesc">Hunt down a sleeper APT abusing stolen OAuth tokens and rogue mail forwarding rules across the enterprise.</div>
+
+        <div class="arcadecard" onclick="startArcade('runner')">
+          <div>
+            <div class="mtop">
+              <span class="mcode">ARCADE // 02</span>
+              <span class="mrank cleared">SURVIVAL DODGE</span>
+            </div>
+            <div class="mtitle">Vault Breach Runner</div>
+            <div class="mdesc">Steer your operative with WASD, Arrow Keys, or Mouse/Touch inside the Server Vault and dodge speeding red malware sparks.</div>
+          </div>
+          <button class="storybtn" style="border-color:var(--green)">PLAY VAULT RUNNER &rarr;</button>
         </div>
-        <div class="matrixcard">
-          <div class="matrixtactic">PENTEST+ PT0 003 // RED TEAM OVERRIDE</div>
-          <div class="matrixtech">Zara Cole (Purple Team Lead)</div>
-          <div class="matrixdesc">Flip from offense to emergency defense when a real zero day RCE hits your staging web server and SQL database.</div>
+
+        <div class="arcadecard" onclick="startArcade('decoder')">
+          <div>
+            <div class="mtop">
+              <span class="mcode">ARCADE // 03</span>
+              <span class="mrank cleared">MEMORY KEYPAD</span>
+            </div>
+            <div class="mtitle">Signal Decoder</div>
+            <div class="mdesc">Watch the security nodes flash in sequence and repeat the pattern under pressure to crack the encrypted vault lock.</div>
+          </div>
+          <button class="storybtn" style="border-color:var(--green)">PLAY SIGNAL DECODER &rarr;</button>
         </div>
-        <div class="matrixcard">
-          <div class="matrixtactic">AWS CCP // CLOUDFALL</div>
-          <div class="matrixtech">Devon Brooks (Cloud Ops Engineer)</div>
-          <div class="matrixdesc">Stop a Friday afternoon cloud breach caused by leaked IAM keys and massive S3 bucket exfiltration.</div>
+      </div>
+
+      <div class="arcadebanner">
+        <div>
+          <div style="font-family:var(--fontmono);font-size:15px;font-weight:800;color:var(--green);margin-bottom:4px">WANT MORE? EXPLORE THE FULL CYBER TRAINING SUITE</div>
+          <div style="font-size:14px;color:var(--text)">Play 600+ rapid micro drills in <strong>CYBER//ARCADE</strong> or take adaptive exam active recall in <strong>SEC//DRILL</strong>.</div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a href="https://github.io" target="_blank" rel="noopener noreferrer" class="arcadebannerbtn">PLAY CYBER//ARCADE (600 DRILLS) &nearr;</a>
+          <a href="https://github.io" target="_blank" rel="noopener noreferrer" class="btnsecondary" style="padding:12px 16px;border-radius:6px;font-family:var(--fontmono);font-size:13px;font-weight:800;text-decoration:none">OPEN SEC//DRILL &nearr;</a>
         </div>
       </div>
     </div>
 
-    <div id="tabmanual" class="hidden">
+    <!-- SECTION 3: INTERACTIVE EXAM PBQ SIMULATION LABS -->
+    <div id="sectionpbq">
       <div class="sectionhead">
-        <div class="sectiontitle">HOW TO PLAY // WALKABLE 2D OFFICE CONTROLS</div>
-      </div>
-      <div class="manualgrid">
-        <div class="card">
-          <div class="stepnum">STEP 01 // MOVE YOUR CHARACTER</div>
-          <div class="mtitle">WASD, Arrows, or Click</div>
-          <p class="mdesc">Use WASD or Arrow Keys on your keyboard—or simply click/tap anywhere on the office floor—to walk your character around the building.</p>
-        </div>
-        <div class="card">
-          <div class="stepnum">STEP 02 // TALK &amp; CHOOSE ANSWERS</div>
-          <div class="mtitle">Press E or Click Interact</div>
-          <p class="mdesc">Walk up to the glowing yellow objective marker (a coworker or server rack) and press E or click Interact to read the script and pick your answer.</p>
-        </div>
-        <div class="card">
-          <div class="stepnum">STEP 03 // DODGE MALWARE SPARKS</div>
-          <div class="mtitle">Watch Out in the Vault</div>
-          <p class="mdesc">Red malware sparks patrol the Server Vault floor. Touching one drains 10% Network Integrity, so time your sprint between server racks!</p>
+        <div class="sectiontitle">03 // INTERACTIVE EXAM PBQ SIMULATION LABS (HANDS ON PRACTICE)</div>
+        <div class="filtergroup" id="pbqfiltergroup">
+          <button class="filterbtn active" data-filter="ALL">ALL LABS (6)</button>
+          <button class="filterbtn" data-filter="SEC+">SEC+ SY0 801</button>
+          <button class="filterbtn" data-filter="CYSA+">CYSA+ CS0 004</button>
+          <button class="filterbtn" data-filter="PENTEST+">PENTEST+ PT0 003</button>
         </div>
       </div>
+      <div class="pbqgrid" id="pbqgrid"></div>
     </div>
+
   </div>
 
-  <!-- ACTIVE 2D OFFICE GAMEPLAY VIEW -->
-  <div id="gameview" class="hidden">
+  <!-- VIEW A: 2D WALKABLE STORY MODE -->
+  <div id="storyview" class="hidden">
     <div class="hudbar">
       <div class="hudbox">
         <div class="hudlbl">OPERATIVE &amp; CAMPAIGN</div>
@@ -1118,7 +1375,6 @@
     <div class="arenawrap">
       <canvas id="officecanvas"></canvas>
 
-      <!-- RPG DIALOGUE & CHOICE POPUP -->
       <div class="scriptoverlay hidden" id="scriptoverlay">
         <div class="dialoguebox">
           <div class="dialoguetop">
@@ -1144,18 +1400,86 @@
     </div>
   </div>
 
+  <!-- VIEW B: QUICK ARCADE GAME VIEW -->
+  <div id="arcadeview" class="hidden">
+    <div class="hudbar">
+      <div class="hudbox">
+        <div class="hudlbl">ARCADE MODE</div>
+        <div class="hudval" id="archudtitle" style="font-size:16px;color:#fff">FIREWALL DEFENDER</div>
+      </div>
+      <div class="hudbox">
+        <div class="hudlbl">SCORE</div>
+        <div class="hudval" id="archudscore" style="color:var(--green)">0</div>
+      </div>
+      <div class="hudbox">
+        <div class="hudlbl">TIME / ROUND</div>
+        <div class="hudval" id="archudtimer" style="color:var(--amber)">45S</div>
+      </div>
+      <div class="hudbox">
+        <div class="hudlbl">SHIELD HP</div>
+        <div class="hudval" id="archudhp" style="color:var(--cyan)">100%</div>
+      </div>
+    </div>
+
+    <div class="objectivebanner">
+      <div class="objtext"><span>ARCADE MISSION:</span><span id="archuddesc" style="color:#fff">Click red malware blocks before they hit the bottom firewall!</span></div>
+      <div style="display:flex;gap:14px">
+        <a href="https://github.io" target="_blank" rel="noopener noreferrer" style="font-family:var(--fontmono);font-size:12px;color:var(--green);text-decoration:none;font-weight:800">CYBER//ARCADE &nearr;</a>
+        <a href="https://github.io" target="_blank" rel="noopener noreferrer" style="font-family:var(--fontmono);font-size:12px;color:var(--cyan);text-decoration:none;font-weight:800">SEC//DRILL &nearr;</a>
+      </div>
+    </div>
+
+    <div class="arenawrap" id="arcadecanvaswrap">
+      <canvas id="arcadecanvas"></canvas>
+      <div id="decoderpad" class="hidden" style="padding:36px;text-align:center">
+        <div style="font-family:var(--fontmono);font-size:16px;color:var(--cyan);margin-bottom:20px" id="decoderstatus">WATCH THE SEQUENCE...</div>
+        <div style="display:grid;grid-template-columns:repeat(3,120px);gap:16px;justify-content:center;margin:0 auto" id="decodergrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW C: INTERACTIVE EXAM PBQ SIMULATION LAB VIEW -->
+  <div id="pbqview" class="hidden">
+    <div class="pbqnavstrip">
+      <div class="pbqpills" id="pbqpills"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btnicon" id="flagpbqbtn" style="border-color:var(--amber);color:var(--amber)">FLAG FOR REVIEW</button>
+        <button class="btnicon" id="nextpbqbtn">SKIP / NEXT PBQ &rarr;</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="mtop">
+        <span class="mcode" id="pbqtracklbl">SEC+ SY0 801 // PBQ SIMULATION</span>
+        <span class="mrank" id="pbqstatuslbl">IN PROGRESS</span>
+      </div>
+      <h2 id="pbqtitle" style="font-size:24px;margin-bottom:8px">Network Architecture Zone Placement</h2>
+      <p id="pbqprompt" style="color:var(--muted);font-size:16px;line-height:1.55;margin-bottom:16px"></p>
+
+      <div id="pbqworkspace"></div>
+
+      <div style="display:flex;gap:12px;margin-top:20px;flex-wrap:wrap">
+        <button class="launchbtn" id="submitpbqbtn" style="max-width:280px">SUBMIT &amp; GRADE PBQ</button>
+        <button class="btnicon" id="resetpbqbtn">RESET LAB</button>
+      </div>
+
+      <div id="pbqfeedback" class="hidden" style="margin-top:16px;padding:14px 16px;border-radius:8px;font-family:var(--fontmono);font-size:14px;line-height:1.5;background:var(--panel2);border-left:4px solid var(--cyan)"></div>
+    </div>
+  </div>
+
 </div>
 
 <div class="modalbackdrop hidden" id="debriefmodal">
   <div class="modalcard">
-    <div class="rankbadge" id="debriefrank">S RANK // STORY COMPLETE</div>
-    <h2 id="debrieftitle" style="font-size:24px;margin-bottom:6px">Campaign Complete</h2>
-    <div id="debriefmeta" style="font-family:var(--fontmono);font-size:13px;color:var(--cyan)">INTEGRITY: 95% // TIME LEFT: 01:45</div>
+    <div class="rankbadge" id="debriefrank">S RANK // COMPLETE</div>
+    <h2 id="debrieftitle" style="font-size:24px;margin-bottom:6px">Session Complete</h2>
+    <div id="debriefmeta" style="font-family:var(--fontmono);font-size:13px;color:var(--cyan)">SCORE: 100%</div>
     <div class="debriefbox" id="debriefbody"></div>
     <div class="modalactions">
       <button class="btnprimary" id="copyscorebtn">COPY SCORECARD FOR LINKEDIN</button>
-      <a href="https://camerynpurvey.com" class="btnsecondary">MORE TOOLS AT CAMERYNPURVEY.COM</a>
-      <button class="btnicon" id="backlobbybtn">RETURN TO HQ</button>
+      <a href="https://github.io" target="_blank" rel="noopener noreferrer" class="btnsecondary">CYBER//ARCADE (600)</a>
+      <a href="https://github.io" target="_blank" rel="noopener noreferrer" class="btnsecondary">SEC//DRILL TRAINER</a>
+      <button class="btnicon" id="backlobbybtn">RETURN TO LOBBY</button>
     </div>
   </div>
 </div>
@@ -1188,14 +1512,14 @@ const AudioEngine = {
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
       osc.start(now);
       osc.stop(now + 0.06);
-    } else if (type === 'step') {
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(140, now);
-      osc.frequency.exponentialRampToValueAtTime(80, now + 0.03);
-      gain.gain.setValueAtTime(0.03, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
+    } else if (type === 'zap') {
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(980, now);
+      osc.frequency.exponentialRampToValueAtTime(190, now + 0.11);
+      gain.gain.setValueAtTime(0.11, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
       osc.start(now);
-      osc.stop(now + 0.03);
+      osc.stop(now + 0.12);
     } else if (type === 'radio') {
       osc.type = 'sine';
       osc.frequency.setValueAtTime(1150, now);
@@ -1234,6 +1558,15 @@ const AudioEngine = {
   }
 };
 
+/* Full-Body & Portrait Character Art Renderer */
+const CHAR_STYLES = {
+  maya:   { bg: '#081a24', jacket: '#00b8d4', trim: '#00e5ff', hair: '#1e1b2e', skin: '#e0ac92', visor: '#00ff88', pants: '#141926' },
+  marcus: { bg: '#240b14', jacket: '#b81430', trim: '#ff2a4b', hair: '#141418', skin: '#8d5538', visor: '#ffaa00', pants: '#18141c' },
+  zara:   { bg: '#1e0c26', jacket: '#9c1fb8', trim: '#ff4dff', hair: '#2a0d36', skin: '#c68666', visor: '#00e5ff', pants: '#191224' },
+  devon:  { bg: '#241808', jacket: '#cc8400', trim: '#ffaa00', hair: '#1c1612', skin: '#6b4226', visor: '#00ff88', pants: '#18181c' },
+  ciso:   { bg: '#1b1116', jacket: '#37474f', trim: '#ffaa00', hair: '#cfd8dc', skin: '#d8a68e', visor: '#ff2a4b', pants: '#101418' }
+};
+
 function drawCharacterAvatar(canvas, charId) {
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
@@ -1241,15 +1574,7 @@ function drawCharacterAvatar(canvas, charId) {
   const h = canvas.height;
   ctx.clearRect(0, 0, w, h);
 
-  const palettes = {
-    maya:   { bg: '#081a24', accent: '#00e5ff', hair: '#1e1b2e', visor: '#00ff88' },
-    marcus: { bg: '#240b14', accent: '#ff2a4b', hair: '#141418', visor: '#ffaa00' },
-    zara:   { bg: '#1e0c26', accent: '#ff4dff', hair: '#2a0d36', visor: '#00e5ff' },
-    devon:  { bg: '#241808', accent: '#ffaa00', hair: '#1c1612', visor: '#00ff88' },
-    ciso:   { bg: '#1b1116', accent: '#ffaa00', hair: '#2b262d', visor: '#ff2a4b' }
-  };
-  const p = palettes[charId] || palettes.maya;
-
+  const p = CHAR_STYLES[charId] || CHAR_STYLES.maya;
   ctx.fillStyle = p.bg;
   ctx.fillRect(0, 0, w, h);
 
@@ -1259,28 +1584,33 @@ function drawCharacterAvatar(canvas, charId) {
     ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, h); ctx.stroke();
   }
 
-  ctx.fillStyle = '#18141c';
-  ctx.strokeStyle = p.accent;
+  /* Tactical Jacket Shoulders */
+  ctx.fillStyle = p.jacket;
+  ctx.strokeStyle = p.trim;
   ctx.lineWidth = 1.6;
   ctx.beginPath();
-  ctx.roundRect(w * 0.16, h * 0.66, w * 0.68, h * 0.34, 8);
+  ctx.roundRect(w * 0.16, h * 0.64, w * 0.68, h * 0.36, 8);
   ctx.fill();
   ctx.stroke();
 
-  ctx.fillStyle = '#d8a68e';
+  /* Head */
+  ctx.fillStyle = p.skin;
   ctx.beginPath();
   ctx.arc(w * 0.5, h * 0.42, w * 0.21, 0, Math.PI * 2);
   ctx.fill();
 
+  /* Hair */
   ctx.fillStyle = p.hair;
   ctx.beginPath();
-  ctx.arc(w * 0.5, h * 0.38, w * 0.22, Math.PI, 0);
+  ctx.arc(w * 0.5, h * 0.37, w * 0.22, Math.PI, 0);
   ctx.fill();
 
+  /* Glowing Visor */
   ctx.fillStyle = p.visor;
   ctx.fillRect(w * 0.33, h * 0.37, w * 0.34, h * 0.09);
 
-  ctx.strokeStyle = p.accent;
+  /* Comms Mic */
+  ctx.strokeStyle = p.trim;
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(w * 0.71, h * 0.42);
@@ -1288,17 +1618,74 @@ function drawCharacterAvatar(canvas, charId) {
   ctx.stroke();
 }
 
+function drawFullBodyCharacter(ctx, x, y, charId, walkCycle, isMoving, labelText) {
+  const p = CHAR_STYLES[charId] || CHAR_STYLES.maya;
+  const stride = isMoving ? Math.sin(walkCycle * 10) * 5 : 0;
+
+  /* Ground Shadow */
+  ctx.fillStyle = 'rgba(0, 0, 0, 0.48)';
+  ctx.beginPath();
+  ctx.ellipse(x, y + 20, 14, 5, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  /* Animated Walking Legs */
+  ctx.fillStyle = p.pants;
+  ctx.fillRect(x - 7, y + 6 + stride * 0.5, 5, 13);
+  ctx.fillRect(x + 2, y + 6 - stride * 0.5, 5, 13);
+
+  /* Boots */
+  ctx.fillStyle = '#09080c';
+  ctx.fillRect(x - 8, y + 17 + stride * 0.5, 6, 4);
+  ctx.fillRect(x + 2, y + 17 - stride * 0.5, 6, 4);
+
+  /* Swinging Arms */
+  ctx.fillStyle = p.skin;
+  ctx.fillRect(x - 13, y - 6 - stride * 0.5, 4, 11);
+  ctx.fillRect(x + 9, y - 6 + stride * 0.5, 4, 11);
+
+  /* Colored Tactical Jacket Torso */
+  ctx.fillStyle = p.jacket;
+  ctx.strokeStyle = '#ffffff';
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.roundRect(x - 10, y - 9, 20, 17, 4);
+  ctx.fill();
+  ctx.stroke();
+
+  /* Head */
+  ctx.fillStyle = p.skin;
+  ctx.beginPath();
+  ctx.arc(x, y - 17, 8.5, 0, Math.PI * 2);
+  ctx.fill();
+
+  /* Hair */
+  ctx.fillStyle = p.hair;
+  ctx.beginPath();
+  ctx.arc(x, y - 19, 9, Math.PI, 0);
+  ctx.fill();
+
+  /* Glowing AR Visor */
+  ctx.fillStyle = p.visor;
+  ctx.fillRect(x - 6, y - 19, 12, 3.5);
+
+  /* Name Tag */
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 11px Courier New, monospace';
+  ctx.textAlign = 'center';
+  ctx.fillText(labelText, x, y - 31);
+}
+
+/* 4 Walkable 2D Office Story Campaigns */
 const STORIES = [
   {
     id: 'story_secplus',
     charId: 'maya',
     charName: 'Maya Lin',
-    charColor: '#00e5ff',
     charRole: 'TIER 1 SOC ANALYST // SEC+ SY0 801',
     pitch: 1.15,
     title: 'The Night Shift',
     desc: '2:14 AM at Metro General Hospital. Walk the SOC floor, talk to CISO Vance, sprint into the Server Vault, and stop a live ransomware outbreak.',
-    debrief: 'CAMPAIGN COMPLETE (SEC+ SY0 801): You walked through a real incident lifecycle by verifying a phishing macro alert, killing encoded PowerShell on WEB01, isolating Active Directory SMB spread on ADDC01, and blocking C2 egress at EDGEFW.',
+    debrief: 'CAMPAIGN COMPLETE (SEC+ SY0 801): You verified a phishing macro alert, killed encoded PowerShell on WEB01, isolated lateral SMB spread on ADDC01, and blocked C2 egress at EDGEFW.',
     chapters: [
       {
         quest: 'Walk to CISO Vance at the Command Desk and press E.',
@@ -1308,9 +1695,9 @@ const STORIES = [
         text: 'Maya, glad you are awake. An emergency room workstation just opened a fake vendor invoice and triggered a critical alert. How do we start?',
         log: '[02:14:09] SIEM ALERT: winword.exe spawned powershell.exe encoded command on WEB01',
         choices: [
-          { label: '1. Verify the process tree on WEB01 inside the Server Vault before isolating.', correct: true, reply: 'Smart call. Head through the glass vault doors to WEB01 on the upper right and kill that rogue process.' },
-          { label: '2. Shut down the entire hospital power grid immediately.', correct: false, reply: 'Whoa, never pull hospital power blindly! Network Integrity dropped 15%. Go check WEB01 in the vault.' },
-          { label: '3. Ignore the alert until morning shift arrives.', correct: false, reply: 'Ransomware does not wait for morning! Integrity dropped 15%. Sprint to WEB01 in the vault now.' }
+          { label: '1. Verify the process tree on WEB01 inside the Server Vault before isolating.', correct: true, reply: 'Smart call. Walk right through the Vault Door to WEB01 and kill that rogue process.' },
+          { label: '2. Shut down the entire hospital power grid immediately.', correct: false, reply: 'Never pull hospital power blindly! Network Integrity dropped 15%. Go check WEB01 in the vault.' },
+          { label: '3. Ignore the alert until morning shift arrives.', correct: false, reply: 'Ransomware does not wait for morning! Integrity dropped 15%. Sprint to WEB01 in the vault.' }
         ]
       },
       {
@@ -1367,12 +1754,11 @@ const STORIES = [
     id: 'story_cysa',
     charId: 'marcus',
     charName: 'Marcus Vance',
-    charColor: '#ff2a4b',
     charRole: 'LEAD THREAT HUNTER // CYSA+ CS0 004',
     pitch: 0.92,
     title: 'Ghost in the SIEM',
     desc: 'Track a silent APT sleeper cell across SOC Headquarters, revoke hijacked OAuth session tokens, and shut down covert mail rules.',
-    debrief: 'CAMPAIGN COMPLETE (CYSA+ CS0 004): You demonstrated advanced threat hunting by correlating impossible travel alerts, revoking stolen OAuth refresh tokens on AWSIAM, isolating rogue mail rules on MAILGW, and blocking SMTP exfiltration.',
+    debrief: 'CAMPAIGN COMPLETE (CYSA+ CS0 004): You correlated impossible travel alerts, revoked stolen OAuth refresh tokens on AWSIAM, isolated rogue mail forwarding rules, and blocked SMTP exfiltration.',
     chapters: [
       {
         quest: 'Walk to the SIEM Wall on the left side of the SOC floor.',
@@ -1394,12 +1780,12 @@ const STORIES = [
         text: 'The stolen token is actively querying sensitive financial folders. How do we evict the session?',
         log: 'AWSIAM // Active RefreshToken ID rt_99812 bypassing MFA check',
         choices: [
-          { label: '1. Revoke all active refresh tokens and force fresh hardware MFA re authentication.', correct: true, reply: 'Session evicted! Wait—before we kicked them out, they created a mail forwarding rule on MAILGW!' },
+          { label: '1. Revoke all active refresh tokens and force fresh hardware MFA re authentication.', correct: true, reply: 'Session evicted! Wait—before we kicked them out, they created a mail forwarding rule on WEB01 mail relay!' },
           { label: '2. Change the desktop wallpaper on the executive laptop.', correct: false, reply: 'That does nothing to cloud sessions! Integrity dropped 15%. Revoke the token.' }
         ]
       },
       {
-        quest: 'Move to WEB01 / MAILGW station in the Server Vault to check mail rules.',
+        quest: 'Move to WEB01 Mail Relay in the Server Vault to check inbox rules.',
         targetStation: 'WEB01',
         speaker: 'MARCUS VANCE // MAIL & WEB RELAY',
         portrait: 'marcus',
@@ -1440,7 +1826,6 @@ const STORIES = [
     id: 'story_pentest',
     charId: 'zara',
     charName: 'Zara Cole',
-    charColor: '#ff4dff',
     charRole: 'RED TEAM LEAD // PENTEST+ PT0 003',
     pitch: 1.12,
     title: 'Red Team Override',
@@ -1513,7 +1898,6 @@ const STORIES = [
     id: 'story_aws',
     charId: 'devon',
     charName: 'Devon Brooks',
-    charColor: '#ffaa00',
     charRole: 'CLOUD OPS ENGINEER // AWS CCP',
     pitch: 0.98,
     title: 'Cloudfall',
@@ -1583,7 +1967,108 @@ const STORIES = [
     ]
   }
 ];
-  let state = {
+
+/* 6 Interactive CompTIA-Style PBQ Simulation Labs */
+const PBQ_LABS = [
+  {
+    id: 'pbq_zones',
+    code: 'PBQ // 01',
+    track: 'SEC+',
+    trackLabel: 'SEC+ SY0 801',
+    type: 'zones',
+    title: 'Network Architecture Zone Placement',
+    prompt: 'Drag and drop each security appliance into the correct network security zone to enforce defense in depth.',
+    items: ['Web Application Firewall (WAF)', 'Internal SQL Database', 'SIEM Log Collector', 'Public Bastion Jump Host'],
+    zones: [
+      { id: 'DMZ', name: 'PERIMETER DMZ', expected: ['Web Application Firewall (WAF)', 'Public Bastion Jump Host'] },
+      { id: 'LAN', name: 'INTERNAL TRUSTED LAN', expected: ['Internal SQL Database'] },
+      { id: 'MGMT', name: 'SECURITY MANAGEMENT VLAN', expected: ['SIEM Log Collector'] }
+    ],
+    explanation: 'CompTIA Security+ SY0 801 Domain 3.0: Public facing reverse proxies/WAFs and jump hosts reside in the DMZ, sensitive databases stay isolated inside the internal LAN, and monitoring infrastructure belongs on a dedicated management VLAN.'
+  },
+  {
+    id: 'pbq_acl',
+    code: 'PBQ // 02',
+    track: 'SEC+',
+    trackLabel: 'SEC+ SY0 801',
+    type: 'table',
+    title: 'Firewall ACL Rule Configuration',
+    prompt: 'Review the perimeter firewall Access Control List below. Set each rule action so external customers can reach the HTTPS web app on port 443 while blocking unauthorized SSH and RDP brute force traffic.',
+    columns: ['Rule #', 'Source', 'Destination', 'Port / Protocol', 'Required Action'],
+    rows: [
+      { id: 'r1', cells: ['10', 'ANY EXTERNAL', 'WEB01 (DMZ)', 'TCP 443 (HTTPS)'], options: ['ALLOW', 'DENY'], answer: 'ALLOW' },
+      { id: 'r2', cells: ['20', 'ANY EXTERNAL', 'ADDC01 (LAN)', 'TCP 3389 (RDP)'], options: ['ALLOW', 'DENY'], answer: 'DENY' },
+      { id: 'r3', cells: ['30', 'ANY EXTERNAL', 'WEB01 (DMZ)', 'TCP 22 (SSH)'], options: ['ALLOW', 'DENY'], answer: 'DENY' },
+      { id: 'r4', cells: ['40', 'ADMIN JUMP HOST', 'WEB01 (DMZ)', 'TCP 22 (SSH)'], options: ['ALLOW', 'DENY'], answer: 'ALLOW' }
+    ],
+    explanation: 'CompTIA Security+ SY0 801 Domain 4.0: Never expose administrative management ports (RDP 3389 or SSH 22) directly to the public internet. Allow public HTTPS 443 to the DMZ web tier and restrict SSH to the internal jump host.'
+  },
+  {
+    id: 'pbq_cvss',
+    code: 'PBQ // 03',
+    track: 'CYSA+',
+    trackLabel: 'CYSA+ CS0 004',
+    type: 'table',
+    title: 'Vulnerability Scan Prioritization (CVSS & EPSS)',
+    prompt: 'Analyze the vulnerability scanner output combining CVSS severity, EPSS exploit probability, and asset criticality to assign the right remediation priority.',
+    columns: ['Asset', 'CVE & CVSS', 'EPSS Exploit Prob', 'Exposure', 'Remediation Action'],
+    rows: [
+      { id: 'v1', cells: ['Payment API Gateway', 'CVE 2024 3094 (9.8)', '94.2% Active Exploit', 'Internet Facing'], options: ['PATCH IMMEDIATELY', 'COMPENSATING CONTROL', 'LOW PRIORITY'], answer: 'PATCH IMMEDIATELY' },
+      { id: 'v2', cells: ['Legacy Lab Scanner', 'CVE 2023 4412 (8.1)', '1.2% Low Exploit', 'Airgapped VLAN'], options: ['PATCH IMMEDIATELY', 'COMPENSATING CONTROL', 'LOW PRIORITY'], answer: 'COMPENSATING CONTROL' },
+      { id: 'v3', cells: ['Internal Print Spooler', 'CVE 2022 1109 (4.3)', '0.4% Rare', 'Internal Only'], options: ['PATCH IMMEDIATELY', 'COMPENSATING CONTROL', 'LOW PRIORITY'], answer: 'LOW PRIORITY' }
+    ],
+    explanation: 'CompTIA CySA+ CS0 004 Domain 1.0: Vulnerability prioritization weighs CVSS alongside EPSS exploit likelihood and internet exposure. Internet facing critical systems with active exploits are patched first, while airgapped legacy hosts use compensating controls.'
+  },
+  {
+    id: 'pbq_email',
+    code: 'PBQ // 04',
+    track: 'CYSA+',
+    trackLabel: 'CYSA+ CS0 004',
+    type: 'table',
+    title: 'Suspicious Email Header & Artifact Triage',
+    prompt: 'Inspect the quarantined email telemetry indicators below and classify each artifact accurately.',
+    columns: ['Artifact Field', 'Observed Value', 'Classification'],
+    rows: [
+      { id: 'e1', cells: ['Authentication Results', 'SPF: FAIL // DKIM: NONE // DMARC: FAIL'], options: ['SPOOFED SENDER', 'LEGITIMATE RELAY'], answer: 'SPOOFED SENDER' },
+      { id: 'e2', cells: ['Reply To Header', 'ceo.urgent@paypa1-security-verify.com'], options: ['TYPOSQUATTED DOMAIN', 'VERIFIED CORPORATE'], answer: 'TYPOSQUATTED DOMAIN' },
+      { id: 'e3', cells: ['Attachment Payload', 'Invoice_Q4.pdf.exe (Double Extension)'], options: ['MALICIOUS EXECUTABLE', 'SAFE DOCUMENT'], answer: 'MALICIOUS EXECUTABLE' }
+    ],
+    explanation: 'CompTIA CySA+ CS0 004 Domain 2.0: Failed SPF/DKIM/DMARC alignment paired with lookalike typosquatted domains and double extension executables confirms a credential harvesting or malware delivery attempt.'
+  },
+  {
+    id: 'pbq_nmap',
+    code: 'PBQ // 05',
+    track: 'PENTEST+',
+    trackLabel: 'PENTEST+ PT0 003',
+    type: 'flags',
+    title: 'Nmap Reconnaissance Flag Builder',
+    prompt: 'The Rules of Engagement authorize a stealth SYN scan with service version detection and OS fingerprinting while skipping host discovery ping checks against 10.10.20.5. Select the exact 4 flags required.',
+    availableFlags: ['-sS', '-sU', '-sV', '-O', '-Pn', '-A', '-sn'],
+    expectedFlags: ['-sS', '-sV', '-O', '-Pn'],
+    targetIp: '10.10.20.5',
+    explanation: 'CompTIA PenTest+ PT0 003 Domain 2.0: -sS runs a half open TCP SYN stealth scan, -sV probes service versions, -O enables OS detection, and -Pn skips ICMP ping discovery when firewalls block echo requests.'
+  },
+  {
+    id: 'pbq_http',
+    code: 'PBQ // 06',
+    track: 'PENTEST+',
+    trackLabel: 'PENTEST+ PT0 003',
+    type: 'table',
+    title: 'Web Application Exploit & Remediation',
+    prompt: 'Analyze each captured HTTP request payload and select the proper code level remediation.',
+    columns: ['Captured HTTP Request', 'Attack Vector', 'Primary Code Remediation'],
+    rows: [
+      { id: 'h1', cells: ["GET /login?user=admin' OR 1=1--", 'SQL Injection'], options: ['Parameterized Queries', 'Context Output Encoding', 'Path Canonicalization'], answer: 'Parameterized Queries' },
+      { id: 'h2', cells: ['GET /search?q=<script>alert(1)</script>', 'Reflected XSS'], options: ['Parameterized Queries', 'Context Output Encoding', 'Path Canonicalization'], answer: 'Context Output Encoding' },
+      { id: 'h3', cells: ['GET /download?file=../../../../etc/passwd', 'Directory Traversal'], options: ['Parameterized Queries', 'Context Output Encoding', 'Path Canonicalization'], answer: 'Path Canonicalization' }
+    ],
+    explanation: 'CompTIA PenTest+ PT0 003 Domain 3.0 & 4.0: SQL injection is prevented with parameterized prepared statements, XSS is mitigated via context aware output encoding, and directory traversal is blocked by canonicalizing and validating file paths.'
+  }
+];
+</script>
+  <script>
+let state = {
+  pbqFilter: 'ALL',
   activeStory: null,
   chapterIndex: 0,
   integrity: 100,
@@ -1591,25 +2076,39 @@ const STORIES = [
   timerInterval: null,
   dialogOpen: false,
   nearStation: null,
-  player: { x: 180, y: 260, tx: 180, ty: 260, speed: 3.6, invuln: 0 },
+  player: { x: 170, y: 250, tx: 170, ty: 250, speed: 3.8, invuln: 0 },
   keys: {},
   sparks: [
-    { x: 540, y: 150, vx: 0, vy: 2.3, minY: 95, maxY: 405 },
-    { x: 675, y: 380, vx: 0, vy: -2.6, minY: 95, maxY: 405 },
-    { x: 790, y: 210, vx: 0, vy: 2.8, minY: 95, maxY: 405 }
+    { x: 540, y: 150, vy: 2.3, minY: 95, maxY: 405 },
+    { x: 675, y: 380, vy: -2.6, minY: 95, maxY: 405 },
+    { x: 790, y: 210, vy: 2.8, minY: 95, maxY: 405 }
   ],
-  progress: JSON.parse(localStorage.getItem('coderedstoryprogress') || '{}')
+  arcadeMode: null,
+  arcadeScore: 0,
+  arcadeHp: 100,
+  arcadeTime: 45,
+  arcadeInterval: null,
+  fallingItems: [],
+  decoderSeq: [],
+  decoderUser: [],
+  decoderLocked: true,
+  activePbqIdx: 0,
+  pbqFlags: {},
+  pbqSolved: JSON.parse(localStorage.getItem('coderedpbqsolved') || '{}'),
+  storyProgress: JSON.parse(localStorage.getItem('coderedstoryprogress') || '{}'),
+  arcadeBest: Number(localStorage.getItem('coderedarcadebest') || 0),
+  selectedFlags: [],
+  draggedChip: null
 };
 
-/* Office Stations You Can Walk Up To */
 const STATIONS = [
-  { id: 'siemwall', label: 'SIEM WALL',    role: 'Live Telemetry',   x: 95,  y: 145, color: '#00e5ff' },
-  { id: 'ciso',     label: 'CISO VANCE',   role: 'Command Desk',     x: 240, y: 365, color: '#ffaa00' },
-  { id: 'WEB01',    label: 'WEB01 RACK',   role: 'Public App Tier',  x: 610, y: 115, color: '#ff2a4b' },
-  { id: 'ADDC01',   label: 'ADDC01 RACK',  role: 'Domain Controller',x: 740, y: 115, color: '#ff2a4b' },
-  { id: 'DBPROD',   label: 'DBPROD RACK',  role: 'Production SQL',   x: 865, y: 245, color: '#ff2a4b' },
-  { id: 'AWSIAM',   label: 'AWSIAM RACK',  role: 'Cloud IAM & S3',   x: 740, y: 390, color: '#ffaa00' },
-  { id: 'EDGEFW',   label: 'EDGEFW RACK',  role: 'Perimeter Guard',  x: 610, y: 390, color: '#00ff88' }
+  { id: 'siemwall', label: 'SIEM WALL',    role: 'Live Telemetry',    x: 95,  y: 145, color: '#00e5ff' },
+  { id: 'ciso',     label: 'CISO VANCE',   role: 'Command Desk',      x: 245, y: 365, color: '#ffaa00' },
+  { id: 'WEB01',    label: 'WEB01 RACK',   role: 'Public App Tier',   x: 610, y: 115, color: '#ff2a4b' },
+  { id: 'ADDC01',   label: 'ADDC01 RACK',  role: 'Domain Controller', x: 740, y: 115, color: '#ff2a4b' },
+  { id: 'DBPROD',   label: 'DBPROD RACK',  role: 'Production SQL',    x: 865, y: 245, color: '#ff2a4b' },
+  { id: 'AWSIAM',   label: 'AWSIAM RACK',  role: 'Cloud IAM & S3',    x: 740, y: 390, color: '#ffaa00' },
+  { id: 'EDGEFW',   label: 'EDGEFW RACK',  role: 'Perimeter Guard',   x: 610, y: 390, color: '#00ff88' }
 ];
 
 /* Top Navigation Tabs */
@@ -1621,32 +2120,27 @@ document.getElementById('navtabsbar').addEventListener('click', e => {
   document.querySelectorAll('.navtab').forEach(t => t.classList.remove('active'));
   e.target.classList.add('active');
 
-  ['tabcommand', 'tabintel', 'tabmatrix', 'tabmanual'].forEach(id => {
-    document.getElementById(id).classList.add('hidden');
-  });
-  document.getElementById('tab' + view).classList.remove('hidden');
+  const hero = document.getElementById('herosection');
+  const sStory = document.getElementById('sectionstory');
+  const sArc = document.getElementById('sectionarcade');
+  const sPbq = document.getElementById('sectionpbq');
 
-  if (view === 'command') resizeCanvases();
+  hero.classList.toggle('hidden', view !== 'all');
+  sStory.classList.toggle('hidden', view !== 'all' && view !== 'storyonly');
+  sArc.classList.toggle('hidden', view !== 'all' && view !== 'arcadeonly');
+  sPbq.classList.toggle('hidden', view !== 'all' && view !== 'pbqonly');
+
+  if (view === 'all') resizeCanvases();
 });
 
 function renderLobby() {
-  const container = document.getElementById('storygridmain');
-  container.innerHTML = '';
+  const storyContainer = document.getElementById('storygridmain');
+  storyContainer.innerHTML = '';
 
   let clearedCount = 0;
-  let sRankCount = 0;
   STORIES.forEach(s => {
-    if (state.progress[s.id]) {
-      clearedCount++;
-      if (state.progress[s.id].rank === 'S RANK') sRankCount++;
-    }
-  });
-
-  document.getElementById('clearedstat').textContent = `${clearedCount} / ${STORIES.length}`;
-  document.getElementById('srankstat').textContent = sRankCount;
-
-  STORIES.forEach(s => {
-    const saved = state.progress[s.id];
+    if (state.storyProgress[s.id]) clearedCount++;
+    const saved = state.storyProgress[s.id];
     const card = document.createElement('div');
     card.className = 'storycard';
     card.innerHTML = `
@@ -1664,10 +2158,51 @@ function renderLobby() {
       <button class="storybtn">${saved ? 'REPLAY 2D STORY MODE' : 'ENTER 2D OFFICE WORLD'} &rarr;</button>
     `;
     card.addEventListener('click', () => startStory(s));
-    container.appendChild(card);
+    storyContainer.appendChild(card);
     drawCharacterAvatar(card.querySelector('canvas'), s.charId);
   });
+
+  const pbqContainer = document.getElementById('pbqgrid');
+  pbqContainer.innerHTML = '';
+
+  PBQ_LABS.forEach((lab, index) => {
+    if (state.pbqSolved[lab.id]) clearedCount++;
+    if (state.pbqFilter !== 'ALL' && lab.track !== state.pbqFilter) return;
+
+    const isDone = Boolean(state.pbqSolved[lab.id]);
+    const card = document.createElement('div');
+    card.className = 'pbqcard';
+    card.innerHTML = `
+      <div>
+        <div class="mtop">
+          <span class="mcode">${lab.code}</span>
+          <span class="mrank ${isDone ? 'cleared' : ''}">${isDone ? 'PASSED' : 'SIMULATION'}</span>
+        </div>
+        <div class="mtitle">${lab.title}</div>
+        <div class="mdesc">${lab.prompt}</div>
+        <div class="mtags">
+          <span class="mtag">${lab.trackLabel}</span>
+          <span class="mtag">INTERACTIVE PBQ</span>
+        </div>
+      </div>
+      <button class="launchbtn">LAUNCH PBQ LAB &rarr;</button>
+    `;
+    card.addEventListener('click', () => openPbqLab(index));
+    pbqContainer.appendChild(card);
+  });
+
+  document.getElementById('clearedstat').textContent = `${clearedCount} / 10`;
+  document.getElementById('arcadebeststat').textContent = state.arcadeBest;
 }
+
+document.getElementById('pbqfiltergroup').addEventListener('click', e => {
+  if (!e.target.classList.contains('filterbtn')) return;
+  AudioEngine.play('click');
+  document.querySelectorAll('#pbqfiltergroup .filterbtn').forEach(b => b.classList.remove('active'));
+  e.target.classList.add('active');
+  state.pbqFilter = e.target.dataset.filter;
+  renderLobby();
+});
 
 document.getElementById('soundtoggle').addEventListener('click', e => {
   AudioEngine.sfxEnabled = !AudioEngine.sfxEnabled;
@@ -1678,11 +2213,12 @@ document.getElementById('soundtoggle').addEventListener('click', e => {
 document.getElementById('voicetoggle').addEventListener('click', e => {
   AudioEngine.voiceEnabled = !AudioEngine.voiceEnabled;
   e.target.textContent = AudioEngine.voiceEnabled ? 'VOICE: ON' : 'VOICE: OFF';
-  if (!AudioEngine.voiceEnabled && 'speechSynthesis' in window) {
-    window.speechSynthesis.cancel();
-  }
+  if (!AudioEngine.voiceEnabled && 'speechSynthesis' in window) window.speechSynthesis.cancel();
 });
 
+/* =========================================================
+   MODE A: 2D WALKABLE STORY MODE
+   ========================================================= */
 function startStory(story) {
   AudioEngine.play('good');
   state.activeStory = story;
@@ -1694,22 +2230,18 @@ function startStory(story) {
 
   document.getElementById('lobbyview').classList.add('hidden');
   document.getElementById('navtabsbar').classList.add('hidden');
-  document.getElementById('gameview').classList.remove('hidden');
+  document.getElementById('storyview').classList.remove('hidden');
   document.getElementById('abortbtn').classList.remove('hidden');
   document.getElementById('scriptoverlay').classList.add('hidden');
-  document.getElementById('defcontext').textContent = 'CONDITION 1 // LIVE BREACH';
+  document.getElementById('defcontext').textContent = 'CONDITION 1 // 2D STORY';
 
-  resizeCanvases();
   updateQuestHUD();
-
   clearInterval(state.timerInterval);
   state.timerInterval = setInterval(() => {
     if (state.dialogOpen) return;
     state.timeLeft--;
     updateQuestHUD();
-    if (state.timeLeft <= 0 || state.integrity <= 0) {
-      endStory(false);
-    }
+    if (state.timeLeft <= 0 || state.integrity <= 0) endStory(false);
   }, 1000);
 }
 
@@ -1744,7 +2276,6 @@ function updateQuestHUD() {
   }
 }
 
-/* Keyboard & Click-to-Walk Controls */
 window.addEventListener('keydown', e => {
   state.keys[e.key.toLowerCase()] = true;
   if ((e.key.toLowerCase() === 'e' || e.key === ' ') && state.activeStory && !state.dialogOpen) {
@@ -1762,20 +2293,14 @@ const oCtx = officeCanvas.getContext('2d');
 officeCanvas.addEventListener('click', e => {
   if (!state.activeStory || state.dialogOpen) return;
   const rect = officeCanvas.getBoundingClientRect();
-  const scaleX = 960 / rect.width;
-  const scaleY = 490 / rect.height;
-  const clickX = (e.clientX - rect.left) * scaleX;
-  const clickY = (e.clientY - rect.top) * scaleY;
+  const clickX = (e.clientX - rect.left) * (960 / rect.width);
+  const clickY = (e.clientY - rect.top) * (490 / rect.height);
 
   state.player.tx = Math.max(40, Math.min(920, clickX));
   state.player.ty = Math.max(55, Math.min(445, clickY));
 
-  /* If clicked right on a nearby station, trigger interact immediately */
-  if (state.nearStation) {
-    const dist = Math.hypot(clickX - state.nearStation.x, clickY - state.nearStation.y);
-    if (dist <= 55) {
-      tryInteract();
-    }
+  if (state.nearStation && Math.hypot(clickX - state.nearStation.x, clickY - state.nearStation.y) <= 55) {
+    tryInteract();
   }
 });
 
@@ -1788,7 +2313,6 @@ function tryInteract() {
     AudioEngine.play('click');
     return;
   }
-
   const ch = state.activeStory.chapters[state.chapterIndex];
   if (state.nearStation.id === ch.targetStation) {
     openChapterDialogue(ch);
@@ -1805,14 +2329,14 @@ function openInfoDialogue(station, currentQuest) {
 
   drawCharacterAvatar(document.getElementById('dialogportrait'), state.activeStory.charId);
   document.getElementById('dialogspeaker').textContent = `${station.label} // ${station.role.toUpperCase()}`;
-  document.getElementById('dialogtext').textContent = `This station is standing by. Check your current objective: ${currentQuest}`;
+  document.getElementById('dialogtext').textContent = `This station is standing by. Current objective: ${currentQuest}`;
   document.getElementById('dialoglog').classList.add('hidden');
 
   const list = document.getElementById('choicelist');
   list.innerHTML = '';
   const btn = document.createElement('button');
   btn.className = 'choicebtn';
-  btn.textContent = '1. Keep moving to the glowing yellow objective marker.';
+  btn.textContent = '1. Keep walking to the glowing yellow objective marker.';
   btn.onclick = () => {
     AudioEngine.play('click');
     state.dialogOpen = false;
@@ -1865,7 +2389,7 @@ function openChapterDialogue(ch) {
           const nextBtn = document.createElement('button');
           nextBtn.className = 'choicebtn';
           nextBtn.style.borderColor = 'var(--green)';
-          nextBtn.textContent = 'CONTINUE MISSION ->';
+          nextBtn.textContent = 'CONTINUE STORY ->';
           nextBtn.onclick = () => {
             AudioEngine.play('click');
             state.dialogOpen = false;
@@ -1893,24 +2417,10 @@ function openChapterDialogue(ch) {
   });
 }
 
-function triggerDamageEffect() {
-  document.body.classList.remove('shake');
-  void document.body.offsetWidth;
-  document.body.classList.add('shake');
-  const flash = document.getElementById('flashoverlay');
-  flash.classList.add('active');
-  setTimeout(() => flash.classList.remove('active'), 240);
-}
-
 function endStory(won) {
   clearInterval(state.timerInterval);
   if ('speechSynthesis' in window) window.speechSynthesis.cancel();
   const s = state.activeStory;
-  const modal = document.getElementById('debriefmodal');
-  const rankEl = document.getElementById('debriefrank');
-  const titleEl = document.getElementById('debrieftitle');
-  const metaEl = document.getElementById('debriefmeta');
-  const bodyEl = document.getElementById('debriefbody');
 
   const mins = String(Math.floor(state.timeLeft / 60)).padStart(2, '0');
   const secs = String(state.timeLeft % 60).padStart(2, '0');
@@ -1918,60 +2428,22 @@ function endStory(won) {
 
   let rank = 'BREACH FAILED';
   if (won) {
-    if (state.integrity >= 85 && state.timeLeft >= 60) rank = 'S RANK';
-    else if (state.integrity >= 60) rank = 'A RANK';
-    else rank = 'B RANK';
-
-    state.progress[s.id] = { rank, time: timeStr };
-    localStorage.setItem('coderedstoryprogress', JSON.stringify(state.progress));
-
-    rankEl.textContent = `${rank} // ${s.charName.toUpperCase()}`;
-    rankEl.classList.remove('fail');
-    titleEl.textContent = `${s.title} Complete`;
-    metaEl.textContent = `INTEGRITY: ${state.integrity}% // TIME LEFT: ${timeStr} // ${s.charRole}`;
-    AudioEngine.play('good');
-  } else {
-    rankEl.textContent = 'SYSTEM COMPROMISED // BREACH LOST';
-    rankEl.classList.add('fail');
-    titleEl.textContent = `${s.title} Failed`;
-    metaEl.textContent = `INTEGRITY: ${state.integrity}% // TIME LEFT: ${timeStr}`;
-    AudioEngine.play('bad');
+    rank = (state.integrity >= 85 && state.timeLeft >= 60) ? 'S RANK' : (state.integrity >= 60 ? 'A RANK' : 'B RANK');
+    state.storyProgress[s.id] = { rank, time: timeStr };
+    localStorage.setItem('coderedstoryprogress', JSON.stringify(state.storyProgress));
   }
 
-  bodyEl.innerHTML = `<strong>AFTER ACTION &amp; CERTIFICATION DEBRIEF:</strong><br><br>${s.debrief}`;
-  modal.classList.remove('hidden');
-
-  document.getElementById('copyscorebtn').onclick = () => {
-    const shareText = `CODE//RED 2D Story Campaign\nOperative: ${s.charName} (${s.title})\nResult: ${rank} | Integrity: ${state.integrity}% | Time Left: ${timeStr}\nPlay free at camerynpurvey.com`;
-    navigator.clipboard.writeText(shareText);
-    document.getElementById('copyscorebtn').textContent = 'COPIED TO CLIPBOARD!';
-    setTimeout(() => {
-      document.getElementById('copyscorebtn').textContent = 'COPY SCORECARD FOR LINKEDIN';
-    }, 2000);
-  };
+  showDebriefModal(
+    won,
+    won ? `${rank} // ${s.charName.toUpperCase()}` : 'SYSTEM COMPROMISED // STORY FAILED',
+    won ? `${s.title} Complete` : `${s.title} Failed`,
+    `INTEGRITY: ${state.integrity}% // TIME LEFT: ${timeStr} // ${s.charRole}`,
+    s.debrief,
+    `CODE//RED 2D Story Mode: ${s.charName} (${s.title}) | ${rank} | Integrity: ${state.integrity}%`
+  );
 }
 
-function exitToLobby() {
-  clearInterval(state.timerInterval);
-  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-  state.activeStory = null;
-  state.dialogOpen = false;
-  document.getElementById('debriefmodal').classList.add('hidden');
-  document.getElementById('gameview').classList.add('hidden');
-  document.getElementById('abortbtn').classList.add('hidden');
-  document.getElementById('lobbyview').classList.remove('hidden');
-  document.getElementById('navtabsbar').classList.remove('hidden');
-  document.getElementById('defcontext').textContent = 'CONDITION 2 // SOC HQ';
-  resizeCanvases();
-  renderLobby();
-}
-
-document.getElementById('backlobbybtn').addEventListener('click', exitToLobby);
-document.getElementById('abortbtn').addEventListener('click', exitToLobby);
-
-/* 2D Walkable SOC Office & Server Vault Loop */
 let animTick = 0;
-
 function updateAndDrawOffice() {
   if (!state.activeStory) {
     requestAnimationFrame(updateAndDrawOffice);
@@ -1985,8 +2457,8 @@ function updateAndDrawOffice() {
 
   animTick += 0.05;
   const p = state.player;
+  let isMoving = false;
 
-  /* Update Player Movement when Dialogue is Closed */
   if (!state.dialogOpen) {
     let dx = 0;
     let dy = 0;
@@ -2001,19 +2473,19 @@ function updateAndDrawOffice() {
       p.y += (dy / len) * p.speed;
       p.tx = p.x;
       p.ty = p.y;
+      isMoving = true;
     } else {
       const distToTarget = Math.hypot(p.tx - p.x, p.ty - p.y);
       if (distToTarget > 4) {
         p.x += ((p.tx - p.x) / distToTarget) * p.speed;
         p.y += ((p.ty - p.y) / distToTarget) * p.speed;
+        isMoving = true;
       }
     }
 
-    /* Keep Player Inside Office Bounds & Glass Partition Wall */
     p.x = Math.max(38, Math.min(922, p.x));
     p.y = Math.max(55, Math.min(445, p.y));
 
-    /* Glass Partition Wall at x = 440 with doorway gap y = 205 to 295 */
     if (p.x > 426 && p.x < 454 && (p.y < 205 || p.y > 295)) {
       if (p.x <= 440) p.x = 426;
       else p.x = 454;
@@ -2021,28 +2493,22 @@ function updateAndDrawOffice() {
 
     if (p.invuln > 0) p.invuln--;
 
-    /* Update Patrolling Red Malware Sparks in Server Vault */
     state.sparks.forEach(sp => {
       sp.y += sp.vy;
       if (sp.y <= sp.minY || sp.y >= sp.maxY) sp.vy *= -1;
-
-      const hitDist = Math.hypot(p.x - sp.x, p.y - sp.y);
-      if (hitDist < 24 && p.invuln === 0) {
+      if (Math.hypot(p.x - sp.x, p.y - sp.y) < 24 && p.invuln === 0) {
         p.invuln = 60;
         AudioEngine.play('bad');
         triggerDamageEffect();
         state.integrity = Math.max(0, state.integrity - 10);
         updateQuestHUD();
-        if (state.integrity <= 0) {
-          endStory(false);
-        }
+        if (state.integrity <= 0) endStory(false);
       }
     });
   }
 
-  /* Check Nearby Station */
   let closest = null;
-  let minD = 68;
+  let minD = 72;
   STATIONS.forEach(st => {
     const d = Math.hypot(p.x - st.x, p.y - st.y);
     if (d < minD) {
@@ -2053,12 +2519,11 @@ function updateAndDrawOffice() {
   state.nearStation = closest;
   document.getElementById('nearbylbl').textContent = closest ? `${closest.label} [PRESS E]` : 'NONE';
 
-  /* DRAW 2D WORLD */
+  /* Draw 2D Office Floor & Props */
   oCtx.clearRect(0, 0, 960, 490);
-
-  /* Floor Tiles */
   oCtx.fillStyle = '#09070b';
   oCtx.fillRect(0, 0, 960, 490);
+
   oCtx.strokeStyle = 'rgba(255, 255, 255, 0.035)';
   oCtx.lineWidth = 1;
   for (let gx = 0; gx < 960; gx += 40) {
@@ -2068,20 +2533,41 @@ function updateAndDrawOffice() {
     oCtx.beginPath(); oCtx.moveTo(0, gy); oCtx.lineTo(960, gy); oCtx.stroke();
   }
 
-  /* Room Labels */
-  oCtx.fillStyle = 'rgba(0, 229, 255, 0.14)';
-  oCtx.font = 'bold 26px Courier New, monospace';
-  oCtx.fillText('SOC COMMAND FLOOR', 85, 260);
+  /* Decorative Office Props: Coffee Station & Potted Plants */
+  oCtx.fillStyle = '#1b141a';
+  oCtx.strokeStyle = '#6d4c41';
+  oCtx.lineWidth = 2;
+  oCtx.fillRect(315, 48, 85, 32);
+  oCtx.strokeRect(315, 48, 85, 32);
+  oCtx.fillStyle = '#ffaa00';
+  oCtx.font = 'bold 10px Courier New, monospace';
+  oCtx.textAlign = 'center';
+  oCtx.fillText('COFFEE BAR', 357, 68);
 
-  oCtx.fillStyle = 'rgba(255, 42, 75, 0.14)';
-  oCtx.fillText('HIGH SECURITY SERVER VAULT', 505, 260);
+  [[46, 48], [46, 435], [405, 435]].forEach(([px, py]) => {
+    oCtx.fillStyle = '#2e7d32';
+    oCtx.beginPath();
+    oCtx.arc(px, py, 13, 0, Math.PI * 2);
+    oCtx.fill();
+    oCtx.fillStyle = '#00e676';
+    oCtx.beginPath();
+    oCtx.arc(px - 3, py - 3, 6, 0, Math.PI * 2);
+    oCtx.fill();
+  });
+
+  /* Room Watermark Headers (Placed cleanly at top) */
+  oCtx.fillStyle = 'rgba(0, 229, 255, 0.22)';
+  oCtx.font = 'bold 18px Courier New, monospace';
+  oCtx.textAlign = 'left';
+  oCtx.fillText('SOC COMMAND FLOOR', 85, 68);
+  oCtx.fillText('HIGH SECURITY SERVER VAULT', 505, 68);
 
   /* Outer Walls */
   oCtx.strokeStyle = '#752038';
   oCtx.lineWidth = 6;
   oCtx.strokeRect(16, 32, 928, 436);
 
-  /* Glass Partition Wall Separating SOC Floor & Server Vault */
+  /* Glass Partition Wall & Doorway */
   oCtx.strokeStyle = '#00e5ff';
   oCtx.lineWidth = 4;
   oCtx.beginPath();
@@ -2093,17 +2579,17 @@ function updateAndDrawOffice() {
 
   oCtx.fillStyle = '#00e5ff';
   oCtx.font = 'bold 11px Courier New, monospace';
-  oCtx.fillText('VAULT DOOR', 404, 254);
+  oCtx.textAlign = 'center';
+  oCtx.fillText('VAULT DOOR', 440, 192);
 
-  /* Draw Stations & Server Racks */
+  /* Draw Stations & Full-Body CISO NPC */
   const currentTargetId = state.activeStory.chapters[state.chapterIndex].targetStation;
 
   STATIONS.forEach(st => {
     const isObjective = st.id === currentTargetId;
 
-    /* Pulsing Yellow Quest Ring */
     if (isObjective) {
-      const r = 34 + Math.sin(animTick * 2) * 6;
+      const r = 36 + Math.sin(animTick * 2) * 6;
       oCtx.strokeStyle = '#ffaa00';
       oCtx.lineWidth = 2.5;
       oCtx.beginPath();
@@ -2113,37 +2599,30 @@ function updateAndDrawOffice() {
       oCtx.fillStyle = '#ffaa00';
       oCtx.font = 'bold 12px Courier New, monospace';
       oCtx.textAlign = 'center';
-      oCtx.fillText('▼ TARGET ▼', st.x, st.y - 34);
+      oCtx.fillText('▼ TARGET ▼', st.x, st.y - 38);
     }
 
     if (st.id === 'ciso') {
-      /* Command Desk + CISO NPC */
       oCtx.fillStyle = '#1f1520';
       oCtx.strokeStyle = '#ffaa00';
       oCtx.lineWidth = 2;
-      oCtx.fillRect(st.x - 36, st.y - 18, 72, 36);
-      oCtx.strokeRect(st.x - 36, st.y - 18, 72, 36);
-
-      oCtx.fillStyle = '#ffaa00';
-      oCtx.beginPath();
-      oCtx.arc(st.x, st.y - 4, 11, 0, Math.PI * 2);
-      oCtx.fill();
+      oCtx.fillRect(st.x - 42, st.y + 8, 84, 26);
+      oCtx.strokeRect(st.x - 42, st.y + 8, 84, 26);
+      drawFullBodyCharacter(oCtx, st.x, st.y - 6, 'ciso', 0, false, 'CISO VANCE');
+      return;
     } else if (st.id === 'siemwall') {
-      /* Glowing SIEM Wall Monitors */
       oCtx.fillStyle = '#0a1f29';
       oCtx.strokeStyle = '#00e5ff';
       oCtx.lineWidth = 2.5;
       oCtx.fillRect(st.x - 24, st.y - 45, 48, 90);
       oCtx.strokeRect(st.x - 24, st.y - 45, 48, 90);
     } else {
-      /* Server Rack Unit */
       oCtx.fillStyle = isObjective ? '#2e0b16' : '#141018';
       oCtx.strokeStyle = isObjective ? '#ff2a4b' : st.color;
       oCtx.lineWidth = 2.2;
       oCtx.fillRect(st.x - 24, st.y - 24, 48, 48);
       oCtx.strokeRect(st.x - 24, st.y - 24, 48, 48);
 
-      /* Blinking Server LEDs */
       oCtx.fillStyle = Math.sin(animTick * 3 + st.x) > 0 ? '#00ff88' : '#ff2a4b';
       oCtx.fillRect(st.x - 14, st.y - 12, 8, 5);
       oCtx.fillRect(st.x - 14, st.y + 4, 8, 5);
@@ -2152,10 +2631,10 @@ function updateAndDrawOffice() {
     oCtx.fillStyle = '#ffffff';
     oCtx.font = 'bold 12px Courier New, monospace';
     oCtx.textAlign = 'center';
-    oCtx.fillText(st.label, st.x, st.y + 38);
+    oCtx.fillText(st.label, st.x, st.y + 40);
   });
 
-  /* Draw Patrolling Red Malware Sparks */
+  /* Patrolling Red Malware Sparks */
   state.sparks.forEach(sp => {
     oCtx.fillStyle = 'rgba(255, 42, 75, 0.25)';
     oCtx.beginPath();
@@ -2173,30 +2652,537 @@ function updateAndDrawOffice() {
     oCtx.fillText('!', sp.x, sp.y + 3);
   });
 
-  /* Draw Walkable Player Character */
+  /* Full-Body Animated Player Character */
   if (p.invuln === 0 || Math.floor(p.invuln / 4) % 2 === 0) {
-    oCtx.fillStyle = state.activeStory.charColor;
-    oCtx.strokeStyle = '#ffffff';
-    oCtx.lineWidth = 2.2;
-    oCtx.beginPath();
-    oCtx.arc(p.x, p.y, 15, 0, Math.PI * 2);
-    oCtx.fill();
-    oCtx.stroke();
-
-    /* Character Visor */
-    oCtx.fillStyle = '#050305';
-    oCtx.fillRect(p.x - 8, p.y - 5, 16, 5);
-
-    oCtx.fillStyle = '#ffffff';
-    oCtx.font = 'bold 12px Courier New, monospace';
-    oCtx.textAlign = 'center';
-    oCtx.fillText(state.activeStory.charName.toUpperCase(), p.x, p.y - 22);
+    drawFullBodyCharacter(oCtx, p.x, p.y, state.activeStory.charId, animTick, isMoving, state.activeStory.charName.toUpperCase());
   }
 
   requestAnimationFrame(updateAndDrawOffice);
 }
 
-/* Dotted Matrix World Map on Lobby */
+/* =========================================================
+   MODE B: QUICK CYBER ARCADE (3 MINI GAMES)
+   ========================================================= */
+const arcadeCanvas = document.getElementById('arcadecanvas');
+const aCtx = arcadeCanvas.getContext('2d');
+
+function startArcade(mode) {
+  AudioEngine.play('good');
+  state.arcadeMode = mode;
+  state.arcadeScore = 0;
+  state.arcadeHp = 100;
+  state.arcadeTime = 45;
+  state.fallingItems = [];
+  state.player = { x: 480, y: 245, tx: 480, ty: 245, speed: 5.5, invuln: 0 };
+
+  document.getElementById('lobbyview').classList.add('hidden');
+  document.getElementById('navtabsbar').classList.add('hidden');
+  document.getElementById('arcadeview').classList.remove('hidden');
+  document.getElementById('abortbtn').classList.remove('hidden');
+  document.getElementById('defcontext').textContent = 'QUICK ARCADE // LIVE';
+
+  const pad = document.getElementById('decoderpad');
+  if (mode === 'decoder') {
+    arcadeCanvas.classList.add('hidden');
+    pad.classList.remove('hidden');
+    document.getElementById('archudtitle').textContent = 'SIGNAL DECODER';
+    document.getElementById('archuddesc').textContent = 'Repeat the flashing security node pattern!';
+    startDecoderRound();
+  } else {
+    pad.classList.add('hidden');
+    arcadeCanvas.classList.remove('hidden');
+    arcadeCanvas.width = 960;
+    arcadeCanvas.height = 490;
+    document.getElementById('archudtitle').textContent = mode === 'defender' ? 'FIREWALL DEFENDER' : 'VAULT BREACH RUNNER';
+    document.getElementById('archuddesc').textContent = mode === 'defender'
+      ? 'Click red virus blocks before they breach the bottom firewall! Let green packets pass.'
+      : 'Move with WASD, Arrows, or Mouse to dodge incoming red malware sparks!';
+  }
+
+  updateArcadeHUD();
+  clearInterval(state.arcadeInterval);
+  state.arcadeInterval = setInterval(() => {
+    state.arcadeTime--;
+    if (state.arcadeMode === 'runner') state.arcadeScore += 15;
+    updateArcadeHUD();
+    if (state.arcadeTime <= 0 || state.arcadeHp <= 0) {
+      endArcade();
+    }
+  }, 1000);
+}
+
+function updateArcadeHUD() {
+  document.getElementById('archudscore').textContent = state.arcadeScore;
+  document.getElementById('archudtimer').textContent = `${state.arcadeTime}S`;
+  document.getElementById('archudhp').textContent = `${state.arcadeHp}%`;
+}
+
+arcadeCanvas.addEventListener('click', e => {
+  if (!state.arcadeMode) return;
+  const rect = arcadeCanvas.getBoundingClientRect();
+  const mx = (e.clientX - rect.left) * (960 / rect.width);
+  const my = (e.clientY - rect.top) * (490 / rect.height);
+
+  if (state.arcadeMode === 'defender') {
+    for (let i = state.fallingItems.length - 1; i >= 0; i--) {
+      const it = state.fallingItems[i];
+      if (mx >= it.x - 10 && mx <= it.x + it.w + 10 && my >= it.y - 10 && my <= it.y + it.h + 10) {
+        if (it.bad) {
+          AudioEngine.play('zap');
+          state.arcadeScore += 50;
+        } else {
+          AudioEngine.play('bad');
+          state.arcadeHp = Math.max(0, state.arcadeHp - 10);
+        }
+        state.fallingItems.splice(i, 1);
+        updateArcadeHUD();
+        if (state.arcadeHp <= 0) endArcade();
+        break;
+      }
+    }
+  } else if (state.arcadeMode === 'runner') {
+    state.player.tx = mx;
+    state.player.ty = my;
+  }
+});
+
+function startDecoderRound() {
+  const grid = document.getElementById('decodergrid');
+  grid.innerHTML = '';
+  for (let i = 0; i < 6; i++) {
+    const btn = document.createElement('button');
+    btn.className = 'cmdbtn';
+    btn.style.height = '90px';
+    btn.style.textAlign = 'center';
+    btn.style.fontSize = '18px';
+    btn.textContent = `NODE 0${i + 1}`;
+    btn.dataset.idx = i;
+    btn.onclick = () => handleDecoderPress(i, btn);
+    grid.appendChild(btn);
+  }
+  state.decoderSeq = [];
+  nextDecoderStep();
+}
+
+function nextDecoderStep() {
+  state.decoderUser = [];
+  state.decoderLocked = true;
+  state.decoderSeq.push(Math.floor(Math.random() * 6));
+  document.getElementById('decoderstatus').textContent = `MEMORIZE SEQUENCE (LENGTH ${state.decoderSeq.length})...`;
+
+  const btns = document.querySelectorAll('#decodergrid button');
+  state.decoderSeq.forEach((nodeIdx, step) => {
+    setTimeout(() => {
+      AudioEngine.play('click');
+      btns[nodeIdx].style.background = 'var(--cyan)';
+      btns[nodeIdx].style.color = '#050305';
+      setTimeout(() => {
+        btns[nodeIdx].style.background = 'var(--panel2)';
+        btns[nodeIdx].style.color = '#fff';
+        if (step === state.decoderSeq.length - 1) {
+          state.decoderLocked = false;
+          document.getElementById('decoderstatus').textContent = 'YOUR TURN: REPEAT THE SEQUENCE!';
+        }
+      }, 360);
+    }, (step + 1) * 650);
+  });
+}
+
+function handleDecoderPress(idx, btn) {
+  if (state.decoderLocked || state.arcadeMode !== 'decoder') return;
+  AudioEngine.play('click');
+  btn.style.borderColor = 'var(--green)';
+  setTimeout(() => btn.style.borderColor = 'var(--borderbright)', 200);
+
+  state.decoderUser.push(idx);
+  const pos = state.decoderUser.length - 1;
+  if (state.decoderUser[pos] !== state.decoderSeq[pos]) {
+    AudioEngine.play('bad');
+    state.arcadeHp = Math.max(0, state.arcadeHp - 25);
+    updateArcadeHUD();
+    if (state.arcadeHp <= 0) endArcade();
+    else nextDecoderStep();
+    return;
+  }
+
+  if (state.decoderUser.length === state.decoderSeq.length) {
+    AudioEngine.play('good');
+    state.arcadeScore += state.decoderSeq.length * 100;
+    updateArcadeHUD();
+    setTimeout(nextDecoderStep, 500);
+  }
+}
+
+function updateAndDrawArcade() {
+  if (!state.arcadeMode || state.arcadeMode === 'decoder') {
+    requestAnimationFrame(updateAndDrawArcade);
+    return;
+  }
+
+  aCtx.clearRect(0, 0, 960, 490);
+  aCtx.fillStyle = '#070509';
+  aCtx.fillRect(0, 0, 960, 490);
+
+  if (state.arcadeMode === 'defender') {
+    /* Bottom Firewall Line */
+    aCtx.fillStyle = 'rgba(0, 229, 255, 0.18)';
+    aCtx.fillRect(0, 445, 960, 45);
+    aCtx.strokeStyle = '#00e5ff';
+    aCtx.lineWidth = 3;
+    aCtx.beginPath(); aCtx.moveTo(0, 445); aCtx.lineTo(960, 445); aCtx.stroke();
+
+    if (Math.random() < 0.045) {
+      const bad = Math.random() > 0.28;
+      state.fallingItems.push({
+        x: 40 + Math.random() * 800,
+        y: -30,
+        w: 110,
+        h: 34,
+        vy: 2.2 + Math.random() * 1.8,
+        bad,
+        label: bad ? 'MALWARE.EXE' : 'HTTPS_USER'
+      });
+    }
+
+    for (let i = state.fallingItems.length - 1; i >= 0; i--) {
+      const it = state.fallingItems[i];
+      it.y += it.vy;
+
+      aCtx.fillStyle = it.bad ? '#2e0914' : '#08261a';
+      aCtx.strokeStyle = it.bad ? '#ff2a4b' : '#00ff88';
+      aCtx.lineWidth = 2;
+      aCtx.fillRect(it.x, it.y, it.w, it.h);
+      aCtx.strokeRect(it.x, it.y, it.w, it.h);
+
+      aCtx.fillStyle = '#fff';
+      aCtx.font = 'bold 12px Courier New, monospace';
+      aCtx.textAlign = 'center';
+      aCtx.fillText(it.label, it.x + it.w / 2, it.y + 21);
+
+      if (it.y >= 445) {
+        if (it.bad) {
+          AudioEngine.play('bad');
+          state.arcadeHp = Math.max(0, state.arcadeHp - 15);
+          updateArcadeHUD();
+          if (state.arcadeHp <= 0) { endArcade(); return; }
+        } else {
+          state.arcadeScore += 25;
+          updateArcadeHUD();
+        }
+        state.fallingItems.splice(i, 1);
+      }
+    }
+  } else if (state.arcadeMode === 'runner') {
+    const p = state.player;
+    let dx = 0, dy = 0;
+    if (state.keys['w'] || state.keys['arrowup']) dy -= 1;
+    if (state.keys['s'] || state.keys['arrowdown']) dy += 1;
+    if (state.keys['a'] || state.keys['arrowleft']) dx -= 1;
+    if (state.keys['d'] || state.keys['arrowright']) dx += 1;
+
+    if (dx !== 0 || dy !== 0) {
+      const len = Math.hypot(dx, dy);
+      p.x += (dx / len) * p.speed;
+      p.y += (dy / len) * p.speed;
+      p.tx = p.x; p.ty = p.y;
+    } else {
+      const dist = Math.hypot(p.tx - p.x, p.ty - p.y);
+      if (dist > 4) {
+        p.x += ((p.tx - p.x) / dist) * p.speed;
+        p.y += ((p.ty - p.y) / dist) * p.speed;
+      }
+    }
+    p.x = Math.max(25, Math.min(935, p.x));
+    p.y = Math.max(35, Math.min(455, p.y));
+
+    if (Math.random() < 0.05) {
+      state.fallingItems.push({
+        x: Math.random() > 0.5 ? 10 : 950,
+        y: 30 + Math.random() * 430,
+        vx: (Math.random() > 0.5 ? 1 : -1) * (3 + Math.random() * 2.5),
+        vy: (Math.random() - 0.5) * 3
+      });
+    }
+
+    for (let i = state.fallingItems.length - 1; i >= 0; i--) {
+      const sp = state.fallingItems[i];
+      sp.x += sp.vx;
+      sp.y += sp.vy;
+      if (sp.y < 20 || sp.y > 470) sp.vy *= -1;
+
+      aCtx.fillStyle = '#ff2a4b';
+      aCtx.beginPath();
+      aCtx.arc(sp.x, sp.y, 10, 0, Math.PI * 2);
+      aCtx.fill();
+
+      if (Math.hypot(p.x - sp.x, p.y - sp.y) < 22) {
+        AudioEngine.play('bad');
+        state.arcadeHp = Math.max(0, state.arcadeHp - 20);
+        state.fallingItems.splice(i, 1);
+        updateArcadeHUD();
+        if (state.arcadeHp <= 0) { endArcade(); return; }
+        continue;
+      }
+      if (sp.x < -30 || sp.x > 990) state.fallingItems.splice(i, 1);
+    }
+
+    drawFullBodyCharacter(aCtx, p.x, p.y, 'maya', Date.now() * 0.005, true, 'RUNNER');
+  }
+
+  requestAnimationFrame(updateAndDrawArcade);
+}
+
+function endArcade() {
+  clearInterval(state.arcadeInterval);
+  const score = state.arcadeScore;
+  if (score > state.arcadeBest) {
+    state.arcadeBest = score;
+    localStorage.setItem('coderedarcadebest', String(score));
+  }
+  state.arcadeMode = null;
+
+  showDebriefModal(
+    true,
+    `ARCADE SCORE: ${score}`,
+    'Quick Arcade Run Complete!',
+    `PERSONAL BEST: ${state.arcadeBest} // WANT 600+ MORE DRILLS?`,
+    'Want even more fast paced security challenges? Jump into CYBER//ARCADE for 600 micro drills across Phishing, Logs, URLs, and Ports—or train on SEC//DRILL for CompTIA active recall.',
+    `CODE//RED Arcade Score: ${score} pts! Play free at camerynpurvey.com`
+  );
+}
+
+/* =========================================================
+   MODE C: INTERACTIVE EXAM PBQ SIMULATION LABS
+   ========================================================= */
+function openPbqLab(idx) {
+  AudioEngine.play('click');
+  state.activePbqIdx = idx;
+  state.selectedFlags = [];
+
+  document.getElementById('lobbyview').classList.add('hidden');
+  document.getElementById('navtabsbar').classList.add('hidden');
+  document.getElementById('pbqview').classList.remove('hidden');
+  document.getElementById('abortbtn').classList.remove('hidden');
+  document.getElementById('defcontext').textContent = 'PBQ EXAM LAB // SIMULATION';
+
+  renderPbqWorkspace();
+}
+
+function renderPbqWorkspace() {
+  const lab = PBQ_LABS[state.activePbqIdx];
+  const pills = document.getElementById('pbqpills');
+  pills.innerHTML = PBQ_LABS.map((item, i) => {
+    const cls = [
+      'pbqnum',
+      i === state.activePbqIdx ? 'active' : '',
+      state.pbqFlags[item.id] ? 'flagged' : '',
+      state.pbqSolved[item.id] ? 'solved' : ''
+    ].join(' ');
+    return `<button class="${cls}" onclick="openPbqLab(${i})">PBQ ${i + 1}${state.pbqFlags[item.id] ? ' [FLAG]' : ''}</button>`;
+  }).join('');
+
+  document.getElementById('pbqtracklbl').textContent = `${lab.trackLabel} // ${lab.code}`;
+  document.getElementById('pbqstatuslbl').textContent = state.pbqSolved[lab.id] ? 'PASSED' : (state.pbqFlags[lab.id] ? 'FLAGGED FOR REVIEW' : 'IN PROGRESS');
+  document.getElementById('pbqtitle').textContent = lab.title;
+  document.getElementById('pbqprompt').textContent = lab.prompt;
+
+  const fb = document.getElementById('pbqfeedback');
+  fb.classList.add('hidden');
+
+  const ws = document.getElementById('pbqworkspace');
+  ws.innerHTML = '';
+
+  if (lab.type === 'zones') {
+    const bank = document.createElement('div');
+    bank.className = 'dragbank';
+    bank.id = 'dragbank';
+    lab.items.forEach(item => {
+      const chip = document.createElement('div');
+      chip.className = 'dragchip';
+      chip.draggable = true;
+      chip.textContent = item;
+      chip.addEventListener('dragstart', () => { state.draggedChip = chip; });
+      chip.addEventListener('click', () => {
+        /* Mobile/Click fallback: cycle chip across zones */
+        const zones = Array.from(document.querySelectorAll('.zonebox'));
+        const parent = chip.parentElement;
+        if (parent.id === 'dragbank') zones[0].appendChild(chip);
+        else {
+          const zIdx = zones.indexOf(parent);
+          if (zIdx < zones.length - 1) zones[zIdx + 1].appendChild(chip);
+          else bank.appendChild(chip);
+        }
+      });
+      bank.appendChild(chip);
+    });
+    ws.appendChild(bank);
+
+    const zGrid = document.createElement('div');
+    zGrid.className = 'zonegrid';
+    lab.zones.forEach(z => {
+      const box = document.createElement('div');
+      box.className = 'zonebox';
+      box.dataset.zoneid = z.id;
+      box.innerHTML = `<div class="zonetitle">${z.name}</div>`;
+      box.addEventListener('dragover', e => e.preventDefault());
+      box.addEventListener('drop', e => {
+        e.preventDefault();
+        if (state.draggedChip) box.appendChild(state.draggedChip);
+      });
+      zGrid.appendChild(box);
+    });
+    ws.appendChild(zGrid);
+  } else if (lab.type === 'table') {
+    const tbl = document.createElement('table');
+    tbl.className = 'pbqtable';
+    tbl.innerHTML = `<thead><tr>${lab.columns.map(c => `<th>${c}</th>`).join('')}</tr></thead>`;
+    const tbody = document.createElement('tbody');
+    lab.rows.forEach(r => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = r.cells.map(c => `<td>${c}</td>`).join('') +
+        `<td><select class="pbqselect" data-rowid="${r.id}"><option value="">SELECT...</option>${r.options.map(o => `<option value="${o}">${o}</option>`).join('')}</select></td>`;
+      tbody.appendChild(tr);
+    });
+    tbl.appendChild(tbody);
+    ws.appendChild(tbl);
+  } else if (lab.type === 'flags') {
+    state.selectedFlags = [];
+    const preview = document.createElement('div');
+    preview.className = 'clipreview';
+    preview.id = 'nmapcmdpreview';
+    preview.textContent = `nmap ${lab.targetIp}`;
+    ws.appendChild(preview);
+
+    const bank = document.createElement('div');
+    bank.className = 'flagbank';
+    lab.availableFlags.forEach(flag => {
+      const btn = document.createElement('button');
+      btn.className = 'flagbtn';
+      btn.textContent = flag;
+      btn.onclick = () => {
+        AudioEngine.play('click');
+        if (state.selectedFlags.includes(flag)) {
+          state.selectedFlags = state.selectedFlags.filter(f => f !== flag);
+          btn.classList.remove('selected');
+        } else {
+          state.selectedFlags.push(flag);
+          btn.classList.add('selected');
+        }
+        document.getElementById('nmapcmdpreview').textContent = `nmap ${state.selectedFlags.join(' ')} ${lab.targetIp}`;
+      };
+      bank.appendChild(btn);
+    });
+    ws.appendChild(bank);
+  }
+}
+
+document.getElementById('flagpbqbtn').addEventListener('click', () => {
+  AudioEngine.play('click');
+  const lab = PBQ_LABS[state.activePbqIdx];
+  state.pbqFlags[lab.id] = !state.pbqFlags[lab.id];
+  renderPbqWorkspace();
+});
+
+document.getElementById('nextpbqbtn').addEventListener('click', () => {
+  openPbqLab((state.activePbqIdx + 1) % PBQ_LABS.length);
+});
+
+document.getElementById('resetpbqbtn').addEventListener('click', () => {
+  openPbqLab(state.activePbqIdx);
+});
+
+document.getElementById('submitpbqbtn').addEventListener('click', () => {
+  const lab = PBQ_LABS[state.activePbqIdx];
+  let passed = false;
+
+  if (lab.type === 'zones') {
+    passed = lab.zones.every(z => {
+      const box = document.querySelector(`.zonebox[data-zoneid="${z.id}"]`);
+      const placed = Array.from(box.querySelectorAll('.dragchip')).map(c => c.textContent);
+      return placed.length === z.expected.length && z.expected.every(exp => placed.includes(exp));
+    });
+  } else if (lab.type === 'table') {
+    passed = lab.rows.every(r => {
+      const sel = document.querySelector(`.pbqselect[data-rowid="${r.id}"]`);
+      return sel && sel.value === r.answer;
+    });
+  } else if (lab.type === 'flags') {
+    passed = state.selectedFlags.length === lab.expectedFlags.length &&
+             lab.expectedFlags.every(f => state.selectedFlags.includes(f));
+  }
+
+  const fb = document.getElementById('pbqfeedback');
+  fb.classList.remove('hidden');
+
+  if (passed) {
+    AudioEngine.play('good');
+    state.pbqSolved[lab.id] = true;
+    localStorage.setItem('coderedpbqsolved', JSON.stringify(state.pbqSolved));
+    fb.style.borderLeftColor = 'var(--green)';
+    fb.innerHTML = `<strong style="color:var(--green)">PBQ PASSED!</strong><br><br>${lab.explanation}`;
+    renderPbqWorkspace();
+    document.getElementById('pbqfeedback').classList.remove('hidden');
+  } else {
+    AudioEngine.play('bad');
+    triggerDamageEffect();
+    fb.style.borderLeftColor = 'var(--red)';
+    fb.innerHTML = `<strong style="color:var(--red)">INCOMPLETE OR INCORRECT CONFIGURATION:</strong> Review the exam domain hint below and adjust your selections.<br><br>${lab.explanation}`;
+  }
+});
+
+/* Shared Modal & Navigation Helpers */
+function showDebriefModal(isGood, badgeText, titleText, metaText, bodyText, copyText) {
+  const modal = document.getElementById('debriefmodal');
+  const rankEl = document.getElementById('debriefrank');
+  rankEl.textContent = badgeText;
+  rankEl.classList.toggle('fail', !isGood);
+  document.getElementById('debrieftitle').textContent = titleText;
+  document.getElementById('debriefmeta').textContent = metaText;
+  document.getElementById('debriefbody').textContent = bodyText;
+  modal.classList.remove('hidden');
+
+  document.getElementById('copyscorebtn').onclick = () => {
+    navigator.clipboard.writeText(copyText);
+    document.getElementById('copyscorebtn').textContent = 'COPIED TO CLIPBOARD!';
+    setTimeout(() => {
+      document.getElementById('copyscorebtn').textContent = 'COPY SCORECARD FOR LINKEDIN';
+    }, 2000);
+  };
+}
+
+function exitToLobby() {
+  clearInterval(state.timerInterval);
+  clearInterval(state.arcadeInterval);
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  state.activeStory = null;
+  state.arcadeMode = null;
+  state.dialogOpen = false;
+
+  document.getElementById('debriefmodal').classList.add('hidden');
+  document.getElementById('storyview').classList.add('hidden');
+  document.getElementById('arcadeview').classList.add('hidden');
+  document.getElementById('pbqview').classList.add('hidden');
+  document.getElementById('abortbtn').classList.add('hidden');
+  document.getElementById('lobbyview').classList.remove('hidden');
+  document.getElementById('navtabsbar').classList.remove('hidden');
+  document.getElementById('defcontext').textContent = 'CONDITION 2 // SOC HQ';
+  resizeCanvases();
+  renderLobby();
+}
+
+document.getElementById('backlobbybtn').addEventListener('click', exitToLobby);
+document.getElementById('abortbtn').addEventListener('click', exitToLobby);
+
+function triggerDamageEffect() {
+  document.body.classList.remove('shake');
+  void document.body.offsetWidth;
+  document.body.classList.add('shake');
+  const flash = document.getElementById('flashoverlay');
+  flash.classList.add('active');
+  setTimeout(() => flash.classList.remove('active'), 240);
+}
+
+/* Dotted Matrix World Map */
 const worldCanvas = document.getElementById('worldcanvas');
 const wCtx = worldCanvas.getContext('2d');
 let arcs = [];
@@ -2343,6 +3329,7 @@ resizeCanvases();
 renderLobby();
 drawWorldMap();
 updateAndDrawOffice();
+updateAndDrawArcade();
 </script>
 </body>
 </html>
