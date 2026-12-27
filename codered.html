@@ -587,66 +587,386 @@ function drawCharacterAvatar(canvas, charId) {
 }
 
 const STORIES = [
-  { id: 'story_secplus', charId: 'maya', charName: 'Maya Lin', charRole: 'TIER 1 SOC ANALYST // SEC+ SY0 801', pitch: 1.15, title: 'The Night Shift',
-    desc: '2:14 AM at Metro General Hospital. Walk the 3D SOC floor, talk to CISO Vance, sprint into the 3D Server Vault, and stop a live ransomware outbreak.',
-    debrief: 'CAMPAIGN COMPLETE (SEC+ SY0 801): You verified a phishing macro alert, killed encoded PowerShell on WEB01, isolated lateral SMB spread on ADDC01, and blocked C2 egress at EDGEFW.',
+  {
+    id: 'story_secplus', charId: 'maya', charName: 'Maya Lin', charRole: 'TIER 1 SOC ANALYST // SEC+ SY0 801', pitch: 1.15, title: 'The Night Shift',
+    desc: '2:14 AM at Metro General Hospital. Grab the Vault Keycard, investigate a macro dropper across 8 chapters, and contain a live ransomware outbreak.',
+    debrief: 'CAMPAIGN COMPLETE (SEC+ SY0 801): You secured the physical vault keycard, validated process lineage on WEB01, preserved volatile memory before isolation, halted SMB spread on ADDC01, severed C2 egress at EDGEFW, and verified clean backups.',
     chapters: [
-      { quest: 'Walk to CISO Vance at the 3D Command Desk and press E.', targetStation: 'ciso', speaker: 'DIRECTOR VANCE // CISO', portrait: 'ciso', text: 'Maya, an ER workstation opened a fake invoice and triggered a critical alert. How do we start?', log: '[02:14:09] SIEM: winword.exe spawned powershell.exe on WEB01',
-        choices: [{ label: '1. Verify the process tree on WEB01 inside the Server Vault first.', correct: true, reply: 'Smart call. Walk through the Vault Door to WEB01 and kill that rogue process.' }, { label: '2. Shut down the entire hospital power grid immediately.', correct: false, reply: 'Never pull hospital power blindly! Integrity dropped 15%.' }] },
-      { quest: 'Sprint into the 3D Server Vault and interact with WEB01.', targetStation: 'WEB01', speaker: 'MAYA LIN // WEB01 RACK', portrait: 'maya', text: 'PID 8820 is running an encoded PowerShell dropper on WEB01.', log: 'WEB01 // PID 8820 powershell.exe Base64 Payload',
-        choices: [{ label: '1. Terminate PID 8820 and quarantine WEB01 from the clinical VLAN.', correct: true, reply: 'Process killed! Now check ADDC01 before lateral SMB spread hits!' }, { label: '2. Reboot WEB01 without removing persistence.', correct: false, reply: 'The task relaunched on boot! Integrity dropped 15%.' }] },
-      { quest: 'Dodge the red drones and reach ADDC01 in the Server Vault.', targetStation: 'ADDC01', speaker: 'MAYA LIN // ADDC01 RACK', portrait: 'maya', text: 'ADDC01 is getting flooded with SMB Port 445 requests and shadow copy deletion!', log: 'ADDC01 // vssadmin.exe delete shadows /all',
-        choices: [{ label: '1. Isolate ADDC01 SMB ports and block lateral movement.', correct: true, reply: 'Shadow copies saved! Run to EDGEFW to cut their C2 beacon.' }, { label: '2. Disable all doctor accounts permanently.', correct: false, reply: 'That locks out the ER staff! Integrity dropped 15%.' }] },
-      { quest: 'Run over to EDGEFW Perimeter Firewall in the Server Vault.', targetStation: 'EDGEFW', speaker: 'MAYA LIN // EDGEFW', portrait: 'maya', text: 'Encrypted TLS beacon trying to reach 185.220.101.9 on port 443.', log: 'EDGEFW // Outbound TLS stream to 185.220.101.9:443',
-        choices: [{ label: '1. Apply an explicit outbound deny rule for 185.220.101.9.', correct: true, reply: 'C2 channel severed! Return to CISO Vance at the Command Desk.' }, { label: '2. Open inbound port 22 SSH to trace them back.', correct: false, reply: 'Never open inbound ports during a breach! Integrity dropped 15%.' }] },
-      { quest: 'Return to CISO Vance at the Command Desk to close out.', targetStation: 'ciso', speaker: 'DIRECTOR VANCE // CISO', portrait: 'ciso', text: 'Patient records are safe. What is our final post incident step?', log: 'INCIDENT STATUS: CONTAINED',
-        choices: [{ label: '1. Document root cause, preserve forensic logs, and brief the team.', correct: true, reply: 'Textbook Security+ incident response, Maya. Great work tonight.' }, { label: '2. Wipe all SIEM logs.', correct: false, reply: 'Never destroy forensic evidence! Integrity dropped 15%.' }] }
-    ] },
-  { id: 'story_cysa', charId: 'marcus', charName: 'Marcus Vance', charRole: 'LEAD THREAT HUNTER // CYSA+ CS0 004', pitch: 0.92, title: 'Ghost in the SIEM',
-    desc: 'Track a silent APT sleeper cell across 3D SOC HQ, revoke hijacked OAuth session tokens, and shut down covert mail rules.',
-    debrief: 'CAMPAIGN COMPLETE (CYSA+ CS0 004): You correlated impossible travel alerts, revoked stolen OAuth refresh tokens on AWSIAM, isolated rogue mail rules, and blocked SMTP exfiltration.',
+      {
+        quest: 'Walk to CISO Vance at the Command Desk to get your incident briefing.',
+        targetStation: 'ciso', speaker: 'DIRECTOR VANCE // CISO', portrait: 'ciso',
+        text: 'Maya, an ER triage workstation opened an external vendor invoice and triggered a high-severity EDR alert. What is our proper first containment step?',
+        log: '[02:14:09] EDR ALERT: winword.exe spawned powershell.exe -enc on WEB01',
+        choices: [
+          { label: '1. Validate the parent-child process tree and network sockets on WEB01 before isolating.', correct: true, reply: 'Good discipline. Grab the Vault Security Keycard by the SIEM Wall first so you can enter the Server Vault.' },
+          { label: '2. Immediately reboot WEB01 into Safe Mode to clear volatile memory artifacts.', correct: false, reply: 'Rebooting destroys live RAM evidence and triggers boot persistence! Integrity dropped 15%.' },
+          { label: '3. Broadcast a global password reset across all clinical Active Directory accounts.', correct: false, reply: 'Mass resets lock out active ER clinicians without stopping the running process! Integrity dropped 15%.' }
+        ]
+      },
+      {
+        quest: 'Pick up the glowing 3D Vault Keycard near the SIEM Wall to unlock the Server Vault.',
+        targetStation: 'keycard', speaker: 'VAULT ACCESS TERMINAL // OVERRIDE', portrait: 'maya',
+        text: 'Vault Keycard acquired! Before swiping into the Server Vault, the badge terminal requires dual-control verification. Which control prevents tailgating?',
+        log: 'ACCESS CONTROL // Vault Door Lock: Level 3 Biometric + Smartcard',
+        choices: [
+          { label: '1. Enforce an access control vestibule (mantrap) with single-person badge-in rules.', correct: true, reply: 'Vault Door unlocked! Sprint inside the Server Vault and inspect WEB01.' },
+          { label: '2. Configure a static MAC address allowlist on the exterior corridor switch.', correct: false, reply: 'MAC filtering secures network ports, not physical door tailgating! Integrity dropped 15%.' },
+          { label: '3. Enable automated screen-lock timeouts on all workstation terminals inside.', correct: false, reply: 'Screen locks protect unattended sessions, not physical tailgating! Integrity dropped 15%.' }
+        ]
+      },
+      {
+        quest: 'Enter the Server Vault and inspect WEB01 (Flashing Red Alarm).',
+        targetStation: 'WEB01', speaker: 'MAYA LIN // WEB01 CONSOLE', portrait: 'maya',
+        text: 'PID 8820 is executing an encoded PowerShell payload attempting to dump LSASS credentials. How do we contain WEB01 while preserving forensics?',
+        log: 'WEB01 // PID 8820 powershell.exe -> lsass.exe memory access',
+        choices: [
+          { label: '1. Capture a live memory dump, suspend PID 8820, and isolate the host via EDR.', correct: true, reply: 'WEB01 secured! Wait—the worm already sent SMB traffic toward ADDC01!' },
+          { label: '2. Run sfc /scannow and overwrite the infected system volume immediately.', correct: false, reply: 'Overwriting system files destroys forensic evidence before root cause analysis! Integrity dropped 15%.' },
+          { label: '3. Disable Windows Defender real-time scanning to stop alert log flooding.', correct: false, reply: 'Disabling EDR removes your visibility and lets the payload execute freely! Integrity dropped 15%.' }
+        ]
+      },
+      {
+        quest: 'Dodge the red malware drones and reach ADDC01 in the Server Vault.',
+        targetStation: 'ADDC01', speaker: 'MAYA LIN // ADDC01 RACK', portrait: 'maya',
+        text: 'ADDC01 shows rapid vssadmin shadow copy deletion commands arriving over TCP port 445. What stops lateral encryption immediately?',
+        log: 'ADDC01 // vssadmin.exe delete shadows /all // SMB Port 445 Flood',
+        choices: [
+          { label: '1. Block inbound SMB port 445 from the compromised subnet and halt the service.', correct: true, reply: 'Shadow copies saved and ADDC01 is green! Now check DBPROD for database tampering.' },
+          { label: '2. Downgrade SMBv3 to SMBv1 so legacy encryption routines reject the payload.', correct: false, reply: 'SMBv1 introduces critical EternalBlue vulnerabilities and worsens spread! Integrity dropped 15%.' },
+          { label: '3. Promote a backup read-only domain controller to primary before isolating.', correct: false, reply: 'Promoting a controller replicates the active compromise across the domain! Integrity dropped 15%.' }
+        ]
+      },
+      {
+        quest: 'Sprint over to DBPROD in the Server Vault to verify clinical database integrity.',
+        targetStation: 'DBPROD', speaker: 'MAYA LIN // DBPROD SQL RACK', portrait: 'maya',
+        text: 'DBPROD shows unauthorized staging archives queued in tempdb. How do we verify no patient tables were altered before bringing services back?',
+        log: 'DBPROD // tempdb staging archive detected // SHA-256 baseline check',
+        choices: [
+          { label: '1. Compare current database file hashes against known-good offline baselines.', correct: true, reply: 'Hashes match! DBPROD is verified clean. Now cut their C2 channel at EDGEFW.' },
+          { label: '2. Truncate the SQL transaction logs to free up storage space on the array.', correct: false, reply: 'Truncating transaction logs erases the audit trail of database queries! Integrity dropped 15%.' },
+          { label: '3. Switch the SQL service account to LocalSystem to restore query permissions.', correct: false, reply: 'LocalSystem violates least privilege and expands the blast radius! Integrity dropped 15%.' }
+        ]
+      },
+      {
+        quest: 'Run to EDGEFW Perimeter Firewall in the Server Vault.',
+        targetStation: 'EDGEFW', speaker: 'MAYA LIN // EDGEFW CONSOLE', portrait: 'maya',
+        text: 'An outbound TLS beacon is still attempting callbacks to 185.220.101.9 on port 443. What is the cleanest perimeter containment rule?',
+        log: 'EDGEFW // Outbound TLS beacon -> 185.220.101.9:443',
+        choices: [
+          { label: '1. Add an explicit outbound deny rule for 185.220.101.9 and sinkhole the C2 domain.', correct: true, reply: 'C2 channel severed! Pick up the Forensic Evidence Drive next to EDGEFW.' },
+          { label: '2. Block all outbound TCP port 443 traffic across the entire hospital network.', correct: false, reply: 'Blocking all HTTPS breaks critical clinical cloud apps and telehealth! Integrity dropped 15%.' },
+          { label: '3. Configure NAT port forwarding on 443 to redirect traffic to an internal honeypot.', correct: false, reply: 'Inbound NAT rules do not stop internal compromised hosts from calling out! Integrity dropped 15%.' }
+        ]
+      },
+      {
+        quest: 'Pick up the 3D Forensic Evidence Drive near EDGEFW to bring to CISO Vance.',
+        targetStation: 'evidence', speaker: 'FORENSIC HASH VERIFIER', portrait: 'maya',
+        text: 'Evidence Drive collected! Which cryptographic step proves the captured logs were not altered during transfer to CISO Vance?',
+        log: 'CHAIN OF CUSTODY // Forensic_Dump_0214.evtx',
+        choices: [
+          { label: '1. Generate a SHA-256 digest upon acquisition and record it in the custody log.', correct: true, reply: 'Chain of custody sealed! Walk back to CISO Vance at the Command Desk.' },
+          { label: '2. Compress the log archive with Base64 encoding to prevent bit-level changes.', correct: false, reply: 'Base64 is an encoding scheme, not a cryptographic integrity check! Integrity dropped 15%.' },
+          { label: '3. Rename the evidence file extension to .bak and set read-only attributes.', correct: false, reply: 'File attributes can be toggled easily and do not prove integrity! Integrity dropped 15%.' }
+        ]
+      },
+      {
+        quest: 'Deliver the Forensic Evidence Drive to CISO Vance at the Command Desk.',
+        targetStation: 'ciso', speaker: 'DIRECTOR VANCE // CISO', portrait: 'ciso',
+        text: 'Outstanding containment, Maya. Before we declare recovery complete and restore clinical operations, what is our final verification?',
+        log: 'INCIDENT STATUS: CONTAINED & ERADICATED',
+        choices: [
+          { label: '1. Confirm clean vulnerability scans, monitor SIEM baselines, and hold lessons learned.', correct: true, reply: 'Textbook Security+ incident response from start to finish. Outstanding shift, Maya.' },
+          { label: '2. Permanently disable all SIEM correlation rules that triggered tonight alerts.', correct: false, reply: 'Disabling detections leaves the hospital blind to repeat attacks! Integrity dropped 15%.' },
+          { label: '3. Delete the incident ticket and purge firewall logs to clear disk space.', correct: false, reply: 'Purging logs violates HIPAA retention and post-incident review! Integrity dropped 15%.' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'story_cysa', charId: 'marcus', charName: 'Marcus Vance', charRole: 'LEAD THREAT HUNTER // CYSA+ CS0 004', pitch: 0.92, title: 'Ghost in the SIEM',
+    desc: 'Track a silent APT sleeper cell across 8 chapters—correlate impossible travel, revoke hijacked OAuth tokens, and hunt DNS tunneling.',
+    debrief: 'CAMPAIGN COMPLETE (CYSA+ CS0 004): You correlated impossible travel alerts, secured the Vault Keycard, revoked hijacked OAuth tokens on AWSIAM, purged rogue mail rules on WEB01, blocked DNS tunneling on ADDC01, and hardened identity controls.',
     chapters: [
-      { quest: 'Walk to the 3D SIEM Wall on the left side of the SOC floor.', targetStation: 'siemwall', speaker: 'MARCUS VANCE // SIEM WALL', portrait: 'marcus', text: 'Executive account logged in from two continents within 4 minutes using a replayed session cookie.', log: '[00:41:12] IMPOSSIBLE TRAVEL // OAuth RefreshToken Replay',
-        choices: [{ label: '1. Head to AWSIAM in the Server Vault to revoke active OAuth tokens.', correct: true, reply: 'Right on target. Sprint to AWSIAM.' }, { label: '2. Clear browser bookmarks on the executive laptop.', correct: false, reply: 'Bookmarks do not invalidate cloud tokens! Integrity dropped 15%.' }] },
-      { quest: 'Enter the 3D Server Vault and interact with AWSIAM.', targetStation: 'AWSIAM', speaker: 'MARCUS VANCE // AWSIAM', portrait: 'marcus', text: 'Stolen token is querying sensitive financial folders. How do we evict it?', log: 'AWSIAM // RefreshToken bypassing MFA check',
-        choices: [{ label: '1. Revoke all refresh tokens and enforce fresh hardware MFA.', correct: true, reply: 'Session evicted! Now check WEB01 mail relay for hidden rules.' }, { label: '2. Change desktop wallpaper.', correct: false, reply: 'Does nothing to cloud sessions! Integrity dropped 15%.' }] },
-      { quest: 'Move to WEB01 Mail Relay in the 3D Server Vault.', targetStation: 'WEB01', speaker: 'MARCUS VANCE // WEB01', portrait: 'marcus', text: 'Hidden inbox rule auto forwarding all PDFs externally!', log: 'MAILGW // Forward *.pdf -> evilrelay.co',
-        choices: [{ label: '1. Quarantine mail queue and purge the rogue forwarding rule.', correct: true, reply: 'Rule deleted! Sprint to EDGEFW to block outbound SMTP.' }, { label: '2. Reply to the attacker email.', correct: false, reply: 'Never tip off an adversary! Integrity dropped 15%.' }] },
-      { quest: 'Sprint over to EDGEFW in the 3D Server Vault.', targetStation: 'EDGEFW', speaker: 'MARCUS VANCE // EDGEFW', portrait: 'marcus', text: 'Outbound port 587 pushing queued files to 185.100.87.202.', log: 'EDGEFW // Outbound SMTP Port 587 spike',
-        choices: [{ label: '1. Block egress to 185.100.87.202 and sinkhole the domain.', correct: true, reply: 'Exfiltration stopped! Report back to CISO Vance.' }, { label: '2. Disable DNS for the whole company.', correct: false, reply: 'Too destructive! Integrity dropped 15%.' }] },
-      { quest: 'Report back to CISO Vance at the Command Desk.', targetStation: 'ciso', speaker: 'DIRECTOR VANCE // CISO', portrait: 'ciso', text: 'How do we prevent AiTM token theft going forward?', log: 'THREAT HUNT COMPLETE',
-        choices: [{ label: '1. Enforce phishing resistant FIDO2 keys and device binding.', correct: true, reply: 'Spot on. Neutralizes token replay completely.' }, { label: '2. Switch back to SMS codes.', correct: false, reply: 'SMS is weaker against AiTM phishing! Integrity dropped 15%.' }] }
-    ] },
-  { id: 'story_pentest', charId: 'zara', charName: 'Zara Cole', charRole: 'RED TEAM LEAD // PENTEST+ PT0 003', pitch: 1.12, title: 'Red Team Override',
-    desc: 'During a purple team test, a real attacker exploits an unpatched web API. Sprint through the 3D vault and burn their reverse shell.',
-    debrief: 'CAMPAIGN COMPLETE (PENTEST+ PT0 003): You killed a /bin/sh reverse shell on WEB01, halted SQL injection dumping on DBPROD, and severed port 4444 C2 callbacks at EDGEFW.',
+      {
+        quest: 'Walk to the 3D SIEM Wall on the left to inspect the impossible travel alert.',
+        targetStation: 'siemwall', speaker: 'MARCUS VANCE // SIEM WALL', portrait: 'marcus',
+        text: 'An executive account authenticated from Dallas and Frankfurt 3 minutes apart using a valid session cookie. What attack technique occurred?',
+        log: '[00:41:12] SIEM // CFO OAuth RefreshToken replayed from 91.214.124.88',
+        choices: [
+          { label: '1. Adversary-in-the-Middle (AiTM) reverse-proxy phishing stole the active session.', correct: true, reply: 'Spot on. Grab the Vault Keycard by CISO Vance so we can get into the Server Vault.' },
+          { label: '2. An unauthenticated ARP cache poisoning attack on the corporate guest Wi-Fi.', correct: false, reply: 'Local ARP spoofing does not replay cloud OAuth tokens from Frankfurt! Integrity dropped 15%.' },
+          { label: '3. A volumetric UDP amplification flood overwhelming the perimeter load balancer.', correct: false, reply: 'Volumetric floods cause availability outages, not valid token replays! Integrity dropped 15%.' }
+        ]
+      },
+      {
+        quest: 'Pick up the 3D Vault Keycard near CISO Vance to enter the Server Vault.',
+        targetStation: 'keycard', speaker: 'MARCUS VANCE // IDENTITY TRIAGE', portrait: 'marcus',
+        text: 'Keycard acquired! Before revoking tokens on AWSIAM, which SIEM log field best confirms automated script replay vs. a real browser?',
+        log: 'TELEMETRY // User-Agent: python-requests/2.31.0 // ASN: Hosting-VPS',
+        choices: [
+          { label: '1. Non-standard script User-Agent strings originating from a cloud hosting ASN.', correct: true, reply: 'Vault Door unlocked! Sprint to AWSIAM inside the Server Vault.' },
+          { label: '2. Standard TLS 1.3 cipher negotiation on inbound HTTPS port 443 requests.', correct: false, reply: 'Legitimate browsers and scripts both negotiate TLS 1.3 on port 443! Integrity dropped 15%.' },
+          { label: '3. Presence of a valid corporate SPF record on the executive email domain.', correct: false, reply: 'SPF records validate sending mail servers, not OAuth web sessions! Integrity dropped 15%.' }
+        ]
+      },
+      {
+        quest: 'Enter the Server Vault and interact with AWSIAM.',
+        targetStation: 'AWSIAM', speaker: 'MARCUS VANCE // AWSIAM RACK', portrait: 'marcus',
+        text: 'The hijacked token is actively enumerating S3 buckets and SharePoint archives. What is the fastest way to evict the attacker session?',
+        log: 'AWSIAM // Active RefreshToken rt_99812 bypassing initial MFA',
+        choices: [
+          { label: '1. Revoke all active refresh tokens, invalidate sessions, and force fresh MFA.', correct: true, reply: 'AWSIAM secured! Now check WEB01 mail relay for persistence rules.' },
+          { label: '2. Rotate the DKIM signing key on the external email gateway domain.', correct: false, reply: 'DKIM keys sign outbound emails and do not terminate active OAuth sessions! Integrity dropped 15%.' },
+          { label: '3. Enable S3 server-side bucket versioning without revoking session tokens.', correct: false, reply: 'Versioning protects against deletion, not unauthorized data reading! Integrity dropped 15%.' }
+        ]
+      },
+      {
+        quest: 'Move to WEB01 Mail Relay in the Server Vault to inspect inbox rules.',
+        targetStation: 'WEB01', speaker: 'MARCUS VANCE // WEB01 MAIL RELAY', portrait: 'marcus',
+        text: 'Before we evicted them, the attacker created a hidden inbox transport rule auto-forwarding PDFs externally. How do we remediate?',
+        log: 'MAILGW // Hidden Rule: Forward *.pdf -> dropbox@evilrelay.co',
+        choices: [
+          { label: '1. Purge the rogue inbox rule, quarantine queued messages, and audit mail logs.', correct: true, reply: 'WEB01 mail relay is clean! Wait—ADDC01 is showing weird high-entropy DNS queries!' },
+          { label: '2. Add evilrelay.co to the internal SPF record so mail headers align cleanly.', correct: false, reply: 'Adding an attacker domain to SPF authorizes them to spoof your company! Integrity dropped 15%.' },
+          { label: '3. Disable internal SMTP port 25 between all Exchange servers permanently.', correct: false, reply: 'Blocking internal SMTP breaks all corporate email routing! Integrity dropped 15%.' }
+        ]
+      },
+      {
+        quest: 'Sprint over to ADDC01 in the Server Vault to investigate DNS anomalies.',
+        targetStation: 'ADDC01', speaker: 'MARCUS VANCE // ADDC01 DNS SERVER', portrait: 'marcus',
+        text: 'ADDC01 is forwarding thousands of 190-character base64 TXT queries to an external resolver. What covert technique is this?',
+        log: 'ADDC01 DNS // TXT query: aGVsbG8td29ybGQtZXhmaWw...evil-c2.xyz',
+        choices: [
+          { label: '1. DNS tunneling data exfiltration using encoded subdomain TXT records.', correct: true, reply: 'DNS tunnel blocked and ADDC01 is green! Now lock down egress at EDGEFW.' },
+          { label: '2. Standard DNSSEC zone-signing key rollover across internal subdomains.', correct: false, reply: 'DNSSEC uses RRSIG/DNSKEY records, not 190-char base64 TXT exfiltration! Integrity dropped 15%.' },
+          { label: '3. Routine NetBIOS name resolution broadcasts from legacy print servers.', correct: false, reply: 'NetBIOS uses UDP 137 broadcasts, not external DNS TXT queries! Integrity dropped 15%.' }
+        ]
+      },
+      {
+        quest: 'Run over to EDGEFW Perimeter Firewall in the Server Vault.',
+        targetStation: 'EDGEFW', speaker: 'MARCUS VANCE // EDGEFW CONSOLE', portrait: 'marcus',
+        text: 'How do we stop unauthorized endpoints from bypassing our internal DNS sinkhole and talking directly to external DNS servers?',
+        log: 'EDGEFW // Workstation sending direct UDP/53 queries to 8.8.4.4',
+        choices: [
+          { label: '1. Block outbound UDP/TCP 53 and DoH from endpoints except internal DNS servers.', correct: true, reply: 'DNS egress locked down! Pick up the Threat Intel Artifact near EDGEFW.' },
+          { label: '2. Enable split-tunneling on all remote corporate VPN client profiles.', correct: false, reply: 'Split-tunneling sends traffic around corporate inspection controls! Integrity dropped 15%.' },
+          { label: '3. Configure round-robin DNS load balancing across external public resolvers.', correct: false, reply: 'Sending queries to public resolvers bypasses internal threat sinkholes! Integrity dropped 15%.' }
+        ]
+      },
+      {
+        quest: 'Pick up the 3D Threat Intel IOC Package near EDGEFW.',
+        targetStation: 'evidence', speaker: 'THREAT INTEL CORRELATOR', portrait: 'marcus',
+        text: 'IOC Package collected! According to the Pyramid of Pain, which indicator gives defenders the most durable detection against this APT?',
+        log: 'THREAT INTEL // STIX/TAXII Package Ready for SIEM Ingestion',
+        choices: [
+          { label: '1. Behavioral TTPs (AiTM proxy + OAuth token replay + DNS TXT tunneling).', correct: true, reply: 'Durable detection rules deployed! Return to CISO Vance at the Command Desk.' },
+          { label: '2. The single SHA-256 file hash of the initial phishing HTML attachment.', correct: false, reply: 'Attackers change file hashes in seconds by altering one byte! Integrity dropped 15%.' },
+          { label: '3. The ephemeral source IP address of the rented VPS proxy node.', correct: false, reply: 'Cloud VPS IPs are rotated effortlessly by threat actors! Integrity dropped 15%.' }
+        ]
+      },
+      {
+        quest: 'Report back to CISO Vance at the Command Desk to close out the hunt.',
+        targetStation: 'ciso', speaker: 'DIRECTOR VANCE // CISO', portrait: 'ciso',
+        text: 'Zero sensitive files left the network. What long-term identity upgrade prevents AiTM token replay across our executives?',
+        log: 'THREAT HUNT COMPLETE // ALL RACKS GREEN',
+        choices: [
+          { label: '1. Enforce phishing-resistant FIDO2 WebAuthn keys with conditional device binding.', correct: true, reply: 'Crystal clear CySA+ architecture. Outstanding threat hunt, Marcus.' },
+          { label: '2. Switch executive MFA from authenticator apps back to SMS text codes.', correct: false, reply: 'SMS codes are easily intercepted by AiTM proxies and SIM swaps! Integrity dropped 15%.' },
+          { label: '3. Increase password complexity requirements to 16 characters every 30 days.', correct: false, reply: 'Complex passwords still get captured by reverse-proxy phishing pages! Integrity dropped 15%.' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'story_pentest', charId: 'zara', charName: 'Zara Cole', charRole: 'RED TEAM LEAD // PENTEST+ PT0 003', pitch: 1.12, title: 'Red Team Override',
+    desc: 'During a purple team exercise, a real attacker pops an unauthenticated API shell. Sprint through 8 chapters and burn their exploit chain.',
+    debrief: 'CAMPAIGN COMPLETE (PENTEST+ PT0 003): You halted the purple team drill, acquired Vault access, terminated a /bin/sh reverse shell on WEB01, stopped xp_cmdshell SQL dumping on DBPROD, closed AD kerberoasting exposure on ADDC01, and severed C2 at EDGEFW.',
     chapters: [
-      { quest: 'Check the 3D SIEM Wall on the left.', targetStation: 'siemwall', speaker: 'ZARA COLE // PURPLE TEAM', portrait: 'zara', text: 'A real attacker just popped a reverse shell on port 4444!', log: '[15:10:06] WEB01 // /bin/sh reverse shell -> 103.21.244.8:4444',
-        choices: [{ label: '1. Sprint to WEB01 in the Server Vault and kill the reverse shell.', correct: true, reply: 'Move fast!' }, { label: '2. Keep running our phishing drill anyway.', correct: false, reply: 'Never continue a drill during a real breach! Integrity dropped 15%.' }] },
-      { quest: 'Interact with WEB01 in the 3D Server Vault.', targetStation: 'WEB01', speaker: 'ZARA COLE // WEB01', portrait: 'zara', text: 'PID 9941 running interactive bash reverse shell.', log: 'WEB01 // PID 9941 /bin/sh active',
-        choices: [{ label: '1. Kill PID 9941 and take the vulnerable API offline.', correct: true, reply: 'Shell killed! Now sprint to DBPROD!' }, { label: '2. Leave the shell open.', correct: false, reply: 'They dumped database credentials! Integrity dropped 15%.' }] },
-      { quest: 'Sprint to DBPROD in the 3D Server Vault.', targetStation: 'DBPROD', speaker: 'ZARA COLE // DBPROD', portrait: 'zara', text: 'bcp.exe exporting customer_records.dat via xp_cmdshell!', log: 'DBPROD // EXEC xp_cmdshell bcp.exe',
-        choices: [{ label: '1. Quarantine DBPROD VLAN and disable xp_cmdshell.', correct: true, reply: 'Database export halted! Hit EDGEFW next.' }, { label: '2. Drop the customer table.', correct: false, reply: 'Never delete production data! Integrity dropped 15%.' }] },
-      { quest: 'Run over to EDGEFW in the 3D Server Vault.', targetStation: 'EDGEFW', speaker: 'ZARA COLE // EDGEFW', portrait: 'zara', text: 'Implant retrying C2 connection on port 4444.', log: 'EDGEFW // TCP SYN to 103.21.244.8:4444',
-        choices: [{ label: '1. Block IP 103.21.244.8 and close non standard outbound ports.', correct: true, reply: 'C2 burned! Return to CISO Vance.' }, { label: '2. Forward port 4444 to Active Directory.', correct: false, reply: 'Exposes AD to the internet! Integrity dropped 15%.' }] },
-      { quest: 'Walk back to CISO Vance at the Command Desk.', targetStation: 'ciso', speaker: 'DIRECTOR VANCE // CISO', portrait: 'ciso', text: 'Top remediation recommendation for the dev team?', log: 'REMEDIATION READY',
-        choices: [{ label: '1. Sanitize all API inputs, disable xp_cmdshell, and enforce least privilege.', correct: true, reply: 'Crystal clear PenTest+ guidance. Great save.' }, { label: '2. Hide the API docs page.', correct: false, reply: 'Security through obscurity fails! Integrity dropped 15%.' }] }
-    ] },
-  { id: 'story_aws', charId: 'devon', charName: 'Devon Brooks', charRole: 'CLOUD OPS ENGINEER // AWS CCP', pitch: 0.98, title: 'Cloudfall',
-    desc: 'A public Git commit leaked production AWS IAM keys. Sprint across 3D SOC HQ and stop massive S3 data exfiltration.',
-    debrief: 'CAMPAIGN COMPLETE (AWS CCP): Applying the AWS Shared Responsibility Model, you revoked compromised IAM access keys on AWSIAM, blocked S3 egress at EDGEFW, and isolated WEB01.',
+      {
+        quest: 'Walk to the 3D SIEM Wall to inspect the unexpected port 4444 callback.',
+        targetStation: 'siemwall', speaker: 'ZARA COLE // PURPLE TEAM LEAD', portrait: 'zara',
+        text: 'Hold everything! My red team is scoped to port 8443, not port 4444. A real attacker just popped a shell on WEB01. What is our immediate protocol?',
+        log: '[15:10:06] WEB01 // www-data spawned /bin/sh -> 103.21.244.8:4444',
+        choices: [
+          { label: '1. Halt the purple team exercise immediately and escalate to live incident response.', correct: true, reply: 'Right call. Grab the Vault Keycard near CISO Vance so we can reach WEB01.' },
+          { label: '2. Continue executing our scheduled red team exploits to finish on time.', correct: false, reply: 'Never continue simulated attacks during an active real-world breach! Integrity dropped 15%.' },
+          { label: '3. Connect to 103.21.244.8 from our attack box to counter-hack their server.', correct: false, reply: 'Hacking back is illegal and violates Rules of Engagement! Integrity dropped 15%.' }
+        ]
+      },
+      {
+        quest: 'Pick up the 3D Vault Keycard near CISO Vance to enter the Server Vault.',
+        targetStation: 'keycard', speaker: 'ZARA COLE // EXPLOIT ANALYSIS', portrait: 'zara',
+        text: 'Keycard acquired! The attacker exploited an unauthenticated deserialization flaw in a JSON API endpoint. How did they turn it into RCE?',
+        log: 'WEB01 ACCESS // POST /api/v1/session serialized object payload',
+        choices: [
+          { label: '1. Untrusted serialized input instantiated a gadget chain executing OS commands.', correct: true, reply: 'Vault Door unlocked! Sprint to WEB01 inside the Server Vault.' },
+          { label: '2. A reflected Cross-Site Scripting payload executed inside the server kernel.', correct: false, reply: 'Reflected XSS executes in a victim browser, not on the backend server OS! Integrity dropped 15%.' },
+          { label: '3. A CSS injection flaw overwrote the Apache configuration file permissions.', correct: false, reply: 'CSS styling injection cannot overwrite backend OS file permissions! Integrity dropped 15%.' }
+        ]
+      },
+      {
+        quest: 'Enter the Server Vault and interact with WEB01.',
+        targetStation: 'WEB01', speaker: 'ZARA COLE // WEB01 CONSOLE', portrait: 'zara',
+        text: 'PID 9941 is running an interactive bash reverse shell, and they dropped an SUID binary in /tmp. How do we clean WEB01?',
+        log: 'WEB01 // PID 9941 /bin/sh // /tmp/.cache_suid (chmod 4755)',
+        choices: [
+          { label: '1. Kill PID 9941, remove the SUID binary, and take the vulnerable API offline.', correct: true, reply: 'WEB01 is green! Wait—they already used cached creds to hit DBPROD!' },
+          { label: '2. Leave PID 9941 running while changing the www-data login shell to /bin/false.', correct: false, reply: 'Changing /etc/passwd does not terminate an already running shell PID! Integrity dropped 15%.' },
+          { label: '3. Add a WAF rule blocking the word "whoami" while leaving the API live.', correct: false, reply: 'Simple keyword blacklists are trivially bypassed with encoding! Integrity dropped 15%.' }
+        ]
+      },
+      {
+        quest: 'Sprint to DBPROD in the Server Vault to stop SQL database dumping.',
+        targetStation: 'DBPROD', speaker: 'ZARA COLE // DBPROD SQL RACK', portrait: 'zara',
+        text: 'The attacker enabled xp_cmdshell on DBPROD and is running bcp.exe to export customer records. How do we shut this down?',
+        log: 'DBPROD // EXEC sp_configure "xp_cmdshell", 1; bcp.exe out',
+        choices: [
+          { label: '1. Terminate the bcp process, disable xp_cmdshell, and isolate DBPROD VLAN.', correct: true, reply: 'Database export halted and DBPROD is green! Check ADDC01 for AD persistence.' },
+          { label: '2. Switch the SQL database recovery model from Full to Simple immediately.', correct: false, reply: 'Changing the recovery model does not disable xp_cmdshell execution! Integrity dropped 15%.' },
+          { label: '3. Drop the production customer table so there is no data left to export.', correct: false, reply: 'Destroying production data causes a self-inflicted outage! Integrity dropped 15%.' }
+        ]
+      },
+      {
+        quest: 'Run over to ADDC01 in the Server Vault to check for Kerberoasting.',
+        targetStation: 'ADDC01', speaker: 'ZARA COLE // ADDC01 DIRECTORY', portrait: 'zara',
+        text: 'Logs show the attacker requested TGS service tickets for three SQL SPN accounts to crack offline. What stops Kerberoasting?',
+        log: 'ADDC01 // Event 4769: TGS Request RC4_HMAC for MSSQLSvc/DBPROD',
+        choices: [
+          { label: '1. Migrate service accounts to Group Managed Service Accounts (gMSA) with 25+ chars.', correct: true, reply: 'ADDC01 is green! Now burn their C2 callback channel at EDGEFW.' },
+          { label: '2. Disable Kerberos authentication entirely and force NTLMv1 across the domain.', correct: false, reply: 'NTLMv1 is far weaker than Kerberos and trivially cracked! Integrity dropped 15%.' },
+          { label: '3. Hide the service principal names from the global address book in Exchange.', correct: false, reply: 'SPNs are stored in Active Directory attributes, not Exchange address books! Integrity dropped 15%.' }
+        ]
+      },
+      {
+        quest: 'Sprint over to EDGEFW Perimeter Firewall in the Server Vault.',
+        targetStation: 'EDGEFW', speaker: 'ZARA COLE // EDGEFW CONSOLE', portrait: 'zara',
+        text: 'Their implant is still retrying outbound TCP SYN packets to 103.21.244.8 on port 4444. How do we lock down egress?',
+        log: 'EDGEFW // Outbound TCP SYN retries -> 103.21.244.8:4444',
+        choices: [
+          { label: '1. Block IP 103.21.244.8 and enforce strict default-deny outbound firewall rules.', correct: true, reply: 'C2 burned and EDGEFW is green! Pick up the Exploit PoC Artifact nearby.' },
+          { label: '2. Enable promiscuous mode on the external firewall interface to log headers.', correct: false, reply: 'Promiscuous mode captures packets but does not block C2 traffic! Integrity dropped 15%.' },
+          { label: '3. Forward outbound port 4444 traffic back to the internal DMZ web server.', correct: false, reply: 'Looping C2 traffic back into the DMZ does not sever the session! Integrity dropped 15%.' }
+        ]
+      },
+      {
+        quest: 'Pick up the 3D Exploit PoC Artifact near EDGEFW for the remediation report.',
+        targetStation: 'evidence', speaker: 'PENTEST REPORT GENERATOR', portrait: 'zara',
+        text: 'PoC Artifact collected! Which code-level fix permanently eliminates unsafe object deserialization in the API?',
+        log: 'REMEDIATION // /api/v1/session code review',
+        choices: [
+          { label: '1. Replace native object serialization with strict schema-validated JSON parsing.', correct: true, reply: 'Report sealed! Walk back to CISO Vance at the Command Desk.' },
+          { label: '2. Encrypt the serialized binary blob with Base64 before sending over HTTP.', correct: false, reply: 'Base64 encoding does not prevent malicious object instantiation! Integrity dropped 15%.' },
+          { label: '3. Rename the API endpoint from /api/v1/session to /api/v9/hidden_session.', correct: false, reply: 'Security through obscurity is easily discovered via fuzzing! Integrity dropped 15%.' }
+        ]
+      },
+      {
+        quest: 'Return to CISO Vance at the Command Desk for the final debrief.',
+        targetStation: 'ciso', speaker: 'DIRECTOR VANCE // CISO', portrait: 'ciso',
+        text: 'Great pivot from red team to live defense, Zara. Who should receive the step-by-step exploit payload and patch diff?',
+        log: 'EXPLOIT CHAIN CONTAINED // ALL RACKS GREEN',
+        choices: [
+          { label: '1. Include it in the Technical Findings section for the engineering team to patch.', correct: true, reply: 'Textbook PenTest+ reporting. Awesome save today, Zara.' },
+          { label: '2. Put raw assembly shellcode on the first page of the Board Executive Summary.', correct: false, reply: 'Executive summaries focus on business risk and ROI, not raw shellcode! Integrity dropped 15%.' },
+          { label: '3. Post the unpatched exploit payload publicly so vendors patch faster.', correct: false, reply: 'Publicly disclosing unpatched client vulnerabilities violates NDA! Integrity dropped 15%.' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'story_aws', charId: 'devon', charName: 'Devon Brooks', charRole: 'CLOUD OPS ENGINEER // AWS CCP', pitch: 0.98, title: 'Cloudfall',
+    desc: 'A public Git commit leaked production AWS IAM keys. Sprint across 8 chapters—revoke IAM keys, lock down S3, and enforce IMDSv2.',
+    debrief: 'CAMPAIGN COMPLETE (AWS CCP): Applying the AWS Shared Responsibility Model, you audited CloudTrail alerts, secured Vault access, revoked leaked IAM keys on AWSIAM, blocked S3 exfiltration at EDGEFW, enforced IMDSv2 on WEB01, and verified RDS snapshots on DBPROD.',
     chapters: [
-      { quest: 'Walk to the 3D SIEM Wall to inspect GuardDuty.', targetStation: 'siemwall', speaker: 'DEVON BROOKS // CLOUD OPS', portrait: 'devon', text: 'Someone scraped an IAM key from GitHub and attached AdministratorAccess!', log: '[17:04:14] CLOUDTRAIL // AttachUserPolicy AdministratorAccess',
-        choices: [{ label: '1. Sprint to AWSIAM in the Server Vault to revoke that key.', correct: true, reply: 'IAM keys are our responsibility under AWS Shared Responsibility!' }, { label: '2. Wait 24 hours for support.', correct: false, reply: 'Bots drain S3 buckets in seconds! Integrity dropped 15%.' }] },
-      { quest: 'Interact with AWSIAM in the 3D Server Vault.', targetStation: 'AWSIAM', speaker: 'DEVON BROOKS // AWSIAM', portrait: 'devon', text: 'Compromised IAM user running S3 GetObject bursts.', log: 'AWSIAM // Key AKIAIOSFODNN7EXAMPLE ACTIVE',
-        choices: [{ label: '1. Deactivate key, remove Admin policy, and rotate credentials.', correct: true, reply: 'Key revoked! Now block the S3 transfer at EDGEFW!' }, { label: '2. Delete the entire AWS account.', correct: false, reply: 'Takes down every customer service! Integrity dropped 15%.' }] },
-      { quest: 'Sprint over to EDGEFW in the 3D Server Vault.', targetStation: 'EDGEFW', speaker: 'DEVON BROOKS // EDGEFW', portrait: 'devon', text: 'External mirror 45.33.22.11 pulling 1.2 Gbps from S3.', log: 'EDGEFW // 1.2 Gbps stream to 45.33.22.11',
-        choices: [{ label: '1. Block egress to 45.33.22.11 and enforce VPC endpoint policies.', correct: true, reply: 'Stream cut! Check WEB01 where .env was exposed.' }, { label: '2. Make all S3 buckets public.', correct: false, reply: 'Makes the breach worse! Integrity dropped 15%.' }] },
-      { quest: 'Run over to WEB01 in the 3D Server Vault.', targetStation: 'WEB01', speaker: 'DEVON BROOKS // WEB01', portrait: 'devon', text: 'WEB01 has hardcoded keys in /var/www/.env.', log: 'WEB01 // Metadata query detected',
-        choices: [{ label: '1. Quarantine WEB01, purge .env, and switch to IAM Roles with IMDSv2.', correct: true, reply: 'Clean cloud posture! Head back to CISO Vance.' }, { label: '2. Put keys in frontend HTML.', correct: false, reply: 'Never put keys in frontend code! Integrity dropped 15%.' }] },
-      { quest: 'Return to CISO Vance at the Command Desk.', targetStation: 'ciso', speaker: 'DIRECTOR VANCE // CISO', portrait: 'ciso', text: 'How do we prevent leaked repo keys automatically?', log: 'CLOUD INCIDENT RESOLVED',
-        choices: [{ label: '1. Automated secret scanning plus AWS Secrets Manager and IAM roles.', correct: true, reply: 'Zero hardcoded keys ever again. Great job.' }, { label: '2. Share passwords in a spreadsheet.', correct: false, reply: 'Definitely not! Integrity dropped 15%.' }] }
-    ] }
+      {
+        quest: 'Walk to the 3D SIEM Wall to inspect the AWS GuardDuty finding.',
+        targetStation: 'siemwall', speaker: 'DEVON BROOKS // CLOUD OPS', portrait: 'devon',
+        text: 'GuardDuty alerted that an IAM access key scraped from a public GitHub repo just attached AdministratorAccess. Under AWS Shared Responsibility, who owns this?',
+        log: '[17:04:14] CLOUDTRAIL // AttachUserPolicy AdministratorAccess',
+        choices: [
+          { label: '1. Customer responsibility—we manage IAM credentials, policies, and code secrets.', correct: true, reply: '100% on us. Grab the Vault Keycard near CISO Vance to enter the Server Vault.' },
+          { label: '2. AWS responsibility—AWS automatically rotates all customer IAM keys on leak.', correct: false, reply: 'AWS secures the cloud infrastructure, while customers own IAM key hygiene! Integrity dropped 15%.' },
+          { label: '3. GitHub responsibility—wait 24 hours for automated repository takedown.', correct: false, reply: 'Automated bots scrape and abuse leaked keys within seconds! Integrity dropped 15%.' }
+        ]
+      },
+      {
+        quest: 'Pick up the 3D Vault Keycard near CISO Vance to enter the Server Vault.',
+        targetStation: 'keycard', speaker: 'DEVON BROOKS // CLOUDTRAIL AUDIT', portrait: 'devon',
+        text: 'Keycard acquired! Which AWS service records the exact API calls (AttachUserPolicy, ListBuckets) made by that compromised key?',
+        log: 'AWS TELEMETRY // API Audit Log Verification',
+        choices: [
+          { label: '1. AWS CloudTrail management and data event logs.', correct: true, reply: 'Vault Door unlocked! Sprint to AWSIAM inside the Server Vault.' },
+          { label: '2. Amazon Route 53 public DNS health-check latency metrics.', correct: false, reply: 'Route 53 monitors DNS routing, not IAM API call history! Integrity dropped 15%.' },
+          { label: '3. AWS Certificate Manager automated TLS renewal notifications.', correct: false, reply: 'ACM manages SSL/TLS certificates, not IAM API audit logs! Integrity dropped 15%.' }
+        ]
+      },
+      {
+        quest: 'Enter the Server Vault and interact with AWSIAM.',
+        targetStation: 'AWSIAM', speaker: 'DEVON BROOKS // AWSIAM RACK', portrait: 'devon',
+        text: 'The compromised IAM user is running rapid S3 GetObject calls across our production bucket. What is the proper containment sequence?',
+        log: 'AWSIAM // Key AKIAIOSFODNN7EXAMPLE ACTIVE // S3 GetObject burst',
+        choices: [
+          { label: '1. Deactivate the access key, detach AdministratorAccess, and revoke active sessions.', correct: true, reply: 'AWSIAM is green! Now cut the outbound S3 transfer at EDGEFW!' },
+          { label: '2. Enable S3 Transfer Acceleration to finish the bucket replication faster.', correct: false, reply: 'Transfer Acceleration speeds up the attacker data exfiltration! Integrity dropped 15%.' },
+          { label: '3. Delete the root AWS organization account to terminate all billing.', correct: false, reply: 'Deleting the root account destroys every production customer service! Integrity dropped 15%.' }
+        ]
+      },
+      {
+        quest: 'Sprint over to EDGEFW Perimeter Firewall in the Server Vault.',
+        targetStation: 'EDGEFW', speaker: 'DEVON BROOKS // EDGEFW GATEWAY', portrait: 'devon',
+        text: 'An external mirror server at 45.33.22.11 is still pulling 1.2 Gbps through our VPC NAT gateway. How do we lock down S3 access?',
+        log: 'EDGEFW // 1.2 Gbps egress stream -> 45.33.22.11',
+        choices: [
+          { label: '1. Block 45.33.22.11 and restrict S3 bucket policies to our private VPC Endpoint.', correct: true, reply: 'EDGEFW is green! Now inspect WEB01 where the .env file was leaked.' },
+          { label: '2. Set the S3 bucket ACL to Public-Read so CloudFront caches the objects.', correct: false, reply: 'Making the bucket public exposes every file to the entire internet! Integrity dropped 15%.' },
+          { label: '3. Disable VPC Flow Logs so NAT gateway CPU utilization drops below 50%.', correct: false, reply: 'Disabling VPC Flow Logs blinds your network forensics! Integrity dropped 15%.' }
+        ]
+      },
+      {
+        quest: 'Run over to WEB01 in the Server Vault to harden the EC2 web instance.',
+        targetStation: 'WEB01', speaker: 'DEVON BROOKS // WEB01 EC2 HOST', portrait: 'devon',
+        text: 'WEB01 had static keys in /var/www/.env and allows unauthenticated IMDSv1 metadata queries. How do we harden this EC2 instance?',
+        log: 'WEB01 // curl http://169.254.169',
+        choices: [
+          { label: '1. Purge .env, attach a least-privilege EC2 IAM Role, and require IMDSv2 tokens.', correct: true, reply: 'WEB01 is green! Now verify DBPROD RDS database snapshots.' },
+          { label: '2. Move the static IAM access keys into environment variables inside index.html.', correct: false, reply: 'Frontend HTML source code is visible to every website visitor! Integrity dropped 15%.' },
+          { label: '3. Open inbound TCP port 22 to 0.0.0.0/0 so developers can SSH and edit .env.', correct: false, reply: 'Opening SSH to 0.0.0.0/0 exposes the server to global brute-force bots! Integrity dropped 15%.' }
+        ]
+      },
+      {
+        quest: 'Sprint over to DBPROD in the Server Vault to check RDS database integrity.',
+        targetStation: 'DBPROD', speaker: 'DEVON BROOKS // DBPROD RDS RACK', portrait: 'devon',
+        text: 'The attacker attempted to modify our production RDS database security group. How do we ensure automated point-in-time recovery?',
+        log: 'DBPROD // RDS Multi-AZ & Automated Backup Audit',
+        choices: [
+          { label: '1. Verify encrypted automated snapshots, deletion protection, and private subnet isolation.', correct: true, reply: 'DBPROD is green! Pick up the Cloud Audit Summary near DBPROD.' },
+          { label: '2. Enable Publicly Accessible on the RDS instance so analysts can query from home.', correct: false, reply: 'Production databases should never be publicly reachable on the internet! Integrity dropped 15%.' },
+          { label: '3. Disable Multi-AZ failover to prevent snapshot replication to standby nodes.', correct: false, reply: 'Multi-AZ provides high availability and does not spread IAM compromises! Integrity dropped 15%.' }
+        ]
+      },
+      {
+        quest: 'Pick up the 3D Cloud Audit Summary near DBPROD to bring to CISO Vance.',
+        targetStation: 'evidence', speaker: 'AWS SECURITY HUB', portrait: 'devon',
+        text: 'Audit Summary collected! Which AWS service provides automated secret rotation so developers never store database passwords in code?',
+        log: 'CLOUD ARCHITECTURE // Zero-Secret Pipeline Upgrade',
+        choices: [
+          { label: '1. AWS Secrets Manager integrated with temporary IAM execution roles.', correct: true, reply: 'Audit package ready! Walk back to CISO Vance at the Command Desk.' },
+          { label: '2. Storing plaintext credentials inside a public S3 static website bucket.', correct: false, reply: 'Public S3 buckets are readable by anyone on the internet! Integrity dropped 15%.' },
+          { label: '3. Encoding passwords in ROT13 inside the Git repository README file.', correct: false, reply: 'ROT13 is a trivial Caesar cipher and offers zero security! Integrity dropped 15%.' }
+        ]
+      },
+      {
+        quest: 'Return to CISO Vance at the Command Desk to wrap up the cloud incident.',
+        targetStation: 'ciso', speaker: 'DIRECTOR VANCE // CISO', portrait: 'ciso',
+        text: 'Awesome save, Devon. What preventative guardrail blocks developers from pushing secrets to Git in the future?',
+        log: 'CLOUD INCIDENT RESOLVED // ALL RACKS GREEN',
+        choices: [
+          { label: '1. Pre-commit secret scanning hooks paired with automated CI/CD token detection.', correct: true, reply: 'Zero leaked keys ever again. Great cloud defense today, Devon.' },
+          { label: '2. Ask developers to email their AWS keys to IT instead of committing them.', correct: false, reply: 'Plaintext email is insecure and creates manual key sprawl! Integrity dropped 15%.' },
+          { label: '3. Make all company GitHub repositories private and disable MFA on developer logins.', correct: false, reply: 'Private repos still leak if credentials are compromised without MFA! Integrity dropped 15%.' }
+        ]
+      }
+    ]
+  }
 ];
 
 const PBQ_LABS = [
@@ -1091,11 +1411,13 @@ const PBQ_LABS = [
 const STATIONS_3D = [
   { id: 'siemwall', label: 'SIEM WALL', role: 'Live Telemetry', x: -11, z: -4 },
   { id: 'ciso', label: 'CISO VANCE', role: 'Command Desk', x: -5, z: 5 },
+  { id: 'keycard', label: 'VAULT KEYCARD', role: 'Security Badge', x: -8, z: 2 },
   { id: 'WEB01', label: 'WEB01 RACK', role: 'Public App Tier', x: 4, z: -6 },
   { id: 'ADDC01', label: 'ADDC01 RACK', role: 'Domain Controller', x: 10, z: -6 },
   { id: 'DBPROD', label: 'DBPROD RACK', role: 'Production SQL', x: 12, z: 0 },
   { id: 'AWSIAM', label: 'AWSIAM RACK', role: 'Cloud IAM & S3', x: 10, z: 6 },
-  { id: 'EDGEFW', label: 'EDGEFW RACK', role: 'Perimeter Guard', x: 4, z: 6 }
+  { id: 'EDGEFW', label: 'EDGEFW RACK', role: 'Perimeter Guard', x: 4, z: 6 },
+  { id: 'evidence', label: 'EVIDENCE DRIVE', role: 'Forensic Artifact', x: 7, z: 2 }
 ];
 
 document.getElementById('navtabsbar').addEventListener('click', e => {
@@ -1201,6 +1523,10 @@ function make3DCharacter(charId) {
 
 function init3DWorld() {
   const container = document.getElementById('threecontainer');
+  if (threeRenderer) {
+    threeRenderer.dispose();
+    threeRenderer = null;
+  }
   container.innerHTML = '';
   const w = container.clientWidth || 960;
   const h = container.clientHeight || 500;
@@ -1217,7 +1543,6 @@ function init3DWorld() {
   threeRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   container.appendChild(threeRenderer.domElement);
 
-  /* 3D Lighting */
   threeScene.add(new THREE.AmbientLight(0xffffff, 0.6));
   const sun = new THREE.DirectionalLight(0xffddcc, 0.85);
   sun.position.set(10, 20, 12);
@@ -1231,7 +1556,6 @@ function init3DWorld() {
   vaultGlow.position.set(8, 4.5, 0);
   threeScene.add(vaultGlow);
 
-  /* 3D Floor & Grid */
   threeFloor = new THREE.Mesh(
     new THREE.PlaneGeometry(30, 18),
     new THREE.MeshStandardMaterial({ color: 0x0c0910, roughness: 0.75 })
@@ -1243,7 +1567,6 @@ function init3DWorld() {
   grid.position.y = 0.01;
   threeScene.add(grid);
 
-  /* 3D Walls & Glowing Cyan Vault Partition */
   const wallMat = new THREE.MeshStandardMaterial({ color: 0x1c0f18 });
   const backWall = new THREE.Mesh(new THREE.BoxGeometry(30, 3.2, 0.4), wallMat);
   backWall.position.set(0, 1.6, -9);
@@ -1256,7 +1579,6 @@ function init3DWorld() {
   glassRight.position.set(0, 1.4, 5.9);
   threeScene.add(glassLeft, glassRight);
 
-  /* 3D Server Racks, SIEM Wall & CISO Vance */
   STATIONS_3D.forEach(st => {
     if (st.id === 'ciso') {
       const desk = new THREE.Mesh(new THREE.BoxGeometry(2.8, 1.0, 1.2), new THREE.MeshStandardMaterial({ color: 0x2a1822 }));
@@ -1269,6 +1591,14 @@ function init3DWorld() {
       const wallScreen = new THREE.Mesh(new THREE.BoxGeometry(0.4, 2.5, 4.6), new THREE.MeshBasicMaterial({ color: 0x00b8d4 }));
       wallScreen.position.set(st.x - 1.2, 1.5, st.z);
       threeScene.add(wallScreen);
+    } else if (st.id === 'keycard' || st.id === 'evidence') {
+      const pickup = new THREE.Mesh(
+        new THREE.BoxGeometry(0.7, 0.7, 0.7),
+        new THREE.MeshBasicMaterial({ color: st.id === 'keycard' ? 0xffaa00 : 0x00ff88 })
+      );
+      pickup.position.set(st.x, 0.85, st.z);
+      pickup.rotation.set(0.5, 0.5, 0);
+      threeScene.add(pickup);
     } else {
       const rack = new THREE.Mesh(new THREE.BoxGeometry(1.5, 2.9, 1.5), new THREE.MeshStandardMaterial({ color: 0x15131c }));
       rack.position.set(st.x, 1.45, st.z);
@@ -1411,28 +1741,43 @@ function openChapterDialogue(ch) {
   drawCharacterAvatar(document.getElementById('dialogportrait'), ch.portrait);
   document.getElementById('dialogspeaker').textContent = ch.speaker;
   document.getElementById('dialogtext').textContent = ch.text;
+
   const logEl = document.getElementById('dialoglog');
   if (ch.log) { logEl.textContent = ch.log; logEl.classList.remove('hidden'); }
   else logEl.classList.add('hidden');
+
   AudioEngine.speak(ch.text, state.activeStory.pitch);
   const list = document.getElementById('choicelist');
   list.innerHTML = '';
-  ch.choices.forEach(choice => {
+
+  const shuffled = ch.choices.map(c => ({
+    text: c.label.replace(/^[1-3]\.\s*/, ''),
+    correct: c.correct,
+    reply: c.reply
+  }));
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+
+  const letters = ['A', 'B', 'C'];
+  shuffled.forEach((choice, idx) => {
     const btn = document.createElement('button');
     btn.className = 'choicebtn';
-    btn.textContent = choice.label;
+    btn.textContent = `${letters[idx]}. ${choice.text}`;
     btn.onclick = () => {
       if (choice.correct) {
         AudioEngine.play('good');
         AudioEngine.speak(choice.reply, state.activeStory.pitch);
         state.chapterIndex++;
-        if (state.chapterIndex >= state.activeStory.chapters.length) {
+        const totalCh = state.activeStory.chapters.length;
+        if (state.chapterIndex >= totalCh) {
           state.dialogOpen = false;
           overlay.classList.add('hidden');
           endStory(true);
         } else {
           document.getElementById('dialogtext').textContent = choice.reply;
-          list.innerHTML = '<button class="choicebtn" id="nextchbtn" style="border-color:var(--green)">CONTINUE 3D MISSION &rarr;</button>';
+          list.innerHTML = `<button class="choicebtn" id="nextchbtn" style="border-color:var(--green);color:var(--green)">NEXT OBJECTIVE (CHAPTER ${state.chapterIndex + 1} OF ${totalCh}) &rarr;</button>`;
           document.getElementById('nextchbtn').onclick = () => {
             AudioEngine.play('click');
             state.dialogOpen = false;
@@ -1446,6 +1791,9 @@ function openChapterDialogue(ch) {
         state.integrity = Math.max(0, state.integrity - 15);
         updateQuestHUD();
         document.getElementById('dialogtext').textContent = choice.reply;
+        btn.style.borderColor = 'var(--red)';
+        btn.style.opacity = '0.55';
+        btn.disabled = true;
         if (state.integrity <= 0) {
           state.dialogOpen = false;
           overlay.classList.add('hidden');
@@ -2141,6 +2489,12 @@ function showDebriefModal(isGood, badgeText, titleText, metaText, bodyText, copy
 function exitToLobby() {
   clearInterval(state.timerInterval); clearInterval(state.arcadeInterval);
   if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+   if (threeRenderer) {
+    threeRenderer.dispose();
+    threeRenderer = null;
+  }
+  threeScene = null;
+  threeCamera = null;
   state.activeStory = null; state.arcadeMode = null; state.dialogOpen = false;
   document.getElementById('debriefmodal').classList.add('hidden'); document.getElementById('storyview').classList.add('hidden');
   document.getElementById('arcadeview').classList.add('hidden'); document.getElementById('pbqview').classList.add('hidden');
