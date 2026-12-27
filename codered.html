@@ -67,7 +67,6 @@
     opacity: 1;
   }
 
-  /* Top Telemetry Ticker */
   .tickerbar {
     background: #14070c;
     border-bottom: 1px solid var(--borderbright);
@@ -105,7 +104,6 @@
     100% { transform: translateX(-50%); }
   }
 
-  /* Header Bar */
   header {
     display: flex;
     justify-content: space-between;
@@ -212,7 +210,6 @@
     color: #fff;
   }
 
-  /* War Room Navigation Tabs */
   .navtabsbar {
     background: #0c080c;
     border-bottom: 1px solid var(--border);
@@ -246,7 +243,6 @@
     background: linear-gradient(180deg, transparent, rgba(255, 42, 75, 0.1));
   }
 
-  /* Container */
   .container {
     max-width: 1400px;
     margin: 0 auto;
@@ -273,7 +269,6 @@
     opacity: 0.7;
   }
 
-  /* Hero Dashboard Grid */
   .herogrid {
     display: grid;
     grid-template-columns: 1.4fr 1fr;
@@ -289,7 +284,7 @@
 
   .mapwrap {
     position: relative;
-    height: 300px;
+    height: 310px;
     background: #060407;
     border: 1px solid var(--borderbright);
     border-radius: 8px;
@@ -309,8 +304,8 @@
     font-family: var(--fontmono);
     font-size: 12px;
     font-weight: 700;
-    color: var(--red);
-    background: rgba(7, 5, 8, 0.86);
+    color: var(--amber);
+    background: rgba(7, 5, 8, 0.88);
     padding: 6px 10px;
     border: 1px solid var(--borderbright);
     border-radius: 4px;
@@ -395,7 +390,6 @@
     margin-top: 4px;
   }
 
-  /* Filter & Missions */
   .sectionhead {
     display: flex;
     justify-content: space-between;
@@ -554,7 +548,6 @@
     box-shadow: 0 0 18px var(--redglow);
   }
 
-  /* Secondary War Room Tabs */
   .intelgrid {
     display: grid;
     grid-template-columns: 1.2fr 1fr;
@@ -651,7 +644,6 @@
     margin-bottom: 8px;
   }
 
-  /* Active Gameplay Console */
   .hidden {
     display: none !important;
   }
@@ -1064,13 +1056,12 @@
 
   <div id="lobbyview">
 
-    <!-- TAB 1: COMMAND CENTER -->
     <div id="tabcommand">
       <div class="herogrid">
         <div class="card">
           <div class="mapwrap">
             <canvas id="worldcanvas"></canvas>
-            <div class="mapoverlaytext">GLOBAL SOC RADAR // LIVE PACKET INTERCEPT</div>
+            <div class="mapoverlaytext">LIVE CYBER THREAT MAP // GLOBAL TELEMETRY</div>
             <div class="mapstats">
               <span>ACTIVE C2 NODES: 14</span>
               <span>PACKETS INTERCEPTED: <strong id="pktcount" style="color:#fff">1,408</strong></span>
@@ -1120,7 +1111,6 @@
       <div class="missionsgrid" id="missionsgrid"></div>
     </div>
 
-    <!-- TAB 2: LIVE THREAT INTEL -->
     <div id="tabintel" class="hidden">
       <div class="intelgrid">
         <div class="card">
@@ -1161,7 +1151,6 @@
       </div>
     </div>
 
-    <!-- TAB 3: ATTACK MATRIX -->
     <div id="tabmatrix" class="hidden">
       <div class="sectionhead">
         <div class="sectiontitle">ADVERSARY TACTICS &amp; TECHNIQUES COVERED ACROSS MISSIONS</div>
@@ -1200,7 +1189,6 @@
       </div>
     </div>
 
-    <!-- TAB 4: FIELD MANUAL -->
     <div id="tabmanual" class="hidden">
       <div class="sectionhead">
         <div class="sectiontitle">HOW TO PLAY // 60 SECOND INCIDENT COMMAND BRIEFING</div>
@@ -1226,7 +1214,6 @@
 
   </div>
 
-  <!-- ACTIVE MISSION VIEW -->
   <div id="gameview" class="hidden">
     <div class="hudbar">
       <div class="hudbox">
@@ -1863,7 +1850,6 @@ let state = {
   progress: JSON.parse(localStorage.getItem('coderedprogress') || '{}')
 };
 
-/* Top Navigation Tab Switching */
 document.getElementById('navtabsbar').addEventListener('click', e => {
   if (!e.target.classList.contains('navtab')) return;
   AudioEngine.play('click');
@@ -2240,12 +2226,11 @@ function exitToLobby() {
 document.getElementById('backlobbybtn').addEventListener('click', exitToLobby);
 document.getElementById('abortbtn').addEventListener('click', exitToLobby);
 
-/* Canvas 1: Upgraded SOC Global Radar & Continent Map */
+/* Canvas 1: Dotted Matrix SOC World Map */
 const worldCanvas = document.getElementById('worldcanvas');
 const wCtx = worldCanvas.getContext('2d');
 let arcs = [];
 let pktTotal = 1408;
-let radarAngle = 0;
 
 function resizeCanvases() {
   if (worldCanvas && worldCanvas.parentElement) {
@@ -2267,14 +2252,44 @@ function resizeCanvases() {
 }
 window.addEventListener('resize', resizeCanvases);
 
+const WORLD_SHAPES = [
+  [[0.07,0.20],[0.15,0.17],[0.26,0.18],[0.31,0.25],[0.27,0.34],[0.23,0.42],[0.19,0.47],[0.16,0.43],[0.13,0.34],[0.09,0.26]],
+  [[0.31,0.11],[0.38,0.10],[0.39,0.18],[0.34,0.21]],
+  [[0.25,0.52],[0.32,0.54],[0.36,0.63],[0.32,0.77],[0.28,0.88],[0.25,0.76],[0.24,0.61]],
+  [[0.44,0.18],[0.54,0.16],[0.57,0.25],[0.54,0.33],[0.45,0.34],[0.43,0.27]],
+  [[0.44,0.38],[0.54,0.38],[0.59,0.48],[0.56,0.65],[0.51,0.76],[0.47,0.63],[0.43,0.49]],
+  [[0.57,0.17],[0.76,0.17],[0.88,0.22],[0.85,0.35],[0.79,0.46],[0.70,0.51],[0.63,0.46],[0.58,0.35]],
+  [[0.84,0.33],[0.87,0.32],[0.86,0.40],[0.83,0.39]],
+  [[0.75,0.61],[0.85,0.61],[0.87,0.73],[0.79,0.77],[0.74,0.70]]
+];
+
+function pointInPoly(px, py, poly) {
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const xi = poly[i][0], yi = poly[i][1];
+    const xj = poly[j][0], yj = poly[j][1];
+    const intersect = ((yi > py) !== (yj > py)) && (px < (xj - xi) * (py - yi) / (yj - yi) + xi);
+    if (intersect) inside = !inside;
+  }
+  return inside;
+}
+
+function isLand(nx, ny) {
+  for (let i = 0; i < WORLD_SHAPES.length; i++) {
+    if (pointInPoly(nx, ny, WORLD_SHAPES[i])) return true;
+  }
+  return false;
+}
+
 const SOC_HUBS = [
-  { name: 'US EAST // IAD', x: 0.25, y: 0.40 },
-  { name: 'US WEST // SFO', x: 0.14, y: 0.42 },
-  { name: 'EU WEST // LHR', x: 0.46, y: 0.31 },
-  { name: 'EU CENT // FRA', x: 0.52, y: 0.34 },
-  { name: 'APAC // NRT',    x: 0.81, y: 0.41 },
-  { name: 'SA EAST // GRU', x: 0.33, y: 0.72 },
-  { name: 'AU EAST // SYD', x: 0.84, y: 0.74 }
+  { name: 'US WEST',   x: 0.14, y: 0.33 },
+  { name: 'US EAST',   x: 0.24, y: 0.34 },
+  { name: 'BRASIL',    x: 0.32, y: 0.66 },
+  { name: 'LONDON',    x: 0.46, y: 0.26 },
+  { name: 'FRANKFURT', x: 0.51, y: 0.28 },
+  { name: 'LAGOS',     x: 0.48, y: 0.52 },
+  { name: 'TOKYO',     x: 0.84, y: 0.36 },
+  { name: 'SYDNEY',    x: 0.84, y: 0.71 }
 ];
 
 function spawnArc() {
@@ -2284,8 +2299,8 @@ function spawnArc() {
   arcs.push({
     x1: a.x, y1: a.y, x2: b.x, y2: b.y,
     progress: 0,
-    speed: 0.011 + Math.random() * 0.012,
-    color: Math.random() > 0.28 ? '#ff2a4b' : '#00e5ff'
+    speed: 0.012 + Math.random() * 0.012,
+    color: Math.random() > 0.35 ? '#ffaa00' : '#ff2a4b'
   });
 }
 
@@ -2294,75 +2309,40 @@ function drawWorldMap() {
   const h = worldCanvas.height;
   wCtx.clearRect(0, 0, w, h);
 
-  /* Tactical Grid */
-  wCtx.strokeStyle = 'rgba(255, 42, 75, 0.07)';
-  wCtx.lineWidth = 1;
-  for (let x = 0; x < w; x += 40) {
-    wCtx.beginPath(); wCtx.moveTo(x, 0); wCtx.lineTo(x, h); wCtx.stroke();
+  const step = Math.max(5, Math.floor(w / 135));
+  for (let x = step; x < w - step; x += step) {
+    for (let y = step; y < h - step; y += step) {
+      const nx = x / w;
+      const ny = y / h;
+      if (isLand(nx, ny)) {
+        wCtx.fillStyle = 'rgba(210, 195, 205, 0.34)';
+        wCtx.beginPath();
+        wCtx.arc(x, y, 1.45, 0, Math.PI * 2);
+        wCtx.fill();
+      }
+    }
   }
-  for (let y = 0; y < h; y += 40) {
-    wCtx.beginPath(); wCtx.moveTo(0, y); wCtx.lineTo(w, y); wCtx.stroke();
-  }
 
-  /* Detailed Continent Polygons */
-  const continents = [
-    [[0.09,0.24],[0.27,0.22],[0.30,0.38],[0.23,0.50],[0.15,0.47],[0.11,0.34]],
-    [[0.27,0.55],[0.36,0.58],[0.38,0.74],[0.31,0.85],[0.27,0.72]],
-    [[0.43,0.22],[0.57,0.20],[0.58,0.38],[0.45,0.39]],
-    [[0.45,0.43],[0.56,0.43],[0.59,0.64],[0.52,0.78],[0.47,0.62]],
-    [[0.59,0.22],[0.85,0.24],[0.86,0.49],[0.71,0.54],[0.61,0.44]],
-    [[0.77,0.64],[0.89,0.64],[0.88,0.80],[0.78,0.79]]
-  ];
-
-  wCtx.fillStyle = 'rgba(255, 42, 75, 0.11)';
-  wCtx.strokeStyle = 'rgba(255, 42, 75, 0.34)';
-  wCtx.lineWidth = 1.4;
-  continents.forEach(poly => {
-    wCtx.beginPath();
-    poly.forEach(([px, py], i) => {
-      if (i === 0) wCtx.moveTo(px * w, py * h);
-      else wCtx.lineTo(px * w, py * h);
-    });
-    wCtx.closePath();
-    wCtx.fill();
-    wCtx.stroke();
-  });
-
-  /* Rotating Radar Sweep */
-  radarAngle += 0.015;
-  const cx = w * 0.5;
-  const cy = h * 0.5;
-  const rad = Math.max(w, h) * 0.6;
-  const grad = wCtx.createRadialGradient(cx, cy, 10, cx, cy, rad);
-  grad.addColorStop(0, 'rgba(0, 229, 255, 0.06)');
-  grad.addColorStop(1, 'rgba(255, 42, 75, 0)');
-  wCtx.fillStyle = grad;
-  wCtx.beginPath();
-  wCtx.moveTo(cx, cy);
-  wCtx.arc(cx, cy, rad, radarAngle, radarAngle + 0.45);
-  wCtx.closePath();
-  wCtx.fill();
-
-  /* SOC Hub Markers */
   SOC_HUBS.forEach(hub => {
     const hx = hub.x * w;
     const hy = hub.y * h;
-    wCtx.fillStyle = '#00e5ff';
+    wCtx.fillStyle = '#ffaa00';
     wCtx.beginPath();
-    wCtx.arc(hx, hy, 3, 0, Math.PI * 2);
+    wCtx.arc(hx, hy, 3.2, 0, Math.PI * 2);
     wCtx.fill();
 
-    wCtx.strokeStyle = 'rgba(0, 229, 255, 0.35)';
+    wCtx.strokeStyle = 'rgba(255, 170, 0, 0.4)';
+    wCtx.lineWidth = 1.2;
     wCtx.beginPath();
-    wCtx.arc(hx, hy, 7, 0, Math.PI * 2);
+    wCtx.arc(hx, hy, 7.5, 0, Math.PI * 2);
     wCtx.stroke();
 
-    wCtx.fillStyle = 'rgba(245, 237, 240, 0.72)';
+    wCtx.fillStyle = 'rgba(245, 237, 240, 0.82)';
     wCtx.font = 'bold 10px Courier New, monospace';
     wCtx.fillText(hub.name, hx + 10, hy + 3);
   });
 
-  if (Math.random() < 0.08 && arcs.length < 9) {
+  if (Math.random() < 0.09 && arcs.length < 10) {
     spawnArc();
     pktTotal += Math.floor(Math.random() * 5) + 1;
     const pktEl = document.getElementById('pktcount');
@@ -2374,10 +2354,10 @@ function drawWorldMap() {
     const sx = arc.x1 * w, sy = arc.y1 * h;
     const ex = arc.x2 * w, ey = arc.y2 * h;
     const mx = (sx + ex) / 2;
-    const my = Math.min(sy, ey) - 48;
+    const my = Math.min(sy, ey) - 52;
 
-    wCtx.strokeStyle = arc.color === '#ff2a4b' ? 'rgba(255, 42, 75, 0.35)' : 'rgba(0, 229, 255, 0.3)';
-    wCtx.lineWidth = 1.6;
+    wCtx.strokeStyle = arc.color === '#ffaa00' ? 'rgba(255, 170, 0, 0.45)' : 'rgba(255, 42, 75, 0.45)';
+    wCtx.lineWidth = 1.8;
     wCtx.beginPath();
     wCtx.moveTo(sx, sy);
     wCtx.quadraticCurveTo(mx, my, ex, ey);
@@ -2387,9 +2367,9 @@ function drawWorldMap() {
     const px = (1 - t) * (1 - t) * sx + 2 * (1 - t) * t * mx + t * t * ex;
     const py = (1 - t) * (1 - t) * sy + 2 * (1 - t) * t * my + t * t * ey;
 
-    wCtx.fillStyle = arc.color;
+    wCtx.fillStyle = '#ffffff';
     wCtx.beginPath();
-    wCtx.arc(px, py, 3.6, 0, Math.PI * 2);
+    wCtx.arc(px, py, 3.2, 0, Math.PI * 2);
     wCtx.fill();
 
     if (arc.progress >= 1.15) arcs.splice(idx, 1);
@@ -2427,7 +2407,6 @@ function drawNodeGlyph(ctx, id, nx, ny, color) {
   ctx.lineWidth = 1.8;
 
   if (id === 'EDGEFW') {
-    /* Shield Glyph */
     ctx.beginPath();
     ctx.moveTo(nx, ny - 10);
     ctx.lineTo(nx + 9, ny - 6);
@@ -2438,13 +2417,11 @@ function drawNodeGlyph(ctx, id, nx, ny, color) {
     ctx.closePath();
     ctx.stroke();
   } else if (id === 'WEB01') {
-    /* Server Rack Glyph */
     ctx.strokeRect(nx - 9, ny - 9, 18, 7);
     ctx.strokeRect(nx - 9, ny + 1, 18, 7);
     ctx.fillRect(nx - 6, ny - 6, 2, 2);
     ctx.fillRect(nx - 6, ny + 4, 2, 2);
   } else if (id === 'MAILGW') {
-    /* Envelope Glyph */
     ctx.strokeRect(nx - 9, ny - 7, 18, 14);
     ctx.beginPath();
     ctx.moveTo(nx - 9, ny - 7);
@@ -2452,13 +2429,11 @@ function drawNodeGlyph(ctx, id, nx, ny, color) {
     ctx.lineTo(nx + 9, ny - 7);
     ctx.stroke();
   } else if (id === 'ADDC01') {
-    /* Key / Lock Glyph */
     ctx.strokeRect(nx - 7, ny - 2, 14, 10);
     ctx.beginPath();
     ctx.arc(nx, ny - 2, 5, Math.PI, 0);
     ctx.stroke();
   } else if (id === 'DBPROD') {
-    /* Database Cylinder Glyph */
     ctx.beginPath();
     ctx.ellipse(nx, ny - 6, 9, 4, 0, 0, Math.PI * 2);
     ctx.stroke();
@@ -2469,7 +2444,6 @@ function drawNodeGlyph(ctx, id, nx, ny, color) {
     ctx.lineTo(nx + 9, ny - 6);
     ctx.stroke();
   } else if (id === 'AWSIAM') {
-    /* Cloud Glyph */
     ctx.beginPath();
     ctx.arc(nx - 4, ny + 2, 5, Math.PI * 0.5, Math.PI * 1.5);
     ctx.arc(nx + 1, ny - 2, 6, Math.PI, 0);
