@@ -1254,82 +1254,432 @@ function animate3D() {
   requestAnimationFrame(animate3D);
 }
 
-const arcadeCanvas = document.getElementById('arcadecanvas'), aCtx = arcadeCanvas.getContext('2d');
-function startArcade(mode) {
-  AudioEngine.play('good'); state.arcadeMode = mode; state.arcadeScore = 0; state.arcadeHp = 100; state.arcadeTime = 45; state.fallingItems = [];
-  state.playerPos = { x: 480, z: 245, tx: 480, tz: 245, invuln: 0 };
-  document.getElementById('lobbyview').classList.add('hidden'); document.getElementById('navtabsbar').classList.add('hidden');
-  document.getElementById('arcadeview').classList.remove('hidden'); document.getElementById('abortbtn').classList.remove('hidden');
-  const pad = document.getElementById('decoderpad');
-  if (mode === 'decoder') { arcadeCanvas.classList.add('hidden'); pad.classList.remove('hidden'); startDecoderRound(); }
-  else { pad.classList.add('hidden'); arcadeCanvas.classList.remove('hidden'); arcadeCanvas.width = 960; arcadeCanvas.height = 490; }
-  updateArcadeHUD(); clearInterval(state.arcadeInterval);
-  state.arcadeInterval = setInterval(() => { state.arcadeTime--; if (state.arcadeMode === 'runner') state.arcadeScore += 15; updateArcadeHUD(); if (state.arcadeTime <= 0 || state.arcadeHp <= 0) endArcade(); }, 1000);
-}
-function updateArcadeHUD() { document.getElementById('archudscore').textContent = state.arcadeScore; document.getElementById('archudtimer').textContent = `${state.arcadeTime}S`; document.getElementById('archudhp').textContent = `${state.arcadeHp}%`; }
-arcadeCanvas.addEventListener('click', e => {
-  if (!state.arcadeMode) return;
-  const rect = arcadeCanvas.getBoundingClientRect(), mx = (e.clientX - rect.left) * (960 / rect.width), my = (e.clientY - rect.top) * (490 / rect.height);
-  if (state.arcadeMode === 'defender') {
-    for (let i = state.fallingItems.length - 1; i >= 0; i--) {
-      const it = state.fallingItems[i];
-      if (mx >= it.x - 10 && mx <= it.x + it.w + 10 && my >= it.y - 10 && my <= it.y + it.h + 10) {
-        if (it.bad) { AudioEngine.play('zap'); state.arcadeScore += 50; } else { AudioEngine.play('bad'); state.arcadeHp = Math.max(0, state.arcadeHp - 10); }
-        state.fallingItems.splice(i, 1); updateArcadeHUD(); if (state.arcadeHp <= 0) endArcade(); break;
-      }
-    }
-  } else if (state.arcadeMode === 'runner') { state.playerPos.tx = mx; state.playerPos.tz = my; }
+const arcadeCanvas = document.getElementById('arcadecanvas');
+const aCtx = arcadeCanvas.getContext('2d');
+let arcMouse = { x: 480, y: 245 };
+let arcLasers = [];
+let arcParticles = [];
+let arcCombo = 1;
+
+arcadeCanvas.addEventListener('mousemove', e => {
+  const rect = arcadeCanvas.getBoundingClientRect();
+  arcMouse.x = (e.clientX - rect.left) * (960 / rect.width);
+  arcMouse.y = (e.clientY - rect.top) * (490 / rect.height);
 });
+
+function spawnExplosion(x, y, color) {
+  for (let i = 0; i < 14; i++) {
+    const ang = (Math.PI * 2 * i) / 14 + Math.random() * 0.4;
+    const spd = 2 + Math.random() * 4.5;
+    arcParticles.push({ x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, life: 24, color });
+  }
+}
+
+function startArcade(mode) {
+  clearInterval(state.arcadeInterval);
+  AudioEngine.play('good');
+  state.arcadeMode = mode;
+  state.arcadeScore = 0;
+  state.arcadeHp = 100;
+  state.arcadeTime = 45;
+  state.fallingItems = [];
+  arcLasers = [];
+  arcParticles = [];
+  arcCombo = 1;
+  state.playerPos = { x: 480, z: 245, tx: 480, tz: 245, invuln: 0 };
+
+  document.getElementById('lobbyview').classList.add('hidden');
+  document.getElementById('navtabsbar').classList.add('hidden');
+  document.getElementById('pbqview').classList.add('hidden');
+  document.getElementById('storyview').classList.add('hidden');
+  document.getElementById('arcadeview').classList.remove('hidden');
+  document.getElementById('abortbtn').classList.remove('hidden');
+  document.getElementById('defcontext').textContent = 'QUICK ARCADE // LIVE';
+
+  const pad = document.getElementById('decoderpad');
+  pad.classList.add('hidden');
+  arcadeCanvas.classList.add('hidden');
+
+  if (mode === 'decoder') {
+    pad.classList.remove('hidden');
+    document.getElementById('archudtitle').textContent = 'SIGNAL DECODER (9-NODE)';
+    document.getElementById('archuddesc').textContent = 'Watch the vault keypad sequence and repeat it to crack the encryption!';
+    startDecoderRound();
+  } else {
+    arcadeCanvas.classList.remove('hidden');
+    arcadeCanvas.width = 960;
+    arcadeCanvas.height = 490;
+    if (mode === 'defender') {
+      document.getElementById('archudtitle').textContent = 'FIREWALL DEFENDER';
+      document.getElementById('archuddesc').textContent = 'Aim & Click to fire plasma bolts at red Malware! Let green HTTPS packets pass.';
+    } else {
+      document.getElementById('archudtitle').textContent = 'VAULT BREACH RUNNER';
+      document.getElementById('archuddesc').textContent = 'Collect golden Data Cubes (+150) & dodge red Hunter Drones with WASD/Arrows/Mouse!';
+    }
+  }
+
+  updateArcadeHUD();
+  state.arcadeInterval = setInterval(() => {
+    if (!state.arcadeMode) return;
+    state.arcadeTime--;
+    if (state.arcadeMode === 'runner') state.arcadeScore += 20;
+    updateArcadeHUD();
+    if (state.arcadeTime <= 0 || state.arcadeHp <= 0) endArcade();
+  }, 1000);
+}
+
+function updateArcadeHUD() {
+  document.getElementById('archudscore').textContent = `${state.arcadeScore} (${arcCombo}x)`;
+  document.getElementById('archudtimer').textContent = `${state.arcadeTime}S`;
+  document.getElementById('archudhp').textContent = `${state.arcadeHp}%`;
+}
+
+arcadeCanvas.addEventListener('mousedown', e => {
+  if (!state.arcadeMode || state.arcadeMode === 'decoder') return;
+  const rect = arcadeCanvas.getBoundingClientRect();
+  const mx = (e.clientX - rect.left) * (960 / rect.width);
+  const my = (e.clientY - rect.top) * (490 / rect.height);
+  arcMouse.x = mx;
+  arcMouse.y = my;
+
+  if (state.arcadeMode === 'defender') {
+    AudioEngine.play('zap');
+    const ang = Math.atan2(my - 455, mx - 480);
+    arcLasers.push({ x: 480, y: 455, vx: Math.cos(ang) * 16, vy: Math.sin(ang) * 16 });
+  } else if (state.arcadeMode === 'runner') {
+    state.playerPos.tx = mx;
+    state.playerPos.tz = my;
+  }
+});
+
 function startDecoderRound() {
-  const grid = document.getElementById('decodergrid'); grid.innerHTML = '';
-  for (let i = 0; i < 6; i++) {
-    const btn = document.createElement('button'); btn.className = 'flagbtn'; btn.style.height = '90px'; btn.textContent = `NODE 0${i + 1}`;
+  const grid = document.getElementById('decodergrid');
+  grid.innerHTML = '';
+  grid.style.gridTemplateColumns = 'repeat(3, 110px)';
+  const tones = [330, 392, 440, 494, 523, 587, 659, 740, 880];
+
+  for (let i = 0; i < 9; i++) {
+    const btn = document.createElement('button');
+    btn.className = 'flagbtn';
+    btn.style.height = '76px';
+    btn.style.fontSize = '16px';
+    btn.textContent = `0${i + 1}`;
     btn.onclick = () => {
-      if (state.decoderLocked) return;
-      AudioEngine.play('click'); state.decoderUser.push(i);
-      if (state.decoderUser[state.decoderUser.length - 1] !== state.decoderSeq[state.decoderUser.length - 1]) { AudioEngine.play('bad'); state.arcadeHp -= 25; updateArcadeHUD(); if (state.arcadeHp <= 0) endArcade(); else nextDecoderStep(); return; }
-      if (state.decoderUser.length === state.decoderSeq.length) { AudioEngine.play('good'); state.arcadeScore += state.decoderSeq.length * 100; updateArcadeHUD(); setTimeout(nextDecoderStep, 500); }
+      if (state.decoderLocked || state.arcadeMode !== 'decoder') return;
+      playTone(tones[i]);
+      btn.style.background = 'var(--green)';
+      btn.style.color = '#050305';
+      setTimeout(() => { btn.style.background = 'var(--panel2)'; btn.style.color = '#fff'; }, 180);
+
+      state.decoderUser.push(i);
+      const step = state.decoderUser.length - 1;
+      if (state.decoderUser[step] !== state.decoderSeq[step]) {
+        AudioEngine.play('bad');
+        triggerDamageEffect();
+        arcCombo = 1;
+        state.arcadeHp = Math.max(0, state.arcadeHp - 25);
+        updateArcadeHUD();
+        if (state.arcadeHp <= 0) endArcade();
+        else {
+          document.getElementById('decoderstatus').textContent = 'MISALIGNED KEY! WATCH AGAIN...';
+          setTimeout(replayDecoderSeq, 800);
+        }
+        return;
+      }
+      if (state.decoderUser.length === state.decoderSeq.length) {
+        AudioEngine.play('good');
+        state.arcadeScore += state.decoderSeq.length * 120 * arcCombo;
+        arcCombo = Math.min(5, arcCombo + 1);
+        updateArcadeHUD();
+        document.getElementById('decoderstatus').textContent = 'LAYER CRACKED! NEXT CIPHER...';
+        setTimeout(nextDecoderStep, 650);
+      }
     };
     grid.appendChild(btn);
   }
-  state.decoderSeq = []; nextDecoderStep();
+  state.decoderSeq = [];
+  nextDecoderStep();
 }
+
+function playTone(freq) {
+  if (!AudioEngine.sfxEnabled) return;
+  AudioEngine.init();
+  if (!AudioEngine.ctx) return;
+  const now = AudioEngine.ctx.currentTime;
+  const osc = AudioEngine.ctx.createOscillator();
+  const g = AudioEngine.ctx.createGain();
+  osc.type = 'triangle';
+  osc.frequency.setValueAtTime(freq, now);
+  g.gain.setValueAtTime(0.12, now);
+  g.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+  osc.connect(g); g.connect(AudioEngine.ctx.destination);
+  osc.start(now); osc.stop(now + 0.2);
+}
+
 function nextDecoderStep() {
-  state.decoderUser = []; state.decoderLocked = true; state.decoderSeq.push(Math.floor(Math.random() * 6));
+  state.decoderSeq.push(Math.floor(Math.random() * 9));
+  replayDecoderSeq();
+}
+
+function replayDecoderSeq() {
+  if (state.arcadeMode !== 'decoder') return;
+  state.decoderUser = [];
+  state.decoderLocked = true;
+  const tones = [330, 392, 440, 494, 523, 587, 659, 740, 880];
+  document.getElementById('decoderstatus').textContent = `MEMORIZE SEQUENCE (${state.decoderSeq.length} NODES)...`;
   const btns = document.querySelectorAll('#decodergrid button');
   state.decoderSeq.forEach((idx, step) => {
-    setTimeout(() => { btns[idx].style.background = 'var(--cyan)'; setTimeout(() => { btns[idx].style.background = 'var(--panel2)'; if (step === state.decoderSeq.length - 1) state.decoderLocked = false; }, 350); }, (step + 1) * 600);
+    setTimeout(() => {
+      if (state.arcadeMode !== 'decoder') return;
+      playTone(tones[idx]);
+      btns[idx].style.background = 'var(--cyan)';
+      btns[idx].style.color = '#050305';
+      setTimeout(() => {
+        btns[idx].style.background = 'var(--panel2)';
+        btns[idx].style.color = '#fff';
+        if (step === state.decoderSeq.length - 1) {
+          state.decoderLocked = false;
+          document.getElementById('decoderstatus').textContent = 'YOUR TURN: REPEAT THE SEQUENCE!';
+        }
+      }, 300);
+    }, (step + 1) * 560);
   });
 }
+
 function updateAndDrawArcade() {
-  if (!state.arcadeMode || state.arcadeMode === 'decoder') { requestAnimationFrame(updateAndDrawArcade); return; }
-  aCtx.clearRect(0, 0, 960, 490); aCtx.fillStyle = '#070509'; aCtx.fillRect(0, 0, 960, 490);
-  if (state.arcadeMode === 'defender') {
-    aCtx.fillStyle = 'rgba(0, 229, 255, 0.18)'; aCtx.fillRect(0, 445, 960, 45);
-    if (Math.random() < 0.045) state.fallingItems.push({ x: 40 + Math.random() * 800, y: -30, w: 110, h: 34, vy: 2.5, bad: Math.random() > 0.28, label: Math.random() > 0.28 ? 'MALWARE.EXE' : 'HTTPS_USER' });
-    for (let i = state.fallingItems.length - 1; i >= 0; i--) {
-      const it = state.fallingItems[i]; it.y += it.vy;
-      aCtx.fillStyle = it.bad ? '#2e0914' : '#08261a'; aCtx.strokeStyle = it.bad ? '#ff2a4b' : '#00ff88'; aCtx.fillRect(it.x, it.y, it.w, it.h); aCtx.strokeRect(it.x, it.y, it.w, it.h);
-      aCtx.fillStyle = '#fff'; aCtx.font = 'bold 12px Courier New, monospace'; aCtx.textAlign = 'center'; aCtx.fillText(it.label, it.x + it.w / 2, it.y + 21);
-      if (it.y >= 445) { if (it.bad) { AudioEngine.play('bad'); state.arcadeHp -= 15; updateArcadeHUD(); if (state.arcadeHp <= 0) { endArcade(); return; } } else { state.arcadeScore += 25; updateArcadeHUD(); } state.fallingItems.splice(i, 1); }
-    }
-  } else {
-    const p = state.playerPos;
-    if (state.keys['w'] || state.keys['arrowup']) p.z -= 5; if (state.keys['s'] || state.keys['arrowdown']) p.z += 5;
-    if (state.keys['a'] || state.keys['arrowleft']) p.x -= 5; if (state.keys['d'] || state.keys['arrowright']) p.x += 5;
-    p.x = Math.max(25, Math.min(935, p.x)); p.z = Math.max(35, Math.min(455, p.z));
-    if (Math.random() < 0.05) state.fallingItems.push({ x: Math.random() > 0.5 ? 10 : 950, y: 30 + Math.random() * 430, vx: (Math.random() > 0.5 ? 1 : -1) * 4, vy: (Math.random() - 0.5) * 3 });
-    for (let i = state.fallingItems.length - 1; i >= 0; i--) {
-      const sp = state.fallingItems[i]; sp.x += sp.vx; sp.y += sp.vy; if (sp.y < 20 || sp.y > 470) sp.vy *= -1;
-      aCtx.fillStyle = '#ff2a4b'; aCtx.beginPath(); aCtx.arc(sp.x, sp.y, 10, 0, Math.PI * 2); aCtx.fill();
-      if (Math.hypot(p.x - sp.x, p.z - sp.y) < 22) { AudioEngine.play('bad'); state.arcadeHp -= 20; state.fallingItems.splice(i, 1); updateArcadeHUD(); if (state.arcadeHp <= 0) { endArcade(); return; } continue; }
-      if (sp.x < -30 || sp.x > 990) state.fallingItems.splice(i, 1);
-    }
-    aCtx.fillStyle = '#00e5ff'; aCtx.beginPath(); aCtx.arc(p.x, p.z, 14, 0, Math.PI * 2); aCtx.fill();
+  if (!state.arcadeMode || state.arcadeMode === 'decoder') {
+    requestAnimationFrame(updateAndDrawArcade);
+    return;
   }
+
+  aCtx.clearRect(0, 0, 960, 490);
+  aCtx.fillStyle = '#07050b';
+  aCtx.fillRect(0, 0, 960, 490);
+
+  /* Cyber Grid Background */
+  aCtx.strokeStyle = 'rgba(0, 229, 255, 0.07)';
+  aCtx.lineWidth = 1;
+  for (let gx = 0; gx < 960; gx += 40) { aCtx.beginPath(); aCtx.moveTo(gx, 0); aCtx.lineTo(gx, 490); aCtx.stroke(); }
+  for (let gy = 0; gy < 490; gy += 40) { aCtx.beginPath(); aCtx.moveTo(0, gy); aCtx.lineTo(960, gy); aCtx.stroke(); }
+
+  /* Update & Draw Particles */
+  for (let i = arcParticles.length - 1; i >= 0; i--) {
+    const pt = arcParticles[i];
+    pt.x += pt.vx; pt.y += pt.vy; pt.life--;
+    aCtx.fillStyle = pt.color;
+    aCtx.globalAlpha = Math.max(0, pt.life / 24);
+    aCtx.fillRect(pt.x - 3, pt.y - 3, 6, 6);
+    aCtx.globalAlpha = 1;
+    if (pt.life <= 0) arcParticles.splice(i, 1);
+  }
+
+  if (state.arcadeMode === 'defender') {
+    /* Firewall Core Line */
+    aCtx.fillStyle = 'rgba(0, 229, 255, 0.14)';
+    aCtx.fillRect(0, 445, 960, 45);
+    aCtx.strokeStyle = '#00e5ff';
+    aCtx.beginPath(); aCtx.moveTo(0, 445); aCtx.lineTo(960, 445); aCtx.stroke();
+
+    /* Turret Aim Line & Base */
+    const aimAng = Math.atan2(arcMouse.y - 455, arcMouse.x - 480);
+    aCtx.strokeStyle = 'rgba(0, 229, 255, 0.25)';
+    aCtx.setLineDash([6, 6]);
+    aCtx.beginPath(); aCtx.moveTo(480, 455); aCtx.lineTo(arcMouse.x, arcMouse.y); aCtx.stroke();
+    aCtx.setLineDash([]);
+
+    aCtx.save();
+    aCtx.translate(480, 455);
+    aCtx.rotate(aimAng);
+    aCtx.fillStyle = '#00e5ff';
+    aCtx.fillRect(0, -6, 32, 12);
+    aCtx.restore();
+    aCtx.fillStyle = '#181017';
+    aCtx.strokeStyle = '#00e5ff';
+    aCtx.beginPath(); aCtx.arc(480, 462, 22, Math.PI, 0); aCtx.fill(); aCtx.stroke();
+
+    /* Spawn Falling Threats & Safe Traffic */
+    if (Math.random() < 0.045) {
+      const roll = Math.random();
+      const type = roll < 0.65 ? 'bad' : (roll < 0.9 ? 'good' : 'heal');
+      const labels = { bad: ['RANSOM.EXE', 'TROJAN.DLL', 'SQLI_DROP', 'C2_BEACON'], good: ['HTTPS_200', 'AUTH_OK', 'TLS_SYNC'], heal: ['PATCH_+15HP'] };
+      const list = labels[type];
+      state.fallingItems.push({
+        x: 50 + Math.random() * 760, y: -32, w: 116, h: 32,
+        vy: type === 'bad' ? (2.1 + Math.random() * 1.5) : 2.3,
+        type, label: list[Math.floor(Math.random() * list.length)]
+      });
+    }
+
+    /* Update Plasma Lasers */
+    for (let li = arcLasers.length - 1; li >= 0; li--) {
+      const lz = arcLasers[li];
+      lz.x += lz.vx; lz.y += lz.vy;
+      aCtx.fillStyle = '#00e5ff';
+      aCtx.beginPath(); aCtx.arc(lz.x, lz.y, 5, 0, Math.PI * 2); aCtx.fill();
+      if (lz.x < 0 || lz.x > 960 || lz.y < 0 || lz.y > 490) { arcLasers.splice(li, 1); continue; }
+
+      for (let fi = state.fallingItems.length - 1; fi >= 0; fi--) {
+        const it = state.fallingItems[fi];
+        if (lz.x >= it.x && lz.x <= it.x + it.w && lz.y >= it.y && lz.y <= it.y + it.h) {
+          arcLasers.splice(li, 1);
+          state.fallingItems.splice(fi, 1);
+          if (it.type === 'bad') {
+            AudioEngine.play('good');
+            spawnExplosion(it.x + it.w / 2, it.y + 16, '#ff2a4b');
+            state.arcadeScore += 60 * arcCombo;
+            arcCombo = Math.min(5, arcCombo + 1);
+          } else if (it.type === 'heal') {
+            AudioEngine.play('good');
+            spawnExplosion(it.x + it.w / 2, it.y + 16, '#ffaa00');
+            state.arcadeHp = Math.min(100, state.arcadeHp + 15);
+            state.arcadeScore += 100;
+          } else {
+            AudioEngine.play('bad');
+            spawnExplosion(it.x + it.w / 2, it.y + 16, '#00ff88');
+            arcCombo = 1;
+            state.arcadeHp = Math.max(0, state.arcadeHp - 10);
+          }
+          updateArcadeHUD();
+          if (state.arcadeHp <= 0) { endArcade(); return; }
+          break;
+        }
+      }
+    }
+
+    /* Update Falling Items */
+    for (let i = state.fallingItems.length - 1; i >= 0; i--) {
+      const it = state.fallingItems[i];
+      it.y += it.vy;
+      const colors = { bad: ['#2e0914', '#ff2a4b'], good: ['#08261a', '#00ff88'], heal: ['#2b1d07', '#ffaa00'] };
+      aCtx.fillStyle = colors[it.type][0];
+      aCtx.strokeStyle = colors[it.type][1];
+      aCtx.lineWidth = 2;
+      aCtx.fillRect(it.x, it.y, it.w, it.h);
+      aCtx.strokeRect(it.x, it.y, it.w, it.h);
+      aCtx.fillStyle = '#ffffff';
+      aCtx.font = 'bold 12px Courier New, monospace';
+      aCtx.textAlign = 'center';
+      aCtx.fillText(it.label, it.x + it.w / 2, it.y + 20);
+
+      if (it.y >= 445) {
+        if (it.type === 'bad') {
+          AudioEngine.play('bad');
+          triggerDamageEffect();
+          arcCombo = 1;
+          state.arcadeHp = Math.max(0, state.arcadeHp - 15);
+          updateArcadeHUD();
+          if (state.arcadeHp <= 0) { endArcade(); return; }
+        } else if (it.type === 'good') {
+          state.arcadeScore += 30;
+          updateArcadeHUD();
+        }
+        state.fallingItems.splice(i, 1);
+      }
+    }
+  } else if (state.arcadeMode === 'runner') {
+    const p = state.playerPos;
+    let dx = 0, dy = 0;
+    if (state.keys['w'] || state.keys['arrowup']) dy -= 1;
+    if (state.keys['s'] || state.keys['arrowdown']) dy += 1;
+    if (state.keys['a'] || state.keys['arrowleft']) dx -= 1;
+    if (state.keys['d'] || state.keys['arrowright']) dx += 1;
+
+    if (dx !== 0 || dy !== 0) {
+      const len = Math.hypot(dx, dy);
+      p.x += (dx / len) * 6.2;
+      p.z += (dy / len) * 6.2;
+      p.tx = p.x; p.tz = p.z;
+    } else {
+      const dist = Math.hypot(p.tx - p.x, p.tz - p.z);
+      if (dist > 4) {
+        p.x += ((p.tx - p.x) / dist) * 6.2;
+        p.z += ((p.tz - p.z) / dist) * 6.2;
+      }
+    }
+    p.x = Math.max(25, Math.min(935, p.x));
+    p.z = Math.max(30, Math.min(460, p.z));
+
+    /* Spawn Red Hunter Drones & Golden Data Cubes */
+    if (Math.random() < 0.055) {
+      const fromLeft = Math.random() > 0.5;
+      state.fallingItems.push({
+        kind: 'drone', x: fromLeft ? 10 : 950, y: 30 + Math.random() * 430,
+        vx: (fromLeft ? 1 : -1) * (3.2 + Math.random() * 2.5), vy: (Math.random() - 0.5) * 3.2
+      });
+    }
+    if (Math.random() < 0.025) {
+      state.fallingItems.push({ kind: 'cube', x: 70 + Math.random() * 820, y: 60 + Math.random() * 370, vx: 0, vy: 0, life: 360 });
+    }
+
+    for (let i = state.fallingItems.length - 1; i >= 0; i--) {
+      const obj = state.fallingItems[i];
+      if (obj.kind === 'cube') {
+        obj.life--;
+        aCtx.fillStyle = '#ffaa00';
+        aCtx.strokeStyle = '#ffffff';
+        aCtx.fillRect(obj.x - 10, obj.y - 10, 20, 20);
+        aCtx.strokeRect(obj.x - 10, obj.y - 10, 20, 20);
+        if (Math.hypot(p.x - obj.x, p.z - obj.y) < 26) {
+          AudioEngine.play('good');
+          spawnExplosion(obj.x, obj.y, '#ffaa00');
+          state.arcadeScore += 150 * arcCombo;
+          arcCombo = Math.min(5, arcCombo + 1);
+          updateArcadeHUD();
+          state.fallingItems.splice(i, 1);
+          continue;
+        }
+        if (obj.life <= 0) state.fallingItems.splice(i, 1);
+      } else {
+        obj.x += obj.vx; obj.y += obj.vy;
+        if (obj.y < 20 || obj.y > 470) obj.vy *= -1;
+        aCtx.fillStyle = 'rgba(255, 42, 75, 0.25)';
+        aCtx.beginPath(); aCtx.arc(obj.x, obj.y, 18, 0, Math.PI * 2); aCtx.fill();
+        aCtx.fillStyle = '#ff2a4b';
+        aCtx.beginPath(); aCtx.arc(obj.x, obj.y, 10, 0, Math.PI * 2); aCtx.fill();
+
+        if (Math.hypot(p.x - obj.x, p.z - obj.y) < 22) {
+          AudioEngine.play('bad');
+          triggerDamageEffect();
+          spawnExplosion(p.x, p.z, '#ff2a4b');
+          arcCombo = 1;
+          state.arcadeHp = Math.max(0, state.arcadeHp - 20);
+          state.fallingItems.splice(i, 1);
+          updateArcadeHUD();
+          if (state.arcadeHp <= 0) { endArcade(); return; }
+          continue;
+        }
+        if (obj.x < -30 || obj.x > 990) state.fallingItems.splice(i, 1);
+      }
+    }
+
+    /* Draw Player Shielded Operative */
+    aCtx.strokeStyle = '#00ff88';
+    aCtx.lineWidth = 2;
+    aCtx.beginPath(); aCtx.arc(p.x, p.z, 20, 0, Math.PI * 2); aCtx.stroke();
+    aCtx.fillStyle = '#00e5ff';
+    aCtx.beginPath(); aCtx.arc(p.x, p.z, 13, 0, Math.PI * 2); aCtx.fill();
+  }
+
   requestAnimationFrame(updateAndDrawArcade);
 }
-function endArcade() { clearInterval(state.arcadeInterval); const score = state.arcadeScore; if (score > state.arcadeBest) { state.arcadeBest = score; localStorage.setItem('coderedarcadebest', String(score)); } state.arcadeMode = null; showDebriefModal(true, `ARCADE SCORE: ${score}`, 'Arcade Run Complete!', `BEST: ${state.arcadeBest}`, 'Play 600+ more drills in CYBER//ARCADE or train on SEC//DRILL using the buttons below!', `CODE//RED Arcade Score: ${score}`); }
+
+function endArcade() {
+  clearInterval(state.arcadeInterval);
+  const score = state.arcadeScore;
+  if (score > state.arcadeBest) {
+    state.arcadeBest = score;
+    localStorage.setItem('coderedarcadebest', String(score));
+  }
+  state.arcadeMode = null;
+  showDebriefModal(
+    true,
+    `ARCADE SCORE: ${score}`,
+    'Quick Arcade Run Complete!',
+    `PERSONAL BEST: ${state.arcadeBest}`,
+    'Ready for 60 hands-on CompTIA PBQs or 3D SOC Story Mode? Jump back to the lobby or launch CYBER//ARCADE & SEC//DRILL from the top bar!',
+    `CODE//RED Arcade Score: ${score} pts! Play free at camerynpurvey.com`
+  );
+}
 
 function openPbqLab(labIdx, qIdx = 0) {
   AudioEngine.play('click');
