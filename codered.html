@@ -22,11 +22,7 @@
     --fontsans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   }
 
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
     background: var(--bg);
@@ -42,10 +38,7 @@
     background-size: 100% 100%, 36px 36px, 36px 36px;
   }
 
-  body.shake {
-    animation: screenshake 0.36s cubic-bezier(.36,.07,.19,.97) both;
-  }
-
+  body.shake { animation: screenshake 0.36s cubic-bezier(.36,.07,.19,.97) both; }
   @keyframes screenshake {
     10%, 90% { transform: translate3d(-2px, 0, 0); }
     20%, 80% { transform: translate3d(4px, 0, 0); }
@@ -53,1133 +46,165 @@
     40%, 60% { transform: translate3d(6px, 0, 0); }
   }
 
-  .flashoverlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(255, 42, 75, 0.24);
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.25s ease;
-    z-index: 999;
-  }
-
-  .flashoverlay.active {
-    opacity: 1;
-  }
-
-  .tickerbar {
-    background: #14070c;
-    border-bottom: 1px solid var(--borderbright);
-    height: 36px;
-    display: flex;
-    align-items: center;
-    overflow: hidden;
-    font-family: var(--fontmono);
-    font-size: 13px;
-    letter-spacing: 0.6px;
-  }
-
-  .tickerbadge {
-    background: var(--red);
-    color: #fff;
-    font-weight: 800;
-    padding: 0 16px;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    white-space: nowrap;
-    z-index: 2;
-  }
-
-  .tickertrack {
-    display: flex;
-    white-space: nowrap;
-    animation: tickerroll 46s linear infinite;
-    padding-left: 24px;
-    color: #ebd0d7;
-  }
-
-  @keyframes tickerroll {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
-  }
-
-  header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 16px 28px;
-    border-bottom: 1px solid var(--border);
-    background: rgba(16, 11, 16, 0.94);
-    backdrop-filter: blur(8px);
-    flex-wrap: wrap;
-    gap: 14px;
-  }
-
-  .brandleft {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    flex-wrap: wrap;
-  }
-
-  .portfoliolink {
-    text-decoration: none;
-    color: var(--text);
-    font-family: var(--fontmono);
-    font-size: 13px;
-    font-weight: 700;
-    border: 1px solid var(--borderbright);
-    padding: 8px 14px;
-    border-radius: 5px;
-    background: rgba(255, 42, 75, 0.08);
-    transition: all 0.2s;
-  }
-
-  .portfoliolink:hover {
-    color: #fff;
-    border-color: var(--red);
-    background: rgba(255, 42, 75, 0.22);
-  }
-
-  .logo {
-    font-family: var(--fontmono);
-    font-size: 28px;
-    font-weight: 900;
-    letter-spacing: 2px;
-    color: #fff;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .logo span {
-    color: var(--red);
-    text-shadow: 0 0 16px var(--redglow);
-  }
-
-  .headerright {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-
-  .defconpill {
-    font-family: var(--fontmono);
-    font-size: 13px;
-    font-weight: 800;
-    padding: 8px 14px;
-    border-radius: 5px;
-    border: 1px solid var(--red);
-    background: rgba(255, 42, 75, 0.15);
-    color: var(--red);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .pulsedot {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: var(--red);
-    box-shadow: 0 0 10px var(--red);
-    animation: blink 1s infinite;
-  }
-
-  @keyframes blink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.25; }
-  }
-
-  .btnicon {
-    background: var(--panel2);
-    border: 1px solid var(--borderbright);
-    color: var(--text);
-    font-family: var(--fontmono);
-    font-size: 13px;
-    font-weight: 700;
-    padding: 8px 14px;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: 0.2s;
-  }
-
-  .btnicon:hover {
-    border-color: var(--red);
-    color: #fff;
-  }
-
-  .navtabsbar {
-    background: #0c080c;
-    border-bottom: 1px solid var(--border);
-    padding: 0 28px;
-    display: flex;
-    gap: 8px;
-    overflow-x: auto;
-    align-items: center;
-  }
-
-  .navtab {
-    background: transparent;
-    border: none;
-    border-bottom: 3px solid transparent;
-    color: var(--muted);
-    font-family: var(--fontmono);
-    font-size: 14px;
-    font-weight: 800;
-    padding: 14px 18px;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: 0.2s;
-    text-decoration: none;
-  }
-
-  .navtab:hover {
-    color: #fff;
-  }
-
-  .navtab.active {
-    color: #fff;
-    border-bottom-color: var(--red);
-    background: linear-gradient(180deg, transparent, rgba(255, 42, 75, 0.1));
-  }
-
-  .navtab.extarcade {
-    color: var(--green);
-    margin-left: auto;
-  }
-
-  .navtab.extdrill {
-    color: var(--cyan);
-  }
-
-  .navtab.extarcade:hover, .navtab.extdrill:hover {
-    color: #fff;
-    background: rgba(0, 229, 255, 0.12);
-  }
-
-  .container {
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 24px 28px 56px;
-  }
-
-  .card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 22px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .card::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, var(--red), transparent);
-    opacity: 0.7;
-  }
-
-  .herogrid {
-    display: grid;
-    grid-template-columns: 1.4fr 1fr;
-    gap: 22px;
-    margin-bottom: 32px;
-  }
-
-  @media (max-width: 1024px) {
-    .herogrid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .mapwrap {
-    position: relative;
-    height: 300px;
-    background: #060407;
-    border: 1px solid var(--borderbright);
-    border-radius: 8px;
-    overflow: hidden;
-  }
-
-  #worldcanvas {
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
-
-  .mapoverlaytext {
-    position: absolute;
-    top: 12px;
-    left: 14px;
-    font-family: var(--fontmono);
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--amber);
-    background: rgba(7, 5, 8, 0.88);
-    padding: 6px 10px;
-    border: 1px solid var(--borderbright);
-    border-radius: 4px;
-  }
-
-  .mapstats {
-    position: absolute;
-    bottom: 12px;
-    left: 14px;
-    right: 14px;
-    display: flex;
-    justify-content: space-between;
-    font-family: var(--fontmono);
-    font-size: 12px;
-    color: var(--muted);
-    background: rgba(7, 5, 8, 0.88);
-    padding: 8px 12px;
-    border: 1px solid var(--border);
-    border-radius: 5px;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .briefbox h1 {
-    font-size: 28px;
-    font-weight: 800;
-    letter-spacing: 0.4px;
-    margin-bottom: 10px;
-    line-height: 1.2;
-  }
-
-  .briefbox p {
-    color: var(--muted);
-    font-size: 16px;
-    line-height: 1.55;
-    margin-bottom: 16px;
-  }
-
-  .certstrip {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 18px;
-  }
-
-  .certpill {
-    font-family: var(--fontmono);
-    font-size: 12px;
-    font-weight: 700;
-    padding: 5px 11px;
-    border-radius: 5px;
-    background: rgba(0, 229, 255, 0.09);
-    border: 1px solid rgba(0, 229, 255, 0.38);
-    color: var(--cyan);
-  }
-
-  .statrow {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-  }
-
-  .statbox {
-    background: var(--panel2);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 12px;
-    text-align: center;
-  }
-
-  .statval {
-    font-family: var(--fontmono);
-    font-size: 22px;
-    font-weight: 800;
-    color: #fff;
-  }
-
-  .statlbl {
-    font-family: var(--fontmono);
-    font-size: 11px;
-    color: var(--muted);
-    margin-top: 4px;
-  }
-
-  .sectionhead {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 16px;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-
-  .sectiontitle {
-    font-family: var(--fontmono);
-    font-size: 16px;
-    font-weight: 800;
-    letter-spacing: 1.2px;
-    color: var(--red);
-  }
-
-  .storygrid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
-    margin-bottom: 36px;
-  }
-
-  @media (max-width: 1160px) {
-    .storygrid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  @media (max-width: 660px) {
-    .storygrid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .storycard {
-    background: linear-gradient(165deg, #160c14, #0d080d);
-    border: 1px solid var(--borderbright);
-    border-radius: 10px;
-    padding: 18px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    transition: 0.22s;
-    cursor: pointer;
-  }
-
-  .storycard:hover {
-    transform: translateY(-4px);
-    border-color: var(--cyan);
-    box-shadow: 0 10px 28px rgba(0, 229, 255, 0.16);
-  }
-
-  .charheader {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 12px;
-  }
-
-  .charavatar {
-    width: 56px;
-    height: 56px;
-    border-radius: 8px;
-    background: #070508;
-    border: 1px solid var(--cyan);
-    flex-shrink: 0;
-  }
-
-  .charname {
-    font-size: 18px;
-    font-weight: 800;
-    color: #fff;
-  }
-
-  .charrole {
-    font-family: var(--fontmono);
-    font-size: 11px;
-    color: var(--cyan);
-  }
-
-  .storytitle {
-    font-family: var(--fontmono);
-    font-size: 15px;
-    font-weight: 800;
-    color: var(--amber);
-    margin-bottom: 6px;
-  }
-
-  .storydesc {
-    font-size: 14px;
-    color: var(--muted);
-    line-height: 1.48;
-    margin-bottom: 14px;
-  }
-
-  .storybtn {
-    width: 100%;
-    background: rgba(0, 229, 255, 0.14);
-    border: 1px solid var(--cyan);
-    color: #fff;
-    border-radius: 6px;
-    padding: 11px;
-    font-family: var(--fontmono);
-    font-size: 13px;
-    font-weight: 800;
-    cursor: pointer;
-    transition: 0.2s;
-  }
-
-  .storycard:hover .storybtn {
-    background: var(--cyan);
-    color: #050305;
-  }
-
-  .arcadegrid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-    margin-bottom: 18px;
-  }
-
-  @media (max-width: 960px) {
-    .arcadegrid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .arcadecard {
-    background: linear-gradient(165deg, #0c171c, #0a080d);
-    border: 1px solid rgba(0, 229, 255, 0.35);
-    border-radius: 10px;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    cursor: pointer;
-    transition: 0.2s;
-  }
-
-  .arcadecard:hover {
-    transform: translateY(-3px);
-    border-color: var(--green);
-    box-shadow: 0 10px 26px rgba(0, 255, 136, 0.16);
-  }
-
-  .arcadebanner {
-    background: linear-gradient(90deg, rgba(0, 255, 136, 0.12), rgba(0, 229, 255, 0.12));
-    border: 1px solid var(--green);
-    border-radius: 10px;
-    padding: 18px 22px;
-    margin-bottom: 36px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 14px;
-  }
-
-  .arcadebannerbtn {
-    background: var(--green);
-    color: #050305;
-    text-decoration: none;
-    font-family: var(--fontmono);
-    font-size: 14px;
-    font-weight: 900;
-    padding: 12px 20px;
-    border-radius: 6px;
-    transition: 0.2s;
-  }
-
-  .arcadebannerbtn:hover {
-    filter: brightness(1.12);
-    box-shadow: 0 0 18px rgba(0, 255, 136, 0.4);
-  }
-
-  .filtergroup {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .filterbtn {
-    background: var(--panel2);
-    border: 1px solid var(--border);
-    color: var(--muted);
-    font-family: var(--fontmono);
-    font-size: 13px;
-    font-weight: 700;
-    padding: 8px 14px;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: 0.2s;
-  }
-
-  .filterbtn.active, .filterbtn:hover {
-    border-color: var(--red);
-    color: #fff;
-    background: rgba(255, 42, 75, 0.18);
-  }
-
-  .pbqgrid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-  }
-
-  @media (max-width: 1080px) {
-    .pbqgrid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  @media (max-width: 720px) {
-    .pbqgrid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .pbqcard {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    transition: 0.2s;
-    cursor: pointer;
-  }
-
-  .pbqcard:hover {
-    transform: translateY(-3px);
-    border-color: var(--red);
-    box-shadow: 0 10px 28px rgba(255, 42, 75, 0.18);
-  }
-
-  .mtop {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 12px;
-  }
-
-  .mcode {
-    font-family: var(--fontmono);
-    font-size: 13px;
-    color: var(--amber);
-    font-weight: 800;
-  }
-
-  .mrank {
-    font-family: var(--fontmono);
-    font-size: 12px;
-    padding: 3px 9px;
-    border-radius: 4px;
-    background: rgba(255, 255, 255, 0.06);
-    color: var(--muted);
-  }
-
-  .mrank.cleared {
-    background: rgba(0, 255, 136, 0.14);
-    color: var(--green);
-    border: 1px solid rgba(0, 255, 136, 0.4);
-  }
-
-  .mtitle {
-    font-size: 20px;
-    font-weight: 800;
-    margin-bottom: 8px;
-    color: #fff;
-  }
-
-  .mdesc {
-    font-size: 15px;
-    color: var(--muted);
-    line-height: 1.5;
-    margin-bottom: 16px;
-  }
-
-  .mtags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 18px;
-  }
-
-  .mtag {
-    font-family: var(--fontmono);
-    font-size: 12px;
-    padding: 4px 9px;
-    border-radius: 4px;
-    background: rgba(255, 42, 75, 0.12);
-    border: 1px solid rgba(255, 42, 75, 0.34);
-    color: #ffadc0;
-  }
-
-  .launchbtn {
-    width: 100%;
-    background: linear-gradient(90deg, #b81430, #ff2a4b);
-    color: #fff;
-    border: none;
-    border-radius: 6px;
-    padding: 12px;
-    font-family: var(--fontmono);
-    font-size: 14px;
-    font-weight: 800;
-    letter-spacing: 1px;
-    cursor: pointer;
-    transition: 0.2s;
-  }
-
-  .launchbtn:hover {
-    filter: brightness(1.15);
-    box-shadow: 0 0 18px var(--redglow);
-  }
-
-  .hidden {
-    display: none !important;
-  }
-
-  .hudbar {
-    display: grid;
-    grid-template-columns: 1.4fr 1fr 1fr 0.9fr;
-    gap: 14px;
-    margin-bottom: 14px;
-  }
-
-  @media (max-width: 900px) {
-    .hudbar {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-
-  .hudbox {
-    background: var(--panel);
-    border: 1px solid var(--borderbright);
-    border-radius: 8px;
-    padding: 12px 16px;
-  }
-
-  .hudlbl {
-    font-family: var(--fontmono);
-    font-size: 11px;
-    color: var(--muted);
-    margin-bottom: 4px;
-    letter-spacing: 0.8px;
-  }
-
-  .hudval {
-    font-family: var(--fontmono);
-    font-size: 20px;
-    font-weight: 800;
-  }
-
-  .integritytrack {
-    height: 9px;
-    background: #1f0d14;
-    border-radius: 5px;
-    overflow: hidden;
-    margin-top: 6px;
-  }
-
-  .integrityfill {
-    height: 100%;
-    background: var(--green);
-    width: 100%;
-    transition: width 0.3s ease, background 0.3s ease;
-  }
-
-  .objectivebanner {
-    background: linear-gradient(90deg, rgba(255, 42, 75, 0.22), rgba(16, 11, 16, 0.96));
-    border: 1px solid var(--red);
-    border-radius: 8px;
-    padding: 13px 18px;
-    margin-bottom: 14px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-
-  .objtext {
-    font-family: var(--fontmono);
-    font-size: 15px;
-    font-weight: 700;
-    color: #fff;
-  }
-
-  .objtext span {
-    color: var(--amber);
-    margin-right: 8px;
-  }
-
-  .arenawrap {
-    position: relative;
-    background: #060407;
-    border: 2px solid var(--borderbright);
-    border-radius: 10px;
-    overflow: hidden;
-    margin-bottom: 14px;
-  }
-
-  #arcadecanvas {
-    width: 100%;
-    height: 490px;
-    display: block;
-    cursor: pointer;
-  }
-
-  .controlsbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: var(--panel2);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 12px 16px;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-
-  .keyhints {
-    font-family: var(--fontmono);
-    font-size: 13px;
-    color: var(--muted);
-  }
-
-  .keyhints strong {
-    color: var(--cyan);
-  }
-
-  .interactbtn {
-    background: linear-gradient(90deg, #0099b8, #00e5ff);
-    color: #050305;
-    border: none;
-    border-radius: 6px;
-    padding: 11px 22px;
-    font-family: var(--fontmono);
-    font-size: 14px;
-    font-weight: 900;
-    cursor: pointer;
-    box-shadow: 0 0 16px rgba(0, 229, 255, 0.35);
-    transition: 0.18s;
-  }
-
-  .interactbtn:hover {
-    transform: scale(1.03);
-  }
-
-  .scriptoverlay {
-    position: absolute;
-    inset: 0;
-    background: rgba(5, 3, 6, 0.86);
-    backdrop-filter: blur(4px);
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    padding: 20px;
-    z-index: 20;
-  }
-
-  .dialoguebox {
-    background: var(--panel);
-    border: 2px solid var(--cyan);
-    border-radius: 10px;
-    max-width: 880px;
-    width: 100%;
-    padding: 20px;
-    box-shadow: 0 0 36px rgba(0, 229, 255, 0.25);
-  }
-
-  .dialoguetop {
-    display: flex;
-    gap: 16px;
-    align-items: flex-start;
-    margin-bottom: 16px;
-  }
-
-  .dialoguetext {
-    font-size: 16px;
-    line-height: 1.55;
-    color: #fff;
-    margin-top: 4px;
-  }
-
-  .logsnippet {
-    background: #050305;
-    border: 1px solid var(--borderbright);
-    border-radius: 6px;
-    padding: 10px 12px;
-    font-family: var(--fontmono);
-    font-size: 13px;
-    color: #ff94a6;
-    margin-top: 10px;
-  }
-
-  .choicelist {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-
-  .choicebtn {
-    background: var(--panel2);
-    border: 1px solid var(--borderbright);
-    color: #fff;
-    padding: 13px 16px;
-    border-radius: 7px;
-    font-family: var(--fontmono);
-    font-size: 14px;
-    font-weight: 700;
-    text-align: left;
-    cursor: pointer;
-    transition: 0.18s;
-  }
-
-  .choicebtn:hover {
-    border-color: var(--cyan);
-    background: rgba(0, 229, 255, 0.16);
-  }
-
-  .pbqnavstrip {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: var(--panel2);
-    border: 1px solid var(--borderbright);
-    border-radius: 8px;
-    padding: 12px 16px;
-    margin-bottom: 16px;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-
-  .pbqpills {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-
-  .pbqnum {
-    background: #090609;
-    border: 1px solid var(--borderbright);
-    color: var(--text);
-    font-family: var(--fontmono);
-    font-size: 13px;
-    font-weight: 800;
-    padding: 6px 12px;
-    border-radius: 5px;
-    cursor: pointer;
-  }
-
-  .pbqnum.active {
-    border-color: var(--cyan);
-    color: var(--cyan);
-  }
-
-  .pbqnum.flagged {
-    border-color: var(--amber);
-    background: rgba(255, 170, 0, 0.18);
-    color: var(--amber);
-  }
-
-  .pbqnum.solved {
-    border-color: var(--green);
-    background: rgba(0, 255, 136, 0.16);
-    color: var(--green);
-  }
-
-  .zonegrid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
-    margin: 16px 0;
-  }
-
-  @media (max-width: 820px) {
-    .zonegrid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .zonebox {
-    background: #08060a;
-    border: 2px dashed var(--borderbright);
-    border-radius: 8px;
-    padding: 14px;
-    min-height: 150px;
-  }
-
-  .zonetitle {
-    font-family: var(--fontmono);
-    font-size: 13px;
-    font-weight: 800;
-    color: var(--cyan);
-    margin-bottom: 10px;
-  }
-
-  .dragbank {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    padding: 12px;
-    background: var(--panel2);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    margin-bottom: 16px;
-  }
-
-  .dragchip {
-    background: #1c121b;
-    border: 1px solid var(--amber);
-    color: #fff;
-    font-family: var(--fontmono);
-    font-size: 13px;
-    font-weight: 800;
-    padding: 8px 14px;
-    border-radius: 6px;
-    cursor: grab;
-    user-select: none;
-  }
-
-  .pbqtable {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 14px 0;
-    font-family: var(--fontmono);
-    font-size: 13px;
-  }
-
-  .pbqtable th, .pbqtable td {
-    border: 1px solid var(--borderbright);
-    padding: 10px 12px;
-    text-align: left;
-  }
-
-  .pbqtable th {
-    background: var(--panel2);
-    color: var(--cyan);
-  }
-
-  .pbqselect {
-    background: #08060a;
-    color: #fff;
-    border: 1px solid var(--cyan);
-    padding: 6px 10px;
-    border-radius: 4px;
-    font-family: var(--fontmono);
-    font-size: 13px;
-  }
-
-  .flagbank {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin: 14px 0;
-  }
-
-  .flagbtn {
-    background: var(--panel2);
-    border: 1px solid var(--borderbright);
-    color: #fff;
-    font-family: var(--fontmono);
-    font-size: 14px;
-    font-weight: 800;
-    padding: 10px 14px;
-    border-radius: 6px;
-    cursor: pointer;
-  }
-
-  .flagbtn.selected {
-    background: rgba(0, 255, 136, 0.18);
-    border-color: var(--green);
-    color: var(--green);
-  }
-
-  .clipreview {
-    background: #050305;
-    border: 1px solid var(--cyan);
-    border-radius: 6px;
-    padding: 14px;
-    font-family: var(--fontmono);
-    font-size: 15px;
-    color: var(--green);
-    margin: 12px 0;
-  }
-
-  .modalbackdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(4, 2, 4, 0.88);
-    backdrop-filter: blur(6px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    z-index: 1000;
-  }
-
-  .modalcard {
-    background: var(--panel);
-    border: 1px solid var(--red);
-    border-radius: 10px;
-    max-width: 720px;
-    width: 100%;
-    padding: 28px;
-    box-shadow: 0 0 44px rgba(255, 42, 75, 0.3);
-  }
-
-  .rankbadge {
-    display: inline-block;
-    font-family: var(--fontmono);
-    font-size: 22px;
-    font-weight: 900;
-    padding: 7px 16px;
-    border-radius: 6px;
-    background: rgba(0, 255, 136, 0.14);
-    border: 1px solid var(--green);
-    color: var(--green);
-    margin-bottom: 14px;
-  }
-
-  .rankbadge.fail {
-    background: rgba(255, 42, 75, 0.16);
-    border-color: var(--red);
-    color: var(--red);
-  }
-
-  .debriefbox {
-    background: #060406;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 16px;
-    margin: 16px 0;
-    font-size: 15px;
-    line-height: 1.6;
-    color: #e6d7dc;
-  }
-
-  .modalactions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 18px;
-  }
-
-  .modalactions button, .modalactions a {
-    flex: 1;
-    min-width: 160px;
-    text-align: center;
-    text-decoration: none;
-    padding: 13px 14px;
-    border-radius: 6px;
-    font-family: var(--fontmono);
-    font-size: 13px;
-    font-weight: 800;
-    cursor: pointer;
-  }
-
-  .btnprimary {
-    background: var(--red);
-    color: #fff;
-    border: none;
-  }
-
-  .btnsecondary {
-    background: var(--panel2);
-    color: var(--cyan);
-    border: 1px solid var(--cyan);
-  }
+  .flashoverlay { position: fixed; inset: 0; background: rgba(255, 42, 75, 0.24); pointer-events: none; opacity: 0; transition: opacity 0.25s ease; z-index: 999; }
+  .flashoverlay.active { opacity: 1; }
+
+  .tickerbar { background: #14070c; border-bottom: 1px solid var(--borderbright); height: 36px; display: flex; align-items: center; overflow: hidden; font-family: var(--fontmono); font-size: 13px; letter-spacing: 0.6px; }
+  .tickerbadge { background: var(--red); color: #fff; font-weight: 800; padding: 0 16px; height: 100%; display: flex; align-items: center; white-space: nowrap; z-index: 2; }
+  .tickertrack { display: flex; white-space: nowrap; animation: tickerroll 46s linear infinite; padding-left: 24px; color: #ebd0d7; }
+  @keyframes tickerroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+  header { display: flex; justify-content: space-between; align-items: center; padding: 16px 28px; border-bottom: 1px solid var(--border); background: rgba(16, 11, 16, 0.94); backdrop-filter: blur(8px); flex-wrap: wrap; gap: 14px; }
+  .brandleft { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .portfoliolink { text-decoration: none; color: var(--text); font-family: var(--fontmono); font-size: 13px; font-weight: 700; border: 1px solid var(--borderbright); padding: 8px 14px; border-radius: 5px; background: rgba(255, 42, 75, 0.08); transition: 0.2s; }
+  .portfoliolink:hover { color: #fff; border-color: var(--red); background: rgba(255, 42, 75, 0.22); }
+  .logo { font-family: var(--fontmono); font-size: 28px; font-weight: 900; letter-spacing: 2px; color: #fff; display: flex; align-items: center; gap: 6px; }
+  .logo span { color: var(--red); text-shadow: 0 0 16px var(--redglow); }
+  .headerright { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .defconpill { font-family: var(--fontmono); font-size: 13px; font-weight: 800; padding: 8px 14px; border-radius: 5px; border: 1px solid var(--red); background: rgba(255, 42, 75, 0.15); color: var(--red); display: flex; align-items: center; gap: 8px; }
+  .pulsedot { width: 9px; height: 9px; border-radius: 50%; background: var(--red); box-shadow: 0 0 10px var(--red); animation: blink 1s infinite; }
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+  .btnicon { background: var(--panel2); border: 1px solid var(--borderbright); color: var(--text); font-family: var(--fontmono); font-size: 13px; font-weight: 700; padding: 8px 14px; border-radius: 5px; cursor: pointer; transition: 0.2s; }
+  .btnicon:hover { border-color: var(--red); color: #fff; }
+
+  .navtabsbar { background: #0c080c; border-bottom: 1px solid var(--border); padding: 0 28px; display: flex; gap: 8px; overflow-x: auto; align-items: center; }
+  .navtab { background: transparent; border: none; border-bottom: 3px solid transparent; color: var(--muted); font-family: var(--fontmono); font-size: 14px; font-weight: 800; padding: 14px 18px; cursor: pointer; white-space: nowrap; transition: 0.2s; text-decoration: none; }
+  .navtab:hover { color: #fff; }
+  .navtab.active { color: #fff; border-bottom-color: var(--red); background: linear-gradient(180deg, transparent, rgba(255, 42, 75, 0.1)); }
+  .navtab.extarcade { color: var(--green); margin-left: auto; }
+  .navtab.extdrill { color: var(--cyan); }
+  .navtab.extarcade:hover, .navtab.extdrill:hover { color: #fff; background: rgba(0, 229, 255, 0.12); }
+
+  .container { max-width: 1400px; margin: 0 auto; padding: 24px 28px 56px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 22px; position: relative; overflow: hidden; }
+  .card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--red), transparent); opacity: 0.7; }
+
+  .herogrid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 22px; margin-bottom: 32px; }
+  @media (max-width: 1024px) { .herogrid { grid-template-columns: 1fr; } }
+  .mapwrap { position: relative; height: 300px; background: #060407; border: 1px solid var(--borderbright); border-radius: 8px; overflow: hidden; }
+  #worldcanvas { width: 100%; height: 100%; display: block; }
+  .mapoverlaytext { position: absolute; top: 12px; left: 14px; font-family: var(--fontmono); font-size: 12px; font-weight: 700; color: var(--amber); background: rgba(7, 5, 8, 0.88); padding: 6px 10px; border: 1px solid var(--borderbright); border-radius: 4px; }
+  .mapstats { position: absolute; bottom: 12px; left: 14px; right: 14px; display: flex; justify-content: space-between; font-family: var(--fontmono); font-size: 12px; color: var(--muted); background: rgba(7, 5, 8, 0.88); padding: 8px 12px; border: 1px solid var(--border); border-radius: 5px; flex-wrap: wrap; gap: 8px; }
+
+  .briefbox h1 { font-size: 28px; font-weight: 800; margin-bottom: 10px; line-height: 1.2; }
+  .briefbox p { color: var(--muted); font-size: 16px; line-height: 1.55; margin-bottom: 16px; }
+  .certstrip { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .certpill { font-family: var(--fontmono); font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 5px; background: rgba(0, 229, 255, 0.09); border: 1px solid rgba(0, 229, 255, 0.38); color: var(--cyan); }
+  .statrow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .statbox { background: var(--panel2); border: 1px solid var(--border); border-radius: 8px; padding: 12px; text-align: center; }
+  .statval { font-family: var(--fontmono); font-size: 22px; font-weight: 800; color: #fff; }
+  .statlbl { font-family: var(--fontmono); font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+  .sectionhead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 12px; }
+  .sectiontitle { font-family: var(--fontmono); font-size: 16px; font-weight: 800; letter-spacing: 1.2px; color: var(--red); }
+
+  .storygrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 36px; }
+  @media (max-width: 1160px) { .storygrid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 660px) { .storygrid { grid-template-columns: 1fr; } }
+  .storycard { background: linear-gradient(165deg, #160c14, #0d080d); border: 1px solid var(--borderbright); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; transition: 0.22s; cursor: pointer; }
+  .storycard:hover { transform: translateY(-4px); border-color: var(--cyan); box-shadow: 0 10px 28px rgba(0, 229, 255, 0.16); }
+  .charheader { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .charavatar { width: 56px; height: 56px; border-radius: 8px; background: #070508; border: 1px solid var(--cyan); flex-shrink: 0; }
+  .charname { font-size: 18px; font-weight: 800; color: #fff; }
+  .charrole { font-family: var(--fontmono); font-size: 11px; color: var(--cyan); }
+  .storytitle { font-family: var(--fontmono); font-size: 15px; font-weight: 800; color: var(--amber); margin-bottom: 6px; }
+  .storydesc { font-size: 14px; color: var(--muted); line-height: 1.48; margin-bottom: 14px; }
+  .storybtn { width: 100%; background: rgba(0, 229, 255, 0.14); border: 1px solid var(--cyan); color: #fff; border-radius: 6px; padding: 11px; font-family: var(--fontmono); font-size: 13px; font-weight: 800; cursor: pointer; transition: 0.2s; }
+  .storycard:hover .storybtn { background: var(--cyan); color: #050305; }
+
+  .arcadegrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 18px; }
+  @media (max-width: 960px) { .arcadegrid { grid-template-columns: 1fr; } }
+  .arcadecard { background: linear-gradient(165deg, #0c171c, #0a080d); border: 1px solid rgba(0, 229, 255, 0.35); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; transition: 0.2s; }
+  .arcadecard:hover { transform: translateY(-3px); border-color: var(--green); box-shadow: 0 10px 26px rgba(0, 255, 136, 0.16); }
+  .arcadebanner { background: linear-gradient(90deg, rgba(0, 255, 136, 0.12), rgba(0, 229, 255, 0.12)); border: 1px solid var(--green); border-radius: 10px; padding: 18px 22px; margin-bottom: 36px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+  .arcadebannerbtn { background: var(--green); color: #050305; text-decoration: none; font-family: var(--fontmono); font-size: 14px; font-weight: 900; padding: 12px 20px; border-radius: 6px; transition: 0.2s; }
+  .arcadebannerbtn:hover { filter: brightness(1.12); box-shadow: 0 0 18px rgba(0, 255, 136, 0.4); }
+
+  .filtergroup { display: flex; flex-wrap: wrap; gap: 8px; }
+  .filterbtn { background: var(--panel2); border: 1px solid var(--border); color: var(--muted); font-family: var(--fontmono); font-size: 13px; font-weight: 700; padding: 8px 14px; border-radius: 5px; cursor: pointer; transition: 0.2s; }
+  .filterbtn.active, .filterbtn:hover { border-color: var(--red); color: #fff; background: rgba(255, 42, 75, 0.18); }
+
+  .pbqgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  @media (max-width: 1080px) { .pbqgrid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 720px) { .pbqgrid { grid-template-columns: 1fr; } }
+  .pbqcard { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; transition: 0.2s; cursor: pointer; }
+  .pbqcard:hover { transform: translateY(-3px); border-color: var(--red); box-shadow: 0 10px 28px rgba(255, 42, 75, 0.18); }
+  .mtop { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .mcode { font-family: var(--fontmono); font-size: 13px; color: var(--amber); font-weight: 800; }
+  .mrank { font-family: var(--fontmono); font-size: 12px; padding: 3px 9px; border-radius: 4px; background: rgba(255, 255, 255, 0.06); color: var(--muted); }
+  .mrank.cleared { background: rgba(0, 255, 136, 0.14); color: var(--green); border: 1px solid rgba(0, 255, 136, 0.4); }
+  .mtitle { font-size: 20px; font-weight: 800; margin-bottom: 8px; color: #fff; }
+  .mdesc { font-size: 15px; color: var(--muted); line-height: 1.5; margin-bottom: 16px; }
+  .mtags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .mtag { font-family: var(--fontmono); font-size: 12px; padding: 4px 9px; border-radius: 4px; background: rgba(255, 42, 75, 0.12); border: 1px solid rgba(255, 42, 75, 0.34); color: #ffadc0; }
+  .launchbtn { width: 100%; background: linear-gradient(90deg, #b81430, #ff2a4b); color: #fff; border: none; border-radius: 6px; padding: 12px; font-family: var(--fontmono); font-size: 14px; font-weight: 800; letter-spacing: 1px; cursor: pointer; transition: 0.2s; }
+  .launchbtn:hover { filter: brightness(1.15); box-shadow: 0 0 18px var(--redglow); }
+
+  .hidden { display: none !important; }
+
+  .hudbar { display: grid; grid-template-columns: 1.4fr 1fr 1fr 0.9fr; gap: 14px; margin-bottom: 14px; }
+  @media (max-width: 900px) { .hudbar { grid-template-columns: 1fr 1fr; } }
+  .hudbox { background: var(--panel); border: 1px solid var(--borderbright); border-radius: 8px; padding: 12px 16px; }
+  .hudlbl { font-family: var(--fontmono); font-size: 11px; color: var(--muted); margin-bottom: 4px; letter-spacing: 0.8px; }
+  .hudval { font-family: var(--fontmono); font-size: 20px; font-weight: 800; }
+  .integritytrack { height: 9px; background: #1f0d14; border-radius: 5px; overflow: hidden; margin-top: 6px; }
+  .integrityfill { height: 100%; background: var(--green); width: 100%; transition: width 0.3s ease, background 0.3s ease; }
+
+  .objectivebanner { background: linear-gradient(90deg, rgba(255, 42, 75, 0.22), rgba(16, 11, 16, 0.96)); border: 1px solid var(--red); border-radius: 8px; padding: 13px 18px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .objtext { font-family: var(--fontmono); font-size: 15px; font-weight: 700; color: #fff; }
+  .objtext span { color: var(--amber); margin-right: 8px; }
+
+  .arenawrap { position: relative; background: #060407; border: 2px solid var(--borderbright); border-radius: 10px; overflow: hidden; margin-bottom: 14px; }
+  #arcadecanvas { width: 100%; height: 490px; display: block; cursor: pointer; }
+
+  .controlsbar { display: flex; justify-content: space-between; align-items: center; background: var(--panel2); border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; flex-wrap: wrap; gap: 12px; }
+  .keyhints { font-family: var(--fontmono); font-size: 13px; color: var(--muted); }
+  .keyhints strong { color: var(--cyan); }
+  .interactbtn { background: linear-gradient(90deg, #0099b8, #00e5ff); color: #050305; border: none; border-radius: 6px; padding: 11px 22px; font-family: var(--fontmono); font-size: 14px; font-weight: 900; cursor: pointer; box-shadow: 0 0 16px rgba(0, 229, 255, 0.35); transition: 0.18s; }
+  .interactbtn:hover { transform: scale(1.03); }
+
+  .scriptoverlay { position: absolute; inset: 0; background: rgba(5, 3, 6, 0.86); backdrop-filter: blur(4px); display: flex; align-items: flex-end; justify-content: center; padding: 20px; z-index: 20; }
+  .dialoguebox { background: var(--panel); border: 2px solid var(--cyan); border-radius: 10px; max-width: 880px; width: 100%; padding: 20px; box-shadow: 0 0 36px rgba(0, 229, 255, 0.25); }
+  .dialoguetop { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 16px; }
+  .dialoguetext { font-size: 16px; line-height: 1.55; color: #fff; margin-top: 4px; }
+  .logsnippet { background: #050305; border: 1px solid var(--borderbright); border-radius: 6px; padding: 10px 12px; font-family: var(--fontmono); font-size: 13px; color: #ff94a6; margin-top: 10px; }
+  .choicelist { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .choicebtn { background: var(--panel2); border: 1px solid var(--borderbright); color: #fff; padding: 13px 16px; border-radius: 7px; font-family: var(--fontmono); font-size: 14px; font-weight: 700; text-align: left; cursor: pointer; transition: 0.18s; }
+  .choicebtn:hover { border-color: var(--cyan); background: rgba(0, 229, 255, 0.16); }
+
+  .pbqnavstrip { display: flex; justify-content: space-between; align-items: center; background: var(--panel2); border: 1px solid var(--borderbright); border-radius: 8px; padding: 12px 16px; margin-bottom: 16px; flex-wrap: wrap; gap: 10px; }
+  .pbqpills { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pbqnum { background: #090609; border: 1px solid var(--borderbright); color: var(--text); font-family: var(--fontmono); font-size: 13px; font-weight: 800; padding: 6px 12px; border-radius: 5px; cursor: pointer; }
+  .pbqnum.active { border-color: var(--cyan); color: var(--cyan); }
+  .pbqnum.flagged { border-color: var(--amber); background: rgba(255, 170, 0, 0.18); color: var(--amber); }
+  .pbqnum.solved { border-color: var(--green); background: rgba(0, 255, 136, 0.16); color: var(--green); }
+
+  .zonegrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 16px 0; }
+  @media (max-width: 820px) { .zonegrid { grid-template-columns: 1fr; } }
+  .zonebox { background: #08060a; border: 2px dashed var(--borderbright); border-radius: 8px; padding: 14px; min-height: 150px; }
+  .zonetitle { font-family: var(--fontmono); font-size: 13px; font-weight: 800; color: var(--cyan); margin-bottom: 10px; }
+  .dragbank { display: flex; flex-wrap: wrap; gap: 10px; padding: 12px; background: var(--panel2); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 16px; }
+  .dragchip { background: #1c121b; border: 1px solid var(--amber); color: #fff; font-family: var(--fontmono); font-size: 13px; font-weight: 800; padding: 8px 14px; border-radius: 6px; cursor: grab; user-select: none; }
+
+  .pbqtable { width: 100%; border-collapse: collapse; margin: 14px 0; font-family: var(--fontmono); font-size: 13px; }
+  .pbqtable th, .pbqtable td { border: 1px solid var(--borderbright); padding: 10px 12px; text-align: left; }
+  .pbqtable th { background: var(--panel2); color: var(--cyan); }
+  .pbqselect { background: #08060a; color: #fff; border: 1px solid var(--cyan); padding: 6px 10px; border-radius: 4px; font-family: var(--fontmono); font-size: 13px; }
+
+  .flagbank { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+  .flagbtn { background: var(--panel2); border: 1px solid var(--borderbright); color: #fff; font-family: var(--fontmono); font-size: 14px; font-weight: 800; padding: 10px 14px; border-radius: 6px; cursor: pointer; }
+  .flagbtn.selected { background: rgba(0, 255, 136, 0.18); border-color: var(--green); color: var(--green); }
+  .clipreview { background: #050305; border: 1px solid var(--cyan); border-radius: 6px; padding: 14px; font-family: var(--fontmono); font-size: 15px; color: var(--green); margin: 12px 0; }
+
+  .modalbackdrop { position: fixed; inset: 0; background: rgba(4, 2, 4, 0.88); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 1000; }
+  .modalcard { background: var(--panel); border: 1px solid var(--red); border-radius: 10px; max-width: 720px; width: 100%; padding: 28px; box-shadow: 0 0 44px rgba(255, 42, 75, 0.3); }
+  .rankbadge { display: inline-block; font-family: var(--fontmono); font-size: 22px; font-weight: 900; padding: 7px 16px; border-radius: 6px; background: rgba(0, 255, 136, 0.14); border: 1px solid var(--green); color: var(--green); margin-bottom: 14px; }
+  .rankbadge.fail { background: rgba(255, 42, 75, 0.16); border-color: var(--red); color: var(--red); }
+  .debriefbox { background: #060406; border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin: 16px 0; font-size: 15px; line-height: 1.6; color: #e6d7dc; }
+  .modalactions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+  .modalactions button, .modalactions a { flex: 1; min-width: 160px; text-align: center; text-decoration: none; padding: 13px 14px; border-radius: 6px; font-family: var(--fontmono); font-size: 13px; font-weight: 800; cursor: pointer; }
+  .btnprimary { background: var(--red); color: #fff; border: none; }
+  .btnsecondary { background: var(--panel2); color: var(--cyan); border: 1px solid var(--cyan); }
 </style>
 </head>
 <body>
@@ -1188,7 +213,7 @@
 
 <div class="tickerbar">
   <div class="tickerbadge">LIVE 3D SOC</div>
-  <div class="tickertrack" id="tickertrack">
+  <div class="tickertrack">
     [3D STORY MODE] 4 PLAYABLE OPERATIVES // WALK 3D SOC HQ &amp; SERVER VAULT &nbsp;//&nbsp;
     [EXAM PBQ LABS] DRAG &amp; DROP ZONES // ACL RULES // CVSS TRIAGE // NMAP BUILDER &nbsp;//&nbsp;
     [ECOSYSTEM] CODE//RED &middot; CYBER//ARCADE (600 DRILLS) &middot; SEC//DRILL &nbsp;//&nbsp;
@@ -1204,10 +229,7 @@
     <div class="logo">CODE<span>//</span>RED</div>
   </div>
   <div class="headerright">
-    <div class="defconpill" id="defconpill">
-      <span class="pulsedot"></span>
-      <span id="defcontext">CONDITION 2 // 3D SOC HQ</span>
-    </div>
+    <div class="defconpill"><span class="pulsedot"></span><span id="defcontext">CONDITION 2 // 3D SOC HQ</span></div>
     <button class="btnicon" id="soundtoggle">SFX: ON</button>
     <button class="btnicon" id="voicetoggle">VOICE: ON</button>
     <button class="btnicon hidden" id="abortbtn">EXIT TO LOBBY</button>
@@ -1222,10 +244,9 @@
   <a href="#" class="navtab extarcade linkarcade">CYBER//ARCADE &nearr;</a>
   <a href="#" class="navtab extdrill linkdrill">SEC//DRILL &nearr;</a>
 </div>
+
 <div class="container">
-
   <div id="lobbyview">
-
     <div class="herogrid" id="herosection">
       <div class="card">
         <div class="mapwrap">
@@ -1241,7 +262,7 @@
 
       <div class="card briefbox">
         <h1>3D Cyber Story, Arcade &amp; PBQ Command</h1>
-        <p>Walk around a real 3D SOC office and Server Vault in Story Mode, blast falling malware in the Quick Arcade, or train on CompTIA style PBQ simulations—built for everyone from casual players to certification candidates.</p>
+        <p>Walk around a 3D SOC office and Server Vault in Story Mode, blast falling malware in the Quick Arcade, or train on CompTIA style PBQ simulations—built for everyone from casual players to certification candidates.</p>
         <div class="certstrip">
           <span class="certpill">3D OFFICE WORLD</span>
           <span class="certpill">QUICK ARCADE</span>
@@ -1250,69 +271,31 @@
           <span class="certpill">PENTEST+ PT0 003</span>
         </div>
         <div class="statrow">
-          <div class="statbox">
-            <div class="statval" id="clearedstat">0 / 10</div>
-            <div class="statlbl">OPS COMPLETED</div>
-          </div>
-          <div class="statbox">
-            <div class="statval" id="arcadebeststat">0</div>
-            <div class="statlbl">ARCADE HIGH SCORE</div>
-          </div>
-          <div class="statbox">
-            <div class="statval" style="color:var(--cyan)">3D WEBGL</div>
-            <div class="statlbl">NO DOWNLOAD NEEDED</div>
-          </div>
+          <div class="statbox"><div class="statval" id="clearedstat">0 / 10</div><div class="statlbl">OPS COMPLETED</div></div>
+          <div class="statbox"><div class="statval" id="arcadebeststat">0</div><div class="statlbl">ARCADE HIGH SCORE</div></div>
+          <div class="statbox"><div class="statval" style="color:var(--cyan)">INSTANT</div><div class="statlbl">ZERO DOWNLOADS</div></div>
         </div>
       </div>
     </div>
 
-    <!-- SECTION 1: 3D STORY CAMPAIGNS -->
     <div id="sectionstory">
-      <div class="sectionhead">
-        <div class="sectiontitle">01 // WALKABLE 3D OFFICE STORY CAMPAIGNS (4 OPERATIVES)</div>
-      </div>
+      <div class="sectionhead"><div class="sectiontitle">01 // WALKABLE 3D OFFICE STORY CAMPAIGNS (4 OPERATIVES)</div></div>
       <div class="storygrid" id="storygridmain"></div>
     </div>
 
-    <!-- SECTION 2: QUICK ARCADE + CYBER//ARCADE & SEC//DRILL ECOSYSTEM BANNER -->
     <div id="sectionarcade">
-      <div class="sectionhead">
-        <div class="sectiontitle">02 // QUICK CYBER ARCADE (45 SECOND MINI GAMES FOR EVERYONE)</div>
-      </div>
+      <div class="sectionhead"><div class="sectiontitle">02 // QUICK CYBER ARCADE (45 SECOND MINI GAMES FOR EVERYONE)</div></div>
       <div class="arcadegrid">
         <div class="arcadecard" onclick="startArcade('defender')">
-          <div>
-            <div class="mtop">
-              <span class="mcode">ARCADE // 01</span>
-              <span class="mrank cleared">REFLEX DEFENSE</span>
-            </div>
-            <div class="mtitle">Firewall Defender</div>
-            <div class="mdesc">Click falling red virus blocks before they breach your server core while letting green legitimate user packets pass safely.</div>
-          </div>
+          <div><div class="mtop"><span class="mcode">ARCADE // 01</span><span class="mrank cleared">REFLEX DEFENSE</span></div><div class="mtitle">Firewall Defender</div><div class="mdesc">Click falling red virus blocks before they breach your server core while letting green legitimate user packets pass safely.</div></div>
           <button class="storybtn" style="border-color:var(--green)">PLAY FIREWALL DEFENDER &rarr;</button>
         </div>
-
         <div class="arcadecard" onclick="startArcade('runner')">
-          <div>
-            <div class="mtop">
-              <span class="mcode">ARCADE // 02</span>
-              <span class="mrank cleared">SURVIVAL DODGE</span>
-            </div>
-            <div class="mtitle">Vault Breach Runner</div>
-            <div class="mdesc">Steer your operative with WASD, Arrow Keys, or Mouse/Touch inside the Server Vault and dodge speeding red malware sparks.</div>
-          </div>
+          <div><div class="mtop"><span class="mcode">ARCADE // 02</span><span class="mrank cleared">SURVIVAL DODGE</span></div><div class="mtitle">Vault Breach Runner</div><div class="mdesc">Steer your operative with WASD, Arrow Keys, or Mouse inside the Server Vault and dodge speeding red malware sparks.</div></div>
           <button class="storybtn" style="border-color:var(--green)">PLAY VAULT RUNNER &rarr;</button>
         </div>
-
         <div class="arcadecard" onclick="startArcade('decoder')">
-          <div>
-            <div class="mtop">
-              <span class="mcode">ARCADE // 03</span>
-              <span class="mrank cleared">MEMORY KEYPAD</span>
-            </div>
-            <div class="mtitle">Signal Decoder</div>
-            <div class="mdesc">Watch the security nodes flash in sequence and repeat the pattern under pressure to crack the encrypted vault lock.</div>
-          </div>
+          <div><div class="mtop"><span class="mcode">ARCADE // 03</span><span class="mrank cleared">MEMORY KEYPAD</span></div><div class="mtitle">Signal Decoder</div><div class="mdesc">Watch the security nodes flash in sequence and repeat the pattern under pressure to crack the encrypted vault lock.</div></div>
           <button class="storybtn" style="border-color:var(--green)">PLAY SIGNAL DECODER &rarr;</button>
         </div>
       </div>
@@ -1329,7 +312,6 @@
       </div>
     </div>
 
-    <!-- SECTION 3: INTERACTIVE EXAM PBQ SIMULATION LABS -->
     <div id="sectionpbq">
       <div class="sectionhead">
         <div class="sectiontitle">03 // INTERACTIVE EXAM PBQ SIMULATION LABS (HANDS ON PRACTICE)</div>
@@ -1342,33 +324,19 @@
       </div>
       <div class="pbqgrid" id="pbqgrid"></div>
     </div>
-
   </div>
 
   <!-- VIEW A: 3D WALKABLE STORY MODE -->
   <div id="storyview" class="hidden">
     <div class="hudbar">
-      <div class="hudbox">
-        <div class="hudlbl">OPERATIVE &amp; 3D CAMPAIGN</div>
-        <div class="hudval" id="hudtitle" style="font-size:16px;color:#fff">MAYA LIN // THE NIGHT SHIFT</div>
-      </div>
-      <div class="hudbox">
-        <div class="hudlbl">NETWORK INTEGRITY</div>
-        <div class="hudval" id="hudintegrity" style="color:var(--green)">100%</div>
-        <div class="integritytrack"><div class="integrityfill" id="integrityfill"></div></div>
-      </div>
-      <div class="hudbox">
-        <div class="hudlbl">MISSION CLOCK</div>
-        <div class="hudval" id="hudtimer" style="color:var(--amber)">04:00</div>
-      </div>
-      <div class="hudbox">
-        <div class="hudlbl">STORY CHAPTER</div>
-        <div class="hudval" id="hudphase" style="color:var(--cyan)">1 / 5</div>
-      </div>
+      <div class="hudbox"><div class="hudlbl">OPERATIVE &amp; 3D CAMPAIGN</div><div class="hudval" id="hudtitle" style="font-size:16px;color:#fff">MAYA LIN</div></div>
+      <div class="hudbox"><div class="hudlbl">NETWORK INTEGRITY</div><div class="hudval" id="hudintegrity" style="color:var(--green)">100%</div><div class="integritytrack"><div class="integrityfill" id="integrityfill"></div></div></div>
+      <div class="hudbox"><div class="hudlbl">MISSION CLOCK</div><div class="hudval" id="hudtimer" style="color:var(--amber)">04:00</div></div>
+      <div class="hudbox"><div class="hudlbl">STORY CHAPTER</div><div class="hudval" id="hudphase" style="color:var(--cyan)">1 / 5</div></div>
     </div>
 
     <div class="objectivebanner">
-      <div class="objtext"><span id="objbadge">CURRENT QUEST:</span><span id="objdesc" style="color:#fff">Walk to Director Vance at the Command Desk.</span></div>
+      <div class="objtext"><span>CURRENT QUEST:</span><span id="objdesc" style="color:#fff">Walk to Director Vance at the Command Desk.</span></div>
       <div style="font-family:var(--fontmono);font-size:12px;color:var(--cyan)">WASD / ARROWS / CLICK 3D FLOOR TO WALK &middot; PRESS E TO INTERACT</div>
     </div>
 
@@ -1391,11 +359,7 @@
     </div>
 
     <div class="controlsbar">
-      <div class="keyhints">
-        3D MOVE: <strong>W A S D</strong> / <strong>ARROW KEYS</strong> / <strong>CLICK FLOOR</strong> &nbsp;|&nbsp;
-        ACTION: <strong>E</strong> or <strong>SPACE</strong> &nbsp;|&nbsp;
-        NEAREST STATION: <strong id="nearbylbl" style="color:var(--amber)">NONE</strong>
-      </div>
+      <div class="keyhints">3D MOVE: <strong>W A S D</strong> / <strong>ARROW KEYS</strong> / <strong>CLICK FLOOR</strong> &nbsp;|&nbsp; ACTION: <strong>E</strong> or <strong>SPACE</strong> &nbsp;|&nbsp; NEAREST STATION: <strong id="nearbylbl" style="color:var(--amber)">NONE</strong></div>
       <button class="interactbtn" id="interactbtn">INTERACT [E]</button>
     </div>
   </div>
@@ -1403,22 +367,10 @@
   <!-- VIEW B: QUICK ARCADE GAME VIEW -->
   <div id="arcadeview" class="hidden">
     <div class="hudbar">
-      <div class="hudbox">
-        <div class="hudlbl">ARCADE MODE</div>
-        <div class="hudval" id="archudtitle" style="font-size:16px;color:#fff">FIREWALL DEFENDER</div>
-      </div>
-      <div class="hudbox">
-        <div class="hudlbl">SCORE</div>
-        <div class="hudval" id="archudscore" style="color:var(--green)">0</div>
-      </div>
-      <div class="hudbox">
-        <div class="hudlbl">TIME / ROUND</div>
-        <div class="hudval" id="archudtimer" style="color:var(--amber)">45S</div>
-      </div>
-      <div class="hudbox">
-        <div class="hudlbl">SHIELD HP</div>
-        <div class="hudval" id="archudhp" style="color:var(--cyan)">100%</div>
-      </div>
+      <div class="hudbox"><div class="hudlbl">ARCADE MODE</div><div class="hudval" id="archudtitle" style="font-size:16px;color:#fff">FIREWALL DEFENDER</div></div>
+      <div class="hudbox"><div class="hudlbl">SCORE</div><div class="hudval" id="archudscore" style="color:var(--green)">0</div></div>
+      <div class="hudbox"><div class="hudlbl">TIME / ROUND</div><div class="hudval" id="archudtimer" style="color:var(--amber)">45S</div></div>
+      <div class="hudbox"><div class="hudlbl">SHIELD HP</div><div class="hudval" id="archudhp" style="color:var(--cyan)">100%</div></div>
     </div>
 
     <div class="objectivebanner">
@@ -1429,7 +381,7 @@
       </div>
     </div>
 
-    <div class="arenawrap" id="arcadecanvaswrap">
+    <div class="arenawrap">
       <canvas id="arcadecanvas"></canvas>
       <div id="decoderpad" class="hidden" style="padding:36px;text-align:center">
         <div style="font-family:var(--fontmono);font-size:16px;color:var(--cyan);margin-bottom:20px" id="decoderstatus">WATCH THE SEQUENCE...</div>
@@ -1449,24 +401,17 @@
     </div>
 
     <div class="card">
-      <div class="mtop">
-        <span class="mcode" id="pbqtracklbl">SEC+ SY0 801 // PBQ SIMULATION</span>
-        <span class="mrank" id="pbqstatuslbl">IN PROGRESS</span>
-      </div>
+      <div class="mtop"><span class="mcode" id="pbqtracklbl">SEC+ SY0 801</span><span class="mrank" id="pbqstatuslbl">IN PROGRESS</span></div>
       <h2 id="pbqtitle" style="font-size:24px;margin-bottom:8px">Network Architecture Zone Placement</h2>
       <p id="pbqprompt" style="color:var(--muted);font-size:16px;line-height:1.55;margin-bottom:16px"></p>
-
       <div id="pbqworkspace"></div>
-
       <div style="display:flex;gap:12px;margin-top:20px;flex-wrap:wrap">
         <button class="launchbtn" id="submitpbqbtn" style="max-width:280px">SUBMIT &amp; GRADE PBQ</button>
         <button class="btnicon" id="resetpbqbtn">RESET LAB</button>
       </div>
-
       <div id="pbqfeedback" class="hidden" style="margin-top:16px;padding:14px 16px;border-radius:8px;font-family:var(--fontmono);font-size:14px;line-height:1.5;background:var(--panel2);border-left:4px solid var(--cyan)"></div>
     </div>
   </div>
-
 </div>
 
 <div class="modalbackdrop hidden" id="debriefmodal">
@@ -1486,579 +431,181 @@
 <script>
 const URL_CYBER_ARCADE = ['https:/', 'cp2306.github.io', 'cyber-arcade/'].join('/');
 const URL_SEC_DRILL = ['https:/', 'cp2306.github.io', 'comptia-trainer/'].join('/');
-const URL_THREE_CDN = ['https:/', 'cloudflare.com', 'ajax', 'libs', 'three.js', 'r128', 'three.min.js'].join('/');
 
-document.querySelectorAll('.linkarcade').forEach(a => {
-  a.href = URL_CYBER_ARCADE;
-  a.target = '_blank';
-  a.rel = 'noopener noreferrer';
-});
-
-document.querySelectorAll('.linkdrill').forEach(a => {
-  a.href = URL_SEC_DRILL;
-  a.target = '_blank';
-  a.rel = 'noopener noreferrer';
-});
-
-const threeScript = document.createElement('script');
-threeScript.src = URL_THREE_CDN;
-document.head.appendChild(threeScript);
+document.querySelectorAll('.linkarcade').forEach(a => { a.href = URL_CYBER_ARCADE; a.target = '_blank'; a.rel = 'noopener noreferrer'; });
+document.querySelectorAll('.linkdrill').forEach(a => { a.href = URL_SEC_DRILL; a.target = '_blank'; a.rel = 'noopener noreferrer'; });
 
 const AudioEngine = {
-  sfxEnabled: true,
-  voiceEnabled: true,
-  ctx: null,
-  init() {
-    if (!this.ctx) {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (AC) this.ctx = new AC();
-    }
-  },
+  sfxEnabled: true, voiceEnabled: true, ctx: null,
+  init() { if (!this.ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) this.ctx = new AC(); } },
   play(type) {
-    if (!this.sfxEnabled) return;
-    this.init();
-    if (!this.ctx) return;
-    const now = this.ctx.currentTime;
-    const osc = this.ctx.createOscillator();
-    const gain = this.ctx.createGain();
-    osc.connect(gain);
-    gain.connect(this.ctx.destination);
-
-    if (type === 'click') {
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(680, now);
-      osc.frequency.exponentialRampToValueAtTime(320, now + 0.06);
-      gain.gain.setValueAtTime(0.08, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
-      osc.start(now);
-      osc.stop(now + 0.06);
-    } else if (type === 'zap') {
-      osc.type = 'square';
-      osc.frequency.setValueAtTime(980, now);
-      osc.frequency.exponentialRampToValueAtTime(190, now + 0.11);
-      gain.gain.setValueAtTime(0.11, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
-      osc.start(now);
-      osc.stop(now + 0.12);
-    } else if (type === 'radio') {
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(1150, now);
-      osc.frequency.setValueAtTime(840, now + 0.05);
-      gain.gain.setValueAtTime(0.07, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
-      osc.start(now);
-      osc.stop(now + 0.11);
-    } else if (type === 'good') {
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(440, now);
-      osc.frequency.setValueAtTime(660, now + 0.08);
-      osc.frequency.setValueAtTime(880, now + 0.16);
-      gain.gain.setValueAtTime(0.12, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
-      osc.start(now);
-      osc.stop(now + 0.3);
-    } else if (type === 'bad') {
-      osc.type = 'sawtooth';
-      osc.frequency.setValueAtTime(160, now);
-      osc.frequency.linearRampToValueAtTime(95, now + 0.28);
-      gain.gain.setValueAtTime(0.14, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
-      osc.start(now);
-      osc.stop(now + 0.3);
-    }
+    if (!this.sfxEnabled) return; this.init(); if (!this.ctx) return;
+    const now = this.ctx.currentTime, osc = this.ctx.createOscillator(), gain = this.ctx.createGain();
+    osc.connect(gain); gain.connect(this.ctx.destination);
+    if (type === 'click') { osc.type = 'sine'; osc.frequency.setValueAtTime(680, now); osc.frequency.exponentialRampToValueAtTime(320, now + 0.06); gain.gain.setValueAtTime(0.08, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06); osc.start(now); osc.stop(now + 0.06); }
+    else if (type === 'zap') { osc.type = 'square'; osc.frequency.setValueAtTime(980, now); osc.frequency.exponentialRampToValueAtTime(190, now + 0.11); gain.gain.setValueAtTime(0.11, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12); osc.start(now); osc.stop(now + 0.12); }
+    else if (type === 'radio') { osc.type = 'sine'; osc.frequency.setValueAtTime(1150, now); osc.frequency.setValueAtTime(840, now + 0.05); gain.gain.setValueAtTime(0.07, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11); osc.start(now); osc.stop(now + 0.11); }
+    else if (type === 'good') { osc.type = 'triangle'; osc.frequency.setValueAtTime(440, now); osc.frequency.setValueAtTime(660, now + 0.08); osc.frequency.setValueAtTime(880, now + 0.16); gain.gain.setValueAtTime(0.12, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3); osc.start(now); osc.stop(now + 0.3); }
+    else if (type === 'bad') { osc.type = 'sawtooth'; osc.frequency.setValueAtTime(160, now); osc.frequency.linearRampToValueAtTime(95, now + 0.28); gain.gain.setValueAtTime(0.14, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3); osc.start(now); osc.stop(now + 0.3); }
   },
   speak(text, pitch) {
     if (!this.voiceEnabled || !('speechSynthesis' in window)) return;
     window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.rate = 1.08;
-    utter.pitch = pitch || 1.0;
-    utter.volume = 0.85;
-    window.speechSynthesis.speak(utter);
+    const u = new SpeechSynthesisUtterance(text); u.rate = 1.08; u.pitch = pitch || 1.0; u.volume = 0.85; window.speechSynthesis.speak(u);
   }
 };
 
 const CHAR_STYLES = {
-  maya:   { bg: '#081a24', jacketHex: 0x00b8d4, jacketCss: '#00b8d4', trim: '#00e5ff', hair: '#1e1b2e', skin: '#e0ac92', skinHex: 0xe0ac92, visor: '#00ff88', visorHex: 0x00ff88 },
-  marcus: { bg: '#240b14', jacketHex: 0xb81430, jacketCss: '#b81430', trim: '#ff2a4b', hair: '#141418', skin: '#8d5538', skinHex: 0x8d5538, visor: '#ffaa00', visorHex: 0xffaa00 },
-  zara:   { bg: '#1e0c26', jacketHex: 0x9c1fb8, jacketCss: '#9c1fb8', trim: '#ff4dff', hair: '#2a0d36', skin: '#c68666', skinHex: 0xc68666, visor: '#00e5ff', visorHex: 0x00e5ff },
-  devon:  { bg: '#241808', jacketHex: 0xcc8400, jacketCss: '#cc8400', trim: '#ffaa00', hair: '#1c1612', skin: '#6b4226', skinHex: 0x6b4226, visor: '#00ff88', visorHex: 0x00ff88 },
-  ciso:   { bg: '#1b1116', jacketHex: 0x37474f, jacketCss: '#37474f', trim: '#ffaa00', hair: '#cfd8dc', skin: '#d8a68e', skinHex: 0xd8a68e, visor: '#ff2a4b', visorHex: 0xff2a4b }
+  maya:   { bg: '#081a24', jacketCss: '#00b8d4', trim: '#00e5ff', hair: '#1e1b2e', skin: '#e0ac92', visor: '#00ff88' },
+  marcus: { bg: '#240b14', jacketCss: '#b81430', trim: '#ff2a4b', hair: '#141418', skin: '#8d5538', visor: '#ffaa00' },
+  zara:   { bg: '#1e0c26', jacketCss: '#9c1fb8', trim: '#ff4dff', hair: '#2a0d36', skin: '#c68666', visor: '#00e5ff' },
+  devon:  { bg: '#241808', jacketCss: '#cc8400', trim: '#ffaa00', hair: '#1c1612', skin: '#6b4226', visor: '#00ff88' },
+  ciso:   { bg: '#1b1116', jacketCss: '#37474f', trim: '#ffaa00', hair: '#cfd8dc', skin: '#d8a68e', visor: '#ff2a4b' }
 };
 
 function drawCharacterAvatar(canvas, charId) {
   if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  const w = canvas.width;
-  const h = canvas.height;
-  ctx.clearRect(0, 0, w, h);
-
-  const p = CHAR_STYLES[charId] || CHAR_STYLES.maya;
-  ctx.fillStyle = p.bg;
-  ctx.fillRect(0, 0, w, h);
-
-  ctx.strokeStyle = 'rgba(255,255,255,0.06)';
-  ctx.lineWidth = 1;
-  for (let i = 8; i < w; i += 10) {
-    ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, h); ctx.stroke();
-  }
-
-  ctx.fillStyle = p.jacketCss;
-  ctx.strokeStyle = p.trim;
-  ctx.lineWidth = 1.6;
-  ctx.beginPath();
-  ctx.roundRect(w * 0.16, h * 0.64, w * 0.68, h * 0.36, 8);
-  ctx.fill();
-  ctx.stroke();
-
-  ctx.fillStyle = p.skin;
-  ctx.beginPath();
-  ctx.arc(w * 0.5, h * 0.42, w * 0.21, 0, Math.PI * 2);
-  ctx.fill();
-
-  ctx.fillStyle = p.hair;
-  ctx.beginPath();
-  ctx.arc(w * 0.5, h * 0.37, w * 0.22, Math.PI, 0);
-  ctx.fill();
-
-  ctx.fillStyle = p.visor;
-  ctx.fillRect(w * 0.33, h * 0.37, w * 0.34, h * 0.09);
-
-  ctx.strokeStyle = p.trim;
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(w * 0.71, h * 0.42);
-  ctx.lineTo(w * 0.56, h * 0.54);
-  ctx.stroke();
+  const ctx = canvas.getContext('2d'), w = canvas.width, h = canvas.height, p = CHAR_STYLES[charId] || CHAR_STYLES.maya;
+  ctx.clearRect(0, 0, w, h); ctx.fillStyle = p.bg; ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = p.jacketCss; ctx.strokeStyle = p.trim; ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.roundRect(w * 0.16, h * 0.64, w * 0.68, h * 0.36, 8); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = p.skin; ctx.beginPath(); ctx.arc(w * 0.5, h * 0.42, w * 0.21, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = p.hair; ctx.beginPath(); ctx.arc(w * 0.5, h * 0.37, w * 0.22, Math.PI, 0); ctx.fill();
+  ctx.fillStyle = p.visor; ctx.fillRect(w * 0.33, h * 0.37, w * 0.34, h * 0.09);
 }
 
 const STORIES = [
-  {
-    id: 'story_secplus',
-    charId: 'maya',
-    charName: 'Maya Lin',
-    charRole: 'TIER 1 SOC ANALYST // SEC+ SY0 801',
-    pitch: 1.15,
-    title: 'The Night Shift',
+  { id: 'story_secplus', charId: 'maya', charName: 'Maya Lin', charRole: 'TIER 1 SOC ANALYST // SEC+ SY0 801', pitch: 1.15, title: 'The Night Shift',
     desc: '2:14 AM at Metro General Hospital. Walk the 3D SOC floor, talk to CISO Vance, sprint into the 3D Server Vault, and stop a live ransomware outbreak.',
     debrief: 'CAMPAIGN COMPLETE (SEC+ SY0 801): You verified a phishing macro alert, killed encoded PowerShell on WEB01, isolated lateral SMB spread on ADDC01, and blocked C2 egress at EDGEFW.',
     chapters: [
-      {
-        quest: 'Walk to CISO Vance at the 3D Command Desk and press E.',
-        targetStation: 'ciso',
-        speaker: 'DIRECTOR VANCE // CISO ON DUTY',
-        portrait: 'ciso',
-        text: 'Maya, glad you are awake. An emergency room workstation just opened a fake vendor invoice and triggered a critical alert. How do we start?',
-        log: '[02:14:09] SIEM ALERT: winword.exe spawned powershell.exe encoded command on WEB01',
-        choices: [
-          { label: '1. Verify the process tree on WEB01 inside the Server Vault before isolating.', correct: true, reply: 'Smart call. Walk right through the 3D Vault Door to WEB01 and kill that rogue process.' },
-          { label: '2. Shut down the entire hospital power grid immediately.', correct: false, reply: 'Never pull hospital power blindly! Network Integrity dropped 15%. Go check WEB01 in the vault.' },
-          { label: '3. Ignore the alert until morning shift arrives.', correct: false, reply: 'Ransomware does not wait for morning! Integrity dropped 15%. Sprint to WEB01 in the vault.' }
-        ]
-      },
-      {
-        quest: 'Sprint into the 3D Server Vault and interact with WEB01.',
-        targetStation: 'WEB01',
-        speaker: 'MAYA LIN // WEB01 TERMINAL',
-        portrait: 'maya',
-        text: 'I am at the WEB01 3D rack. The terminal shows PID 8820 running an encoded PowerShell dropper trying to scan internal shares.',
-        log: 'WEB01 // PID 4108 winword.exe -> PID 8820 powershell.exe Base64 Payload',
-        choices: [
-          { label: '1. Terminate PID 8820 and quarantine WEB01 from the clinical VLAN.', correct: true, reply: 'Process terminated! Wait, the worm already sent SMB packets toward ADDC01!' },
-          { label: '2. Reboot WEB01 without killing the persistence task.', correct: false, reply: 'The scheduled task relaunched on boot! Integrity dropped 15%. Kill PID 8820 properly.' }
-        ]
-      },
-      {
-        quest: 'Dodge the 3D red malware drones and reach ADDC01 in the Server Vault.',
-        targetStation: 'ADDC01',
-        speaker: 'MAYA LIN // ADDC01 DIRECTORY RACK',
-        portrait: 'maya',
-        text: 'ADDC01 is getting hammered with Port 445 SMB authentication requests and shadow copy deletion commands!',
-        log: 'ADDC01 // vssadmin.exe delete shadows /all // SMB Port 445 Flood',
-        choices: [
-          { label: '1. Isolate ADDC01 SMB ports and block lateral movement immediately.', correct: true, reply: 'Shadow copies saved! Now run to EDGEFW in the vault to cut their C2 beacon.' },
-          { label: '2. Disable all hospital doctor accounts permanently.', correct: false, reply: 'That locks out the ER staff! Integrity dropped 15%. Isolate the SMB lateral traffic instead.' }
-        ]
-      },
-      {
-        quest: 'Run over to EDGEFW Perimeter Firewall in the Server Vault.',
-        targetStation: 'EDGEFW',
-        speaker: 'MAYA LIN // EDGEFW CONSOLE',
-        portrait: 'maya',
-        text: 'Found an encrypted TLS beacon trying to send encryption keys out to IP 185.220.101.9 on port 443.',
-        log: 'EDGEFW EGRESS // Outbound TLS stream to 185.220.101.9:443',
-        choices: [
-          { label: '1. Apply an explicit outbound deny rule for 185.220.101.9 at EDGEFW.', correct: true, reply: 'C2 channel severed! Head back to CISO Vance at the Command Desk to file the final report.' },
-          { label: '2. Open port 22 SSH to trace the attacker back.', correct: false, reply: 'Never open inbound ports during an active breach! Integrity dropped 15%. Block their outbound IP.' }
-        ]
-      },
-      {
-        quest: 'Return to CISO Vance at the Command Desk to close out the shift.',
-        targetStation: 'ciso',
-        speaker: 'DIRECTOR VANCE // CISO ON DUTY',
-        portrait: 'ciso',
-        text: 'Patient records are 100% intact and the breach is contained. What is our final post incident step before closing the ticket?',
-        log: 'INCIDENT STATUS: ALL MALICIOUS PROCESSES & C2 CHANNELS CONTAINED',
-        choices: [
-          { label: '1. Document root cause, preserve forensic logs, and brief the response team.', correct: true, reply: 'Textbook Security+ incident response, Maya. Outstanding work tonight.' },
-          { label: '2. Wipe all SIEM logs so nobody knows an attack happened.', correct: false, reply: 'Never destroy forensic evidence! Integrity dropped 15%, though the network is safe.' }
-        ]
-      }
-    ]
-  },
-  {
-    id: 'story_cysa',
-    charId: 'marcus',
-    charName: 'Marcus Vance',
-    charRole: 'LEAD THREAT HUNTER // CYSA+ CS0 004',
-    pitch: 0.92,
-    title: 'Ghost in the SIEM',
-    desc: 'Track a silent APT sleeper cell across 3D SOC Headquarters, revoke hijacked OAuth session tokens, and shut down covert mail rules.',
-    debrief: 'CAMPAIGN COMPLETE (CYSA+ CS0 004): You correlated impossible travel alerts, revoked stolen OAuth refresh tokens on AWSIAM, isolated rogue mail forwarding rules, and blocked SMTP exfiltration.',
+      { quest: 'Walk to CISO Vance at the 3D Command Desk and press E.', targetStation: 'ciso', speaker: 'DIRECTOR VANCE // CISO', portrait: 'ciso', text: 'Maya, an ER workstation opened a fake invoice and triggered a critical alert. How do we start?', log: '[02:14:09] SIEM: winword.exe spawned powershell.exe on WEB01',
+        choices: [{ label: '1. Verify the process tree on WEB01 inside the Server Vault first.', correct: true, reply: 'Smart call. Walk through the Vault Door to WEB01 and kill that rogue process.' }, { label: '2. Shut down the entire hospital power grid immediately.', correct: false, reply: 'Never pull hospital power blindly! Integrity dropped 15%.' }] },
+      { quest: 'Sprint into the 3D Server Vault and interact with WEB01.', targetStation: 'WEB01', speaker: 'MAYA LIN // WEB01 RACK', portrait: 'maya', text: 'PID 8820 is running an encoded PowerShell dropper on WEB01.', log: 'WEB01 // PID 8820 powershell.exe Base64 Payload',
+        choices: [{ label: '1. Terminate PID 8820 and quarantine WEB01 from the clinical VLAN.', correct: true, reply: 'Process killed! Now check ADDC01 before lateral SMB spread hits!' }, { label: '2. Reboot WEB01 without removing persistence.', correct: false, reply: 'The task relaunched on boot! Integrity dropped 15%.' }] },
+      { quest: 'Dodge the red drones and reach ADDC01 in the Server Vault.', targetStation: 'ADDC01', speaker: 'MAYA LIN // ADDC01 RACK', portrait: 'maya', text: 'ADDC01 is getting flooded with SMB Port 445 requests and shadow copy deletion!', log: 'ADDC01 // vssadmin.exe delete shadows /all',
+        choices: [{ label: '1. Isolate ADDC01 SMB ports and block lateral movement.', correct: true, reply: 'Shadow copies saved! Run to EDGEFW to cut their C2 beacon.' }, { label: '2. Disable all doctor accounts permanently.', correct: false, reply: 'That locks out the ER staff! Integrity dropped 15%.' }] },
+      { quest: 'Run over to EDGEFW Perimeter Firewall in the Server Vault.', targetStation: 'EDGEFW', speaker: 'MAYA LIN // EDGEFW', portrait: 'maya', text: 'Encrypted TLS beacon trying to reach 185.220.101.9 on port 443.', log: 'EDGEFW // Outbound TLS stream to 185.220.101.9:443',
+        choices: [{ label: '1. Apply an explicit outbound deny rule for 185.220.101.9.', correct: true, reply: 'C2 channel severed! Return to CISO Vance at the Command Desk.' }, { label: '2. Open inbound port 22 SSH to trace them back.', correct: false, reply: 'Never open inbound ports during a breach! Integrity dropped 15%.' }] },
+      { quest: 'Return to CISO Vance at the Command Desk to close out.', targetStation: 'ciso', speaker: 'DIRECTOR VANCE // CISO', portrait: 'ciso', text: 'Patient records are safe. What is our final post incident step?', log: 'INCIDENT STATUS: CONTAINED',
+        choices: [{ label: '1. Document root cause, preserve forensic logs, and brief the team.', correct: true, reply: 'Textbook Security+ incident response, Maya. Great work tonight.' }, { label: '2. Wipe all SIEM logs.', correct: false, reply: 'Never destroy forensic evidence! Integrity dropped 15%.' }] }
+    ] },
+  { id: 'story_cysa', charId: 'marcus', charName: 'Marcus Vance', charRole: 'LEAD THREAT HUNTER // CYSA+ CS0 004', pitch: 0.92, title: 'Ghost in the SIEM',
+    desc: 'Track a silent APT sleeper cell across 3D SOC HQ, revoke hijacked OAuth session tokens, and shut down covert mail rules.',
+    debrief: 'CAMPAIGN COMPLETE (CYSA+ CS0 004): You correlated impossible travel alerts, revoked stolen OAuth refresh tokens on AWSIAM, isolated rogue mail rules, and blocked SMTP exfiltration.',
     chapters: [
-      {
-        quest: 'Walk to the 3D SIEM Wall on the left side of the SOC floor.',
-        targetStation: 'siemwall',
-        speaker: 'MARCUS VANCE // SIEM TELEMETRY WALL',
-        portrait: 'marcus',
-        text: 'Look at this timeline: an executive account logged in from two continents within 4 minutes using a valid session cookie.',
-        log: '[00:41:12] IMPOSSIBLE TRAVEL // CFO OAuth RefreshToken replayed from 91.214.124.88',
-        choices: [
-          { label: '1. Head to AWSIAM in the Server Vault to revoke all active OAuth session tokens.', correct: true, reply: 'Right on target. Adversary in the middle phishing stole the cookie. Sprint to AWSIAM.' },
-          { label: '2. Ask the executive to clear their browser bookmarks.', correct: false, reply: 'Bookmarks do not invalidate active cloud tokens! Integrity dropped 15%. Head to AWSIAM.' }
-        ]
-      },
-      {
-        quest: 'Enter the 3D Server Vault and interact with AWSIAM.',
-        targetStation: 'AWSIAM',
-        speaker: 'MARCUS VANCE // AWSIAM CLOUD RACK',
-        portrait: 'marcus',
-        text: 'The stolen token is actively querying sensitive financial folders. How do we evict the session?',
-        log: 'AWSIAM // Active RefreshToken ID rt_99812 bypassing MFA check',
-        choices: [
-          { label: '1. Revoke all active refresh tokens and force fresh hardware MFA re authentication.', correct: true, reply: 'Session evicted! Wait, before we kicked them out, they created a mail forwarding rule on WEB01 mail relay!' },
-          { label: '2. Change the desktop wallpaper on the executive laptop.', correct: false, reply: 'That does nothing to cloud sessions! Integrity dropped 15%. Revoke the token.' }
-        ]
-      },
-      {
-        quest: 'Move to WEB01 Mail Relay in the 3D Server Vault to check inbox rules.',
-        targetStation: 'WEB01',
-        speaker: 'MARCUS VANCE // MAIL & WEB RELAY',
-        portrait: 'marcus',
-        text: 'Found a hidden inbox transport rule auto forwarding every PDF attachment to an external drop address!',
-        log: 'MAILGW // Hidden Rule: Forward *.pdf -> dropbox@evilrelay.co',
-        choices: [
-          { label: '1. Quarantine the mail relay queue and purge the malicious forwarding rule.', correct: true, reply: 'Forwarding rule deleted! Now run to EDGEFW to block their SMTP server IP.' },
-          { label: '2. Reply to the attacker email asking them to stop.', correct: false, reply: 'Never tip off an adversary! Integrity dropped 15%. Purge the rule.' }
-        ]
-      },
-      {
-        quest: 'Sprint over to EDGEFW in the 3D Server Vault to block outbound SMTP.',
-        targetStation: 'EDGEFW',
-        speaker: 'MARCUS VANCE // EDGEFW PERIMETER',
-        portrait: 'marcus',
-        text: 'Outbound port 587 traffic is still trying to push queued attachments to 185.100.87.202.',
-        log: 'EDGEFW // Outbound SMTP Port 587 spike to 185.100.87.202',
-        choices: [
-          { label: '1. Block egress to 185.100.87.202 and sinkhole the rogue domain.', correct: true, reply: 'Exfiltration stopped cold. Walk back to CISO Vance at the Command Desk.' },
-          { label: '2. Disable DNS for the entire company permanently.', correct: false, reply: 'Too destructive! Integrity dropped 15%. Block only the malicious destination.' }
-        ]
-      },
-      {
-        quest: 'Report back to CISO Vance at the Command Desk.',
-        targetStation: 'ciso',
-        speaker: 'DIRECTOR VANCE // CISO ON DUTY',
-        portrait: 'ciso',
-        text: 'Great hunt, Marcus. How do we prevent adversary in the middle token theft across the company going forward?',
-        log: 'THREAT HUNT COMPLETE // ZERO DATA EXFILTRATED',
-        choices: [
-          { label: '1. Enforce phishing resistant FIDO2 WebAuthn keys and conditional access device binding.', correct: true, reply: 'Spot on. That neutralizes token replay completely.' },
-          { label: '2. Switch everyone back to SMS text message codes.', correct: false, reply: 'SMS is even weaker against AiTM phishing! Integrity dropped 15%.' }
-        ]
-      }
-    ]
-  },
-  {
-    id: 'story_pentest',
-    charId: 'zara',
-    charName: 'Zara Cole',
-    charRole: 'RED TEAM LEAD // PENTEST+ PT0 003',
-    pitch: 1.12,
-    title: 'Red Team Override',
-    desc: 'During a live purple team test, a real attacker exploits an unpatched web API. Sprint through the 3D vault and burn their reverse shell.',
-    debrief: 'CAMPAIGN COMPLETE (PENTEST+ PT0 003): You identified post exploitation /bin/sh reverse shell indicators on WEB01, halted SQL injection database dumping on DBPROD, and severed port 4444 C2 callbacks at EDGEFW.',
+      { quest: 'Walk to the 3D SIEM Wall on the left side of the SOC floor.', targetStation: 'siemwall', speaker: 'MARCUS VANCE // SIEM WALL', portrait: 'marcus', text: 'Executive account logged in from two continents within 4 minutes using a replayed session cookie.', log: '[00:41:12] IMPOSSIBLE TRAVEL // OAuth RefreshToken Replay',
+        choices: [{ label: '1. Head to AWSIAM in the Server Vault to revoke active OAuth tokens.', correct: true, reply: 'Right on target. Sprint to AWSIAM.' }, { label: '2. Clear browser bookmarks on the executive laptop.', correct: false, reply: 'Bookmarks do not invalidate cloud tokens! Integrity dropped 15%.' }] },
+      { quest: 'Enter the 3D Server Vault and interact with AWSIAM.', targetStation: 'AWSIAM', speaker: 'MARCUS VANCE // AWSIAM', portrait: 'marcus', text: 'Stolen token is querying sensitive financial folders. How do we evict it?', log: 'AWSIAM // RefreshToken bypassing MFA check',
+        choices: [{ label: '1. Revoke all refresh tokens and enforce fresh hardware MFA.', correct: true, reply: 'Session evicted! Now check WEB01 mail relay for hidden rules.' }, { label: '2. Change desktop wallpaper.', correct: false, reply: 'Does nothing to cloud sessions! Integrity dropped 15%.' }] },
+      { quest: 'Move to WEB01 Mail Relay in the 3D Server Vault.', targetStation: 'WEB01', speaker: 'MARCUS VANCE // WEB01', portrait: 'marcus', text: 'Hidden inbox rule auto forwarding all PDFs externally!', log: 'MAILGW // Forward *.pdf -> evilrelay.co',
+        choices: [{ label: '1. Quarantine mail queue and purge the rogue forwarding rule.', correct: true, reply: 'Rule deleted! Sprint to EDGEFW to block outbound SMTP.' }, { label: '2. Reply to the attacker email.', correct: false, reply: 'Never tip off an adversary! Integrity dropped 15%.' }] },
+      { quest: 'Sprint over to EDGEFW in the 3D Server Vault.', targetStation: 'EDGEFW', speaker: 'MARCUS VANCE // EDGEFW', portrait: 'marcus', text: 'Outbound port 587 pushing queued files to 185.100.87.202.', log: 'EDGEFW // Outbound SMTP Port 587 spike',
+        choices: [{ label: '1. Block egress to 185.100.87.202 and sinkhole the domain.', correct: true, reply: 'Exfiltration stopped! Report back to CISO Vance.' }, { label: '2. Disable DNS for the whole company.', correct: false, reply: 'Too destructive! Integrity dropped 15%.' }] },
+      { quest: 'Report back to CISO Vance at the Command Desk.', targetStation: 'ciso', speaker: 'DIRECTOR VANCE // CISO', portrait: 'ciso', text: 'How do we prevent AiTM token theft going forward?', log: 'THREAT HUNT COMPLETE',
+        choices: [{ label: '1. Enforce phishing resistant FIDO2 keys and device binding.', correct: true, reply: 'Spot on. Neutralizes token replay completely.' }, { label: '2. Switch back to SMS codes.', correct: false, reply: 'SMS is weaker against AiTM phishing! Integrity dropped 15%.' }] }
+    ] },
+  { id: 'story_pentest', charId: 'zara', charName: 'Zara Cole', charRole: 'RED TEAM LEAD // PENTEST+ PT0 003', pitch: 1.12, title: 'Red Team Override',
+    desc: 'During a purple team test, a real attacker exploits an unpatched web API. Sprint through the 3D vault and burn their reverse shell.',
+    debrief: 'CAMPAIGN COMPLETE (PENTEST+ PT0 003): You killed a /bin/sh reverse shell on WEB01, halted SQL injection dumping on DBPROD, and severed port 4444 C2 callbacks at EDGEFW.',
     chapters: [
-      {
-        quest: 'Check the 3D SIEM Wall on the left to inspect the unexpected reverse shell.',
-        targetStation: 'siemwall',
-        speaker: 'ZARA COLE // PURPLE TEAM LEAD',
-        portrait: 'zara',
-        text: 'Hold everything! My red team is using port 8443, not port 4444. A real attacker just popped a shell on WEB01!',
-        log: '[15:10:06] WEB01 // www data spawned /bin/sh reverse shell -> 103.21.244.8:4444',
-        choices: [
-          { label: '1. Sprint to WEB01 in the Server Vault and kill the rogue /bin/sh process.', correct: true, reply: 'Move fast! Do not let them escalate privileges on WEB01.' },
-          { label: '2. Keep running our scheduled phishing test anyway.', correct: false, reply: 'Never continue a drill during a real breach! Integrity dropped 15%.' }
-        ]
-      },
-      {
-        quest: 'Enter the 3D Server Vault and interact with WEB01.',
-        targetStation: 'WEB01',
-        speaker: 'ZARA COLE // WEB01 RACK',
-        portrait: 'zara',
-        text: 'I see PID 9941 running an interactive bash reverse shell via an unauthenticated API deserialization bug.',
-        log: 'WEB01 // PID 9941 /bin/sh reverse shell active on port 4444',
-        choices: [
-          { label: '1. Kill PID 9941 and take the vulnerable API endpoint offline for patching.', correct: true, reply: 'Shell killed! Wait, they already fired xp_cmdshell queries at DBPROD!' },
-          { label: '2. Leave the shell open to watch what they type.', correct: false, reply: 'They just dumped database credentials! Integrity dropped 15%.' }
-        ]
-      },
-      {
-        quest: 'Dodge the 3D malware drones and sprint to DBPROD in the Server Vault.',
-        targetStation: 'DBPROD',
-        speaker: 'ZARA COLE // DBPROD SQL RACK',
-        portrait: 'zara',
-        text: 'bcp.exe is actively exporting customer_records.dat through xp_cmdshell on DBPROD!',
-        log: 'DBPROD // EXEC xp_cmdshell bcp.exe customer_records.dat out',
-        choices: [
-          { label: '1. Quarantine DBPROD VLAN access and disable xp_cmdshell immediately.', correct: true, reply: 'Database export halted! Now hit EDGEFW to burn their C2 listener.' },
-          { label: '2. Drop the entire production customer table.', correct: false, reply: 'Never delete production data! Integrity dropped 15%.' }
-        ]
-      },
-      {
-        quest: 'Run over to EDGEFW in the 3D Server Vault.',
-        targetStation: 'EDGEFW',
-        speaker: 'ZARA COLE // EDGEFW CONSOLE',
-        portrait: 'zara',
-        text: 'Their implant is still sending TCP SYN retries to 103.21.244.8 on port 4444.',
-        log: 'EDGEFW // Outbound TCP SYN flood to 103.21.244.8:4444',
-        choices: [
-          { label: '1. Block IP 103.21.244.8 and close all non standard outbound ports.', correct: true, reply: 'C2 listener burned! Head back to CISO Vance at the Command Desk.' },
-          { label: '2. Forward port 4444 to internal Active Directory.', correct: false, reply: 'That exposes AD directly to the internet! Integrity dropped 15%.' }
-        ]
-      },
-      {
-        quest: 'Walk back to CISO Vance at the Command Desk for remediation briefing.',
-        targetStation: 'ciso',
-        speaker: 'DIRECTOR VANCE // CISO ON DUTY',
-        portrait: 'ciso',
-        text: 'Nice pivot from offense to defense, Zara. What is our top remediation recommendation for the dev team?',
-        log: 'EXPLOIT CHAIN CONTAINED // REMEDIATION REPORT READY',
-        choices: [
-          { label: '1. Validate and sanitize all API inputs, disable xp_cmdshell, and enforce least privilege.', correct: true, reply: 'Crystal clear PenTest+ remediation guidance. Great save today.' },
-          { label: '2. Hide the API documentation page and leave the bug unpatched.', correct: false, reply: 'Security through obscurity fails every time! Integrity dropped 15%.' }
-        ]
-      }
-    ]
-  },
-  {
-    id: 'story_aws',
-    charId: 'devon',
-    charName: 'Devon Brooks',
-    charRole: 'CLOUD OPS ENGINEER // AWS CCP',
-    pitch: 0.98,
-    title: 'Cloudfall',
-    desc: 'A public Git commit leaked production AWS IAM keys on a Friday afternoon. Sprint across 3D SOC HQ and stop massive S3 data exfiltration.',
-    debrief: 'CAMPAIGN COMPLETE (AWS CCP): Applying the AWS Shared Responsibility Model, you audited CloudTrail logs, revoked compromised IAM access keys on AWSIAM, blocked S3 egress at EDGEFW, and isolated WEB01.',
+      { quest: 'Check the 3D SIEM Wall on the left.', targetStation: 'siemwall', speaker: 'ZARA COLE // PURPLE TEAM', portrait: 'zara', text: 'A real attacker just popped a reverse shell on port 4444!', log: '[15:10:06] WEB01 // /bin/sh reverse shell -> 103.21.244.8:4444',
+        choices: [{ label: '1. Sprint to WEB01 in the Server Vault and kill the reverse shell.', correct: true, reply: 'Move fast!' }, { label: '2. Keep running our phishing drill anyway.', correct: false, reply: 'Never continue a drill during a real breach! Integrity dropped 15%.' }] },
+      { quest: 'Interact with WEB01 in the 3D Server Vault.', targetStation: 'WEB01', speaker: 'ZARA COLE // WEB01', portrait: 'zara', text: 'PID 9941 running interactive bash reverse shell.', log: 'WEB01 // PID 9941 /bin/sh active',
+        choices: [{ label: '1. Kill PID 9941 and take the vulnerable API offline.', correct: true, reply: 'Shell killed! Now sprint to DBPROD!' }, { label: '2. Leave the shell open.', correct: false, reply: 'They dumped database credentials! Integrity dropped 15%.' }] },
+      { quest: 'Sprint to DBPROD in the 3D Server Vault.', targetStation: 'DBPROD', speaker: 'ZARA COLE // DBPROD', portrait: 'zara', text: 'bcp.exe exporting customer_records.dat via xp_cmdshell!', log: 'DBPROD // EXEC xp_cmdshell bcp.exe',
+        choices: [{ label: '1. Quarantine DBPROD VLAN and disable xp_cmdshell.', correct: true, reply: 'Database export halted! Hit EDGEFW next.' }, { label: '2. Drop the customer table.', correct: false, reply: 'Never delete production data! Integrity dropped 15%.' }] },
+      { quest: 'Run over to EDGEFW in the 3D Server Vault.', targetStation: 'EDGEFW', speaker: 'ZARA COLE // EDGEFW', portrait: 'zara', text: 'Implant retrying C2 connection on port 4444.', log: 'EDGEFW // TCP SYN to 103.21.244.8:4444',
+        choices: [{ label: '1. Block IP 103.21.244.8 and close non standard outbound ports.', correct: true, reply: 'C2 burned! Return to CISO Vance.' }, { label: '2. Forward port 4444 to Active Directory.', correct: false, reply: 'Exposes AD to the internet! Integrity dropped 15%.' }] },
+      { quest: 'Walk back to CISO Vance at the Command Desk.', targetStation: 'ciso', speaker: 'DIRECTOR VANCE // CISO', portrait: 'ciso', text: 'Top remediation recommendation for the dev team?', log: 'REMEDIATION READY',
+        choices: [{ label: '1. Sanitize all API inputs, disable xp_cmdshell, and enforce least privilege.', correct: true, reply: 'Crystal clear PenTest+ guidance. Great save.' }, { label: '2. Hide the API docs page.', correct: false, reply: 'Security through obscurity fails! Integrity dropped 15%.' }] }
+    ] },
+  { id: 'story_aws', charId: 'devon', charName: 'Devon Brooks', charRole: 'CLOUD OPS ENGINEER // AWS CCP', pitch: 0.98, title: 'Cloudfall',
+    desc: 'A public Git commit leaked production AWS IAM keys. Sprint across 3D SOC HQ and stop massive S3 data exfiltration.',
+    debrief: 'CAMPAIGN COMPLETE (AWS CCP): Applying the AWS Shared Responsibility Model, you revoked compromised IAM access keys on AWSIAM, blocked S3 egress at EDGEFW, and isolated WEB01.',
     chapters: [
-      {
-        quest: 'Walk to the 3D SIEM Wall to inspect the AWS GuardDuty alert.',
-        targetStation: 'siemwall',
-        speaker: 'DEVON BROOKS // CLOUD OPS',
-        portrait: 'devon',
-        text: 'GuardDuty just fired! Someone scraped a developer IAM access key from GitHub and attached AdministratorAccess.',
-        log: '[17:04:14] CLOUDTRAIL // AttachUserPolicy AdministratorAccess by AKIAIOSFODNN7EXAMPLE',
-        choices: [
-          { label: '1. Sprint to AWSIAM in the Server Vault to deactivate and revoke that access key.', correct: true, reply: 'Under the AWS Shared Responsibility Model, IAM keys are on us. Move to AWSIAM!' },
-          { label: '2. Open an AWS support ticket and wait 24 hours.', correct: false, reply: 'Automated bots drain S3 buckets in seconds! Integrity dropped 15%.' }
-        ]
-      },
-      {
-        quest: 'Enter the 3D Server Vault and interact with AWSIAM.',
-        targetStation: 'AWSIAM',
-        speaker: 'DEVON BROOKS // AWSIAM CONSOLE',
-        portrait: 'devon',
-        text: 'I see the compromised IAM user spinning up unauthorized S3 GetObject requests across our customer bucket.',
-        log: 'AWSIAM // Key AKIAIOSFODNN7EXAMPLE status: ACTIVE // S3 ListBuckets burst',
-        choices: [
-          { label: '1. Deactivate the access key, remove the inline Admin policy, and rotate credentials.', correct: true, reply: 'Key revoked! Wait, 18 GB of S3 data is still streaming out through EDGEFW!' },
-          { label: '2. Delete the entire AWS production account.', correct: false, reply: 'That takes down every customer service! Integrity dropped 15%.' }
-        ]
-      },
-      {
-        quest: 'Sprint over to EDGEFW in the 3D Server Vault to stop the S3 transfer.',
-        targetStation: 'EDGEFW',
-        speaker: 'DEVON BROOKS // EDGEFW GATEWAY',
-        portrait: 'devon',
-        text: 'An external mirror server at 45.33.22.11 is pulling 1.2 Gbps through our cloud transit gateway.',
-        log: 'EDGEFW EGRESS // 1.2 Gbps stream to 45.33.22.11',
-        choices: [
-          { label: '1. Block egress to 45.33.22.11 and enforce VPC S3 bucket endpoint policies.', correct: true, reply: 'Data stream cut! Now check WEB01 where the .env file was leaked.' },
-          { label: '2. Make all S3 buckets public so everyone can see them.', correct: false, reply: 'That makes the breach worse! Integrity dropped 15%.' }
-        ]
-      },
-      {
-        quest: 'Run over to WEB01 in the 3D Server Vault to secure the exposed app server.',
-        targetStation: 'WEB01',
-        speaker: 'DEVON BROOKS // WEB01 HOST',
-        portrait: 'devon',
-        text: 'WEB01 still has hardcoded credentials sitting inside /var/www/.env and is querying the instance metadata service.',
-        log: 'WEB01 // curl instance metadata service 169.254.169.254',
-        choices: [
-          { label: '1. Quarantine WEB01, purge the .env file, and migrate to IAM Roles with IMDSv2.', correct: true, reply: 'Clean cloud architecture! Head back to CISO Vance at the Command Desk.' },
-          { label: '2. Paste the new keys directly into the HTML source code.', correct: false, reply: 'Never put keys in frontend code! Integrity dropped 15%.' }
-        ]
-      },
-      {
-        quest: 'Return to CISO Vance at the Command Desk to wrap up.',
-        targetStation: 'ciso',
-        speaker: 'DIRECTOR VANCE // CISO ON DUTY',
-        portrait: 'ciso',
-        text: 'Awesome save, Devon. Which AWS service should we enable across all repositories to catch leaked keys automatically?',
-        log: 'CLOUD INCIDENT RESOLVED // ZERO BUCKETS COMPROMISED',
-        choices: [
-          { label: '1. Automated secret scanning plus AWS Secrets Manager and IAM temporary roles.', correct: true, reply: 'Zero hardcoded keys ever again. Great job today.' },
-          { label: '2. Email all passwords in a shared spreadsheet.', correct: false, reply: 'Definitely not! Integrity dropped 15%.' }
-        ]
-      }
-    ]
-  }
+      { quest: 'Walk to the 3D SIEM Wall to inspect GuardDuty.', targetStation: 'siemwall', speaker: 'DEVON BROOKS // CLOUD OPS', portrait: 'devon', text: 'Someone scraped an IAM key from GitHub and attached AdministratorAccess!', log: '[17:04:14] CLOUDTRAIL // AttachUserPolicy AdministratorAccess',
+        choices: [{ label: '1. Sprint to AWSIAM in the Server Vault to revoke that key.', correct: true, reply: 'IAM keys are our responsibility under AWS Shared Responsibility!' }, { label: '2. Wait 24 hours for support.', correct: false, reply: 'Bots drain S3 buckets in seconds! Integrity dropped 15%.' }] },
+      { quest: 'Interact with AWSIAM in the 3D Server Vault.', targetStation: 'AWSIAM', speaker: 'DEVON BROOKS // AWSIAM', portrait: 'devon', text: 'Compromised IAM user running S3 GetObject bursts.', log: 'AWSIAM // Key AKIAIOSFODNN7EXAMPLE ACTIVE',
+        choices: [{ label: '1. Deactivate key, remove Admin policy, and rotate credentials.', correct: true, reply: 'Key revoked! Now block the S3 transfer at EDGEFW!' }, { label: '2. Delete the entire AWS account.', correct: false, reply: 'Takes down every customer service! Integrity dropped 15%.' }] },
+      { quest: 'Sprint over to EDGEFW in the 3D Server Vault.', targetStation: 'EDGEFW', speaker: 'DEVON BROOKS // EDGEFW', portrait: 'devon', text: 'External mirror 45.33.22.11 pulling 1.2 Gbps from S3.', log: 'EDGEFW // 1.2 Gbps stream to 45.33.22.11',
+        choices: [{ label: '1. Block egress to 45.33.22.11 and enforce VPC endpoint policies.', correct: true, reply: 'Stream cut! Check WEB01 where .env was exposed.' }, { label: '2. Make all S3 buckets public.', correct: false, reply: 'Makes the breach worse! Integrity dropped 15%.' }] },
+      { quest: 'Run over to WEB01 in the 3D Server Vault.', targetStation: 'WEB01', speaker: 'DEVON BROOKS // WEB01', portrait: 'devon', text: 'WEB01 has hardcoded keys in /var/www/.env.', log: 'WEB01 // Metadata query detected',
+        choices: [{ label: '1. Quarantine WEB01, purge .env, and switch to IAM Roles with IMDSv2.', correct: true, reply: 'Clean cloud posture! Head back to CISO Vance.' }, { label: '2. Put keys in frontend HTML.', correct: false, reply: 'Never put keys in frontend code! Integrity dropped 15%.' }] },
+      { quest: 'Return to CISO Vance at the Command Desk.', targetStation: 'ciso', speaker: 'DIRECTOR VANCE // CISO', portrait: 'ciso', text: 'How do we prevent leaked repo keys automatically?', log: 'CLOUD INCIDENT RESOLVED',
+        choices: [{ label: '1. Automated secret scanning plus AWS Secrets Manager and IAM roles.', correct: true, reply: 'Zero hardcoded keys ever again. Great job.' }, { label: '2. Share passwords in a spreadsheet.', correct: false, reply: 'Definitely not! Integrity dropped 15%.' }] }
+    ] }
 ];
 
 const PBQ_LABS = [
-  {
-    id: 'pbq_zones',
-    code: 'PBQ // 01',
-    track: 'SEC+',
-    trackLabel: 'SEC+ SY0 801',
-    type: 'zones',
-    title: 'Network Architecture Zone Placement',
-    prompt: 'Drag and drop (or click) each security appliance into the correct network security zone to enforce defense in depth.',
+  { id: 'pbq_zones', code: 'PBQ // 01', track: 'SEC+', trackLabel: 'SEC+ SY0 801', type: 'zones', title: 'Network Architecture Zone Placement',
+    prompt: 'Drag and drop (or click) each security appliance into the correct network security zone.',
     items: ['Web Application Firewall (WAF)', 'Internal SQL Database', 'SIEM Log Collector', 'Public Bastion Jump Host'],
     zones: [
       { id: 'DMZ', name: 'PERIMETER DMZ', expected: ['Web Application Firewall (WAF)', 'Public Bastion Jump Host'] },
       { id: 'LAN', name: 'INTERNAL TRUSTED LAN', expected: ['Internal SQL Database'] },
       { id: 'MGMT', name: 'SECURITY MANAGEMENT VLAN', expected: ['SIEM Log Collector'] }
     ],
-    explanation: 'CompTIA Security+ SY0 801 Domain 3.0: Public facing reverse proxies/WAFs and jump hosts reside in the DMZ, sensitive databases stay isolated inside the internal LAN, and monitoring infrastructure belongs on a dedicated management VLAN.'
-  },
-  {
-    id: 'pbq_acl',
-    code: 'PBQ // 02',
-    track: 'SEC+',
-    trackLabel: 'SEC+ SY0 801',
-    type: 'table',
-    title: 'Firewall ACL Rule Configuration',
-    prompt: 'Review the perimeter firewall Access Control List below. Set each rule action so external customers can reach the HTTPS web app on port 443 while blocking unauthorized SSH and RDP brute force traffic.',
-    columns: ['Rule #', 'Source', 'Destination', 'Port / Protocol', 'Required Action'],
+    explanation: 'CompTIA Security+ SY0 801: WAFs and jump hosts belong in the DMZ, databases stay in the trusted LAN, and SIEM collectors sit on a dedicated management VLAN.' },
+  { id: 'pbq_acl', code: 'PBQ // 02', track: 'SEC+', trackLabel: 'SEC+ SY0 801', type: 'table', title: 'Firewall ACL Rule Configuration',
+    prompt: 'Configure the firewall ACL so external users reach HTTPS 443 while blocking external RDP and SSH.',
+    columns: ['Rule #', 'Source', 'Destination', 'Port', 'Action'],
     rows: [
-      { id: 'r1', cells: ['10', 'ANY EXTERNAL', 'WEB01 (DMZ)', 'TCP 443 (HTTPS)'], options: ['ALLOW', 'DENY'], answer: 'ALLOW' },
-      { id: 'r2', cells: ['20', 'ANY EXTERNAL', 'ADDC01 (LAN)', 'TCP 3389 (RDP)'], options: ['ALLOW', 'DENY'], answer: 'DENY' },
-      { id: 'r3', cells: ['30', 'ANY EXTERNAL', 'WEB01 (DMZ)', 'TCP 22 (SSH)'], options: ['ALLOW', 'DENY'], answer: 'DENY' },
-      { id: 'r4', cells: ['40', 'ADMIN JUMP HOST', 'WEB01 (DMZ)', 'TCP 22 (SSH)'], options: ['ALLOW', 'DENY'], answer: 'ALLOW' }
+      { id: 'r1', cells: ['10', 'ANY EXTERNAL', 'WEB01 (DMZ)', 'TCP 443'], options: ['ALLOW', 'DENY'], answer: 'ALLOW' },
+      { id: 'r2', cells: ['20', 'ANY EXTERNAL', 'ADDC01 (LAN)', 'TCP 3389'], options: ['ALLOW', 'DENY'], answer: 'DENY' },
+      { id: 'r3', cells: ['30', 'ANY EXTERNAL', 'WEB01 (DMZ)', 'TCP 22'], options: ['ALLOW', 'DENY'], answer: 'DENY' },
+      { id: 'r4', cells: ['40', 'ADMIN JUMP HOST', 'WEB01 (DMZ)', 'TCP 22'], options: ['ALLOW', 'DENY'], answer: 'ALLOW' }
     ],
-    explanation: 'CompTIA Security+ SY0 801 Domain 4.0: Never expose administrative management ports (RDP 3389 or SSH 22) directly to the public internet. Allow public HTTPS 443 to the DMZ web tier and restrict SSH to the internal jump host.'
-  },
-  {
-    id: 'pbq_cvss',
-    code: 'PBQ // 03',
-    track: 'CYSA+',
-    trackLabel: 'CYSA+ CS0 004',
-    type: 'table',
-    title: 'Vulnerability Scan Prioritization (CVSS & EPSS)',
-    prompt: 'Analyze the vulnerability scanner output combining CVSS severity, EPSS exploit probability, and asset criticality to assign the right remediation priority.',
-    columns: ['Asset', 'CVE & CVSS', 'EPSS Exploit Prob', 'Exposure', 'Remediation Action'],
+    explanation: 'CompTIA Security+ SY0 801: Never expose RDP 3389 or SSH 22 directly to the internet; restrict SSH to the internal jump host.' },
+  { id: 'pbq_cvss', code: 'PBQ // 03', track: 'CYSA+', trackLabel: 'CYSA+ CS0 004', type: 'table', title: 'Vulnerability Scan Prioritization (CVSS & EPSS)',
+    prompt: 'Weigh CVSS severity, EPSS exploit probability, and asset exposure to assign remediation priority.',
+    columns: ['Asset', 'CVSS', 'EPSS Prob', 'Exposure', 'Action'],
     rows: [
-      { id: 'v1', cells: ['Payment API Gateway', 'CVE 2024 3094 (9.8)', '94.2% Active Exploit', 'Internet Facing'], options: ['PATCH IMMEDIATELY', 'COMPENSATING CONTROL', 'LOW PRIORITY'], answer: 'PATCH IMMEDIATELY' },
-      { id: 'v2', cells: ['Legacy Lab Scanner', 'CVE 2023 4412 (8.1)', '1.2% Low Exploit', 'Airgapped VLAN'], options: ['PATCH IMMEDIATELY', 'COMPENSATING CONTROL', 'LOW PRIORITY'], answer: 'COMPENSATING CONTROL' },
-      { id: 'v3', cells: ['Internal Print Spooler', 'CVE 2022 1109 (4.3)', '0.4% Rare', 'Internal Only'], options: ['PATCH IMMEDIATELY', 'COMPENSATING CONTROL', 'LOW PRIORITY'], answer: 'LOW PRIORITY' }
+      { id: 'v1', cells: ['Payment API', '9.8', '94.2% Active', 'Internet Facing'], options: ['PATCH IMMEDIATELY', 'COMPENSATING CONTROL', 'LOW PRIORITY'], answer: 'PATCH IMMEDIATELY' },
+      { id: 'v2', cells: ['Lab Scanner', '8.1', '1.2% Low', 'Airgapped VLAN'], options: ['PATCH IMMEDIATELY', 'COMPENSATING CONTROL', 'LOW PRIORITY'], answer: 'COMPENSATING CONTROL' },
+      { id: 'v3', cells: ['Print Spooler', '4.3', '0.4% Rare', 'Internal Only'], options: ['PATCH IMMEDIATELY', 'COMPENSATING CONTROL', 'LOW PRIORITY'], answer: 'LOW PRIORITY' }
     ],
-    explanation: 'CompTIA CySA+ CS0 004 Domain 1.0: Vulnerability prioritization weighs CVSS alongside EPSS exploit likelihood and internet exposure. Internet facing critical systems with active exploits are patched first, while airgapped legacy hosts use compensating controls.'
-  },
-  {
-    id: 'pbq_email',
-    code: 'PBQ // 04',
-    track: 'CYSA+',
-    trackLabel: 'CYSA+ CS0 004',
-    type: 'table',
-    title: 'Suspicious Email Header & Artifact Triage',
-    prompt: 'Inspect the quarantined email telemetry indicators below and classify each artifact accurately.',
-    columns: ['Artifact Field', 'Observed Value', 'Classification'],
+    explanation: 'CompTIA CySA+ CS0 004: Internet facing critical assets with active exploits get patched immediately; airgapped systems use compensating controls.' },
+  { id: 'pbq_email', code: 'PBQ // 04', track: 'CYSA+', trackLabel: 'CYSA+ CS0 004', type: 'table', title: 'Suspicious Email Header Triage',
+    prompt: 'Classify each quarantined email header and artifact indicator.',
+    columns: ['Field', 'Observed Value', 'Classification'],
     rows: [
-      { id: 'e1', cells: ['Authentication Results', 'SPF: FAIL // DKIM: NONE // DMARC: FAIL'], options: ['SPOOFED SENDER', 'LEGITIMATE RELAY'], answer: 'SPOOFED SENDER' },
-      { id: 'e2', cells: ['Reply To Header', 'ceo.urgent@paypa1securityverify.com'], options: ['TYPOSQUATTED DOMAIN', 'VERIFIED CORPORATE'], answer: 'TYPOSQUATTED DOMAIN' },
-      { id: 'e3', cells: ['Attachment Payload', 'Invoice_Q4.pdf.exe (Double Extension)'], options: ['MALICIOUS EXECUTABLE', 'SAFE DOCUMENT'], answer: 'MALICIOUS EXECUTABLE' }
+      { id: 'e1', cells: ['Auth Results', 'SPF: FAIL // DMARC: FAIL'], options: ['SPOOFED SENDER', 'LEGITIMATE RELAY'], answer: 'SPOOFED SENDER' },
+      { id: 'e2', cells: ['Reply To', 'ceo@paypa1verify.com'], options: ['TYPOSQUATTED DOMAIN', 'CORPORATE'], answer: 'TYPOSQUATTED DOMAIN' },
+      { id: 'e3', cells: ['Attachment', 'Invoice.pdf.exe'], options: ['MALICIOUS EXECUTABLE', 'SAFE PDF'], answer: 'MALICIOUS EXECUTABLE' }
     ],
-    explanation: 'CompTIA CySA+ CS0 004 Domain 2.0: Failed SPF/DKIM/DMARC alignment paired with lookalike typosquatted domains and double extension executables confirms a credential harvesting or malware delivery attempt.'
-  },
-  {
-    id: 'pbq_nmap',
-    code: 'PBQ // 05',
-    track: 'PENTEST+',
-    trackLabel: 'PENTEST+ PT0 003',
-    type: 'flags',
-    title: 'Nmap Reconnaissance Flag Builder',
-    prompt: 'The Rules of Engagement authorize a stealth SYN scan with service version detection and OS fingerprinting while skipping host discovery ping checks against 10.10.20.5. Select the exact 4 switches required.',
-    availableFlags: ['sS', 'sU', 'sV', 'O', 'Pn', 'A', 'sn'],
-    expectedFlags: ['sS', 'sV', 'O', 'Pn'],
-    targetIp: '10.10.20.5',
-    explanation: 'CompTIA PenTest+ PT0 003 Domain 2.0: SYN stealth scan (sS), service version probe (sV), OS detection (O), and skip ping discovery (Pn) fulfill the authorized Rules of Engagement.'
-  },
-  {
-    id: 'pbq_http',
-    code: 'PBQ // 06',
-    track: 'PENTEST+',
-    trackLabel: 'PENTEST+ PT0 003',
-    type: 'table',
-    title: 'Web Application Exploit & Remediation',
-    prompt: 'Analyze each captured HTTP request payload and select the proper code level remediation.',
-    columns: ['Captured HTTP Request', 'Attack Vector', 'Primary Code Remediation'],
+    explanation: 'CompTIA CySA+ CS0 004: Failed SPF/DMARC alignment, lookalike domains, and double extensions indicate phishing malware delivery.' },
+  { id: 'pbq_nmap', code: 'PBQ // 05', track: 'PENTEST+', trackLabel: 'PENTEST+ PT0 003', type: 'flags', title: 'Nmap Reconnaissance Flag Builder',
+    prompt: 'Select the 4 flags for a SYN stealth scan, service version detection, OS fingerprinting, and skipping ping discovery against 10.10.20.5.',
+    availableFlags: ['sS', 'sU', 'sV', 'O', 'Pn', 'A', 'sn'], expectedFlags: ['sS', 'sV', 'O', 'Pn'], targetIp: '10.10.20.5',
+    explanation: 'CompTIA PenTest+ PT0 003: sS (SYN scan), sV (version detection), O (OS detection), and Pn (skip ping discovery).' },
+  { id: 'pbq_http', code: 'PBQ // 06', track: 'PENTEST+', trackLabel: 'PENTEST+ PT0 003', type: 'table', title: 'Web Exploit & Remediation Matcher',
+    prompt: 'Select the primary code remediation for each captured HTTP attack payload.',
+    columns: ['HTTP Request', 'Attack', 'Remediation'],
     rows: [
       { id: 'h1', cells: ['GET /login?user=admin OR 1=1', 'SQL Injection'], options: ['Parameterized Queries', 'Context Output Encoding', 'Path Canonicalization'], answer: 'Parameterized Queries' },
       { id: 'h2', cells: ['GET /search?q=script alert(1)', 'Reflected XSS'], options: ['Parameterized Queries', 'Context Output Encoding', 'Path Canonicalization'], answer: 'Context Output Encoding' },
-      { id: 'h3', cells: ['GET /download?file=../../etc/passwd', 'Directory Traversal'], options: ['Parameterized Queries', 'Context Output Encoding', 'Path Canonicalization'], answer: 'Path Canonicalization' }
+      { id: 'h3', cells: ['GET /file=../../etc/passwd', 'Directory Traversal'], options: ['Parameterized Queries', 'Context Output Encoding', 'Path Canonicalization'], answer: 'Path Canonicalization' }
     ],
-    explanation: 'CompTIA PenTest+ PT0 003 Domain 3.0 & 4.0: SQL injection is prevented with parameterized prepared statements, XSS is mitigated via context aware output encoding, and directory traversal is blocked by canonicalizing and validating file paths.'
-  }
+    explanation: 'CompTIA PenTest+ PT0 003: Parameterized queries stop SQLi, output encoding stops XSS, and path canonicalization stops traversal.' }
 ];
-</script>
-<script>
-let state = {
-  pbqFilter: 'ALL',
-  activeStory: null,
-  chapterIndex: 0,
-  integrity: 100,
-  timeLeft: 240,
-  timerInterval: null,
-  dialogOpen: false,
-  nearStation: null,
-  playerPos: { x: -7, z: 0, tx: -7, tz: 0, invuln: 0 },
-  keys: {},
-  arcadeMode: null,
-  arcadeScore: 0,
-  arcadeHp: 100,
-  arcadeTime: 45,
-  arcadeInterval: null,
-  fallingItems: [],
-  decoderSeq: [],
-  decoderUser: [],
-  decoderLocked: true,
-  activePbqIdx: 0,
-  pbqFlags: {},
-  pbqSolved: JSON.parse(localStorage.getItem('coderedpbqsolved') || '{}'),
-  storyProgress: JSON.parse(localStorage.getItem('coderedstoryprogress') || '{}'),
-  arcadeBest: Number(localStorage.getItem('coderedarcadebest') || 0),
-  selectedFlags: [],
-  draggedChip: null
+  let state = {
+  pbqFilter: 'ALL', activeStory: null, chapterIndex: 0, integrity: 100, timeLeft: 240, timerInterval: null, dialogOpen: false, nearStation: null,
+  playerPos: { x: -7, z: 0, tx: -7, tz: 0, invuln: 0 }, keys: {},
+  arcadeMode: null, arcadeScore: 0, arcadeHp: 100, arcadeTime: 45, arcadeInterval: null, fallingItems: [], decoderSeq: [], decoderUser: [], decoderLocked: true,
+  activePbqIdx: 0, pbqFlags: {}, pbqSolved: JSON.parse(localStorage.getItem('coderedpbqsolved') || '{}'),
+  storyProgress: JSON.parse(localStorage.getItem('coderedstoryprogress') || '{}'), arcadeBest: Number(localStorage.getItem('coderedarcadebest') || 0),
+  selectedFlags: [], draggedChip: null
 };
 
 const STATIONS_3D = [
-  { id: 'siemwall', label: 'SIEM WALL',    role: 'Live Telemetry',    x: -11, z: -4, color: 0x00e5ff },
-  { id: 'ciso',     label: 'CISO VANCE',   role: 'Command Desk',      x: -5,  z: 5,  color: 0xffaa00 },
-  { id: 'WEB01',    label: 'WEB01 RACK',   role: 'Public App Tier',   x: 4,   z: -6, color: 0xff2a4b },
-  { id: 'ADDC01',   label: 'ADDC01 RACK',  role: 'Domain Controller', x: 10,  z: -6, color: 0xff2a4b },
-  { id: 'DBPROD',   label: 'DBPROD RACK',  role: 'Production SQL',    x: 12,  z: 0,  color: 0xff2a4b },
-  { id: 'AWSIAM',   label: 'AWSIAM RACK',  role: 'Cloud IAM & S3',    x: 10,  z: 6,  color: 0xffaa00 },
-  { id: 'EDGEFW',   label: 'EDGEFW RACK',  role: 'Perimeter Guard',   x: 4,   z: 6,  color: 0x00ff88 }
+  { id: 'siemwall', label: 'SIEM WALL', role: 'Live Telemetry', x: -11, z: -4 },
+  { id: 'ciso', label: 'CISO VANCE', role: 'Command Desk', x: -5, z: 5 },
+  { id: 'WEB01', label: 'WEB01 RACK', role: 'Public App Tier', x: 4, z: -6 },
+  { id: 'ADDC01', label: 'ADDC01 RACK', role: 'Domain Controller', x: 10, z: -6 },
+  { id: 'DBPROD', label: 'DBPROD RACK', role: 'Production SQL', x: 12, z: 0 },
+  { id: 'AWSIAM', label: 'AWSIAM RACK', role: 'Cloud IAM & S3', x: 10, z: 6 },
+  { id: 'EDGEFW', label: 'EDGEFW RACK', role: 'Perimeter Guard', x: 4, z: 6 }
 ];
 
 document.getElementById('navtabsbar').addEventListener('click', e => {
@@ -2067,7 +614,6 @@ document.getElementById('navtabsbar').addEventListener('click', e => {
   const view = e.target.dataset.view;
   document.querySelectorAll('.navtab').forEach(t => t.classList.remove('active'));
   e.target.classList.add('active');
-
   document.getElementById('herosection').classList.toggle('hidden', view !== 'all');
   document.getElementById('sectionstory').classList.toggle('hidden', view !== 'all' && view !== 'storyonly');
   document.getElementById('sectionarcade').classList.toggle('hidden', view !== 'all' && view !== 'arcadeonly');
@@ -2085,20 +631,7 @@ function renderLobby() {
     const saved = state.storyProgress[s.id];
     const card = document.createElement('div');
     card.className = 'storycard';
-    card.innerHTML = `
-      <div>
-        <div class="charheader">
-          <canvas class="charavatar" width="56" height="56"></canvas>
-          <div>
-            <div class="charname">${s.charName}</div>
-            <div class="charrole">${s.charRole}</div>
-          </div>
-        </div>
-        <div class="storytitle">${s.title.toUpperCase()} ${saved ? '[' + saved.rank + ']' : ''}</div>
-        <div class="storydesc">${s.desc}</div>
-      </div>
-      <button class="storybtn">${saved ? 'REPLAY 3D STORY MODE' : 'ENTER 3D OFFICE WORLD'} &rarr;</button>
-    `;
+    card.innerHTML = `<div><div class="charheader"><canvas class="charavatar" width="56" height="56"></canvas><div><div class="charname">${s.charName}</div><div class="charrole">${s.charRole}</div></div></div><div class="storytitle">${s.title.toUpperCase()} ${saved ? '[' + saved.rank + ']' : ''}</div><div class="storydesc">${s.desc}</div></div><button class="storybtn">${saved ? 'REPLAY 3D STORY MODE' : 'ENTER 3D OFFICE WORLD'} &rarr;</button>`;
     card.addEventListener('click', () => startStory(s));
     storyContainer.appendChild(card);
     drawCharacterAvatar(card.querySelector('canvas'), s.charId);
@@ -2106,29 +639,13 @@ function renderLobby() {
 
   const pbqContainer = document.getElementById('pbqgrid');
   pbqContainer.innerHTML = '';
-
   PBQ_LABS.forEach((lab, index) => {
     if (state.pbqSolved[lab.id]) clearedCount++;
     if (state.pbqFilter !== 'ALL' && lab.track !== state.pbqFilter) return;
-
     const isDone = Boolean(state.pbqSolved[lab.id]);
     const card = document.createElement('div');
     card.className = 'pbqcard';
-    card.innerHTML = `
-      <div>
-        <div class="mtop">
-          <span class="mcode">${lab.code}</span>
-          <span class="mrank ${isDone ? 'cleared' : ''}">${isDone ? 'PASSED' : 'SIMULATION'}</span>
-        </div>
-        <div class="mtitle">${lab.title}</div>
-        <div class="mdesc">${lab.prompt}</div>
-        <div class="mtags">
-          <span class="mtag">${lab.trackLabel}</span>
-          <span class="mtag">INTERACTIVE PBQ</span>
-        </div>
-      </div>
-      <button class="launchbtn">LAUNCH PBQ LAB &rarr;</button>
-    `;
+    card.innerHTML = `<div><div class="mtop"><span class="mcode">${lab.code}</span><span class="mrank ${isDone ? 'cleared' : ''}">${isDone ? 'PASSED' : 'SIMULATION'}</span></div><div class="mtitle">${lab.title}</div><div class="mdesc">${lab.prompt}</div><div class="mtags"><span class="mtag">${lab.trackLabel}</span><span class="mtag">INTERACTIVE PBQ</span></div></div><button class="launchbtn">LAUNCH PBQ LAB &rarr;</button>`;
     card.addEventListener('click', () => openPbqLab(index));
     pbqContainer.appendChild(card);
   });
@@ -2146,309 +663,131 @@ document.getElementById('pbqfiltergroup').addEventListener('click', e => {
   renderLobby();
 });
 
-document.getElementById('soundtoggle').addEventListener('click', e => {
-  AudioEngine.sfxEnabled = !AudioEngine.sfxEnabled;
-  e.target.textContent = AudioEngine.sfxEnabled ? 'SFX: ON' : 'SFX: OFF';
-  if (AudioEngine.sfxEnabled) AudioEngine.play('click');
-});
+document.getElementById('soundtoggle').addEventListener('click', e => { AudioEngine.sfxEnabled = !AudioEngine.sfxEnabled; e.target.textContent = AudioEngine.sfxEnabled ? 'SFX: ON' : 'SFX: OFF'; });
+document.getElementById('voicetoggle').addEventListener('click', e => { AudioEngine.voiceEnabled = !AudioEngine.voiceEnabled; e.target.textContent = AudioEngine.voiceEnabled ? 'VOICE: ON' : 'VOICE: OFF'; if (!AudioEngine.voiceEnabled && 'speechSynthesis' in window) window.speechSynthesis.cancel(); });
 
-document.getElementById('voicetoggle').addEventListener('click', e => {
-  AudioEngine.voiceEnabled = !AudioEngine.voiceEnabled;
-  e.target.textContent = AudioEngine.voiceEnabled ? 'VOICE: ON' : 'VOICE: OFF';
-  if (!AudioEngine.voiceEnabled && 'speechSynthesis' in window) window.speechSynthesis.cancel();
-});
+let isoCanvas = null, isoCtx = null, isoDrones = [], walkPhase = 0;
 
-/* =========================================================
-   MODE A: 3D THREE.JS WALKABLE SOC OFFICE & SERVER VAULT
-   ========================================================= */
-let threeObj = { ready: false, scene: null, camera: null, renderer: null, playerMesh: null, leftLeg: null, rightLeg: null, leftArm: null, rightArm: null, targetRing: null, drones: [], floorPlane: null };
-
-function build3DCharacter(charId) {
-  const p = CHAR_STYLES[charId] || CHAR_STYLES.maya;
-  const group = new THREE.Group();
-
-  const legMat = new THREE.MeshStandardMaterial({ color: 0x161922 });
-  const leftLeg = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.75, 0.28), legMat);
-  leftLeg.position.set(-0.18, 0.38, 0);
-  const rightLeg = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.75, 0.28), legMat);
-  rightLeg.position.set(0.18, 0.38, 0);
-
-  const torso = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.9, 0.44), new THREE.MeshStandardMaterial({ color: p.jacketHex }));
-  torso.position.y = 1.18;
-
-  const armMat = new THREE.MeshStandardMaterial({ color: p.skinHex });
-  const leftArm = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.75, 0.22), armMat);
-  leftArm.position.set(-0.52, 1.18, 0);
-  const rightArm = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.75, 0.22), armMat);
-  rightArm.position.set(0.52, 1.18, 0);
-
-  const head = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.56, 0.56), armMat);
-  head.position.y = 1.96;
-
-  const visor = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.14, 0.12), new THREE.MeshBasicMaterial({ color: p.visorHex }));
-  visor.position.set(0, 1.98, 0.26);
-
-  group.add(leftLeg, rightLeg, torso, leftArm, rightArm, head, visor);
-  return { group, leftLeg, rightLeg, leftArm, rightArm };
+function isoProject(x, y, z) {
+  return { sx: 480 + (x - z) * 26, sy: 255 + (x + z) * 14 - y * 28 };
 }
 
-function init3DWorld(charId) {
+function drawIsoBox(ctx, cx, cz, w, h, d, topColor, leftColor, rightColor) {
+  const hw = w / 2, hd = d / 2;
+  const p001 = isoProject(cx - hw, 0, cz + hd), p101 = isoProject(cx + hw, 0, cz + hd), p100 = isoProject(cx + hw, 0, cz - hd);
+  const p010 = isoProject(cx - hw, h, cz - hd), p110 = isoProject(cx + hw, h, cz - hd), p111 = isoProject(cx + hw, h, cz + hd), p011 = isoProject(cx - hw, h, cz + hd);
+  ctx.fillStyle = leftColor; ctx.beginPath(); ctx.moveTo(p001.sx, p001.sy); ctx.lineTo(p101.sx, p101.sy); ctx.lineTo(p111.sx, p111.sy); ctx.lineTo(p011.sx, p011.sy); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = rightColor; ctx.beginPath(); ctx.moveTo(p101.sx, p101.sy); ctx.lineTo(p100.sx, p100.sy); ctx.lineTo(p110.sx, p110.sy); ctx.lineTo(p111.sx, p111.sy); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = topColor; ctx.beginPath(); ctx.moveTo(p010.sx, p010.sy); ctx.lineTo(p110.sx, p110.sy); ctx.lineTo(p111.sx, p111.sy); ctx.lineTo(p011.sx, p011.sy); ctx.closePath(); ctx.fill();
+}
+
+function drawIsoCharacter(ctx, cx, cz, charId, phase, moving, nameLabel) {
+  const p = CHAR_STYLES[charId] || CHAR_STYLES.maya;
+  const base = isoProject(cx, 0, cz);
+  const bob = moving ? Math.abs(Math.sin(phase * 8)) * 3 : 0;
+  ctx.fillStyle = 'rgba(0, 0, 0, 0.5)'; ctx.beginPath(); ctx.ellipse(base.sx, base.sy, 14, 7, 0, 0, Math.PI * 2); ctx.fill();
+  const legSwing = moving ? Math.sin(phase * 8) * 4 : 0;
+  ctx.fillStyle = '#141824'; ctx.fillRect(base.sx - 6, base.sy - 14 + legSwing * 0.4, 5, 13); ctx.fillRect(base.sx + 1, base.sy - 14 - legSwing * 0.4, 5, 13);
+  drawIsoBox(ctx, cx, cz, 0.75, 0.95 + bob * 0.02, 0.55, p.trim, p.jacketCss, '#0e111a');
+  const headPos = isoProject(cx, 1.35 + bob * 0.03, cz);
+  ctx.fillStyle = p.skin; ctx.beginPath(); ctx.arc(headPos.sx, headPos.sy, 8.5, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = p.hair; ctx.beginPath(); ctx.arc(headPos.sx, headPos.sy - 2, 9, Math.PI, 0); ctx.fill();
+  ctx.fillStyle = p.visor; ctx.fillRect(headPos.sx - 6, headPos.sy - 2, 12, 3.5);
+  ctx.fillStyle = '#ffffff'; ctx.font = 'bold 11px Courier New, monospace'; ctx.textAlign = 'center'; ctx.fillText(nameLabel, headPos.sx, headPos.sy - 15);
+}
+
+function init3DWorld() {
   const container = document.getElementById('threecontainer');
   container.innerHTML = '';
-  if (typeof THREE === 'undefined') {
-    container.innerHTML = '<div style="padding:40px;font-family:monospace;color:#ff2a4b">Loading 3D WebGL engine... Please refresh if blocked by network.</div>';
-    return;
-  }
+  isoCanvas = document.createElement('canvas');
+  isoCanvas.width = 960; isoCanvas.height = 500;
+  isoCanvas.style.width = '100%'; isoCanvas.style.height = '100%'; isoCanvas.style.display = 'block'; isoCanvas.style.cursor = 'pointer';
+  container.appendChild(isoCanvas);
+  isoCtx = isoCanvas.getContext('2d');
+  isoDrones = [{ x: 2.8, z: -4, vz: 0.07 }, { x: 7.0, z: 4, vz: -0.08 }, { x: 10.5, z: -3, vz: 0.075 }];
 
-  const w = container.clientWidth || 960;
-  const h = 500;
-  const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x060408);
-  scene.fog = new THREE.FogExp2(0x060408, 0.022);
-
-  const camera = new THREE.PerspectiveCamera(52, w / h, 0.1, 100);
-  camera.position.set(-7, 11, 12);
-
-  const renderer = new THREE.WebGLRenderer({ antialias: true });
-  renderer.setSize(w, h);
-  container.appendChild(renderer.domElement);
-
-  scene.add(new THREE.AmbientLight(0xffffff, 0.55));
-  const dirLight = new THREE.DirectionalLight(0xffaa88, 0.8);
-  dirLight.position.set(8, 18, 10);
-  scene.add(dirLight);
-
-  const cyanLight = new THREE.PointLight(0x00e5ff, 1.4, 22);
-  cyanLight.position.set(-7, 5, 0);
-  scene.add(cyanLight);
-
-  const redLight = new THREE.PointLight(0xff2a4b, 1.6, 24);
-  redLight.position.set(8, 5, 0);
-  scene.add(redLight);
-
-  /* Floor & Grid */
-  const floorGeo = new THREE.PlaneGeometry(32, 18);
-  const floorMat = new THREE.MeshStandardMaterial({ color: 0x0d0a10, roughness: 0.8 });
-  const floorPlane = new THREE.Mesh(floorGeo, floorMat);
-  floorPlane.rotation.x = -Math.PI / 2;
-  scene.add(floorPlane);
-
-  const grid = new THREE.GridHelper(32, 32, 0x752038, 0x1f121b);
-  grid.position.y = 0.01;
-  scene.add(grid);
-
-  /* Outer Walls & Glass Vault Divider */
-  const wallMat = new THREE.MeshStandardMaterial({ color: 0x1a0e16 });
-  const backWall = new THREE.Mesh(new THREE.BoxGeometry(32, 3.2, 0.4), wallMat);
-  backWall.position.set(0, 1.6, -9);
-  scene.add(backWall);
-
-  const glassMat = new THREE.MeshBasicMaterial({ color: 0x00e5ff, transparent: true, opacity: 0.28 });
-  const divTop = new THREE.Mesh(new THREE.BoxGeometry(0.25, 2.8, 6.2), glassMat);
-  divTop.position.set(0, 1.4, -5.9);
-  const divBot = new THREE.Mesh(new THREE.BoxGeometry(0.25, 2.8, 6.2), glassMat);
-  divBot.position.set(0, 1.4, 5.9);
-  scene.add(divTop, divBot);
-
-  /* 3D Stations, Server Racks & CISO NPC */
-  STATIONS_3D.forEach(st => {
-    if (st.id === 'ciso') {
-      const desk = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.0, 1.2), new THREE.MeshStandardMaterial({ color: 0x261822 }));
-      desk.position.set(st.x, 0.5, st.z + 1.1);
-      scene.add(desk);
-      const npc = build3DCharacter('ciso');
-      npc.group.position.set(st.x, 0, st.z);
-      scene.add(npc.group);
-    } else if (st.id === 'siemwall') {
-      const screen = new THREE.Mesh(new THREE.BoxGeometry(0.4, 2.4, 4.4), new THREE.MeshBasicMaterial({ color: 0x00b8d4 }));
-      screen.position.set(st.x - 1.2, 1.5, st.z);
-      scene.add(screen);
-    } else {
-      const rack = new THREE.Mesh(new THREE.BoxGeometry(1.5, 2.8, 1.5), new THREE.MeshStandardMaterial({ color: 0x14121a }));
-      rack.position.set(st.x, 1.4, st.z);
-      const led = new THREE.Mesh(new THREE.BoxGeometry(1.56, 0.22, 1.56), new THREE.MeshBasicMaterial({ color: st.color }));
-      led.position.set(st.x, 2.3, st.z);
-      scene.add(rack, led);
-    }
-  });
-
-  /* Rotating Target Ring */
-  const targetRing = new THREE.Mesh(new THREE.RingGeometry(1.1, 1.45, 32), new THREE.MeshBasicMaterial({ color: 0xffaa00, side: THREE.DoubleSide }));
-  targetRing.rotation.x = -Math.PI / 2;
-  targetRing.position.y = 0.05;
-  scene.add(targetRing);
-
-  /* 3D Patrolling Malware Drones in Vault */
-  const drones = [];
-  [[3.2, -3, 0.06], [7.2, 3, -0.07], [10.5, -2, 0.065]].forEach(([dx, dz, vz]) => {
-    const mesh = new THREE.Mesh(new THREE.OctahedronGeometry(0.55), new THREE.MeshBasicMaterial({ color: 0xff2a4b }));
-    mesh.position.set(dx, 1.0, dz);
-    scene.add(mesh);
-    drones.push({ mesh, vz });
-  });
-
-  /* Controllable Player Character */
-  const built = build3DCharacter(charId);
-  built.group.position.set(-7, 0, 0);
-  scene.add(built.group);
-
-  /* Raycaster Click-to-Move on 3D Floor */
-  const raycaster = new THREE.Raycaster();
-  const mouse = new THREE.Vector2();
-  renderer.domElement.addEventListener('click', e => {
+  isoCanvas.addEventListener('click', e => {
     if (!state.activeStory || state.dialogOpen) return;
-    const rect = renderer.domElement.getBoundingClientRect();
-    mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-    mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-    raycaster.setFromCamera(mouse, camera);
-    const hits = raycaster.intersectObject(floorPlane);
-    if (hits.length > 0) {
-      state.playerPos.tx = Math.max(-14, Math.min(14, hits[0].point.x));
-      state.playerPos.tz = Math.max(-7.5, Math.min(7.5, hits[0].point.z));
-      if (state.nearStation && Math.hypot(hits[0].point.x - state.nearStation.x, hits[0].point.z - state.nearStation.z) < 2.5) {
-        tryInteract();
-      }
-    }
+    const rect = isoCanvas.getBoundingClientRect();
+    const dx = ((e.clientX - rect.left) * (960 / rect.width) - 480) / 26;
+    const dz = ((e.clientY - rect.top) * (500 / rect.height) - 255) / 14;
+    const worldX = (dx + dz) / 2, worldZ = (dz - dx) / 2;
+    state.playerPos.tx = Math.max(-12, Math.min(12, worldX));
+    state.playerPos.tz = Math.max(-7, Math.min(7, worldZ));
+    if (state.nearStation && Math.hypot(worldX - state.nearStation.x, worldZ - state.nearStation.z) < 2.6) tryInteract();
   });
-
-  threeObj = { ready: true, scene, camera, renderer, playerMesh: built.group, leftLeg: built.leftLeg, rightLeg: built.rightLeg, leftArm: built.leftArm, rightArm: built.rightArm, targetRing, drones, floorPlane };
 }
 
 function startStory(story) {
   AudioEngine.play('good');
-  state.activeStory = story;
-  state.chapterIndex = 0;
-  state.integrity = 100;
-  state.timeLeft = 240;
-  state.dialogOpen = false;
+  state.activeStory = story; state.chapterIndex = 0; state.integrity = 100; state.timeLeft = 240; state.dialogOpen = false;
   state.playerPos = { x: -7, z: 0, tx: -7, tz: 0, invuln: 0 };
-
-  document.getElementById('lobbyview').classList.add('hidden');
-  document.getElementById('navtabsbar').classList.add('hidden');
-  document.getElementById('storyview').classList.remove('hidden');
-  document.getElementById('abortbtn').classList.remove('hidden');
-  document.getElementById('scriptoverlay').classList.add('hidden');
-  document.getElementById('defcontext').textContent = 'CONDITION 1 // 3D STORY';
-
-  init3DWorld(story.charId);
-  updateQuestHUD();
-
+  document.getElementById('lobbyview').classList.add('hidden'); document.getElementById('navtabsbar').classList.add('hidden');
+  document.getElementById('storyview').classList.remove('hidden'); document.getElementById('abortbtn').classList.remove('hidden');
+  document.getElementById('scriptoverlay').classList.add('hidden'); document.getElementById('defcontext').textContent = 'CONDITION 1 // 3D STORY';
+  init3DWorld(); updateQuestHUD();
   clearInterval(state.timerInterval);
-  state.timerInterval = setInterval(() => {
-    if (state.dialogOpen) return;
-    state.timeLeft--;
-    updateQuestHUD();
-    if (state.timeLeft <= 0 || state.integrity <= 0) endStory(false);
-  }, 1000);
+  state.timerInterval = setInterval(() => { if (!state.dialogOpen) { state.timeLeft--; updateQuestHUD(); if (state.timeLeft <= 0 || state.integrity <= 0) endStory(false); } }, 1000);
 }
 
 function updateQuestHUD() {
-  const s = state.activeStory;
-  const ch = s.chapters[state.chapterIndex];
+  const s = state.activeStory, ch = s.chapters[state.chapterIndex];
   document.getElementById('hudtitle').textContent = `${s.charName.toUpperCase()} // ${s.title.toUpperCase()}`;
   document.getElementById('hudphase').textContent = `${state.chapterIndex + 1} / ${s.chapters.length}`;
   document.getElementById('objdesc').textContent = ch.quest;
-
-  const mins = String(Math.floor(state.timeLeft / 60)).padStart(2, '0');
-  const secs = String(state.timeLeft % 60).padStart(2, '0');
-  const timerEl = document.getElementById('hudtimer');
-  timerEl.textContent = `${mins}:${secs}`;
-  timerEl.style.color = state.timeLeft <= 30 ? 'var(--red)' : 'var(--amber)';
-
-  const intEl = document.getElementById('hudintegrity');
-  const fillEl = document.getElementById('integrityfill');
-  intEl.textContent = `${state.integrity}%`;
-  fillEl.style.width = `${state.integrity}%`;
+  const mins = String(Math.floor(state.timeLeft / 60)).padStart(2, '0'), secs = String(state.timeLeft % 60).padStart(2, '0');
+  document.getElementById('hudtimer').textContent = `${mins}:${secs}`;
+  const intEl = document.getElementById('hudintegrity'), fillEl = document.getElementById('integrityfill');
+  intEl.textContent = `${state.integrity}%`; fillEl.style.width = `${state.integrity}%`;
   intEl.style.color = state.integrity > 60 ? 'var(--green)' : (state.integrity > 30 ? 'var(--amber)' : 'var(--red)');
   fillEl.style.background = intEl.style.color;
 }
 
-window.addEventListener('keydown', e => {
-  state.keys[e.key.toLowerCase()] = true;
-  if ((e.key.toLowerCase() === 'e' || e.key === ' ') && state.activeStory && !state.dialogOpen) tryInteract();
-});
+window.addEventListener('keydown', e => { state.keys[e.key.toLowerCase()] = true; if ((e.key.toLowerCase() === 'e' || e.key === ' ') && state.activeStory && !state.dialogOpen) tryInteract(); });
 window.addEventListener('keyup', e => { state.keys[e.key.toLowerCase()] = false; });
-document.getElementById('interactbtn').addEventListener('click', () => {
-  if (state.activeStory && !state.dialogOpen) tryInteract();
-});
+document.getElementById('interactbtn').addEventListener('click', () => { if (state.activeStory && !state.dialogOpen) tryInteract(); });
 
 function tryInteract() {
   if (!state.nearStation) { AudioEngine.play('click'); return; }
   const ch = state.activeStory.chapters[state.chapterIndex];
   if (state.nearStation.id === ch.targetStation) openChapterDialogue(ch);
-  else openInfoDialogue(state.nearStation, ch.quest);
-}
-
-function openInfoDialogue(station, currentQuest) {
-  state.dialogOpen = true;
-  AudioEngine.play('radio');
-  const overlay = document.getElementById('scriptoverlay');
-  overlay.classList.remove('hidden');
-  drawCharacterAvatar(document.getElementById('dialogportrait'), state.activeStory.charId);
-  document.getElementById('dialogspeaker').textContent = `${station.label} // ${station.role.toUpperCase()}`;
-  document.getElementById('dialogtext').textContent = `Station standing by. Current objective: ${currentQuest}`;
-  document.getElementById('dialoglog').classList.add('hidden');
-  const list = document.getElementById('choicelist');
-  list.innerHTML = '<button class="choicebtn" id="closeinfobtn">1. Head to the glowing 3D golden objective marker.</button>';
-  document.getElementById('closeinfobtn').onclick = () => {
-    AudioEngine.play('click');
-    state.dialogOpen = false;
-    overlay.classList.add('hidden');
-  };
+  else {
+    state.dialogOpen = true; AudioEngine.play('radio');
+    const overlay = document.getElementById('scriptoverlay'); overlay.classList.remove('hidden');
+    drawCharacterAvatar(document.getElementById('dialogportrait'), state.activeStory.charId);
+    document.getElementById('dialogspeaker').textContent = `${state.nearStation.label} // ${state.nearStation.role.toUpperCase()}`;
+    document.getElementById('dialogtext').textContent = `Standing by. Objective: ${ch.quest}`;
+    document.getElementById('dialoglog').classList.add('hidden');
+    document.getElementById('choicelist').innerHTML = '<button class="choicebtn" id="closeinfobtn">1. Head to the glowing 3D golden objective marker.</button>';
+    document.getElementById('closeinfobtn').onclick = () => { AudioEngine.play('click'); state.dialogOpen = false; overlay.classList.add('hidden'); };
+  }
 }
 
 function openChapterDialogue(ch) {
-  state.dialogOpen = true;
-  AudioEngine.play('radio');
-  const overlay = document.getElementById('scriptoverlay');
-  overlay.classList.remove('hidden');
+  state.dialogOpen = true; AudioEngine.play('radio');
+  const overlay = document.getElementById('scriptoverlay'); overlay.classList.remove('hidden');
   drawCharacterAvatar(document.getElementById('dialogportrait'), ch.portrait);
   document.getElementById('dialogspeaker').textContent = ch.speaker;
   document.getElementById('dialogtext').textContent = ch.text;
-
   const logEl = document.getElementById('dialoglog');
-  if (ch.log) { logEl.textContent = ch.log; logEl.classList.remove('hidden'); }
-  else logEl.classList.add('hidden');
-
+  if (ch.log) { logEl.textContent = ch.log; logEl.classList.remove('hidden'); } else logEl.classList.add('hidden');
   AudioEngine.speak(ch.text, state.activeStory.pitch);
-  const list = document.getElementById('choicelist');
-  list.innerHTML = '';
-
+  const list = document.getElementById('choicelist'); list.innerHTML = '';
   ch.choices.forEach(choice => {
-    const btn = document.createElement('button');
-    btn.className = 'choicebtn';
-    btn.textContent = choice.label;
+    const btn = document.createElement('button'); btn.className = 'choicebtn'; btn.textContent = choice.label;
     btn.onclick = () => {
       if (choice.correct) {
-        AudioEngine.play('good');
-        AudioEngine.speak(choice.reply, state.activeStory.pitch);
-        state.chapterIndex++;
-        if (state.chapterIndex >= state.activeStory.chapters.length) {
-          state.dialogOpen = false;
-          overlay.classList.add('hidden');
-          endStory(true);
-        } else {
+        AudioEngine.play('good'); AudioEngine.speak(choice.reply, state.activeStory.pitch); state.chapterIndex++;
+        if (state.chapterIndex >= state.activeStory.chapters.length) { state.dialogOpen = false; overlay.classList.add('hidden'); endStory(true); }
+        else {
           document.getElementById('dialogtext').textContent = choice.reply;
           list.innerHTML = '<button class="choicebtn" id="nextchbtn" style="border-color:var(--green)">CONTINUE 3D MISSION &rarr;</button>';
-          document.getElementById('nextchbtn').onclick = () => {
-            AudioEngine.play('click');
-            state.dialogOpen = false;
-            overlay.classList.add('hidden');
-            updateQuestHUD();
-          };
+          document.getElementById('nextchbtn').onclick = () => { AudioEngine.play('click'); state.dialogOpen = false; overlay.classList.add('hidden'); updateQuestHUD(); };
         }
       } else {
-        AudioEngine.play('bad');
-        triggerDamageEffect();
-        state.integrity = Math.max(0, state.integrity - 15);
-        updateQuestHUD();
+        AudioEngine.play('bad'); triggerDamageEffect(); state.integrity = Math.max(0, state.integrity - 15); updateQuestHUD();
         document.getElementById('dialogtext').textContent = choice.reply;
-        AudioEngine.speak(choice.reply, 0.95);
-        if (state.integrity <= 0) {
-          state.dialogOpen = false;
-          overlay.classList.add('hidden');
-          endStory(false);
-        }
+        if (state.integrity <= 0) { state.dialogOpen = false; overlay.classList.add('hidden'); endStory(false); }
       }
     };
     list.appendChild(btn);
@@ -2459,519 +798,251 @@ function endStory(won) {
   clearInterval(state.timerInterval);
   if ('speechSynthesis' in window) window.speechSynthesis.cancel();
   const s = state.activeStory;
-  const mins = String(Math.floor(state.timeLeft / 60)).padStart(2, '0');
-  const secs = String(state.timeLeft % 60).padStart(2, '0');
-  const timeStr = `${mins}:${secs}`;
+  const timeStr = `${String(Math.floor(state.timeLeft / 60)).padStart(2, '0')}:${String(state.timeLeft % 60).padStart(2, '0')}`;
   let rank = 'BREACH FAILED';
   if (won) {
     rank = (state.integrity >= 85 && state.timeLeft >= 60) ? 'S RANK' : (state.integrity >= 60 ? 'A RANK' : 'B RANK');
-    state.storyProgress[s.id] = { rank, time: timeStr };
-    localStorage.setItem('coderedstoryprogress', JSON.stringify(state.storyProgress));
+    state.storyProgress[s.id] = { rank, time: timeStr }; localStorage.setItem('coderedstoryprogress', JSON.stringify(state.storyProgress));
   }
-  showDebriefModal(
-    won,
-    won ? `${rank} // ${s.charName.toUpperCase()}` : 'SYSTEM COMPROMISED // STORY FAILED',
-    won ? `${s.title} Complete` : `${s.title} Failed`,
-    `INTEGRITY: ${state.integrity}% // TIME LEFT: ${timeStr} // ${s.charRole}`,
-    s.debrief,
-    `CODE//RED 3D Story Mode: ${s.charName} (${s.title}) | ${rank} | Integrity: ${state.integrity}%`
-  );
+  showDebriefModal(won, won ? `${rank} // ${s.charName.toUpperCase()}` : 'STORY FAILED', won ? `${s.title} Complete` : `${s.title} Failed`, `INTEGRITY: ${state.integrity}% // TIME LEFT: ${timeStr}`, s.debrief, `CODE//RED 3D Story: ${s.charName} | ${rank}`);
 }
 
-let walkPhase = 0;
 function animate3D() {
-  if (state.activeStory && threeObj.ready) {
-    const p = state.playerPos;
-    let moving = false;
+  if (state.activeStory && isoCtx) {
+    const p = state.playerPos; let moving = false;
     if (!state.dialogOpen) {
       let dx = 0, dz = 0;
-      if (state.keys['w'] || state.keys['arrowup']) dz -= 1;
-      if (state.keys['s'] || state.keys['arrowdown']) dz += 1;
-      if (state.keys['a'] || state.keys['arrowleft']) dx -= 1;
-      if (state.keys['d'] || state.keys['arrowright']) dx += 1;
-
-      if (dx !== 0 || dz !== 0) {
-        const len = Math.hypot(dx, dz);
-        p.x += (dx / len) * 0.14;
-        p.z += (dz / len) * 0.14;
-        p.tx = p.x; p.tz = p.z;
-        moving = true;
-        threeObj.playerMesh.rotation.y = Math.atan2(dx, dz);
-      } else {
-        const d = Math.hypot(p.tx - p.x, p.tz - p.z);
-        if (d > 0.15) {
-          p.x += ((p.tx - p.x) / d) * 0.14;
-          p.z += ((p.tz - p.z) / d) * 0.14;
-          moving = true;
-          threeObj.playerMesh.rotation.y = Math.atan2(p.tx - p.x, p.tz - p.z);
-        }
-      }
-
-      p.x = Math.max(-14, Math.min(14, p.x));
-      p.z = Math.max(-7.5, Math.min(7.5, p.z));
-      if (Math.abs(p.x) < 0.55 && Math.abs(p.z) > 2.4) p.x = p.x < 0 ? -0.55 : 0.55;
-
+      if (state.keys['w'] || state.keys['arrowup']) { dx -= 1; dz -= 1; }
+      if (state.keys['s'] || state.keys['arrowdown']) { dx += 1; dz += 1; }
+      if (state.keys['a'] || state.keys['arrowleft']) { dx -= 1; dz += 1; }
+      if (state.keys['d'] || state.keys['arrowright']) { dx += 1; dz -= 1; }
+      if (dx !== 0 || dz !== 0) { const len = Math.hypot(dx, dz); p.x += (dx / len) * 0.14; p.z += (dz / len) * 0.14; p.tx = p.x; p.tz = p.z; moving = true; }
+      else { const dist = Math.hypot(p.tx - p.x, p.tz - p.z); if (dist > 0.15) { p.x += ((p.tx - p.x) / dist) * 0.14; p.z += ((p.tz - p.z) / dist) * 0.14; moving = true; } }
+      p.x = Math.max(-12, Math.min(12, p.x)); p.z = Math.max(-7, Math.min(7, p.z));
+      if (Math.abs(p.x) < 0.5 && Math.abs(p.z) > 2.2) p.x = p.x < 0 ? -0.5 : 0.5;
       if (p.invuln > 0) p.invuln--;
-      threeObj.drones.forEach(dr => {
-        dr.mesh.position.z += dr.vz;
-        dr.mesh.rotation.y += 0.08;
-        if (dr.mesh.position.z > 7 || dr.mesh.position.z < -7) dr.vz *= -1;
-        if (Math.hypot(p.x - dr.mesh.position.x, p.z - dr.mesh.position.z) < 1.15 && p.invuln === 0) {
-          p.invuln = 60;
-          AudioEngine.play('bad');
-          triggerDamageEffect();
-          state.integrity = Math.max(0, state.integrity - 10);
-          updateQuestHUD();
-          if (state.integrity <= 0) endStory(false);
-        }
+      isoDrones.forEach(dr => {
+        dr.z += dr.vz; if (dr.z > 6.5 || dr.z < -6.5) dr.vz *= -1;
+        if (Math.hypot(p.x - dr.x, p.z - dr.z) < 1.15 && p.invuln === 0) { p.invuln = 60; AudioEngine.play('bad'); triggerDamageEffect(); state.integrity = Math.max(0, state.integrity - 10); updateQuestHUD(); if (state.integrity <= 0) endStory(false); }
       });
     }
+    if (moving) walkPhase += 0.08;
+    let closest = null, minD = 2.6;
+    STATIONS_3D.forEach(st => { const dist = Math.hypot(p.x - st.x, p.z - st.z); if (dist < minD) { minD = dist; closest = st; } });
+    state.nearStation = closest;
+    document.getElementById('nearbylbl').textContent = closest ? `${closest.label} [PRESS E]` : 'NONE';
 
-    threeObj.playerMesh.position.set(p.x, 0, p.z);
-    if (moving) {
-      walkPhase += 0.25;
-      threeObj.leftLeg.rotation.x = Math.sin(walkPhase) * 0.6;
-      threeObj.rightLeg.rotation.x = -Math.sin(walkPhase) * 0.6;
-      threeObj.leftArm.rotation.x = -Math.sin(walkPhase) * 0.5;
-      threeObj.rightArm.rotation.x = Math.sin(walkPhase) * 0.5;
-    } else {
-      threeObj.leftLeg.rotation.x = 0; threeObj.rightLeg.rotation.x = 0;
-      threeObj.leftArm.rotation.x = 0; threeObj.rightArm.rotation.x = 0;
+    isoCtx.clearRect(0, 0, 960, 500); isoCtx.fillStyle = '#07050a'; isoCtx.fillRect(0, 0, 960, 500);
+    for (let gx = -12; gx < 12; gx += 2) {
+      for (let gz = -7; gz < 7; gz += 2) {
+        const c0 = isoProject(gx, 0, gz), c1 = isoProject(gx + 2, 0, gz), c2 = isoProject(gx + 2, 0, gz + 2), c3 = isoProject(gx, 0, gz + 2);
+        isoCtx.fillStyle = gx < 0 ? '#0c1118' : '#160b12'; isoCtx.strokeStyle = gx < 0 ? 'rgba(0, 229, 255, 0.14)' : 'rgba(255, 42, 75, 0.16)';
+        isoCtx.beginPath(); isoCtx.moveTo(c0.sx, c0.sy); isoCtx.lineTo(c1.sx, c1.sy); isoCtx.lineTo(c2.sx, c2.sy); isoCtx.lineTo(c3.sx, c3.sy); isoCtx.closePath(); isoCtx.fill(); isoCtx.stroke();
+      }
     }
+    drawIsoBox(isoCtx, 0, -7.2, 24.4, 2.2, 0.4, '#331824', '#1a0c14', '#12080e');
+    drawIsoBox(isoCtx, 0, -4.8, 0.35, 1.8, 4.8, '#00e5ff', 'rgba(0,229,255,0.28)', 'rgba(0,180,210,0.22)');
+    drawIsoBox(isoCtx, 0, 4.8, 0.35, 1.8, 4.8, '#00e5ff', 'rgba(0,229,255,0.28)', 'rgba(0,180,210,0.22)');
 
     const targetId = state.activeStory.chapters[state.chapterIndex].targetStation;
     const targetSt = STATIONS_3D.find(s => s.id === targetId);
     if (targetSt) {
-      threeObj.targetRing.position.set(targetSt.x, 0.06, targetSt.z);
-      threeObj.targetRing.rotation.z += 0.04;
+      const tp = isoProject(targetSt.x, 0.05, targetSt.z), pulse = 24 + Math.sin(Date.now() * 0.008) * 5;
+      isoCtx.strokeStyle = '#ffaa00'; isoCtx.lineWidth = 3; isoCtx.beginPath(); isoCtx.ellipse(tp.sx, tp.sy, pulse, pulse * 0.55, 0, 0, Math.PI * 2); isoCtx.stroke();
+      isoCtx.fillStyle = '#ffaa00'; isoCtx.font = 'bold 12px Courier New, monospace'; isoCtx.textAlign = 'center'; isoCtx.fillText('▼ TARGET ▼', tp.sx, tp.sy - 68);
     }
 
-    let closest = null, minD = 2.6;
-    STATIONS_3D.forEach(st => {
-      const dist = Math.hypot(p.x - st.x, p.z - st.z);
-      if (dist < minD) { minD = dist; closest = st; }
-    });
-    state.nearStation = closest;
-    document.getElementById('nearbylbl').textContent = closest ? `${closest.label} [PRESS E]` : 'NONE';
+    const renderables = [];
+    STATIONS_3D.forEach(st => renderables.push({ type: 'station', depth: st.x + st.z, data: st }));
+    isoDrones.forEach(dr => renderables.push({ type: 'drone', depth: dr.x + dr.z, data: dr }));
+    renderables.push({ type: 'player', depth: p.x + p.z });
+    renderables.sort((a, b) => a.depth - b.depth);
 
-    threeObj.camera.position.x += (p.x - threeObj.camera.position.x) * 0.08;
-    threeObj.camera.position.z += (p.z + 10.5 - threeObj.camera.position.z) * 0.08;
-    threeObj.camera.lookAt(p.x, 1.2, p.z);
-    threeObj.renderer.render(threeObj.scene, threeObj.camera);
+    renderables.forEach(obj => {
+      if (obj.type === 'station') {
+        const st = obj.data, pos = isoProject(st.x, 0, st.z);
+        if (st.id === 'ciso') { drawIsoBox(isoCtx, st.x, st.z + 1.1, 2.2, 0.85, 1.0, '#4a2c38', '#2b1820', '#1c0f15'); drawIsoCharacter(isoCtx, st.x, st.z, 'ciso', 0, false, 'CISO VANCE'); }
+        else if (st.id === 'siemwall') { drawIsoBox(isoCtx, st.x - 0.6, st.z, 0.5, 2.2, 3.6, '#00e5ff', '#008ba3', '#005666'); isoCtx.fillStyle = '#ffffff'; isoCtx.font = 'bold 11px Courier New, monospace'; isoCtx.fillText('SIEM WALL', pos.sx, pos.sy - 66); }
+        else { drawIsoBox(isoCtx, st.x, st.z, 1.3, 2.3, 1.3, st.id === targetId ? '#ff2a4b' : '#00e5ff', '#1b1624', '#100d17'); isoCtx.fillStyle = '#ffffff'; isoCtx.font = 'bold 11px Courier New, monospace'; isoCtx.fillText(st.label, pos.sx, pos.sy - 68); }
+      } else if (obj.type === 'drone') {
+        const dp = isoProject(obj.data.x, 0.7, obj.data.z);
+        isoCtx.fillStyle = '#ff2a4b'; isoCtx.beginPath(); isoCtx.arc(dp.sx, dp.sy, 9, 0, Math.PI * 2); isoCtx.fill();
+      } else if (obj.type === 'player' && (p.invuln === 0 || Math.floor(p.invuln / 4) % 2 === 0)) {
+        drawIsoCharacter(isoCtx, p.x, p.z, state.activeStory.charId, walkPhase, moving, state.activeStory.charName.toUpperCase());
+      }
+    });
   }
   requestAnimationFrame(animate3D);
 }
 
-/* =========================================================
-   MODE B: QUICK CYBER ARCADE (3 MINI GAMES)
-   ========================================================= */
-const arcadeCanvas = document.getElementById('arcadecanvas');
-const aCtx = arcadeCanvas.getContext('2d');
-
+const arcadeCanvas = document.getElementById('arcadecanvas'), aCtx = arcadeCanvas.getContext('2d');
 function startArcade(mode) {
-  AudioEngine.play('good');
-  state.arcadeMode = mode;
-  state.arcadeScore = 0;
-  state.arcadeHp = 100;
-  state.arcadeTime = 45;
-  state.fallingItems = [];
+  AudioEngine.play('good'); state.arcadeMode = mode; state.arcadeScore = 0; state.arcadeHp = 100; state.arcadeTime = 45; state.fallingItems = [];
   state.playerPos = { x: 480, z: 245, tx: 480, tz: 245, invuln: 0 };
-
-  document.getElementById('lobbyview').classList.add('hidden');
-  document.getElementById('navtabsbar').classList.add('hidden');
-  document.getElementById('arcadeview').classList.remove('hidden');
-  document.getElementById('abortbtn').classList.remove('hidden');
-  document.getElementById('defcontext').textContent = 'QUICK ARCADE // LIVE';
-
+  document.getElementById('lobbyview').classList.add('hidden'); document.getElementById('navtabsbar').classList.add('hidden');
+  document.getElementById('arcadeview').classList.remove('hidden'); document.getElementById('abortbtn').classList.remove('hidden');
   const pad = document.getElementById('decoderpad');
-  if (mode === 'decoder') {
-    arcadeCanvas.classList.add('hidden');
-    pad.classList.remove('hidden');
-    document.getElementById('archudtitle').textContent = 'SIGNAL DECODER';
-    document.getElementById('archuddesc').textContent = 'Repeat the flashing security node pattern!';
-    startDecoderRound();
-  } else {
-    pad.classList.add('hidden');
-    arcadeCanvas.classList.remove('hidden');
-    arcadeCanvas.width = 960;
-    arcadeCanvas.height = 490;
-    document.getElementById('archudtitle').textContent = mode === 'defender' ? 'FIREWALL DEFENDER' : 'VAULT BREACH RUNNER';
-    document.getElementById('archuddesc').textContent = mode === 'defender'
-      ? 'Click red virus blocks before they breach the bottom firewall! Let green packets pass.'
-      : 'Move with WASD, Arrows, or Mouse to dodge incoming red malware sparks!';
-  }
-
-  updateArcadeHUD();
-  clearInterval(state.arcadeInterval);
-  state.arcadeInterval = setInterval(() => {
-    state.arcadeTime--;
-    if (state.arcadeMode === 'runner') state.arcadeScore += 15;
-    updateArcadeHUD();
-    if (state.arcadeTime <= 0 || state.arcadeHp <= 0) endArcade();
-  }, 1000);
+  if (mode === 'decoder') { arcadeCanvas.classList.add('hidden'); pad.classList.remove('hidden'); startDecoderRound(); }
+  else { pad.classList.add('hidden'); arcadeCanvas.classList.remove('hidden'); arcadeCanvas.width = 960; arcadeCanvas.height = 490; }
+  updateArcadeHUD(); clearInterval(state.arcadeInterval);
+  state.arcadeInterval = setInterval(() => { state.arcadeTime--; if (state.arcadeMode === 'runner') state.arcadeScore += 15; updateArcadeHUD(); if (state.arcadeTime <= 0 || state.arcadeHp <= 0) endArcade(); }, 1000);
 }
-
-function updateArcadeHUD() {
-  document.getElementById('archudscore').textContent = state.arcadeScore;
-  document.getElementById('archudtimer').textContent = `${state.arcadeTime}S`;
-  document.getElementById('archudhp').textContent = `${state.arcadeHp}%`;
-}
-
+function updateArcadeHUD() { document.getElementById('archudscore').textContent = state.arcadeScore; document.getElementById('archudtimer').textContent = `${state.arcadeTime}S`; document.getElementById('archudhp').textContent = `${state.arcadeHp}%`; }
 arcadeCanvas.addEventListener('click', e => {
   if (!state.arcadeMode) return;
-  const rect = arcadeCanvas.getBoundingClientRect();
-  const mx = (e.clientX - rect.left) * (960 / rect.width);
-  const my = (e.clientY - rect.top) * (490 / rect.height);
-
+  const rect = arcadeCanvas.getBoundingClientRect(), mx = (e.clientX - rect.left) * (960 / rect.width), my = (e.clientY - rect.top) * (490 / rect.height);
   if (state.arcadeMode === 'defender') {
     for (let i = state.fallingItems.length - 1; i >= 0; i--) {
       const it = state.fallingItems[i];
       if (mx >= it.x - 10 && mx <= it.x + it.w + 10 && my >= it.y - 10 && my <= it.y + it.h + 10) {
-        if (it.bad) { AudioEngine.play('zap'); state.arcadeScore += 50; }
-        else { AudioEngine.play('bad'); state.arcadeHp = Math.max(0, state.arcadeHp - 10); }
-        state.fallingItems.splice(i, 1);
-        updateArcadeHUD();
-        if (state.arcadeHp <= 0) endArcade();
-        break;
+        if (it.bad) { AudioEngine.play('zap'); state.arcadeScore += 50; } else { AudioEngine.play('bad'); state.arcadeHp = Math.max(0, state.arcadeHp - 10); }
+        state.fallingItems.splice(i, 1); updateArcadeHUD(); if (state.arcadeHp <= 0) endArcade(); break;
       }
     }
-  } else if (state.arcadeMode === 'runner') {
-    state.playerPos.tx = mx;
-    state.playerPos.tz = my;
-  }
+  } else if (state.arcadeMode === 'runner') { state.playerPos.tx = mx; state.playerPos.tz = my; }
 });
-
 function startDecoderRound() {
-  const grid = document.getElementById('decodergrid');
-  grid.innerHTML = '';
+  const grid = document.getElementById('decodergrid'); grid.innerHTML = '';
   for (let i = 0; i < 6; i++) {
-    const btn = document.createElement('button');
-    btn.className = 'flagbtn';
-    btn.style.height = '90px';
-    btn.textContent = `NODE 0${i + 1}`;
-    btn.onclick = () => handleDecoderPress(i, btn);
+    const btn = document.createElement('button'); btn.className = 'flagbtn'; btn.style.height = '90px'; btn.textContent = `NODE 0${i + 1}`;
+    btn.onclick = () => {
+      if (state.decoderLocked) return;
+      AudioEngine.play('click'); state.decoderUser.push(i);
+      if (state.decoderUser[state.decoderUser.length - 1] !== state.decoderSeq[state.decoderUser.length - 1]) { AudioEngine.play('bad'); state.arcadeHp -= 25; updateArcadeHUD(); if (state.arcadeHp <= 0) endArcade(); else nextDecoderStep(); return; }
+      if (state.decoderUser.length === state.decoderSeq.length) { AudioEngine.play('good'); state.arcadeScore += state.decoderSeq.length * 100; updateArcadeHUD(); setTimeout(nextDecoderStep, 500); }
+    };
     grid.appendChild(btn);
   }
-  state.decoderSeq = [];
-  nextDecoderStep();
+  state.decoderSeq = []; nextDecoderStep();
 }
-
 function nextDecoderStep() {
-  state.decoderUser = [];
-  state.decoderLocked = true;
-  state.decoderSeq.push(Math.floor(Math.random() * 6));
-  document.getElementById('decoderstatus').textContent = `MEMORIZE SEQUENCE (LENGTH ${state.decoderSeq.length})...`;
+  state.decoderUser = []; state.decoderLocked = true; state.decoderSeq.push(Math.floor(Math.random() * 6));
   const btns = document.querySelectorAll('#decodergrid button');
-  state.decoderSeq.forEach((nodeIdx, step) => {
-    setTimeout(() => {
-      AudioEngine.play('click');
-      btns[nodeIdx].style.background = 'var(--cyan)';
-      btns[nodeIdx].style.color = '#050305';
-      setTimeout(() => {
-        btns[nodeIdx].style.background = 'var(--panel2)';
-        btns[nodeIdx].style.color = '#fff';
-        if (step === state.decoderSeq.length - 1) {
-          state.decoderLocked = false;
-          document.getElementById('decoderstatus').textContent = 'YOUR TURN: REPEAT THE SEQUENCE!';
-        }
-      }, 360);
-    }, (step + 1) * 650);
+  state.decoderSeq.forEach((idx, step) => {
+    setTimeout(() => { btns[idx].style.background = 'var(--cyan)'; setTimeout(() => { btns[idx].style.background = 'var(--panel2)'; if (step === state.decoderSeq.length - 1) state.decoderLocked = false; }, 350); }, (step + 1) * 600);
   });
 }
-
-function handleDecoderPress(idx, btn) {
-  if (state.decoderLocked || state.arcadeMode !== 'decoder') return;
-  AudioEngine.play('click');
-  state.decoderUser.push(idx);
-  const pos = state.decoderUser.length - 1;
-  if (state.decoderUser[pos] !== state.decoderSeq[pos]) {
-    AudioEngine.play('bad');
-    state.arcadeHp = Math.max(0, state.arcadeHp - 25);
-    updateArcadeHUD();
-    if (state.arcadeHp <= 0) endArcade();
-    else nextDecoderStep();
-    return;
-  }
-  if (state.decoderUser.length === state.decoderSeq.length) {
-    AudioEngine.play('good');
-    state.arcadeScore += state.decoderSeq.length * 100;
-    updateArcadeHUD();
-    setTimeout(nextDecoderStep, 500);
-  }
-}
-
 function updateAndDrawArcade() {
-  if (!state.arcadeMode || state.arcadeMode === 'decoder') {
-    requestAnimationFrame(updateAndDrawArcade);
-    return;
-  }
-  aCtx.clearRect(0, 0, 960, 490);
-  aCtx.fillStyle = '#070509';
-  aCtx.fillRect(0, 0, 960, 490);
-
+  if (!state.arcadeMode || state.arcadeMode === 'decoder') { requestAnimationFrame(updateAndDrawArcade); return; }
+  aCtx.clearRect(0, 0, 960, 490); aCtx.fillStyle = '#070509'; aCtx.fillRect(0, 0, 960, 490);
   if (state.arcadeMode === 'defender') {
-    aCtx.fillStyle = 'rgba(0, 229, 255, 0.18)';
-    aCtx.fillRect(0, 445, 960, 45);
-    if (Math.random() < 0.045) {
-      const bad = Math.random() > 0.28;
-      state.fallingItems.push({ x: 40 + Math.random() * 800, y: -30, w: 110, h: 34, vy: 2.3 + Math.random() * 1.6, bad, label: bad ? 'MALWARE.EXE' : 'HTTPS_USER' });
-    }
+    aCtx.fillStyle = 'rgba(0, 229, 255, 0.18)'; aCtx.fillRect(0, 445, 960, 45);
+    if (Math.random() < 0.045) state.fallingItems.push({ x: 40 + Math.random() * 800, y: -30, w: 110, h: 34, vy: 2.5, bad: Math.random() > 0.28, label: Math.random() > 0.28 ? 'MALWARE.EXE' : 'HTTPS_USER' });
     for (let i = state.fallingItems.length - 1; i >= 0; i--) {
-      const it = state.fallingItems[i];
-      it.y += it.vy;
-      aCtx.fillStyle = it.bad ? '#2e0914' : '#08261a';
-      aCtx.strokeStyle = it.bad ? '#ff2a4b' : '#00ff88';
-      aCtx.strokeRect(it.x, it.y, it.w, it.h);
-      aCtx.fillStyle = '#fff';
-      aCtx.font = 'bold 12px Courier New, monospace';
-      aCtx.textAlign = 'center';
-      aCtx.fillText(it.label, it.x + it.w / 2, it.y + 21);
-      if (it.y >= 445) {
-        if (it.bad) { AudioEngine.play('bad'); state.arcadeHp = Math.max(0, state.arcadeHp - 15); updateArcadeHUD(); if (state.arcadeHp <= 0) { endArcade(); return; } }
-        else { state.arcadeScore += 25; updateArcadeHUD(); }
-        state.fallingItems.splice(i, 1);
-      }
+      const it = state.fallingItems[i]; it.y += it.vy;
+      aCtx.fillStyle = it.bad ? '#2e0914' : '#08261a'; aCtx.strokeStyle = it.bad ? '#ff2a4b' : '#00ff88'; aCtx.fillRect(it.x, it.y, it.w, it.h); aCtx.strokeRect(it.x, it.y, it.w, it.h);
+      aCtx.fillStyle = '#fff'; aCtx.font = 'bold 12px Courier New, monospace'; aCtx.textAlign = 'center'; aCtx.fillText(it.label, it.x + it.w / 2, it.y + 21);
+      if (it.y >= 445) { if (it.bad) { AudioEngine.play('bad'); state.arcadeHp -= 15; updateArcadeHUD(); if (state.arcadeHp <= 0) { endArcade(); return; } } else { state.arcadeScore += 25; updateArcadeHUD(); } state.fallingItems.splice(i, 1); }
     }
-  } else if (state.arcadeMode === 'runner') {
+  } else {
     const p = state.playerPos;
-    let dx = 0, dy = 0;
-    if (state.keys['w'] || state.keys['arrowup']) dy -= 1;
-    if (state.keys['s'] || state.keys['arrowdown']) dy += 1;
-    if (state.keys['a'] || state.keys['arrowleft']) dx -= 1;
-    if (state.keys['d'] || state.keys['arrowright']) dx += 1;
-    if (dx !== 0 || dy !== 0) { const len = Math.hypot(dx, dy); p.x += (dx / len) * 5.5; p.z += (dy / len) * 5.5; p.tx = p.x; p.tz = p.z; }
-    else { const dist = Math.hypot(p.tx - p.x, p.tz - p.z); if (dist > 4) { p.x += ((p.tx - p.x) / dist) * 5.5; p.z += ((p.tz - p.z) / dist) * 5.5; } }
+    if (state.keys['w'] || state.keys['arrowup']) p.z -= 5; if (state.keys['s'] || state.keys['arrowdown']) p.z += 5;
+    if (state.keys['a'] || state.keys['arrowleft']) p.x -= 5; if (state.keys['d'] || state.keys['arrowright']) p.x += 5;
     p.x = Math.max(25, Math.min(935, p.x)); p.z = Math.max(35, Math.min(455, p.z));
-
-    if (Math.random() < 0.05) state.fallingItems.push({ x: Math.random() > 0.5 ? 10 : 950, y: 30 + Math.random() * 430, vx: (Math.random() > 0.5 ? 1 : -1) * (3 + Math.random() * 2.5), vy: (Math.random() - 0.5) * 3 });
+    if (Math.random() < 0.05) state.fallingItems.push({ x: Math.random() > 0.5 ? 10 : 950, y: 30 + Math.random() * 430, vx: (Math.random() > 0.5 ? 1 : -1) * 4, vy: (Math.random() - 0.5) * 3 });
     for (let i = state.fallingItems.length - 1; i >= 0; i--) {
-      const sp = state.fallingItems[i];
-      sp.x += sp.vx; sp.y += sp.vy;
-      if (sp.y < 20 || sp.y > 470) sp.vy *= -1;
+      const sp = state.fallingItems[i]; sp.x += sp.vx; sp.y += sp.vy; if (sp.y < 20 || sp.y > 470) sp.vy *= -1;
       aCtx.fillStyle = '#ff2a4b'; aCtx.beginPath(); aCtx.arc(sp.x, sp.y, 10, 0, Math.PI * 2); aCtx.fill();
-      if (Math.hypot(p.x - sp.x, p.z - sp.y) < 22) { AudioEngine.play('bad'); state.arcadeHp = Math.max(0, state.arcadeHp - 20); state.fallingItems.splice(i, 1); updateArcadeHUD(); if (state.arcadeHp <= 0) { endArcade(); return; } continue; }
+      if (Math.hypot(p.x - sp.x, p.z - sp.y) < 22) { AudioEngine.play('bad'); state.arcadeHp -= 20; state.fallingItems.splice(i, 1); updateArcadeHUD(); if (state.arcadeHp <= 0) { endArcade(); return; } continue; }
       if (sp.x < -30 || sp.x > 990) state.fallingItems.splice(i, 1);
     }
     aCtx.fillStyle = '#00e5ff'; aCtx.beginPath(); aCtx.arc(p.x, p.z, 14, 0, Math.PI * 2); aCtx.fill();
   }
   requestAnimationFrame(updateAndDrawArcade);
 }
+function endArcade() { clearInterval(state.arcadeInterval); const score = state.arcadeScore; if (score > state.arcadeBest) { state.arcadeBest = score; localStorage.setItem('coderedarcadebest', String(score)); } state.arcadeMode = null; showDebriefModal(true, `ARCADE SCORE: ${score}`, 'Arcade Run Complete!', `BEST: ${state.arcadeBest}`, 'Play 600+ more drills in CYBER//ARCADE or train on SEC//DRILL using the buttons below!', `CODE//RED Arcade Score: ${score}`); }
 
-function endArcade() {
-  clearInterval(state.arcadeInterval);
-  const score = state.arcadeScore;
-  if (score > state.arcadeBest) { state.arcadeBest = score; localStorage.setItem('coderedarcadebest', String(score)); }
-  state.arcadeMode = null;
-  showDebriefModal(true, `ARCADE SCORE: ${score}`, 'Quick Arcade Run Complete!', `PERSONAL BEST: ${state.arcadeBest}`, 'Want 600+ more fast paced drills? Jump into CYBER//ARCADE or train on SEC//DRILL using the links below!', `CODE//RED Arcade Score: ${score} pts! Play free at camerynpurvey.com`);
-}
-
-/* =========================================================
-   MODE C: INTERACTIVE EXAM PBQ SIMULATION LABS
-   ========================================================= */
 function openPbqLab(idx) {
-  AudioEngine.play('click');
-  state.activePbqIdx = idx;
-  state.selectedFlags = [];
-  document.getElementById('lobbyview').classList.add('hidden');
-  document.getElementById('navtabsbar').classList.add('hidden');
-  document.getElementById('pbqview').classList.remove('hidden');
-  document.getElementById('abortbtn').classList.remove('hidden');
-  document.getElementById('defcontext').textContent = 'PBQ EXAM LAB // SIMULATION';
+  AudioEngine.play('click'); state.activePbqIdx = idx; state.selectedFlags = [];
+  document.getElementById('lobbyview').classList.add('hidden'); document.getElementById('navtabsbar').classList.add('hidden');
+  document.getElementById('pbqview').classList.remove('hidden'); document.getElementById('abortbtn').classList.remove('hidden');
   renderPbqWorkspace();
 }
-
 function renderPbqWorkspace() {
   const lab = PBQ_LABS[state.activePbqIdx];
-  document.getElementById('pbqpills').innerHTML = PBQ_LABS.map((item, i) => {
-    const cls = ['pbqnum', i === state.activePbqIdx ? 'active' : '', state.pbqFlags[item.id] ? 'flagged' : '', state.pbqSolved[item.id] ? 'solved' : ''].join(' ');
-    return `<button class="${cls}" onclick="openPbqLab(${i})">PBQ ${i + 1}${state.pbqFlags[item.id] ? ' [FLAG]' : ''}</button>`;
-  }).join('');
-
-  document.getElementById('pbqtracklbl').textContent = `${lab.trackLabel} // ${lab.code}`;
-  document.getElementById('pbqstatuslbl').textContent = state.pbqSolved[lab.id] ? 'PASSED' : (state.pbqFlags[lab.id] ? 'FLAGGED' : 'IN PROGRESS');
-  document.getElementById('pbqtitle').textContent = lab.title;
-  document.getElementById('pbqprompt').textContent = lab.prompt;
+  document.getElementById('pbqpills').innerHTML = PBQ_LABS.map((item, i) => `<button class="pbqnum ${i === state.activePbqIdx ? 'active' : ''} ${state.pbqFlags[item.id] ? 'flagged' : ''} ${state.pbqSolved[item.id] ? 'solved' : ''}" onclick="openPbqLab(${i})">PBQ ${i + 1}</button>`).join('');
+  document.getElementById('pbqtracklbl').textContent = `${lab.trackLabel} // ${lab.code}`; document.getElementById('pbqtitle').textContent = lab.title; document.getElementById('pbqprompt').textContent = lab.prompt;
   document.getElementById('pbqfeedback').classList.add('hidden');
-
-  const ws = document.getElementById('pbqworkspace');
-  ws.innerHTML = '';
-
+  const ws = document.getElementById('pbqworkspace'); ws.innerHTML = '';
   if (lab.type === 'zones') {
-    const bank = document.createElement('div');
-    bank.className = 'dragbank'; bank.id = 'dragbank';
+    const bank = document.createElement('div'); bank.className = 'dragbank'; bank.id = 'dragbank';
     lab.items.forEach(item => {
-      const chip = document.createElement('div');
-      chip.className = 'dragchip'; chip.draggable = true; chip.textContent = item;
+      const chip = document.createElement('div'); chip.className = 'dragchip'; chip.draggable = true; chip.textContent = item;
       chip.addEventListener('dragstart', () => { state.draggedChip = chip; });
-      chip.addEventListener('click', () => {
-        const zones = Array.from(document.querySelectorAll('.zonebox'));
-        if (chip.parentElement.id === 'dragbank') zones[0].appendChild(chip);
-        else { const zIdx = zones.indexOf(chip.parentElement); if (zIdx < zones.length - 1) zones[zIdx + 1].appendChild(chip); else bank.appendChild(chip); }
-      });
+      chip.addEventListener('click', () => { const zones = Array.from(document.querySelectorAll('.zonebox')); if (chip.parentElement.id === 'dragbank') zones[0].appendChild(chip); else { const zIdx = zones.indexOf(chip.parentElement); if (zIdx < zones.length - 1) zones[zIdx + 1].appendChild(chip); else bank.appendChild(chip); } });
       bank.appendChild(chip);
     });
     ws.appendChild(bank);
-
     const zGrid = document.createElement('div'); zGrid.className = 'zonegrid';
-    lab.zones.forEach(z => {
-      const box = document.createElement('div'); box.className = 'zonebox'; box.dataset.zoneid = z.id;
-      box.innerHTML = `<div class="zonetitle">${z.name}</div>`;
-      box.addEventListener('dragover', e => e.preventDefault());
-      box.addEventListener('drop', e => { e.preventDefault(); if (state.draggedChip) box.appendChild(state.draggedChip); });
-      zGrid.appendChild(box);
-    });
+    lab.zones.forEach(z => { const box = document.createElement('div'); box.className = 'zonebox'; box.dataset.zoneid = z.id; box.innerHTML = `<div class="zonetitle">${z.name}</div>`; box.addEventListener('dragover', e => e.preventDefault()); box.addEventListener('drop', e => { e.preventDefault(); if (state.draggedChip) box.appendChild(state.draggedChip); }); zGrid.appendChild(box); });
     ws.appendChild(zGrid);
   } else if (lab.type === 'table') {
     const tbl = document.createElement('table'); tbl.className = 'pbqtable';
-    tbl.innerHTML = `<thead><tr>${lab.columns.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${lab.rows.map(r => `<tr>${r.cells.map(c => `<td>${c}</td>`).join('')}<td><select class="pbqselect" data-rowid="${r.id}"><option value="">SELECT...</option>${r.options.map(o => `<option value="${o}">${o}</option>`).join('')}</select></td></tr>`).join('')}</tbody>`;
+    const thead = '<thead><tr>' + lab.columns.map(c => '<th>' + c + '</th>').join('') + '</tr></thead>';
+    const tbody = '<tbody>' + lab.rows.map(r => '<tr>' + r.cells.map(c => '<td>' + c + '</td>').join('') + '<td><select class="pbqselect" data-rowid="' + r.id + '"><option value="">SELECT...</option>' + r.options.map(o => '<option value="' + o + '">' + o + '</option>').join('') + '</select></td></tr>').join('') + '</tbody>';
+    tbl.innerHTML = thead + tbody;
     ws.appendChild(tbl);
-  } else if (lab.type === 'flags') {
-    state.selectedFlags = [];
-    const preview = document.createElement('div'); preview.className = 'clipreview'; preview.id = 'nmapcmdpreview'; preview.textContent = `nmap ${lab.targetIp}`;
-    ws.appendChild(preview);
-    const bank = document.createElement('div'); bank.className = 'flagbank';
+  } else {
+    state.selectedFlags = []; ws.innerHTML = `<div class="clipreview" id="nmapcmdpreview">nmap ${lab.targetIp}</div><div class="flagbank" id="flagbank"></div>`;
     lab.availableFlags.forEach(flag => {
       const btn = document.createElement('button'); btn.className = 'flagbtn'; btn.textContent = flag;
-      btn.onclick = () => {
-        AudioEngine.play('click');
-        if (state.selectedFlags.includes(flag)) { state.selectedFlags = state.selectedFlags.filter(f => f !== flag); btn.classList.remove('selected'); }
-        else { state.selectedFlags.push(flag); btn.classList.add('selected'); }
-        document.getElementById('nmapcmdpreview').textContent = `nmap ${state.selectedFlags.join(' ')} ${lab.targetIp}`;
-      };
-      bank.appendChild(btn);
+      btn.onclick = () => { if (state.selectedFlags.includes(flag)) { state.selectedFlags = state.selectedFlags.filter(f => f !== flag); btn.classList.remove('selected'); } else { state.selectedFlags.push(flag); btn.classList.add('selected'); } document.getElementById('nmapcmdpreview').textContent = `nmap ${state.selectedFlags.join(' ')} ${lab.targetIp}`; };
+      document.getElementById('flagbank').appendChild(btn);
     });
-    ws.appendChild(bank);
   }
 }
-
-document.getElementById('flagpbqbtn').addEventListener('click', () => { AudioEngine.play('click'); const lab = PBQ_LABS[state.activePbqIdx]; state.pbqFlags[lab.id] = !state.pbqFlags[lab.id]; renderPbqWorkspace(); });
+document.getElementById('flagpbqbtn').addEventListener('click', () => { const lab = PBQ_LABS[state.activePbqIdx]; state.pbqFlags[lab.id] = !state.pbqFlags[lab.id]; renderPbqWorkspace(); });
 document.getElementById('nextpbqbtn').addEventListener('click', () => openPbqLab((state.activePbqIdx + 1) % PBQ_LABS.length));
 document.getElementById('resetpbqbtn').addEventListener('click', () => openPbqLab(state.activePbqIdx));
-
 document.getElementById('submitpbqbtn').addEventListener('click', () => {
-  const lab = PBQ_LABS[state.activePbqIdx];
-  let passed = false;
+  const lab = PBQ_LABS[state.activePbqIdx]; let passed = false;
   if (lab.type === 'zones') passed = lab.zones.every(z => { const placed = Array.from(document.querySelector(`.zonebox[data-zoneid="${z.id}"]`).querySelectorAll('.dragchip')).map(c => c.textContent); return placed.length === z.expected.length && z.expected.every(exp => placed.includes(exp)); });
-  else if (lab.type === 'table') passed = lab.rows.every(r => { const sel = document.querySelector(`.pbqselect[data-rowid="${r.id}"]`); return sel && sel.value === r.answer; });
-  else if (lab.type === 'flags') passed = state.selectedFlags.length === lab.expectedFlags.length && lab.expectedFlags.every(f => state.selectedFlags.includes(f));
-
+  else if (lab.type === 'table') passed = lab.rows.every(r => document.querySelector(`.pbqselect[data-rowid="${r.id}"]`).value === r.answer);
+  else passed = state.selectedFlags.length === lab.expectedFlags.length && lab.expectedFlags.every(f => state.selectedFlags.includes(f));
   const fb = document.getElementById('pbqfeedback'); fb.classList.remove('hidden');
-  if (passed) {
-    AudioEngine.play('good'); state.pbqSolved[lab.id] = true; localStorage.setItem('coderedpbqsolved', JSON.stringify(state.pbqSolved));
-    fb.style.borderLeftColor = 'var(--green)'; fb.innerHTML = `<strong style="color:var(--green)">PBQ PASSED!</strong><br><br>${lab.explanation}`;
-    renderPbqWorkspace(); document.getElementById('pbqfeedback').classList.remove('hidden');
-  } else {
-    AudioEngine.play('bad'); triggerDamageEffect();
-    fb.style.borderLeftColor = 'var(--red)'; fb.innerHTML = `<strong style="color:var(--red)">INCOMPLETE OR INCORRECT:</strong><br><br>${lab.explanation}`;
-  }
+  if (passed) { AudioEngine.play('good'); state.pbqSolved[lab.id] = true; localStorage.setItem('coderedpbqsolved', JSON.stringify(state.pbqSolved)); fb.style.borderLeftColor = 'var(--green)'; fb.innerHTML = `<strong style="color:var(--green)">PBQ PASSED!</strong><br><br>${lab.explanation}`; renderPbqWorkspace(); document.getElementById('pbqfeedback').classList.remove('hidden'); }
+  else { AudioEngine.play('bad'); triggerDamageEffect(); fb.style.borderLeftColor = 'var(--red)'; fb.innerHTML = `<strong style="color:var(--red)">INCORRECT CONFIGURATION:</strong><br><br>${lab.explanation}`; }
 });
 
 function showDebriefModal(isGood, badgeText, titleText, metaText, bodyText, copyText) {
-  const modal = document.getElementById('debriefmodal');
-  const rankEl = document.getElementById('debriefrank');
+  const modal = document.getElementById('debriefmodal'); const rankEl = document.getElementById('debriefrank');
   rankEl.textContent = badgeText; rankEl.classList.toggle('fail', !isGood);
-  document.getElementById('debrieftitle').textContent = titleText;
-  document.getElementById('debriefmeta').textContent = metaText;
-  document.getElementById('debriefbody').textContent = bodyText;
+  document.getElementById('debrieftitle').textContent = titleText; document.getElementById('debriefmeta').textContent = metaText; document.getElementById('debriefbody').textContent = bodyText;
   modal.classList.remove('hidden');
-  document.getElementById('copyscorebtn').onclick = () => {
-    navigator.clipboard.writeText(copyText);
-    document.getElementById('copyscorebtn').textContent = 'COPIED TO CLIPBOARD!';
-    setTimeout(() => { document.getElementById('copyscorebtn').textContent = 'COPY SCORECARD FOR LINKEDIN'; }, 2000);
-  };
+  document.getElementById('copyscorebtn').onclick = () => { navigator.clipboard.writeText(copyText); document.getElementById('copyscorebtn').textContent = 'COPIED!'; };
 }
 
 function exitToLobby() {
   clearInterval(state.timerInterval); clearInterval(state.arcadeInterval);
   if ('speechSynthesis' in window) window.speechSynthesis.cancel();
   state.activeStory = null; state.arcadeMode = null; state.dialogOpen = false;
-  document.getElementById('debriefmodal').classList.add('hidden');
-  document.getElementById('storyview').classList.add('hidden');
-  document.getElementById('arcadeview').classList.add('hidden');
-  document.getElementById('pbqview').classList.add('hidden');
-  document.getElementById('abortbtn').classList.add('hidden');
-  document.getElementById('lobbyview').classList.remove('hidden');
-  document.getElementById('navtabsbar').classList.remove('hidden');
-  document.getElementById('defcontext').textContent = 'CONDITION 2 // 3D SOC HQ';
-  resizeCanvases(); renderLobby();
+  document.getElementById('debriefmodal').classList.add('hidden'); document.getElementById('storyview').classList.add('hidden');
+  document.getElementById('arcadeview').classList.add('hidden'); document.getElementById('pbqview').classList.add('hidden');
+  document.getElementById('abortbtn').classList.add('hidden'); document.getElementById('lobbyview').classList.remove('hidden');
+  document.getElementById('navtabsbar').classList.remove('hidden'); resizeCanvases(); renderLobby();
 }
-
 document.getElementById('backlobbybtn').addEventListener('click', exitToLobby);
 document.getElementById('abortbtn').addEventListener('click', exitToLobby);
 
 function triggerDamageEffect() {
   document.body.classList.remove('shake'); void document.body.offsetWidth; document.body.classList.add('shake');
-  const flash = document.getElementById('flashoverlay'); flash.classList.add('active');
-  setTimeout(() => flash.classList.remove('active'), 240);
+  const flash = document.getElementById('flashoverlay'); flash.classList.add('active'); setTimeout(() => flash.classList.remove('active'), 240);
 }
 
-/* Dotted Matrix World Map */
-const worldCanvas = document.getElementById('worldcanvas');
-const wCtx = worldCanvas.getContext('2d');
-let arcs = []; let pktTotal = 1408;
-
-function resizeCanvases() {
-  if (worldCanvas && worldCanvas.parentElement) {
-    const wRect = worldCanvas.parentElement.getBoundingClientRect();
-    if (wRect.width > 0) { worldCanvas.width = wRect.width; worldCanvas.height = wRect.height; }
-  }
-}
+const worldCanvas = document.getElementById('worldcanvas'), wCtx = worldCanvas.getContext('2d');
+let arcs = [], pktTotal = 1408;
+function resizeCanvases() { if (worldCanvas && worldCanvas.parentElement) { const r = worldCanvas.parentElement.getBoundingClientRect(); if (r.width > 0) { worldCanvas.width = r.width; worldCanvas.height = r.height; } } }
 window.addEventListener('resize', resizeCanvases);
-
-const WORLD_SHAPES = [
-  [[0.07,0.20],[0.15,0.17],[0.26,0.18],[0.31,0.25],[0.27,0.34],[0.23,0.42],[0.19,0.47],[0.16,0.43],[0.13,0.34],[0.09,0.26]],
-  [[0.31,0.11],[0.38,0.10],[0.39,0.18],[0.34,0.21]],
-  [[0.25,0.52],[0.32,0.54],[0.36,0.63],[0.32,0.77],[0.28,0.88],[0.25,0.76],[0.24,0.61]],
-  [[0.44,0.18],[0.54,0.16],[0.57,0.25],[0.54,0.33],[0.45,0.34],[0.43,0.27]],
-  [[0.44,0.38],[0.54,0.38],[0.59,0.48],[0.56,0.65],[0.51,0.76],[0.47,0.63],[0.43,0.49]],
-  [[0.57,0.17],[0.76,0.17],[0.88,0.22],[0.85,0.35],[0.79,0.46],[0.70,0.51],[0.63,0.46],[0.58,0.35]],
-  [[0.84,0.33],[0.87,0.32],[0.86,0.40],[0.83,0.39]],
-  [[0.75,0.61],[0.85,0.61],[0.87,0.73],[0.79,0.77],[0.74,0.70]]
-];
-
-function isLand(nx, ny) {
-  for (let i = 0; i < WORLD_SHAPES.length; i++) {
-    let inside = false; const poly = WORLD_SHAPES[i];
-    for (let a = 0, b = poly.length - 1; a < poly.length; b = a++) {
-      const xi = poly[a][0], yi = poly[a][1], xj = poly[b][0], yj = poly[b][1];
-      if (((yi > ny) !== (yj > ny)) && (nx < (xj - xi) * (ny - yi) / (yj - yi) + xi)) inside = !inside;
-    }
-    if (inside) return true;
-  }
-  return false;
-}
-
+const WORLD_SHAPES = [[[0.07,0.20],[0.15,0.17],[0.26,0.18],[0.31,0.25],[0.27,0.34],[0.23,0.42],[0.19,0.47],[0.16,0.43],[0.13,0.34],[0.09,0.26]],[[0.31,0.11],[0.38,0.10],[0.39,0.18],[0.34,0.21]],[[0.25,0.52],[0.32,0.54],[0.36,0.63],[0.32,0.77],[0.28,0.88],[0.25,0.76],[0.24,0.61]],[[0.44,0.18],[0.54,0.16],[0.57,0.25],[0.54,0.33],[0.45,0.34],[0.43,0.27]],[[0.44,0.38],[0.54,0.38],[0.59,0.48],[0.56,0.65],[0.51,0.76],[0.47,0.63],[0.43,0.49]],[[0.57,0.17],[0.76,0.17],[0.88,0.22],[0.85,0.35],[0.79,0.46],[0.70,0.51],[0.63,0.46],[0.58,0.35]],[[0.84,0.33],[0.87,0.32],[0.86,0.40],[0.83,0.39]],[[0.75,0.61],[0.85,0.61],[0.87,0.73],[0.79,0.77],[0.74,0.70]]];
+function isLand(nx, ny) { for (let i = 0; i < WORLD_SHAPES.length; i++) { let inside = false, poly = WORLD_SHAPES[i]; for (let a = 0, b = poly.length - 1; a < poly.length; b = a++) { const xi = poly[a][0], yi = poly[a][1], xj = poly[b][0], yj = poly[b][1]; if (((yi > ny) !== (yj > ny)) && (nx < (xj - xi) * (ny - yi) / (yj - yi) + xi)) inside = !inside; } if (inside) return true; } return false; }
 const SOC_HUBS = [{ name: 'US WEST', x: 0.14, y: 0.33 }, { name: 'US EAST', x: 0.24, y: 0.34 }, { name: 'BRASIL', x: 0.32, y: 0.66 }, { name: 'LONDON', x: 0.46, y: 0.26 }, { name: 'FRANKFURT', x: 0.51, y: 0.28 }, { name: 'LAGOS', x: 0.48, y: 0.52 }, { name: 'TOKYO', x: 0.84, y: 0.36 }, { name: 'SYDNEY', x: 0.84, y: 0.71 }];
-
 function drawWorldMap() {
-  const w = worldCanvas.width, h = worldCanvas.height;
-  wCtx.clearRect(0, 0, w, h);
+  const w = worldCanvas.width, h = worldCanvas.height; wCtx.clearRect(0, 0, w, h);
   const step = Math.max(5, Math.floor(w / 135));
-  for (let x = step; x < w - step; x += step) {
-    for (let y = step; y < h - step; y += step) {
-      if (isLand(x / w, y / h)) { wCtx.fillStyle = 'rgba(210, 195, 205, 0.34)'; wCtx.beginPath(); wCtx.arc(x, y, 1.45, 0, Math.PI * 2); wCtx.fill(); }
-    }
-  }
-  SOC_HUBS.forEach(hub => {
-    const hx = hub.x * w, hy = hub.y * h;
-    wCtx.fillStyle = '#ffaa00'; wCtx.beginPath(); wCtx.arc(hx, hy, 3.2, 0, Math.PI * 2); wCtx.fill();
-    wCtx.fillStyle = 'rgba(245, 237, 240, 0.82)'; wCtx.font = 'bold 10px Courier New, monospace'; wCtx.fillText(hub.name, hx + 10, hy + 3);
-  });
-  if (Math.random() < 0.09 && arcs.length < 10) {
-    const a = SOC_HUBS[Math.floor(Math.random() * SOC_HUBS.length)];
-    let b = SOC_HUBS[Math.floor(Math.random() * SOC_HUBS.length)];
-    if (a === b) b = SOC_HUBS[(SOC_HUBS.indexOf(a) + 1) % SOC_HUBS.length];
-    arcs.push({ x1: a.x, y1: a.y, x2: b.x, y2: b.y, progress: 0, speed: 0.015, color: Math.random() > 0.35 ? '#ffaa00' : '#ff2a4b' });
-    pktTotal += 3;
-    const pktEl = document.getElementById('pktcount'); if (pktEl) pktEl.textContent = pktTotal.toLocaleString();
-  }
-  arcs.forEach((arc, idx) => {
-    arc.progress += arc.speed;
-    const sx = arc.x1 * w, sy = arc.y1 * h, ex = arc.x2 * w, ey = arc.y2 * h, mx = (sx + ex) / 2, my = Math.min(sy, ey) - 52;
-    wCtx.strokeStyle = arc.color === '#ffaa00' ? 'rgba(255, 170, 0, 0.45)' : 'rgba(255, 42, 75, 0.45)';
-    wCtx.lineWidth = 1.8; wCtx.beginPath(); wCtx.moveTo(sx, sy); wCtx.quadraticCurveTo(mx, my, ex, ey); wCtx.stroke();
-    if (arc.progress >= 1.15) arcs.splice(idx, 1);
-  });
+  for (let x = step; x < w - step; x += step) for (let y = step; y < h - step; y += step) if (isLand(x / w, y / h)) { wCtx.fillStyle = 'rgba(210, 195, 205, 0.34)'; wCtx.beginPath(); wCtx.arc(x, y, 1.45, 0, Math.PI * 2); wCtx.fill(); }
+  SOC_HUBS.forEach(hub => { const hx = hub.x * w, hy = hub.y * h; wCtx.fillStyle = '#ffaa00'; wCtx.beginPath(); wCtx.arc(hx, hy, 3.2, 0, Math.PI * 2); wCtx.fill(); wCtx.fillStyle = 'rgba(245, 237, 240, 0.82)'; wCtx.font = 'bold 10px Courier New, monospace'; wCtx.fillText(hub.name, hx + 10, hy + 3); });
+  if (Math.random() < 0.09 && arcs.length < 10) { const a = SOC_HUBS[Math.floor(Math.random() * SOC_HUBS.length)]; let b = SOC_HUBS[Math.floor(Math.random() * SOC_HUBS.length)]; if (a === b) b = SOC_HUBS[(SOC_HUBS.indexOf(a) + 1) % SOC_HUBS.length]; arcs.push({ x1: a.x, y1: a.y, x2: b.x, y2: b.y, progress: 0, speed: 0.015, color: Math.random() > 0.35 ? '#ffaa00' : '#ff2a4b' }); pktTotal += 3; const pktEl = document.getElementById('pktcount'); if (pktEl) pktEl.textContent = pktTotal.toLocaleString(); }
+  arcs.forEach((arc, idx) => { arc.progress += arc.speed; const sx = arc.x1 * w, sy = arc.y1 * h, ex = arc.x2 * w, ey = arc.y2 * h, mx = (sx + ex) / 2, my = Math.min(sy, ey) - 52; wCtx.strokeStyle = arc.color === '#ffaa00' ? 'rgba(255, 170, 0, 0.45)' : 'rgba(255, 42, 75, 0.45)'; wCtx.lineWidth = 1.8; wCtx.beginPath(); wCtx.moveTo(sx, sy); wCtx.quadraticCurveTo(mx, my, ex, ey); wCtx.stroke(); if (arc.progress >= 1.15) arcs.splice(idx, 1); });
   requestAnimationFrame(drawWorldMap);
 }
 
