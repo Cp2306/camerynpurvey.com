@@ -533,9 +533,9 @@
     <div id="debriefmeta" style="font-family:var(--fontmono);font-size:13px;color:var(--cyan)">SCORE: 100%</div>
     <div class="debriefbox" id="debriefbody"></div>
     <div class="modalactions">
-      <button class="btnprimary" id="copyscorebtn">COPY SCORECARD FOR LINKEDIN</button>
-      <a href="#" class="btnsecondary linkarcade">CYBER//ARCADE (600)</a>
-      <a href="#" class="btnsecondary linkdrill">SEC//DRILL TRAINER</a>
+      <button class="btnprimary" id="copyscorebtn">COPY SCORE TO CLIPBOARD</button>
+      <a href="#" class="btnsecondary linkarcade">CYBER//ARCADE</a>
+      <a href="#" class="btnsecondary linkdrill">SEC//DRILL</a>
       <button class="btnicon" id="backlobbybtn">RETURN TO LOBBY</button>
     </div>
   </div>
@@ -1821,7 +1821,7 @@ function endStory(won) {
     won ? `${rank} // ${s.charName.toUpperCase()}` : 'STORY FAILED',
     won ? `${s.title} Complete` : `${s.title} Failed`,
     `INTEGRITY: ${state.integrity}% // TIME LEFT: ${timeStr}`,
-    s.debrief,
+    won ? s.debrief : 'Network Integrity dropped to 0% before containment finished. Review the mission logs and try again!',
     `CODE//RED 3D Story: ${s.charName} | ${rank}`
   );
 }
