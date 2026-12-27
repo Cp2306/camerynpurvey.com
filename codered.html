@@ -535,6 +535,7 @@
     <div id="debriefmeta" style="font-family:var(--fontmono);font-size:13px;color:var(--cyan)">SCORE: 100%</div>
     <div class="debriefbox" id="debriefbody"></div>
     <div class="modalactions">
+      <button class="btnprimary" id="replaybtn" style="background:var(--green);color:#050305">PLAY AGAIN / REPLAY</button>
       <button class="btnprimary" id="copyscorebtn">COPY SCORE TO CLIPBOARD</button>
       <a href="#" class="btnsecondary linkarcade">CYBER//ARCADE</a>
       <a href="#" class="btnsecondary linkdrill">SEC//DRILL</a>
@@ -1980,6 +1981,7 @@ function init3DWorld() {
   }, { passive: false });
 }
 function startStory(story) {
+  lastPlayedAction = () => startStory(story);
   AudioEngine.play('good');
   state.activeStory = story;
   state.chapterIndex = 0;
@@ -2257,6 +2259,7 @@ function spawnExplosion(x, y, color) {
 }
 
 function startArcade(mode) {
+  lastPlayedAction = () => startArcade(mode);
   clearInterval(state.arcadeInterval);
   AudioEngine.play('good');
   state.arcadeMode = mode;
@@ -2290,6 +2293,8 @@ function startArcade(mode) {
     arcadeCanvas.classList.remove('hidden');
     arcadeCanvas.width = 960;
     arcadeCanvas.height = 490;
+    aCtx.fillStyle = '#07050b';
+    aCtx.fillRect(0, 0, 960, 490);
     if (mode === 'defender') {
       document.getElementById('archudtitle').textContent = 'FIREWALL DEFENDER';
       document.getElementById('archuddesc').textContent = 'Aim & Click to fire plasma bolts at red Malware! Let green HTTPS packets pass.';
@@ -2680,6 +2685,7 @@ let examSession = null;
 let examTimerInterval = null;
 
 function startTimedExamMode() {
+  lastPlayedAction = () => startTimedExamMode();
   AudioEngine.play('good');
   const pool = [];
   PBQ_LABS.forEach((lab, li) => {
@@ -2936,12 +2942,29 @@ document.getElementById('submitpbqbtn').addEventListener('click', () => {
   }
 });
 
+let lastPlayedAction = null;
+
 function showDebriefModal(isGood, badgeText, titleText, metaText, bodyText, copyText) {
-  const modal = document.getElementById('debriefmodal'); const rankEl = document.getElementById('debriefrank');
-  rankEl.textContent = badgeText; rankEl.classList.toggle('fail', !isGood);
-  document.getElementById('debrieftitle').textContent = titleText; document.getElementById('debriefmeta').textContent = metaText; document.getElementById('debriefbody').textContent = bodyText;
+  const modal = document.getElementById('debriefmodal');
+  const rankEl = document.getElementById('debriefrank');
+  rankEl.textContent = badgeText;
+  rankEl.classList.toggle('fail', !isGood);
+  document.getElementById('debrieftitle').textContent = titleText;
+  document.getElementById('debriefmeta').textContent = metaText;
+  document.getElementById('debriefbody').textContent = bodyText;
   modal.classList.remove('hidden');
-  document.getElementById('copyscorebtn').onclick = () => { navigator.clipboard.writeText(copyText); document.getElementById('copyscorebtn').textContent = 'COPIED!'; };
+
+  document.getElementById('copyscorebtn').textContent = 'COPY SCORE TO CLIPBOARD';
+  document.getElementById('copyscorebtn').onclick = () => {
+    navigator.clipboard.writeText(copyText);
+    document.getElementById('copyscorebtn').textContent = 'COPIED!';
+  };
+
+  document.getElementById('replaybtn').onclick = () => {
+    modal.classList.add('hidden');
+    if (lastPlayedAction) lastPlayedAction();
+    else exitToLobby();
+  };
 }
 
 function exitToLobby() {
