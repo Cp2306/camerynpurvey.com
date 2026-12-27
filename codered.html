@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CODE//RED | 3D Cyber Story Mode, Quick Arcade &amp; Exam PBQ Labs</title>
+<script src="https://cloudflare.com"></script>
 <style>
   :root {
     --bg: #070508;
@@ -1154,220 +1155,256 @@ document.getElementById('pbqfiltergroup').addEventListener('click', e => {
 document.getElementById('soundtoggle').addEventListener('click', e => { AudioEngine.sfxEnabled = !AudioEngine.sfxEnabled; e.target.textContent = AudioEngine.sfxEnabled ? 'SFX: ON' : 'SFX: OFF'; });
 document.getElementById('voicetoggle').addEventListener('click', e => { AudioEngine.voiceEnabled = !AudioEngine.voiceEnabled; e.target.textContent = AudioEngine.voiceEnabled ? 'VOICE: ON' : 'VOICE: OFF'; if (!AudioEngine.voiceEnabled && 'speechSynthesis' in window) window.speechSynthesis.cancel(); });
 
-let isoCanvas = null, isoCtx = null, isoDrones = [], walkPhase = 0;
+let threeScene = null, threeCamera = null, threeRenderer = null, threePlayer = null;
+let threeLimbs = {}, threeTargetRing = null, threeDrones = [], threeFloor = null;
+let walkPhase = 0;
 
-function isoProject(x, y, z) {
-  return { sx: 480 + (x - z) * 26, sy: 255 + (x + z) * 14 - y * 28 };
-}
+function make3DCharacter(charId) {
+  const palette = {
+    maya:   { suit: 0x00b8d4, visor: 0x00ff88, skin: 0xe0ac92 },
+    marcus: { suit: 0xb81430, visor: 0xffaa00, skin: 0x8d5538 },
+    zara:   { suit: 0x9c1fb8, visor: 0x00e5ff, skin: 0xc68666 },
+    devon:  { suit: 0xcc8400, visor: 0x00ff88, skin: 0x6b4226 },
+    ciso:   { suit: 0x37474f, visor: 0xff2a4b, skin: 0xd8a68e }
+  };
+  const p = palette[charId] || palette.maya;
+  const group = new THREE.Group();
 
-function drawIsoBox(ctx, cx, cz, w, h, d, topColor, leftColor, rightColor) {
-  const hw = w / 2, hd = d / 2;
-  const p001 = isoProject(cx - hw, 0, cz + hd), p101 = isoProject(cx + hw, 0, cz + hd), p100 = isoProject(cx + hw, 0, cz - hd);
-  const p010 = isoProject(cx - hw, h, cz - hd), p110 = isoProject(cx + hw, h, cz - hd), p111 = isoProject(cx + hw, h, cz + hd), p011 = isoProject(cx - hw, h, cz + hd);
-  ctx.fillStyle = leftColor; ctx.beginPath(); ctx.moveTo(p001.sx, p001.sy); ctx.lineTo(p101.sx, p101.sy); ctx.lineTo(p111.sx, p111.sy); ctx.lineTo(p011.sx, p011.sy); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = rightColor; ctx.beginPath(); ctx.moveTo(p101.sx, p101.sy); ctx.lineTo(p100.sx, p100.sy); ctx.lineTo(p110.sx, p110.sy); ctx.lineTo(p111.sx, p111.sy); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = topColor; ctx.beginPath(); ctx.moveTo(p010.sx, p010.sy); ctx.lineTo(p110.sx, p110.sy); ctx.lineTo(p111.sx, p111.sy); ctx.lineTo(p011.sx, p011.sy); ctx.closePath(); ctx.fill();
-}
+  const legMat = new THREE.MeshStandardMaterial({ color: 0x161922 });
+  const leftLeg = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.78, 0.28), legMat);
+  leftLeg.position.set(-0.18, 0.39, 0);
+  const rightLeg = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.78, 0.28), legMat);
+  rightLeg.position.set(0.18, 0.39, 0);
 
-function drawIsoCharacter(ctx, cx, cz, charId, phase, moving, nameLabel) {
-  const p = CHAR_STYLES[charId] || CHAR_STYLES.maya;
-  const base = isoProject(cx, 0, cz);
-  const bob = moving ? Math.abs(Math.sin(phase * 8)) * 3 : 0;
-  ctx.fillStyle = 'rgba(0, 0, 0, 0.5)'; ctx.beginPath(); ctx.ellipse(base.sx, base.sy, 14, 7, 0, 0, Math.PI * 2); ctx.fill();
-  const legSwing = moving ? Math.sin(phase * 8) * 4 : 0;
-  ctx.fillStyle = '#141824'; ctx.fillRect(base.sx - 6, base.sy - 14 + legSwing * 0.4, 5, 13); ctx.fillRect(base.sx + 1, base.sy - 14 - legSwing * 0.4, 5, 13);
-  drawIsoBox(ctx, cx, cz, 0.75, 0.95 + bob * 0.02, 0.55, p.trim, p.jacketCss, '#0e111a');
-  const headPos = isoProject(cx, 1.35 + bob * 0.03, cz);
-  ctx.fillStyle = p.skin; ctx.beginPath(); ctx.arc(headPos.sx, headPos.sy, 8.5, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = p.hair; ctx.beginPath(); ctx.arc(headPos.sx, headPos.sy - 2, 9, Math.PI, 0); ctx.fill();
-  ctx.fillStyle = p.visor; ctx.fillRect(headPos.sx - 6, headPos.sy - 2, 12, 3.5);
-  ctx.fillStyle = '#ffffff'; ctx.font = 'bold 11px Courier New, monospace'; ctx.textAlign = 'center'; ctx.fillText(nameLabel, headPos.sx, headPos.sy - 15);
+  const torso = new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.92, 0.46), new THREE.MeshStandardMaterial({ color: p.suit, roughness: 0.4 }));
+  torso.position.y = 1.22;
+
+  const skinMat = new THREE.MeshStandardMaterial({ color: p.skin });
+  const leftArm = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.76, 0.22), skinMat);
+  leftArm.position.set(-0.54, 1.22, 0);
+  const rightArm = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.76, 0.22), skinMat);
+  rightArm.position.set(0.54, 1.22, 0);
+
+  const head = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.58, 0.58), skinMat);
+  head.position.y = 2.02;
+
+  const visor = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.15, 0.12), new THREE.MeshBasicMaterial({ color: p.visor }));
+  visor.position.set(0, 2.04, 0.27);
+
+  group.add(leftLeg, rightLeg, torso, leftArm, rightArm, head, visor);
+  return { group, leftLeg, rightLeg, leftArm, rightArm };
 }
 
 function init3DWorld() {
   const container = document.getElementById('threecontainer');
   container.innerHTML = '';
-  isoCanvas = document.createElement('canvas');
-  isoCanvas.width = 960; isoCanvas.height = 500;
-  isoCanvas.style.width = '100%'; isoCanvas.style.height = '100%'; isoCanvas.style.display = 'block'; isoCanvas.style.cursor = 'pointer';
-  container.appendChild(isoCanvas);
-  isoCtx = isoCanvas.getContext('2d');
-  isoDrones = [{ x: 2.8, z: -4, vz: 0.07 }, { x: 7.0, z: 4, vz: -0.08 }, { x: 10.5, z: -3, vz: 0.075 }];
+  const w = container.clientWidth || 960;
+  const h = container.clientHeight || 500;
 
-  isoCanvas.addEventListener('click', e => {
+  threeScene = new THREE.Scene();
+  threeScene.background = new THREE.Color(0x060409);
+  threeScene.fog = new THREE.FogExp2(0x060409, 0.024);
+
+  threeCamera = new THREE.PerspectiveCamera(50, w / h, 0.1, 100);
+  threeCamera.position.set(-7, 10, 11);
+
+  threeRenderer = new THREE.WebGLRenderer({ antialias: true });
+  threeRenderer.setSize(w, h);
+  threeRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  container.appendChild(threeRenderer.domElement);
+
+  /* 3D Lighting */
+  threeScene.add(new THREE.AmbientLight(0xffffff, 0.6));
+  const sun = new THREE.DirectionalLight(0xffddcc, 0.85);
+  sun.position.set(10, 20, 12);
+  threeScene.add(sun);
+
+  const socGlow = new THREE.PointLight(0x00e5ff, 1.6, 22);
+  socGlow.position.set(-7, 4.5, 0);
+  threeScene.add(socGlow);
+
+  const vaultGlow = new THREE.PointLight(0xff2a4b, 1.8, 24);
+  vaultGlow.position.set(8, 4.5, 0);
+  threeScene.add(vaultGlow);
+
+  /* 3D Floor & Grid */
+  threeFloor = new THREE.Mesh(
+    new THREE.PlaneGeometry(30, 18),
+    new THREE.MeshStandardMaterial({ color: 0x0c0910, roughness: 0.75 })
+  );
+  threeFloor.rotation.x = -Math.PI / 2;
+  threeScene.add(threeFloor);
+
+  const grid = new THREE.GridHelper(30, 30, 0x752038, 0x1d111a);
+  grid.position.y = 0.01;
+  threeScene.add(grid);
+
+  /* 3D Walls & Glowing Cyan Vault Partition */
+  const wallMat = new THREE.MeshStandardMaterial({ color: 0x1c0f18 });
+  const backWall = new THREE.Mesh(new THREE.BoxGeometry(30, 3.2, 0.4), wallMat);
+  backWall.position.set(0, 1.6, -9);
+  threeScene.add(backWall);
+
+  const glassMat = new THREE.MeshBasicMaterial({ color: 0x00e5ff, transparent: true, opacity: 0.3 });
+  const glassLeft = new THREE.Mesh(new THREE.BoxGeometry(0.25, 2.8, 6.2), glassMat);
+  glassLeft.position.set(0, 1.4, -5.9);
+  const glassRight = new THREE.Mesh(new THREE.BoxGeometry(0.25, 2.8, 6.2), glassMat);
+  glassRight.position.set(0, 1.4, 5.9);
+  threeScene.add(glassLeft, glassRight);
+
+  /* 3D Server Racks, SIEM Wall & CISO Vance */
+  STATIONS_3D.forEach(st => {
+    if (st.id === 'ciso') {
+      const desk = new THREE.Mesh(new THREE.BoxGeometry(2.8, 1.0, 1.2), new THREE.MeshStandardMaterial({ color: 0x2a1822 }));
+      desk.position.set(st.x, 0.5, st.z + 1.1);
+      threeScene.add(desk);
+      const ciso = make3DCharacter('ciso');
+      ciso.group.position.set(st.x, 0, st.z);
+      threeScene.add(ciso.group);
+    } else if (st.id === 'siemwall') {
+      const wallScreen = new THREE.Mesh(new THREE.BoxGeometry(0.4, 2.5, 4.6), new THREE.MeshBasicMaterial({ color: 0x00b8d4 }));
+      wallScreen.position.set(st.x - 1.2, 1.5, st.z);
+      threeScene.add(wallScreen);
+    } else {
+      const rack = new THREE.Mesh(new THREE.BoxGeometry(1.5, 2.9, 1.5), new THREE.MeshStandardMaterial({ color: 0x15131c }));
+      rack.position.set(st.x, 1.45, st.z);
+      const beacon = new THREE.Mesh(new THREE.BoxGeometry(1.58, 0.24, 1.58), new THREE.MeshBasicMaterial({ color: 0x00e5ff }));
+      beacon.position.set(st.x, 2.5, st.z);
+      threeScene.add(rack, beacon);
+    }
+  });
+
+  /* Rotating 3D Golden Objective Ring */
+  threeTargetRing = new THREE.Mesh(
+    new THREE.RingGeometry(1.15, 1.55, 32),
+    new THREE.MeshBasicMaterial({ color: 0xffaa00, side: THREE.DoubleSide })
+  );
+  threeTargetRing.rotation.x = -Math.PI / 2;
+  threeTargetRing.position.y = 0.04;
+  threeScene.add(threeTargetRing);
+
+  /* Spinning 3D Malware Drones */
+  threeDrones = [];
+  [[3.0, -4, 0.07], [7.2, 4, -0.08], [10.6, -3, 0.075]].forEach(([dx, dz, vz]) => {
+    const mesh = new THREE.Mesh(new THREE.OctahedronGeometry(0.58), new THREE.MeshBasicMaterial({ color: 0xff2a4b }));
+    mesh.position.set(dx, 1.0, dz);
+    threeScene.add(mesh);
+    threeDrones.push({ mesh, vz });
+  });
+
+  /* Controllable 3D Player Character */
+  const built = make3DCharacter(state.activeStory ? state.activeStory.charId : 'maya');
+  threePlayer = built.group;
+  threeLimbs = built;
+  threePlayer.position.set(-7, 0, 0);
+  threeScene.add(threePlayer);
+
+  /* 3D Raycast Click & Touch Steering */
+  const raycaster = new THREE.Raycaster();
+  const pointer = new THREE.Vector2();
+  function steerToClientXY(clientX, clientY, autoInteract) {
     if (!state.activeStory || state.dialogOpen) return;
-    const rect = isoCanvas.getBoundingClientRect();
-    const dx = ((e.clientX - rect.left) * (960 / rect.width) - 480) / 26;
-    const dz = ((e.clientY - rect.top) * (500 / rect.height) - 255) / 14;
-    const worldX = (dx + dz) / 2, worldZ = (dz - dx) / 2;
-    state.playerPos.tx = Math.max(-12, Math.min(12, worldX));
-    state.playerPos.tz = Math.max(-7, Math.min(7, worldZ));
-    if (state.nearStation && Math.hypot(worldX - state.nearStation.x, worldZ - state.nearStation.z) < 2.6) tryInteract();
-  });
-  isoCanvas.addEventListener('touchmove', e => {
-  if (!state.activeStory || state.dialogOpen) return;
-  e.preventDefault();
-  const touch = e.touches[0];
-  const rect = isoCanvas.getBoundingClientRect();
-  const dx = ((touch.clientX - rect.left) * (960 / rect.width) - 480) / 26;
-  const dz = ((touch.clientY - rect.top) * (500 / rect.height) - 255) / 14;
-  state.playerPos.tx = Math.max(-12, Math.min(12, (dx + dz) / 2));
-  state.playerPos.tz = Math.max(-7, Math.min(7, (dz - dx) / 2));
-}, { passive: false });
-}
-function startStory(story) {
-  AudioEngine.play('good');
-  state.activeStory = story; state.chapterIndex = 0; state.integrity = 100; state.timeLeft = 240; state.dialogOpen = false;
-  state.playerPos = { x: -7, z: 0, tx: -7, tz: 0, invuln: 0 };
-  document.getElementById('lobbyview').classList.add('hidden'); document.getElementById('navtabsbar').classList.add('hidden');
-  document.getElementById('storyview').classList.remove('hidden'); document.getElementById('abortbtn').classList.remove('hidden');
-  document.getElementById('scriptoverlay').classList.add('hidden'); document.getElementById('defcontext').textContent = 'CONDITION 1 // 3D STORY';
-  init3DWorld(); updateQuestHUD();
-  clearInterval(state.timerInterval);
-  state.timerInterval = setInterval(() => { if (!state.dialogOpen) { state.timeLeft--; updateQuestHUD(); if (state.timeLeft <= 0 || state.integrity <= 0) endStory(false); } }, 1000);
-}
-
-function updateQuestHUD() {
-  const s = state.activeStory, ch = s.chapters[state.chapterIndex];
-  document.getElementById('hudtitle').textContent = `${s.charName.toUpperCase()} // ${s.title.toUpperCase()}`;
-  document.getElementById('hudphase').textContent = `${state.chapterIndex + 1} / ${s.chapters.length}`;
-  document.getElementById('objdesc').textContent = ch.quest;
-  const mins = String(Math.floor(state.timeLeft / 60)).padStart(2, '0'), secs = String(state.timeLeft % 60).padStart(2, '0');
-  document.getElementById('hudtimer').textContent = `${mins}:${secs}`;
-  const intEl = document.getElementById('hudintegrity'), fillEl = document.getElementById('integrityfill');
-  intEl.textContent = `${state.integrity}%`; fillEl.style.width = `${state.integrity}%`;
-  intEl.style.color = state.integrity > 60 ? 'var(--green)' : (state.integrity > 30 ? 'var(--amber)' : 'var(--red)');
-  fillEl.style.background = intEl.style.color;
-}
-
-window.addEventListener('keydown', e => { state.keys[e.key.toLowerCase()] = true; if ((e.key.toLowerCase() === 'e' || e.key === ' ') && state.activeStory && !state.dialogOpen) tryInteract(); });
-window.addEventListener('keyup', e => { state.keys[e.key.toLowerCase()] = false; });
-document.getElementById('interactbtn').addEventListener('click', () => { if (state.activeStory && !state.dialogOpen) tryInteract(); });
-
-function tryInteract() {
-  if (!state.nearStation) { AudioEngine.play('click'); return; }
-  const ch = state.activeStory.chapters[state.chapterIndex];
-  if (state.nearStation.id === ch.targetStation) openChapterDialogue(ch);
-  else {
-    state.dialogOpen = true; AudioEngine.play('radio');
-    const overlay = document.getElementById('scriptoverlay'); overlay.classList.remove('hidden');
-    drawCharacterAvatar(document.getElementById('dialogportrait'), state.activeStory.charId);
-    document.getElementById('dialogspeaker').textContent = `${state.nearStation.label} // ${state.nearStation.role.toUpperCase()}`;
-    document.getElementById('dialogtext').textContent = `Standing by. Objective: ${ch.quest}`;
-    document.getElementById('dialoglog').classList.add('hidden');
-    document.getElementById('choicelist').innerHTML = '<button class="choicebtn" id="closeinfobtn">1. Head to the glowing 3D golden objective marker.</button>';
-    document.getElementById('closeinfobtn').onclick = () => { AudioEngine.play('click'); state.dialogOpen = false; overlay.classList.add('hidden'); };
-  }
-}
-
-function openChapterDialogue(ch) {
-  state.dialogOpen = true; AudioEngine.play('radio');
-  const overlay = document.getElementById('scriptoverlay'); overlay.classList.remove('hidden');
-  drawCharacterAvatar(document.getElementById('dialogportrait'), ch.portrait);
-  document.getElementById('dialogspeaker').textContent = ch.speaker;
-  document.getElementById('dialogtext').textContent = ch.text;
-  const logEl = document.getElementById('dialoglog');
-  if (ch.log) { logEl.textContent = ch.log; logEl.classList.remove('hidden'); } else logEl.classList.add('hidden');
-  AudioEngine.speak(ch.text, state.activeStory.pitch);
-  const list = document.getElementById('choicelist'); list.innerHTML = '';
-  ch.choices.forEach(choice => {
-    const btn = document.createElement('button'); btn.className = 'choicebtn'; btn.textContent = choice.label;
-    btn.onclick = () => {
-      if (choice.correct) {
-        AudioEngine.play('good'); AudioEngine.speak(choice.reply, state.activeStory.pitch); state.chapterIndex++;
-        if (state.chapterIndex >= state.activeStory.chapters.length) { state.dialogOpen = false; overlay.classList.add('hidden'); endStory(true); }
-        else {
-          document.getElementById('dialogtext').textContent = choice.reply;
-          list.innerHTML = '<button class="choicebtn" id="nextchbtn" style="border-color:var(--green)">CONTINUE 3D MISSION &rarr;</button>';
-          document.getElementById('nextchbtn').onclick = () => { AudioEngine.play('click'); state.dialogOpen = false; overlay.classList.add('hidden'); updateQuestHUD(); };
-        }
-      } else {
-        AudioEngine.play('bad'); triggerDamageEffect(); state.integrity = Math.max(0, state.integrity - 15); updateQuestHUD();
-        document.getElementById('dialogtext').textContent = choice.reply;
-        if (state.integrity <= 0) { state.dialogOpen = false; overlay.classList.add('hidden'); endStory(false); }
+    const rect = threeRenderer.domElement.getBoundingClientRect();
+    pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+    pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+    raycaster.setFromCamera(pointer, threeCamera);
+    const hits = raycaster.intersectObject(threeFloor);
+    if (hits.length > 0) {
+      state.playerPos.tx = Math.max(-13, Math.min(13, hits[0].point.x));
+      state.playerPos.tz = Math.max(-7.5, Math.min(7.5, hits[0].point.z));
+      if (autoInteract && state.nearStation && Math.hypot(hits[0].point.x - state.nearStation.x, hits[0].point.z - state.nearStation.z) < 2.6) {
+        tryInteract();
       }
-    };
-    list.appendChild(btn);
-  });
-}
-
-function endStory(won) {
-  clearInterval(state.timerInterval);
-  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-  const s = state.activeStory;
-  const timeStr = `${String(Math.floor(state.timeLeft / 60)).padStart(2, '0')}:${String(state.timeLeft % 60).padStart(2, '0')}`;
-  let rank = 'BREACH FAILED';
-  if (won) {
-    rank = (state.integrity >= 85 && state.timeLeft >= 60) ? 'S RANK' : (state.integrity >= 60 ? 'A RANK' : 'B RANK');
-    state.storyProgress[s.id] = { rank, time: timeStr }; localStorage.setItem('coderedstoryprogress', JSON.stringify(state.storyProgress));
+    }
   }
-  showDebriefModal(won, won ? `${rank} // ${s.charName.toUpperCase()}` : 'STORY FAILED', won ? `${s.title} Complete` : `${s.title} Failed`, `INTEGRITY: ${state.integrity}% // TIME LEFT: ${timeStr}`, s.debrief, `CODE//RED 3D Story: ${s.charName} | ${rank}`);
+
+  threeRenderer.domElement.addEventListener('click', e => steerToClientXY(e.clientX, e.clientY, true));
+  threeRenderer.domElement.addEventListener('touchmove', e => {
+    e.preventDefault();
+    steerToClientXY(e.touches[0].clientX, e.touches[0].clientY, false);
+  }, { passive: false });
 }
 
 function animate3D() {
-  if (state.activeStory && isoCtx) {
-    const p = state.playerPos; let moving = false;
+  if (state.activeStory && threeRenderer && threeScene && threeCamera) {
+    const p = state.playerPos;
+    let moving = false;
+
     if (!state.dialogOpen) {
       let dx = 0, dz = 0;
-      if (state.keys['w'] || state.keys['arrowup']) { dx -= 1; dz -= 1; }
-      if (state.keys['s'] || state.keys['arrowdown']) { dx += 1; dz += 1; }
-      if (state.keys['a'] || state.keys['arrowleft']) { dx -= 1; dz += 1; }
-      if (state.keys['d'] || state.keys['arrowright']) { dx += 1; dz -= 1; }
-      if (dx !== 0 || dz !== 0) { const len = Math.hypot(dx, dz); p.x += (dx / len) * 0.14; p.z += (dz / len) * 0.14; p.tx = p.x; p.tz = p.z; moving = true; }
-      else { const dist = Math.hypot(p.tx - p.x, p.tz - p.z); if (dist > 0.15) { p.x += ((p.tx - p.x) / dist) * 0.14; p.z += ((p.tz - p.z) / dist) * 0.14; moving = true; } }
-      p.x = Math.max(-12, Math.min(12, p.x)); p.z = Math.max(-7, Math.min(7, p.z));
-      if (Math.abs(p.x) < 0.5 && Math.abs(p.z) > 2.2) p.x = p.x < 0 ? -0.5 : 0.5;
+      if (state.keys['w'] || state.keys['arrowup']) dz -= 1;
+      if (state.keys['s'] || state.keys['arrowdown']) dz += 1;
+      if (state.keys['a'] || state.keys['arrowleft']) dx -= 1;
+      if (state.keys['d'] || state.keys['arrowright']) dx += 1;
+
+      if (dx !== 0 || dz !== 0) {
+        const len = Math.hypot(dx, dz);
+        p.x += (dx / len) * 0.14;
+        p.z += (dz / len) * 0.14;
+        p.tx = p.x; p.tz = p.z;
+        moving = true;
+        threePlayer.rotation.y = Math.atan2(dx, dz);
+      } else {
+        const dist = Math.hypot(p.tx - p.x, p.tz - p.z);
+        if (dist > 0.16) {
+          p.x += ((p.tx - p.x) / dist) * 0.14;
+          p.z += ((p.tz - p.z) / dist) * 0.14;
+          moving = true;
+          threePlayer.rotation.y = Math.atan2(p.tx - p.x, p.tz - p.z);
+        }
+      }
+
+      p.x = Math.max(-13, Math.min(13, p.x));
+      p.z = Math.max(-7.5, Math.min(7.5, p.z));
+      if (Math.abs(p.x) < 0.55 && Math.abs(p.z) > 2.3) p.x = p.x < 0 ? -0.55 : 0.55;
+
       if (p.invuln > 0) p.invuln--;
-      isoDrones.forEach(dr => {
-        dr.z += dr.vz; if (dr.z > 6.5 || dr.z < -6.5) dr.vz *= -1;
-        if (Math.hypot(p.x - dr.x, p.z - dr.z) < 1.15 && p.invuln === 0) { p.invuln = 60; AudioEngine.play('bad'); triggerDamageEffect(); state.integrity = Math.max(0, state.integrity - 10); updateQuestHUD(); if (state.integrity <= 0) endStory(false); }
+      threeDrones.forEach(dr => {
+        dr.mesh.position.z += dr.vz;
+        dr.mesh.rotation.y += 0.08;
+        if (dr.mesh.position.z > 7 || dr.mesh.position.z < -7) dr.vz *= -1;
+        if (Math.hypot(p.x - dr.mesh.position.x, p.z - dr.mesh.position.z) < 1.15 && p.invuln === 0) {
+          p.invuln = 60;
+          AudioEngine.play('bad');
+          triggerDamageEffect();
+          state.integrity = Math.max(0, state.integrity - 10);
+          updateQuestHUD();
+          if (state.integrity <= 0) endStory(false);
+        }
       });
     }
-    if (moving) walkPhase += 0.08;
-    let closest = null, minD = 2.6;
-    STATIONS_3D.forEach(st => { const dist = Math.hypot(p.x - st.x, p.z - st.z); if (dist < minD) { minD = dist; closest = st; } });
-    state.nearStation = closest;
-    document.getElementById('nearbylbl').textContent = closest ? `${closest.label} [PRESS E]` : 'NONE';
 
-    isoCtx.clearRect(0, 0, 960, 500); isoCtx.fillStyle = '#07050a'; isoCtx.fillRect(0, 0, 960, 500);
-    for (let gx = -12; gx < 12; gx += 2) {
-      for (let gz = -7; gz < 7; gz += 2) {
-        const c0 = isoProject(gx, 0, gz), c1 = isoProject(gx + 2, 0, gz), c2 = isoProject(gx + 2, 0, gz + 2), c3 = isoProject(gx, 0, gz + 2);
-        isoCtx.fillStyle = gx < 0 ? '#0c1118' : '#160b12'; isoCtx.strokeStyle = gx < 0 ? 'rgba(0, 229, 255, 0.14)' : 'rgba(255, 42, 75, 0.16)';
-        isoCtx.beginPath(); isoCtx.moveTo(c0.sx, c0.sy); isoCtx.lineTo(c1.sx, c1.sy); isoCtx.lineTo(c2.sx, c2.sy); isoCtx.lineTo(c3.sx, c3.sy); isoCtx.closePath(); isoCtx.fill(); isoCtx.stroke();
-      }
+    threePlayer.position.set(p.x, 0, p.z);
+    if (moving) {
+      walkPhase += 0.24;
+      threeLimbs.leftLeg.rotation.x = Math.sin(walkPhase) * 0.65;
+      threeLimbs.rightLeg.rotation.x = -Math.sin(walkPhase) * 0.65;
+      threeLimbs.leftArm.rotation.x = -Math.sin(walkPhase) * 0.55;
+      threeLimbs.rightArm.rotation.x = Math.sin(walkPhase) * 0.55;
+    } else {
+      threeLimbs.leftLeg.rotation.x = 0; threeLimbs.rightLeg.rotation.x = 0;
+      threeLimbs.leftArm.rotation.x = 0; threeLimbs.rightArm.rotation.x = 0;
     }
-    drawIsoBox(isoCtx, 0, -7.2, 24.4, 2.2, 0.4, '#331824', '#1a0c14', '#12080e');
-    drawIsoBox(isoCtx, 0, -4.8, 0.35, 1.8, 4.8, '#00e5ff', 'rgba(0,229,255,0.28)', 'rgba(0,180,210,0.22)');
-    drawIsoBox(isoCtx, 0, 4.8, 0.35, 1.8, 4.8, '#00e5ff', 'rgba(0,229,255,0.28)', 'rgba(0,180,210,0.22)');
 
     const targetId = state.activeStory.chapters[state.chapterIndex].targetStation;
     const targetSt = STATIONS_3D.find(s => s.id === targetId);
-    if (targetSt) {
-      const tp = isoProject(targetSt.x, 0.05, targetSt.z), pulse = 24 + Math.sin(Date.now() * 0.008) * 5;
-      isoCtx.strokeStyle = '#ffaa00'; isoCtx.lineWidth = 3; isoCtx.beginPath(); isoCtx.ellipse(tp.sx, tp.sy, pulse, pulse * 0.55, 0, 0, Math.PI * 2); isoCtx.stroke();
-      isoCtx.fillStyle = '#ffaa00'; isoCtx.font = 'bold 12px Courier New, monospace'; isoCtx.textAlign = 'center'; isoCtx.fillText('▼ TARGET ▼', tp.sx, tp.sy - 68);
+    if (targetSt && threeTargetRing) {
+      threeTargetRing.position.set(targetSt.x, 0.05, targetSt.z);
+      threeTargetRing.rotation.z += 0.04;
     }
 
-    const renderables = [];
-    STATIONS_3D.forEach(st => renderables.push({ type: 'station', depth: st.x + st.z, data: st }));
-    isoDrones.forEach(dr => renderables.push({ type: 'drone', depth: dr.x + dr.z, data: dr }));
-    renderables.push({ type: 'player', depth: p.x + p.z });
-    renderables.sort((a, b) => a.depth - b.depth);
-
-    renderables.forEach(obj => {
-      if (obj.type === 'station') {
-        const st = obj.data, pos = isoProject(st.x, 0, st.z);
-        if (st.id === 'ciso') { drawIsoBox(isoCtx, st.x, st.z + 1.1, 2.2, 0.85, 1.0, '#4a2c38', '#2b1820', '#1c0f15'); drawIsoCharacter(isoCtx, st.x, st.z, 'ciso', 0, false, 'CISO VANCE'); }
-        else if (st.id === 'siemwall') { drawIsoBox(isoCtx, st.x - 0.6, st.z, 0.5, 2.2, 3.6, '#00e5ff', '#008ba3', '#005666'); isoCtx.fillStyle = '#ffffff'; isoCtx.font = 'bold 11px Courier New, monospace'; isoCtx.fillText('SIEM WALL', pos.sx, pos.sy - 66); }
-        else { drawIsoBox(isoCtx, st.x, st.z, 1.3, 2.3, 1.3, st.id === targetId ? '#ff2a4b' : '#00e5ff', '#1b1624', '#100d17'); isoCtx.fillStyle = '#ffffff'; isoCtx.font = 'bold 11px Courier New, monospace'; isoCtx.fillText(st.label, pos.sx, pos.sy - 68); }
-      } else if (obj.type === 'drone') {
-        const dp = isoProject(obj.data.x, 0.7, obj.data.z);
-        isoCtx.fillStyle = '#ff2a4b'; isoCtx.beginPath(); isoCtx.arc(dp.sx, dp.sy, 9, 0, Math.PI * 2); isoCtx.fill();
-      } else if (obj.type === 'player' && (p.invuln === 0 || Math.floor(p.invuln / 4) % 2 === 0)) {
-        drawIsoCharacter(isoCtx, p.x, p.z, state.activeStory.charId, walkPhase, moving, state.activeStory.charName.toUpperCase());
-      }
+    let closest = null, minD = 2.6;
+    STATIONS_3D.forEach(st => {
+      const dist = Math.hypot(p.x - st.x, p.z - st.z);
+      if (dist < minD) { minD = dist; closest = st; }
     });
+    state.nearStation = closest;
+    document.getElementById('nearbylbl').textContent = closest ? `${closest.label} [PRESS E]` : 'NONE';
+
+    threeCamera.position.x += (p.x - threeCamera.position.x) * 0.08;
+    threeCamera.position.z += (p.z + 9.5 - threeCamera.position.z) * 0.08;
+    threeCamera.lookAt(p.x, 1.2, p.z);
+    threeRenderer.render(threeScene, threeCamera);
   }
   requestAnimationFrame(animate3D);
 }
