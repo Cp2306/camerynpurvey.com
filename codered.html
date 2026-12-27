@@ -1204,7 +1204,6 @@ function init3DWorld() {
     state.playerPos.tz = Math.max(-7, Math.min(7, worldZ));
     if (state.nearStation && Math.hypot(worldX - state.nearStation.x, worldZ - state.nearStation.z) < 2.6) tryInteract();
   });
-}
   isoCanvas.addEventListener('touchmove', e => {
   if (!state.activeStory || state.dialogOpen) return;
   e.preventDefault();
@@ -1215,7 +1214,7 @@ function init3DWorld() {
   state.playerPos.tx = Math.max(-12, Math.min(12, (dx + dz) / 2));
   state.playerPos.tz = Math.max(-7, Math.min(7, (dz - dx) / 2));
 }, { passive: false });
-
+}
 function startStory(story) {
   AudioEngine.play('good');
   state.activeStory = story; state.chapterIndex = 0; state.integrity = 100; state.timeLeft = 240; state.dialogOpen = false;
