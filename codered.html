@@ -1328,7 +1328,155 @@ function init3DWorld() {
     steerToClientXY(e.touches[0].clientX, e.touches[0].clientY, false);
   }, { passive: false });
 }
+function startStory(story) {
+  AudioEngine.play('good');
+  state.activeStory = story;
+  state.chapterIndex = 0;
+  state.integrity = 100;
+  state.timeLeft = 240;
+  state.dialogOpen = false;
+  state.playerPos = { x: -7, z: 0, tx: -7, tz: 0, invuln: 0 };
 
+  document.getElementById('lobbyview').classList.add('hidden');
+  document.getElementById('navtabsbar').classList.add('hidden');
+  document.getElementById('storyview').classList.remove('hidden');
+  document.getElementById('abortbtn').classList.remove('hidden');
+  document.getElementById('scriptoverlay').classList.add('hidden');
+  document.getElementById('defcontext').textContent = 'CONDITION 1 // 3D STORY';
+
+  init3DWorld();
+  updateQuestHUD();
+
+  clearInterval(state.timerInterval);
+  state.timerInterval = setInterval(() => {
+    if (!state.dialogOpen) {
+      state.timeLeft--;
+      updateQuestHUD();
+      if (state.timeLeft <= 0 || state.integrity <= 0) endStory(false);
+    }
+  }, 1000);
+}
+
+function updateQuestHUD() {
+  const s = state.activeStory, ch = s.chapters[state.chapterIndex];
+  document.getElementById('hudtitle').textContent = `${s.charName.toUpperCase()} // ${s.title.toUpperCase()}`;
+  document.getElementById('hudphase').textContent = `${state.chapterIndex + 1} / ${s.chapters.length}`;
+  document.getElementById('objdesc').textContent = ch.quest;
+  const mins = String(Math.floor(state.timeLeft / 60)).padStart(2, '0');
+  const secs = String(state.timeLeft % 60).padStart(2, '0');
+  document.getElementById('hudtimer').textContent = `${mins}:${secs}`;
+  const intEl = document.getElementById('hudintegrity'), fillEl = document.getElementById('integrityfill');
+  intEl.textContent = `${state.integrity}%`;
+  fillEl.style.width = `${state.integrity}%`;
+  intEl.style.color = state.integrity > 60 ? 'var(--green)' : (state.integrity > 30 ? 'var(--amber)' : 'var(--red)');
+  fillEl.style.background = intEl.style.color;
+}
+
+window.addEventListener('keydown', e => {
+  state.keys[e.key.toLowerCase()] = true;
+  if ((e.key.toLowerCase() === 'e' || e.key === ' ') && state.activeStory && !state.dialogOpen) tryInteract();
+});
+window.addEventListener('keyup', e => { state.keys[e.key.toLowerCase()] = false; });
+document.getElementById('interactbtn').addEventListener('click', () => {
+  if (state.activeStory && !state.dialogOpen) tryInteract();
+});
+
+function tryInteract() {
+  if (!state.nearStation) { AudioEngine.play('click'); return; }
+  const ch = state.activeStory.chapters[state.chapterIndex];
+  if (state.nearStation.id === ch.targetStation) openChapterDialogue(ch);
+  else {
+    state.dialogOpen = true;
+    AudioEngine.play('radio');
+    const overlay = document.getElementById('scriptoverlay');
+    overlay.classList.remove('hidden');
+    drawCharacterAvatar(document.getElementById('dialogportrait'), state.activeStory.charId);
+    document.getElementById('dialogspeaker').textContent = `${state.nearStation.label} // ${state.nearStation.role.toUpperCase()}`;
+    document.getElementById('dialogtext').textContent = `Standing by. Objective: ${ch.quest}`;
+    document.getElementById('dialoglog').classList.add('hidden');
+    document.getElementById('choicelist').innerHTML = '<button class="choicebtn" id="closeinfobtn">1. Head to the glowing 3D golden objective marker.</button>';
+    document.getElementById('closeinfobtn').onclick = () => {
+      AudioEngine.play('click');
+      state.dialogOpen = false;
+      overlay.classList.add('hidden');
+    };
+  }
+}
+
+function openChapterDialogue(ch) {
+  state.dialogOpen = true;
+  AudioEngine.play('radio');
+  const overlay = document.getElementById('scriptoverlay');
+  overlay.classList.remove('hidden');
+  drawCharacterAvatar(document.getElementById('dialogportrait'), ch.portrait);
+  document.getElementById('dialogspeaker').textContent = ch.speaker;
+  document.getElementById('dialogtext').textContent = ch.text;
+  const logEl = document.getElementById('dialoglog');
+  if (ch.log) { logEl.textContent = ch.log; logEl.classList.remove('hidden'); }
+  else logEl.classList.add('hidden');
+  AudioEngine.speak(ch.text, state.activeStory.pitch);
+  const list = document.getElementById('choicelist');
+  list.innerHTML = '';
+  ch.choices.forEach(choice => {
+    const btn = document.createElement('button');
+    btn.className = 'choicebtn';
+    btn.textContent = choice.label;
+    btn.onclick = () => {
+      if (choice.correct) {
+        AudioEngine.play('good');
+        AudioEngine.speak(choice.reply, state.activeStory.pitch);
+        state.chapterIndex++;
+        if (state.chapterIndex >= state.activeStory.chapters.length) {
+          state.dialogOpen = false;
+          overlay.classList.add('hidden');
+          endStory(true);
+        } else {
+          document.getElementById('dialogtext').textContent = choice.reply;
+          list.innerHTML = '<button class="choicebtn" id="nextchbtn" style="border-color:var(--green)">CONTINUE 3D MISSION &rarr;</button>';
+          document.getElementById('nextchbtn').onclick = () => {
+            AudioEngine.play('click');
+            state.dialogOpen = false;
+            overlay.classList.add('hidden');
+            updateQuestHUD();
+          };
+        }
+      } else {
+        AudioEngine.play('bad');
+        triggerDamageEffect();
+        state.integrity = Math.max(0, state.integrity - 15);
+        updateQuestHUD();
+        document.getElementById('dialogtext').textContent = choice.reply;
+        if (state.integrity <= 0) {
+          state.dialogOpen = false;
+          overlay.classList.add('hidden');
+          endStory(false);
+        }
+      }
+    };
+    list.appendChild(btn);
+  });
+}
+
+function endStory(won) {
+  clearInterval(state.timerInterval);
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  const s = state.activeStory;
+  const timeStr = `${String(Math.floor(state.timeLeft / 60)).padStart(2, '0')}:${String(state.timeLeft % 60).padStart(2, '0')}`;
+  let rank = 'BREACH FAILED';
+  if (won) {
+    rank = (state.integrity >= 85 && state.timeLeft >= 60) ? 'S RANK' : (state.integrity >= 60 ? 'A RANK' : 'B RANK');
+    state.storyProgress[s.id] = { rank, time: timeStr };
+    localStorage.setItem('coderedstoryprogress', JSON.stringify(state.storyProgress));
+  }
+  showDebriefModal(
+    won,
+    won ? `${rank} // ${s.charName.toUpperCase()}` : 'STORY FAILED',
+    won ? `${s.title} Complete` : `${s.title} Failed`,
+    `INTEGRITY: ${state.integrity}% // TIME LEFT: ${timeStr}`,
+    s.debrief,
+    `CODE//RED 3D Story: ${s.charName} | ${rank}`
+  );
+}
 function animate3D() {
   if (state.activeStory && threeRenderer && threeScene && threeCamera) {
     const p = state.playerPos;
