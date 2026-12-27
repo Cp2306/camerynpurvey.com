@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CODE//RED | Live Enterprise Breach &amp; Incident Command Simulator</title>
+<title>CODE//RED | Interactive Cyber Defense &amp; Story Campaign Game</title>
 <style>
   :root {
     --bg: #070508;
@@ -43,7 +43,7 @@
   }
 
   body.shake {
-    animation: screenshake 0.38s cubic-bezier(.36,.07,.19,.97) both;
+    animation: screenshake 0.36s cubic-bezier(.36,.07,.19,.97) both;
   }
 
   @keyframes screenshake {
@@ -161,7 +161,8 @@
   .headerright {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 10px;
+    flex-wrap: wrap;
   }
 
   .defconpill {
@@ -273,7 +274,7 @@
     display: grid;
     grid-template-columns: 1.4fr 1fr;
     gap: 22px;
-    margin-bottom: 28px;
+    margin-bottom: 30px;
   }
 
   @media (max-width: 1024px) {
@@ -407,6 +408,107 @@
     color: var(--red);
   }
 
+  /* Story Campaign Cards */
+  .storygrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 34px;
+  }
+
+  @media (max-width: 1160px) {
+    .storygrid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 660px) {
+    .storygrid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .storycard {
+    background: linear-gradient(165deg, #160c14, #0d080d);
+    border: 1px solid var(--borderbright);
+    border-radius: 10px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: 0.22s;
+    cursor: pointer;
+  }
+
+  .storycard:hover {
+    transform: translateY(-4px);
+    border-color: var(--cyan);
+    box-shadow: 0 10px 28px rgba(0, 229, 255, 0.16);
+  }
+
+  .charheader {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .charavatar {
+    width: 54px;
+    height: 54px;
+    border-radius: 8px;
+    background: #070508;
+    border: 1px solid var(--cyan);
+    flex-shrink: 0;
+  }
+
+  .charname {
+    font-size: 17px;
+    font-weight: 800;
+    color: #fff;
+  }
+
+  .charrole {
+    font-family: var(--fontmono);
+    font-size: 11px;
+    color: var(--cyan);
+  }
+
+  .storytitle {
+    font-family: var(--fontmono);
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--amber);
+    margin-bottom: 6px;
+  }
+
+  .storydesc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.48;
+    margin-bottom: 14px;
+  }
+
+  .storybtn {
+    width: 100%;
+    background: rgba(0, 229, 255, 0.14);
+    border: 1px solid var(--cyan);
+    color: #fff;
+    border-radius: 6px;
+    padding: 10px;
+    font-family: var(--fontmono);
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .storycard:hover .storybtn {
+    background: var(--cyan);
+    color: #050305;
+  }
+
+  /* Quick Play Missions */
   .filtergroup {
     display: flex;
     flex-wrap: wrap;
@@ -548,6 +650,7 @@
     box-shadow: 0 0 18px var(--redglow);
   }
 
+  /* Secondary Tabs */
   .intelgrid {
     display: grid;
     grid-template-columns: 1.2fr 1fr;
@@ -644,8 +747,50 @@
     margin-bottom: 8px;
   }
 
+  /* Active Gameplay & Story Radio Bar */
   .hidden {
     display: none !important;
+  }
+
+  .radiobar {
+    background: linear-gradient(90deg, rgba(0, 229, 255, 0.14), rgba(16, 11, 16, 0.96));
+    border: 1px solid var(--cyan);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .radioportrait {
+    width: 64px;
+    height: 64px;
+    border-radius: 8px;
+    border: 2px solid var(--cyan);
+    background: #060407;
+    flex-shrink: 0;
+  }
+
+  .radiocontent {
+    flex: 1;
+  }
+
+  .radiospeaker {
+    font-family: var(--fontmono);
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--cyan);
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .radioline {
+    font-size: 16px;
+    color: #fff;
+    line-height: 1.45;
   }
 
   .hudbar {
@@ -724,7 +869,7 @@
 
   .playgrid {
     display: grid;
-    grid-template-columns: 1.15fr 1fr;
+    grid-template-columns: 1.2fr 1fr;
     gap: 18px;
     margin-bottom: 18px;
   }
@@ -737,7 +882,7 @@
 
   .topocanvaswrap {
     position: relative;
-    height: 390px;
+    height: 400px;
     background: #060407;
     border: 1px solid var(--borderbright);
     border-radius: 8px;
@@ -748,7 +893,7 @@
     width: 100%;
     height: 100%;
     display: block;
-    cursor: pointer;
+    cursor: crosshair;
   }
 
   .selectednodebar {
@@ -762,6 +907,8 @@
     border-radius: 6px;
     font-family: var(--fontmono);
     font-size: 14px;
+    flex-wrap: wrap;
+    gap: 8px;
   }
 
   .tabrow {
@@ -793,7 +940,7 @@
     background: #050305;
     border: 1px solid var(--border);
     border-radius: 8px;
-    height: 344px;
+    height: 354px;
     padding: 14px;
     overflow-y: auto;
     font-family: var(--fontmono);
@@ -1041,12 +1188,14 @@
       <span id="defcontext">CONDITION 2 // HIGH ALERT</span>
     </div>
     <button class="btnicon" id="soundtoggle">SFX: ON</button>
+    <button class="btnicon" id="voicetoggle">VOICE: ON</button>
     <button class="btnicon hidden" id="abortbtn">EXIT MISSION</button>
   </div>
 </header>
 
 <div class="navtabsbar" id="navtabsbar">
   <button class="navtab active" data-view="command">COMMAND CENTER</button>
+  <button class="navtab" data-view="story">STORY CAMPAIGNS (4)</button>
   <button class="navtab" data-view="intel">LIVE THREAT INTEL</button>
   <button class="navtab" data-view="matrix">ATTACK MATRIX</button>
   <button class="navtab" data-view="manual">FIELD MANUAL</button>
@@ -1071,10 +1220,10 @@
         </div>
 
         <div class="card briefbox">
-          <h1>Live Enterprise Breach &amp; Incident Command</h1>
-          <p>Step into an interactive cyber defense simulation built for everyone. Click live network nodes, trace multi system logs, intercept moving attack packets, and contain active breaches in real time.</p>
+          <h1>Live Enterprise Breach &amp; Story Command</h1>
+          <p>Play through 4 character driven cyber defense campaigns or jump straight into rapid incident response drills. Zap incoming attack packets on the live network map, read real logs, and contain breaches.</p>
           <div class="certstrip">
-            <span class="certpill">INTERACTIVE TOPOLOGY</span>
+            <span class="certpill">4 STORY CAMPAIGNS</span>
             <span class="certpill">SEC+ SY0 801</span>
             <span class="certpill">CYSA+ CS0 004</span>
             <span class="certpill">PENTEST+ PT0 003</span>
@@ -1082,23 +1231,28 @@
           </div>
           <div class="statrow">
             <div class="statbox">
-              <div class="statval" id="clearedstat">0 / 6</div>
-              <div class="statlbl">BREACHES CONTAINED</div>
+              <div class="statval" id="clearedstat">0 / 10</div>
+              <div class="statlbl">OPS COMPLETED</div>
             </div>
             <div class="statbox">
               <div class="statval" id="srankstat">0</div>
               <div class="statlbl">S RANKS EARNED</div>
             </div>
             <div class="statbox">
-              <div class="statval" style="color:var(--cyan)">LIVE</div>
-              <div class="statlbl">TACTICAL MODE</div>
+              <div class="statval" style="color:var(--cyan)">ARCADE</div>
+              <div class="statlbl">CLICK TO ZAP PKTS</div>
             </div>
           </div>
         </div>
       </div>
 
       <div class="sectionhead">
-        <div class="sectiontitle">SELECT ACTIVE INCIDENT // FILTER BY SCENARIO OR CERT TRACK</div>
+        <div class="sectiontitle">FEATURED STORY CAMPAIGNS // 4 OPERATIVES &amp; EXAM TRACKS</div>
+      </div>
+      <div class="storygrid" id="storygridmain"></div>
+
+      <div class="sectionhead">
+        <div class="sectiontitle">RAPID BREACH SCENARIOS // FILTER BY TRACK</div>
         <div class="filtergroup" id="filtergroup">
           <button class="filterbtn active" data-filter="ALL">ALL SCENARIOS (6)</button>
           <button class="filterbtn" data-filter="SEC+">SEC+ SY0 801</button>
@@ -1109,6 +1263,13 @@
       </div>
 
       <div class="missionsgrid" id="missionsgrid"></div>
+    </div>
+
+    <div id="tabstory" class="hidden">
+      <div class="sectionhead">
+        <div class="sectiontitle">SELECT YOUR OPERATIVE // FULL VOICE &amp; RADIO COMMS CAMPAIGNS</div>
+      </div>
+      <div class="storygrid" id="storygridtab"></div>
     </div>
 
     <div id="tabintel" class="hidden">
@@ -1159,7 +1320,7 @@
         <div class="matrixcard">
           <div class="matrixtactic">T1566 // INITIAL ACCESS</div>
           <div class="matrixtech">Phishing &amp; Edge Exploits</div>
-          <div class="matrixdesc">Practiced in Ransomware Outbreak and Zero Day Edge Exploit via weaponized documents and unauthenticated web RCE.</div>
+          <div class="matrixdesc">Practiced in The Night Shift and Red Team Override via weaponized documents and unauthenticated web RCE.</div>
         </div>
         <div class="matrixcard">
           <div class="matrixtactic">T1059 // EXECUTION</div>
@@ -1169,7 +1330,7 @@
         <div class="matrixcard">
           <div class="matrixtactic">T1078 // PRIVILEGE ESCALATION</div>
           <div class="matrixtech">Valid Cloud Accounts &amp; Tokens</div>
-          <div class="matrixdesc">Investigate CloudTrail logs in AWS IAM Takeover and OAuth Token Theft to revoke compromised keys before mass data loss.</div>
+          <div class="matrixdesc">Investigate CloudTrail logs in Cloudfall and Ghost in the SIEM to revoke compromised keys before mass data loss.</div>
         </div>
         <div class="matrixcard">
           <div class="matrixtactic">T1021 // LATERAL MOVEMENT</div>
@@ -1191,33 +1352,46 @@
 
     <div id="tabmanual" class="hidden">
       <div class="sectionhead">
-        <div class="sectiontitle">HOW TO PLAY // 60 SECOND INCIDENT COMMAND BRIEFING</div>
+        <div class="sectiontitle">HOW TO PLAY // 60 SECOND ARCADE &amp; INCIDENT BRIEFING</div>
       </div>
       <div class="manualgrid">
         <div class="card">
-          <div class="stepnum">STEP 01 // INSPECT TELEMETRY</div>
-          <div class="mtitle">Read the Live Logs</div>
-          <p class="mdesc">Switch between SIEM Alerts, Process Tree, Network &amp; DNS, and CloudTrail tabs to spot which server is compromised and what the attacker is doing.</p>
+          <div class="stepnum">STEP 01 // ZAP INCOMING ATTACK PACKETS</div>
+          <div class="mtitle">Defend the Live Cables</div>
+          <p class="mdesc">Red attacker packets travel along network cables toward your servers. Click directly on the moving red packets on the map to zap them out of the air for bonus integrity!</p>
         </div>
         <div class="card">
-          <div class="stepnum">STEP 02 // TARGET THE NODE</div>
-          <div class="mtitle">Click the Server on the Map</div>
-          <p class="mdesc">Click directly on the pulsing server node (such as WEB01, ADDC01, or AWSIAM) on the live network topology map to lock your target.</p>
+          <div class="stepnum">STEP 02 // TARGET THE COMPROMISED NODE</div>
+          <div class="mtitle">Click the Pulsing Server</div>
+          <p class="mdesc">Check SIEM Alerts, Process Tree, Network &amp; DNS, or CloudTrail logs, then click the pulsing server node (such as WEB01, ADDC01, or AWSIAM) on the map.</p>
         </div>
         <div class="card">
           <div class="stepnum">STEP 03 // CONTAIN THE BREACH</div>
-          <div class="mtitle">Execute Countermeasures</div>
-          <p class="mdesc">Trigger Quarantine Host, Kill Rogue Process, Block C2 Egress, or Revoke IAM Key from your command dock—or deploy Packet Freeze and Deep Scan when under pressure.</p>
+          <div class="mtitle">Run Countermeasures</div>
+          <p class="mdesc">Execute Quarantine Host, Kill Rogue Process, Block C2 Egress, or Revoke IAM Key from your dock—or trigger Packet Freeze and Deep Scan when under pressure.</p>
         </div>
       </div>
     </div>
 
   </div>
 
+  <!-- ACTIVE GAMEPLAY VIEW -->
   <div id="gameview" class="hidden">
+
+    <div class="radiobar hidden" id="radiobar">
+      <canvas class="radioportrait" id="radioportrait" width="64" height="64"></canvas>
+      <div class="radiocontent">
+        <div class="radiospeaker">
+          <span id="radiospeakername">MAYA LIN // TIER 1 SOC ANALYST</span>
+          <span style="color:var(--amber);font-size:11px">[ENCRYPTED RADIO COMMS]</span>
+        </div>
+        <div class="radioline" id="radioline">Incoming breach telemetry detected on perimeter edge.</div>
+      </div>
+    </div>
+
     <div class="hudbar">
       <div class="hudbox">
-        <div class="hudlbl">ACTIVE INCIDENT</div>
+        <div class="hudlbl">ACTIVE OPERATION</div>
         <div class="hudval" id="hudtitle" style="font-size:17px;color:#fff">RANSOMWARE OUTBREAK</div>
       </div>
       <div class="hudbox">
@@ -1230,25 +1404,26 @@
         <div class="hudval" id="hudtimer" style="color:var(--amber)">02:00</div>
       </div>
       <div class="hudbox">
-        <div class="hudlbl">CONTAINMENT PHASE</div>
+        <div class="hudlbl">STAGE</div>
         <div class="hudval" id="hudphase" style="color:var(--cyan)">1 / 3</div>
       </div>
     </div>
 
     <div class="objectivebanner">
-      <div class="objtext"><span id="objbadge">PHASE 1 OBJECTIVE:</span><span id="objdesc" style="color:#fff">Inspect telemetry and contain the entry point.</span></div>
-      <div style="font-family:var(--fontmono);font-size:12px;color:var(--muted)">CLICK A SERVER NODE ON THE MAP TO TARGET IT</div>
+      <div class="objtext"><span id="objbadge">STAGE 1 OBJECTIVE:</span><span id="objdesc" style="color:#fff">Inspect telemetry and contain the entry point.</span></div>
+      <div style="font-family:var(--fontmono);font-size:12px;color:var(--cyan)">ARCADE TIP: CLICK MOVING RED PACKETS TO ZAP THEM (+2% HP)</div>
     </div>
 
     <div class="playgrid">
       <div class="card">
-        <div class="sectiontitle" style="margin-bottom:10px">LIVE ENTERPRISE NETWORK TOPOLOGY</div>
+        <div class="sectiontitle" style="margin-bottom:10px">INTERACTIVE NETWORK DEFENSE ARENA</div>
         <div class="topocanvaswrap">
           <canvas id="topocanvas"></canvas>
         </div>
         <div class="selectednodebar">
           <span>TARGETED NODE: <strong id="selectednodelbl" style="color:var(--cyan)">NONE SELECTED</strong></span>
-          <span id="nodestatuslbl" style="color:var(--muted)">CLICK ANY NODE ABOVE</span>
+          <span>PACKETS ZAPPED: <strong id="zappedlbl" style="color:var(--amber)">0</strong></span>
+          <span id="nodestatuslbl" style="color:var(--muted)">CLICK SERVER OR RED PACKET</span>
         </div>
       </div>
 
@@ -1285,7 +1460,7 @@
             <small>Invalidate hijacked credentials or keys</small>
           </button>
         </div>
-        <div class="feedbacktoast" id="feedbacktoast">Select a compromised server node on the map, verify its logs, and execute the matching containment action.</div>
+        <div class="feedbacktoast" id="feedbacktoast">Click moving red attacker packets to zap them, select the compromised server node, and run the matching containment command.</div>
       </div>
 
       <div class="card">
@@ -1305,7 +1480,7 @@
           </button>
         </div>
         <div style="margin-top:16px;font-family:var(--fontmono);font-size:12px;color:var(--muted);line-height:1.5">
-          TIP: Wrong containment actions or targeting healthy servers drains Network Integrity. Use Deep Scan if you need a log clue highlighted.
+          TIP: Red malware packets drain Network Integrity if they reach a server. Click them in mid air to destroy them!
         </div>
       </div>
     </div>
@@ -1316,7 +1491,7 @@
 <div class="modalbackdrop hidden" id="debriefmodal">
   <div class="modalcard">
     <div class="rankbadge" id="debriefrank">S RANK // INCIDENT COMMANDER</div>
-    <h2 id="debrieftitle" style="font-size:24px;margin-bottom:6px">Ransomware Outbreak Contained</h2>
+    <h2 id="debrieftitle" style="font-size:24px;margin-bottom:6px">Operation Complete</h2>
     <div id="debriefmeta" style="font-family:var(--fontmono);font-size:13px;color:var(--cyan)">INTEGRITY: 95% // TIME LEFT: 01:14</div>
     <div class="debriefbox" id="debriefbody"></div>
     <div class="modalactions">
@@ -1328,7 +1503,8 @@
 </div>
 <script>
 const AudioEngine = {
-  enabled: true,
+  sfxEnabled: true,
+  voiceEnabled: true,
   ctx: null,
   init() {
     if (!this.ctx) {
@@ -1337,7 +1513,7 @@ const AudioEngine = {
     }
   },
   play(type) {
-    if (!this.enabled) return;
+    if (!this.sfxEnabled) return;
     this.init();
     if (!this.ctx) return;
     const now = this.ctx.currentTime;
@@ -1354,6 +1530,22 @@ const AudioEngine = {
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
       osc.start(now);
       osc.stop(now + 0.06);
+    } else if (type === 'zap') {
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(980, now);
+      osc.frequency.exponentialRampToValueAtTime(190, now + 0.11);
+      gain.gain.setValueAtTime(0.11, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+      osc.start(now);
+      osc.stop(now + 0.12);
+    } else if (type === 'radio') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(1150, now);
+      osc.frequency.setValueAtTime(840, now + 0.05);
+      gain.gain.setValueAtTime(0.07, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+      osc.start(now);
+      osc.stop(now + 0.11);
     } else if (type === 'good') {
       osc.type = 'triangle';
       osc.frequency.setValueAtTime(440, now);
@@ -1380,10 +1572,298 @@ const AudioEngine = {
       osc.start(now);
       osc.stop(now + 0.24);
     }
+  },
+  speak(text, pitch) {
+    if (!this.voiceEnabled || !('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.rate = 1.08;
+    utter.pitch = pitch || 1.0;
+    utter.volume = 0.85;
+    window.speechSynthesis.speak(utter);
   }
 };
 
-const MISSIONS = [
+function drawCharacterAvatar(canvas, charId) {
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const w = canvas.width;
+  const h = canvas.height;
+  ctx.clearRect(0, 0, w, h);
+
+  const palettes = {
+    maya:   { bg: '#081a24', accent: '#00e5ff', hair: '#1e1b2e', visor: '#00ff88' },
+    marcus: { bg: '#240b14', accent: '#ff2a4b', hair: '#141418', visor: '#ffaa00' },
+    zara:   { bg: '#1e0c26', accent: '#ff4dff', hair: '#2a0d36', visor: '#00e5ff' },
+    devon:  { bg: '#241808', accent: '#ffaa00', hair: '#1c1612', visor: '#00ff88' }
+  };
+  const p = palettes[charId] || palettes.maya;
+
+  ctx.fillStyle = p.bg;
+  ctx.fillRect(0, 0, w, h);
+
+  ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+  ctx.lineWidth = 1;
+  for (let i = 8; i < w; i += 10) {
+    ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, h); ctx.stroke();
+  }
+
+  ctx.fillStyle = '#18141c';
+  ctx.strokeStyle = p.accent;
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  ctx.roundRect(w * 0.16, h * 0.66, w * 0.68, h * 0.34, 8);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = '#d8a68e';
+  ctx.beginPath();
+  ctx.arc(w * 0.5, h * 0.42, w * 0.21, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = p.hair;
+  ctx.beginPath();
+  ctx.arc(w * 0.5, h * 0.38, w * 0.22, Math.PI, 0);
+  ctx.fill();
+
+  ctx.fillStyle = p.visor;
+  ctx.fillRect(w * 0.33, h * 0.37, w * 0.34, h * 0.09);
+
+  ctx.strokeStyle = p.accent;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(w * 0.71, h * 0.42);
+  ctx.lineTo(w * 0.56, h * 0.54);
+  ctx.stroke();
+}
+
+const STORIES = [
+  {
+    id: 'story_secplus',
+    charId: 'maya',
+    charName: 'Maya Lin',
+    charRole: 'TIER 1 SOC ANALYST // SEC+ SY0 801',
+    pitch: 1.15,
+    title: 'The Night Shift',
+    certs: ['SEC+'],
+    certLabels: ['STORY CAMPAIGN', 'SEC+ SY0 801'],
+    desc: '2:14 AM at Metro General Hospital. A phishing payload hits the ER triage network while you are running solo overnight watch.',
+    debrief: 'CAMPAIGN COMPLETE (SEC+ SY0 801): You defended Metro General Hospital by terminating a phishing macro dropper, isolating lateral SMB spread, and severing outbound C2 traffic across Security Operations and Architecture domains.',
+    steps: [
+      {
+        speaker: 'MAYA LIN // SOLO NIGHT WATCH',
+        radio: 'Command, this is Maya. An ER workstation just opened a fake vendor invoice and spawned encoded PowerShell on WEB01. Moving to kill the process now.',
+        objective: 'Zap incoming red packets and terminate the rogue PowerShell process on WEB01.',
+        targetNode: 'WEB01',
+        requiredAction: 'killproc',
+        hintTab: 'proc',
+        logs: {
+          siem: [{ ts: '02:14:09', text: 'HIGH: Macro execution alert on ER triage portal WEB01', crit: true, clue: true }],
+          proc: [{ ts: '02:14:11', text: 'WEB01 // PID 3310 winword.exe -> PID 7721 powershell.exe encoded dropper', crit: true, clue: true }],
+          net: [{ ts: '02:14:05', text: 'EDGEFW // Normal hospital HL7 traffic nominal', crit: false }],
+          cloud: [{ ts: '02:14:01', text: 'AWSIAM // Backup vault locked', crit: false }]
+        }
+      },
+      {
+        speaker: 'DIRECTOR VANCE // CISO ON CALL',
+        radio: 'Good kill on that process, Maya, but the worm already probed Active Directory! Quarantine ADDC01 before it encrypts patient records!',
+        objective: 'Quarantine ADDC01 immediately to halt lateral SMB ransomware spread.',
+        targetNode: 'ADDC01',
+        requiredAction: 'quarantine',
+        hintTab: 'net',
+        logs: {
+          siem: [{ ts: '02:15:18', text: 'CRITICAL: Mass SMB Port 445 authentication burst targeting ADDC01', crit: true, clue: true }],
+          proc: [{ ts: '02:15:19', text: 'ADDC01 // PID 4401 vssadmin shadow copy deletion attempted', crit: true }],
+          net: [{ ts: '02:15:20', text: 'SMB PORT 445 // 1,900 packets/sec flooding ADDC01', crit: true, clue: true }],
+          cloud: [{ ts: '02:15:02', text: 'AWSIAM // No cloud anomalies', crit: false }]
+        }
+      },
+      {
+        speaker: 'MAYA LIN // TIER 1 SOC ANALYST',
+        radio: 'ADDC01 is isolated! Now I see an encrypted beacon trying to phone home through EDGEFW. Slamming that outbound channel shut.',
+        objective: 'Block outbound C2 beacon traffic at the perimeter firewall EDGEFW.',
+        targetNode: 'EDGEFW',
+        requiredAction: 'blockegress',
+        hintTab: 'net',
+        logs: {
+          siem: [{ ts: '02:16:30', text: 'ALERT: Outbound TLS C2 heartbeat detected on EDGEFW', crit: true }],
+          proc: [{ ts: '02:16:10', text: 'MAILGW // Mail queue stable', crit: false }],
+          net: [{ ts: '02:16:33', text: 'EDGEFW EGRESS // Malicious callback stream to 185.220.101.9:443', crit: true, clue: true }],
+          cloud: [{ ts: '02:16:05', text: 'AWSIAM // CloudTrail active', crit: false }]
+        }
+      }
+    ]
+  },
+  {
+    id: 'story_cysa',
+    charId: 'marcus',
+    charName: 'Marcus Vance',
+    charRole: 'LEAD THREAT HUNTER // CYSA+ CS0 004',
+    pitch: 0.92,
+    title: 'Ghost in the SIEM',
+    certs: ['CYSA+'],
+    certLabels: ['STORY CAMPAIGN', 'CYSA+ CS0 004'],
+    desc: 'A silent APT sleeper cell has been hiding inside your identity provider for 60 days and just triggered a midnight data heist.',
+    debrief: 'CAMPAIGN COMPLETE (CYSA+ CS0 004): You hunted down a persistent adversary by revoking stolen OAuth refresh tokens, quarantining compromised mail forwarding rules, and blocking covert egress.',
+    steps: [
+      {
+        speaker: 'MARCUS VANCE // LEAD THREAT HUNTER',
+        radio: 'I have been tracking this signature for weeks. They just replayed a stolen executive OAuth token against AWSIAM. Revoking their session now.',
+        objective: 'Revoke the hijacked executive OAuth session token on AWSIAM.',
+        targetNode: 'AWSIAM',
+        requiredAction: 'revokekey',
+        hintTab: 'cloud',
+        logs: {
+          siem: [{ ts: '00:41:12', text: 'HIGH: Impossible travel login for VP Finance on AWSIAM', crit: true }],
+          proc: [{ ts: '00:41:02', text: 'WEB01 // Healthy worker threads', crit: false }],
+          net: [{ ts: '00:41:08', text: 'EDGEFW // Session token replay from 91.214.124.88', crit: true }],
+          cloud: [{ ts: '00:41:15', text: 'CLOUDTRAIL // Stolen OAuth RefreshToken active on AWSIAM', crit: true, clue: true }]
+        }
+      },
+      {
+        speaker: 'SOC INTEL // THREAT FEED',
+        radio: 'Marcus, the attacker planted a hidden inbox rule on MAILGW before you killed their token! They are auto forwarding board documents!',
+        objective: 'Quarantine MAILGW to stop automated external email exfiltration.',
+        targetNode: 'MAILGW',
+        requiredAction: 'quarantine',
+        hintTab: 'siem',
+        logs: {
+          siem: [{ ts: '00:42:05', text: 'CRITICAL: Rogue transport rule forwarding all PDFs externally on MAILGW', crit: true, clue: true }],
+          proc: [{ ts: '00:42:01', text: 'DBPROD // Replication nominal', crit: false }],
+          net: [{ ts: '00:42:06', text: 'MAILGW // Outbound SMTP burst queued', crit: true }],
+          cloud: [{ ts: '00:42:00', text: 'AWSIAM // Old token invalidated', crit: false }]
+        }
+      },
+      {
+        speaker: 'MARCUS VANCE // LEAD THREAT HUNTER',
+        radio: 'Mail server is off the grid. One last rogue SMTP stream is still trying to push packets through EDGEFW. Cutting their wire.',
+        objective: 'Block outbound SMTP data exfiltration at EDGEFW.',
+        targetNode: 'EDGEFW',
+        requiredAction: 'blockegress',
+        hintTab: 'net',
+        logs: {
+          siem: [{ ts: '00:43:10', text: 'ALERT: Unauthorized SMTP port 587 egress spike on EDGEFW', crit: true }],
+          proc: [{ ts: '00:43:02', text: 'ADDC01 // Kerberos nominal', crit: false }],
+          net: [{ ts: '00:43:12', text: 'EDGEFW EGRESS // Stream to dropbox server 185.100.87.202:587', crit: true, clue: true }],
+          cloud: [{ ts: '00:43:01', text: 'AWSIAM // MFA enforced', crit: false }]
+        }
+      }
+    ]
+  },
+  {
+    id: 'story_pentest',
+    charId: 'zara',
+    charName: 'Zara Cole',
+    charRole: 'RED TEAM LEAD // PENTEST+ PT0 003',
+    pitch: 1.12,
+    title: 'Red Team Override',
+    certs: ['PENTEST+'],
+    certLabels: ['STORY CAMPAIGN', 'PENTEST+ PT0 003'],
+    desc: 'During a live purple team exercise, a real adversary exploits an unpatched edge API and hijacks your staging server.',
+    debrief: 'CAMPAIGN COMPLETE (PENTEST+ PT0 003): You flipped from offensive testing to emergency defense, killing an interactive /bin/sh reverse shell, locking down SQL injection database dumps, and severing port 4444 C2 callbacks.',
+    steps: [
+      {
+        speaker: 'ZARA COLE // PURPLE TEAM LEAD',
+        radio: 'Hold the exercise! That reverse shell on WEB01 is not my team! Someone chained a zero day RCE into /bin/sh. Killing their shell right now!',
+        objective: 'Kill the unauthorized reverse shell process on WEB01.',
+        targetNode: 'WEB01',
+        requiredAction: 'killproc',
+        hintTab: 'proc',
+        logs: {
+          siem: [{ ts: '15:10:04', text: 'CRITICAL: Unauthenticated RCE payload detected on WEB01', crit: true }],
+          proc: [{ ts: '15:10:06', text: 'WEB01 // PID 9941 www data -> /bin/sh reverse shell to 103.21.244.8', crit: true, clue: true }],
+          net: [{ ts: '15:10:07', text: 'WEB01 // Port 4444 outbound socket active', crit: true }],
+          cloud: [{ ts: '15:10:01', text: 'AWSIAM // IAM posture stable', crit: false }]
+        }
+      },
+      {
+        speaker: 'BLUE TEAM OPS // WAR ROOM',
+        radio: 'Zara, they already pivoted into DBPROD and triggered xp_cmdshell! Quarantine the database before they dump the customer table!',
+        objective: 'Quarantine DBPROD to halt automated SQL database dumping.',
+        targetNode: 'DBPROD',
+        requiredAction: 'quarantine',
+        hintTab: 'siem',
+        logs: {
+          siem: [{ ts: '15:11:12', text: 'CRITICAL: xp_cmdshell table export running on DBPROD', crit: true, clue: true }],
+          proc: [{ ts: '15:11:14', text: 'DBPROD // PID 3022 bcp.exe dumping customer_records.dat', crit: true }],
+          net: [{ ts: '15:11:10', text: 'TCP 1433 burst from WEB01 to DBPROD', crit: true }],
+          cloud: [{ ts: '15:11:02', text: 'AWSIAM // KMS keys secure', crit: false }]
+        }
+      },
+      {
+        speaker: 'ZARA COLE // PURPLE TEAM LEAD',
+        radio: 'Database is locked down. Now let us burn their C2 callback channel on port 4444 at EDGEFW so they cannot reconnect.',
+        objective: 'Block outbound C2 callback traffic on EDGEFW.',
+        targetNode: 'EDGEFW',
+        requiredAction: 'blockegress',
+        hintTab: 'net',
+        logs: {
+          siem: [{ ts: '15:12:09', text: 'ALERT: Repeated TCP SYN retries on port 4444 at perimeter', crit: true }],
+          proc: [{ ts: '15:12:01', text: 'ADDC01 // Domain services nominal', crit: false }],
+          net: [{ ts: '15:12:11', text: 'EDGEFW EGRESS // C2 retry stream to 103.21.244.8:4444', crit: true, clue: true }],
+          cloud: [{ ts: '15:12:00', text: 'AWSIAM // Flow logs healthy', crit: false }]
+        }
+      }
+    ]
+  },
+  {
+    id: 'story_aws',
+    charId: 'devon',
+    charName: 'Devon Brooks',
+    charRole: 'CLOUD OPS ENGINEER // AWS CCP',
+    pitch: 0.98,
+    title: 'Cloudfall',
+    certs: ['AWS'],
+    certLabels: ['STORY CAMPAIGN', 'AWS CCP'],
+    desc: 'A public Git commit leaked production AWS IAM keys on a Friday afternoon, triggering automated S3 exfiltration.',
+    debrief: 'CAMPAIGN COMPLETE (AWS CCP): Applying the AWS Shared Responsibility Model, you immediately revoked compromised IAM access keys, blocked unauthorized S3 egress, and quarantined the exposed application host.',
+    steps: [
+      {
+        speaker: 'DEVON BROOKS // CLOUD OPS',
+        radio: 'Red alert in production! A bot scraped a leaked developer key and attached AdministratorAccess on AWSIAM. Revoking that key right now!',
+        objective: 'Revoke the compromised IAM access key on AWSIAM.',
+        targetNode: 'AWSIAM',
+        requiredAction: 'revokekey',
+        hintTab: 'cloud',
+        logs: {
+          siem: [{ ts: '17:04:11', text: 'HIGH: GuardDuty IAMUser/AnomalousBehavior triggered on AWSIAM', crit: true }],
+          proc: [{ ts: '17:04:01', text: 'WEB01 // Container health check OK', crit: false }],
+          net: [{ ts: '17:04:08', text: 'EDGEFW // Cloud API calls from unknown ASN 9009', crit: true }],
+          cloud: [{ ts: '17:04:14', text: 'CLOUDTRAIL // AttachUserPolicy AdministratorAccess by AKIAIOSFODNN7EXAMPLE on AWSIAM', crit: true, clue: true }]
+        }
+      },
+      {
+        speaker: 'VP OF ENGINEERING // CLOUD BRIDGE',
+        radio: 'Devon, CloudWatch shows 18 gigabytes pouring out of our S3 customer vault! Block that outbound transfer at EDGEFW immediately!',
+        objective: 'Block mass S3 data exfiltration at the perimeter gateway EDGEFW.',
+        targetNode: 'EDGEFW',
+        requiredAction: 'blockegress',
+        hintTab: 'net',
+        logs: {
+          siem: [{ ts: '17:05:19', text: 'CRITICAL: 18.4 GB outbound S3 transfer spike flagged', crit: true }],
+          proc: [{ ts: '17:05:05', text: 'DBPROD // Read replica healthy', crit: false }],
+          net: [{ ts: '17:05:22', text: 'EDGEFW EGRESS // 1.2 Gbps stream to external bucket mirror 45.33.22.11', crit: true, clue: true }],
+          cloud: [{ ts: '17:05:15', text: 'CLOUDTRAIL // GetObject burst on prod customer vault', crit: true }]
+        }
+      },
+      {
+        speaker: 'DEVON BROOKS // CLOUD OPS',
+        radio: 'Egress is blocked! Now I need to quarantine WEB01 where that exposed environment file was sitting before we rotate secrets.',
+        objective: 'Quarantine WEB01 to isolate the exposed cloud environment host.',
+        targetNode: 'WEB01',
+        requiredAction: 'quarantine',
+        hintTab: 'siem',
+        logs: {
+          siem: [{ ts: '17:06:04', text: 'ALERT: Unauthorized read of /var/www/.env credentials file on WEB01', crit: true, clue: true }],
+          proc: [{ ts: '17:06:05', text: 'WEB01 // PID 7310 curl metadata endpoint 169.254.169.254', crit: true }],
+          net: [{ ts: '17:06:01', text: 'MAILGW // Relay nominal', crit: false }],
+          cloud: [{ ts: '17:06:02', text: 'AWSIAM // Compromised key status: INACTIVE', crit: false }]
+        }
+      }
+    ]
+  }
+];
+  const MISSIONS = [
   {
     id: 'ransomware',
     code: 'OP // 01',
@@ -1391,71 +1871,8 @@ const MISSIONS = [
     certs: ['CYSA+', 'SEC+'],
     certLabels: ['CYSA+ CS0 004', 'SEC+ SY0 801'],
     desc: 'A weaponized invoice macro spawned encoded PowerShell and is staging lateral SMB encryption across core servers.',
-    debrief: 'CompTIA CySA+ CS0 004 Domain 2.0 & Security+ SY0 801 Domain 4.0: In an active ransomware intrusion, responders first terminate the dropper process on the beachhead host, quarantine lateral SMB propagation on the domain controller, and sever outbound C2 key exchange traffic.',
-    steps: [
-      {
-        objective: 'Locate the workstation executing encoded PowerShell and terminate the rogue process.',
-        targetNode: 'WEB01',
-        requiredAction: 'killproc',
-        hintTab: 'proc',
-        logs: {
-          siem: [
-            { ts: '08:14:02', text: 'INFO: Routine backup snapshot completed on DBPROD', crit: false },
-            { ts: '08:14:19', text: 'HIGH: Suspicious child process powershell.exe spawned by winword.exe on WEB01', crit: true, clue: true }
-          ],
-          proc: [
-            { ts: '08:14:18', text: 'WEB01 // PID 4108 winword.exe -> PID 8820 powershell.exe encoded payload', crit: true, clue: true },
-            { ts: '08:14:22', text: 'DBPROD // PID 1102 sqlservr.exe normal worker thread', crit: false }
-          ],
-          net: [
-            { ts: '08:14:25', text: 'EDGEFW // Internal DNS query corp.local resolved', crit: false }
-          ],
-          cloud: [
-            { ts: '08:14:01', text: 'AWSIAM // Service role health check succeeded', crit: false }
-          ]
-        }
-      },
-      {
-        objective: 'Stop lateral SMB encryption spreading into the identity tier by quarantining the targeted directory server.',
-        targetNode: 'ADDC01',
-        requiredAction: 'quarantine',
-        hintTab: 'net',
-        logs: {
-          siem: [
-            { ts: '08:15:04', text: 'CRITICAL: Rapid file rename .locked detected on ADDC01 SYSVOL share', crit: true, clue: true }
-          ],
-          proc: [
-            { ts: '08:15:02', text: 'ADDC01 // PID 5512 vssadmin.exe delete shadows /all /quiet', crit: true }
-          ],
-          net: [
-            { ts: '08:15:01', text: 'SMB PORT 445 spike from WEB01 to ADDC01 (1,420 sessions/sec)', crit: true, clue: true }
-          ],
-          cloud: [
-            { ts: '08:15:00', text: 'AWSIAM // No anomalous IAM modifications detected', crit: false }
-          ]
-        }
-      },
-      {
-        objective: 'Sever outbound encryption key exfiltration leaving the perimeter firewall.',
-        targetNode: 'EDGEFW',
-        requiredAction: 'blockegress',
-        hintTab: 'net',
-        logs: {
-          siem: [
-            { ts: '08:16:10', text: 'ALERT: Outbound TLS beacon from EDGEFW to tor exit node 192.42.116.16', crit: true }
-          ],
-          proc: [
-            { ts: '08:16:05', text: 'MAILGW // Postfix queue nominal (12 messages)', crit: false }
-          ],
-          net: [
-            { ts: '08:16:12', text: 'EDGEFW EGRESS // High volume outbound stream to 192.42.116.16:443', crit: true, clue: true }
-          ],
-          cloud: [
-            { ts: '08:16:01', text: 'AWSIAM // CloudTrail logging active', crit: false }
-          ]
-        }
-      }
-    ]
+    debrief: 'CompTIA CySA+ CS0 004 Domain 2.0 & Security+ SY0 801 Domain 4.0: Responders terminate the dropper process, quarantine lateral SMB propagation, and sever outbound C2 key exchange.',
+    steps: STORIES[0].steps
   },
   {
     id: 'awsiam',
@@ -1464,69 +1881,8 @@ const MISSIONS = [
     certs: ['AWS', 'SEC+'],
     certLabels: ['AWS CCP', 'SEC+ SY0 801'],
     desc: 'Leaked developer access keys triggered unauthorized privilege escalation and S3 bucket staging in production cloud.',
-    debrief: 'AWS Certified Cloud Practitioner & Security+ SY0 801 Domain 3.0: Under the AWS Shared Responsibility Model, securing IAM credentials and S3 bucket policies belongs to the customer. Immediate response requires revoking compromised IAM keys, blocking unauthorized S3 egress, and isolating compromised compute.',
-    steps: [
-      {
-        objective: 'Inspect CloudTrail logs and revoke the compromised cloud identity credentials immediately.',
-        targetNode: 'AWSIAM',
-        requiredAction: 'revokekey',
-        hintTab: 'cloud',
-        logs: {
-          siem: [
-            { ts: '11:02:14', text: 'HIGH: GuardDuty IAMUser/AnomalousBehavior triggered on AWSIAM', crit: true }
-          ],
-          proc: [
-            { ts: '11:02:00', text: 'WEB01 // Nginx worker pool healthy', crit: false }
-          ],
-          net: [
-            { ts: '11:02:10', text: 'EDGEFW // API calls observed from ASN 9009 M247 Europe', crit: false }
-          ],
-          cloud: [
-            { ts: '11:02:15', text: 'CLOUDTRAIL // AttachUserPolicy AdministratorAccess by AKIAIOSFODNN7EXAMPLE on AWSIAM', crit: true, clue: true }
-          ]
-        }
-      },
-      {
-        objective: 'Block mass S3 GetObject data exfiltration streaming out through the perimeter gateway.',
-        targetNode: 'EDGEFW',
-        requiredAction: 'blockegress',
-        hintTab: 'cloud',
-        logs: {
-          siem: [
-            { ts: '11:03:20', text: 'CRITICAL: 18.4 GB outbound transfer spike flagged on perimeter sensor', crit: true }
-          ],
-          proc: [
-            { ts: '11:03:11', text: 'DBPROD // Read replica sync latency 4ms', crit: false }
-          ],
-          net: [
-            { ts: '11:03:22', text: 'EDGEFW // Sustained 1.2 Gbps egress to external bucket mirror 45.33.22.11', crit: true, clue: true }
-          ],
-          cloud: [
-            { ts: '11:03:18', text: 'CLOUDTRAIL // ListBuckets and GetObject burst on prod customer vault', crit: true }
-          ]
-        }
-      },
-      {
-        objective: 'Quarantine the cloud connected application server hosting the exposed environment file.',
-        targetNode: 'WEB01',
-        requiredAction: 'quarantine',
-        hintTab: 'siem',
-        logs: {
-          siem: [
-            { ts: '11:04:05', text: 'ALERT: Unauthorized read of /var/www/.env credentials file on WEB01', crit: true, clue: true }
-          ],
-          proc: [
-            { ts: '11:04:06', text: 'WEB01 // PID 7310 curl metadata endpoint 169.254.169.254', crit: true }
-          ],
-          net: [
-            { ts: '11:04:01', text: 'MAILGW // TLS handshake verified', crit: false }
-          ],
-          cloud: [
-            { ts: '11:04:02', text: 'AWSIAM // Old access key status: INACTIVE', crit: false }
-          ]
-        }
-      }
-    ]
+    debrief: 'AWS Certified Cloud Practitioner & Security+ SY0 801 Domain 3.0: Under the AWS Shared Responsibility Model, revoking compromised IAM keys and blocking unauthorized S3 egress stops cloud breaches.',
+    steps: STORIES[3].steps
   },
   {
     id: 'zeroday',
@@ -1535,69 +1891,8 @@ const MISSIONS = [
     certs: ['PENTEST+', 'CYSA+'],
     certLabels: ['PENTEST+ PT0 003', 'CYSA+ CS0 004'],
     desc: 'An unauthenticated RCE vulnerability on the public web tier dropped a reverse shell and is probing the SQL database.',
-    debrief: 'CompTIA PenTest+ PT0 003 Domain 3.0 & CySA+ CS0 004 Domain 1.0: Web shell persistence via /bin/sh spawned by a web daemon is a classic post exploitation indicator. Killing the reverse shell process, quarantining the exposed web server, and blocking C2 callbacks stops database dumping.',
-    steps: [
-      {
-        objective: 'Terminate the rogue reverse shell process spawned by the public web server.',
-        targetNode: 'WEB01',
-        requiredAction: 'killproc',
-        hintTab: 'proc',
-        logs: {
-          siem: [
-            { ts: '14:22:09', text: 'CRITICAL: WAF signature SQLi and Command Injection bypassed on WEB01', crit: true }
-          ],
-          proc: [
-            { ts: '14:22:11', text: 'WEB01 // PID 9941 www data -> /bin/sh interactive reverse shell', crit: true, clue: true }
-          ],
-          net: [
-            { ts: '14:22:12', text: 'WEB01 // Outbound socket established to 103.21.244.8:4444', crit: true }
-          ],
-          cloud: [
-            { ts: '14:22:01', text: 'AWSIAM // No cloud events recorded', crit: false }
-          ]
-        }
-      },
-      {
-        objective: 'Quarantine the database server before automated SQL dump queries complete.',
-        targetNode: 'DBPROD',
-        requiredAction: 'quarantine',
-        hintTab: 'siem',
-        logs: {
-          siem: [
-            { ts: '14:23:01', text: 'CRITICAL: xp_cmdshell and SELECT * FROM users executed on DBPROD from WEB01', crit: true, clue: true }
-          ],
-          proc: [
-            { ts: '14:23:02', text: 'DBPROD // PID 3022 bcp.exe exporting customer_records.dat', crit: true }
-          ],
-          net: [
-            { ts: '14:23:00', text: 'TCP 1433 active connection WEB01 -> DBPROD', crit: true }
-          ],
-          cloud: [
-            { ts: '14:22:55', text: 'AWSIAM // KMS key rotation healthy', crit: false }
-          ]
-        }
-      },
-      {
-        objective: 'Block outbound C2 callback traffic on port 4444 at the edge firewall.',
-        targetNode: 'EDGEFW',
-        requiredAction: 'blockegress',
-        hintTab: 'net',
-        logs: {
-          siem: [
-            { ts: '14:24:00', text: 'WARN: Persistent TCP SYN retries on port 4444', crit: true }
-          ],
-          proc: [
-            { ts: '14:23:50', text: 'ADDC01 // Kerberos service normal', crit: false }
-          ],
-          net: [
-            { ts: '14:24:03', text: 'EDGEFW // Repeated egress attempts to 103.21.244.8:4444', crit: true, clue: true }
-          ],
-          cloud: [
-            { ts: '14:23:45', text: 'AWSIAM // VPC Flow Logs nominal', crit: false }
-          ]
-        }
-      }
-    ]
+    debrief: 'CompTIA PenTest+ PT0 003 Domain 3.0 & CySA+ CS0 004 Domain 1.0: Killing the reverse shell process, quarantining the database, and blocking C2 callbacks stops data dumping.',
+    steps: STORIES[2].steps
   },
   {
     id: 'supplychain',
@@ -1606,7 +1901,7 @@ const MISSIONS = [
     certs: ['SEC+', 'AWS'],
     certLabels: ['SEC+ SY0 801', 'AWS CCP'],
     desc: 'A compromised third party build package injected a backdoor beacon into internal mail and directory infrastructure.',
-    debrief: 'CompTIA Security+ SY0 801 Domain 2.0 & AWS CCP: Third party software dependencies represent a critical supply chain attack vector. Isolating tainted hosts, killing unsigned update binaries, and blocking command channels prevents domain wide compromise.',
+    debrief: 'CompTIA Security+ SY0 801 Domain 2.0 & AWS CCP: Isolating tainted hosts, killing unsigned update binaries, and revoking harvested service tokens prevents domain wide compromise.',
     steps: [
       {
         objective: 'Quarantine the mail gateway running the unsigned vendor update package.',
@@ -1614,18 +1909,10 @@ const MISSIONS = [
         requiredAction: 'quarantine',
         hintTab: 'siem',
         logs: {
-          siem: [
-            { ts: '16:08:14', text: 'CRITICAL: SHA256 hash mismatch on vendor_patch_v4.pkg installed on MAILGW', crit: true, clue: true }
-          ],
-          proc: [
-            { ts: '16:08:16', text: 'MAILGW // PID 6120 updater_svc.exe unsigned binary active', crit: true }
-          ],
-          net: [
-            { ts: '16:08:19', text: 'MAILGW // DNS lookup updatecdn.xyznx.net', crit: true }
-          ],
-          cloud: [
-            { ts: '16:08:05', text: 'AWSIAM // ECR image scan passed', crit: false }
-          ]
+          siem: [{ ts: '16:08:14', text: 'CRITICAL: SHA256 hash mismatch on vendor_patch_v4.pkg installed on MAILGW', crit: true, clue: true }],
+          proc: [{ ts: '16:08:16', text: 'MAILGW // PID 6120 updater_svc.exe unsigned binary active', crit: true }],
+          net: [{ ts: '16:08:19', text: 'MAILGW // DNS lookup updatecdn.xyznx.net', crit: true }],
+          cloud: [{ ts: '16:08:05', text: 'AWSIAM // ECR image scan passed', crit: false }]
         }
       },
       {
@@ -1634,18 +1921,10 @@ const MISSIONS = [
         requiredAction: 'killproc',
         hintTab: 'proc',
         logs: {
-          siem: [
-            { ts: '16:09:01', text: 'HIGH: Memory injection attempt into lsass.exe blocked on MAILGW', crit: true }
-          ],
-          proc: [
-            { ts: '16:09:03', text: 'MAILGW // PID 6120 updater_svc.exe spawning rundll32.exe', crit: true, clue: true }
-          ],
-          net: [
-            { ts: '16:09:00', text: 'VLAN isolation active on MAILGW', crit: false }
-          ],
-          cloud: [
-            { ts: '16:08:50', text: 'AWSIAM // CloudFront distribution normal', crit: false }
-          ]
+          siem: [{ ts: '16:09:01', text: 'HIGH: Memory injection attempt into lsass.exe blocked on MAILGW', crit: true }],
+          proc: [{ ts: '16:09:03', text: 'MAILGW // PID 6120 updater_svc.exe spawning rundll32.exe', crit: true, clue: true }],
+          net: [{ ts: '16:09:00', text: 'VLAN isolation active on MAILGW', crit: false }],
+          cloud: [{ ts: '16:08:50', text: 'AWSIAM // CloudFront normal', crit: false }]
         }
       },
       {
@@ -1654,18 +1933,10 @@ const MISSIONS = [
         requiredAction: 'revokekey',
         hintTab: 'cloud',
         logs: {
-          siem: [
-            { ts: '16:10:12', text: 'ALERT: Service principal mail_relay_sync authenticated from unknown IP', crit: true }
-          ],
-          proc: [
-            { ts: '16:10:02', text: 'DBPROD // Checkpoint completed', crit: false }
-          ],
-          net: [
-            { ts: '16:10:05', text: 'EDGEFW // HTTPS session to amazonaws.com', crit: false }
-          ],
-          cloud: [
-            { ts: '16:10:15', text: 'CLOUDTRAIL // AssumeRole mail_relay_sync token abuse on AWSIAM', crit: true, clue: true }
-          ]
+          siem: [{ ts: '16:10:12', text: 'ALERT: Service principal mail_relay_sync authenticated from unknown IP', crit: true }],
+          proc: [{ ts: '16:10:02', text: 'DBPROD // Checkpoint completed', crit: false }],
+          net: [{ ts: '16:10:05', text: 'EDGEFW // HTTPS session to amazonaws.com', crit: false }],
+          cloud: [{ ts: '16:10:15', text: 'CLOUDTRAIL // AssumeRole mail_relay_sync token abuse on AWSIAM', crit: true, clue: true }]
         }
       }
     ]
@@ -1677,69 +1948,8 @@ const MISSIONS = [
     certs: ['CYSA+', 'AWS'],
     certLabels: ['CYSA+ CS0 004', 'AWS CCP'],
     desc: 'An adversary bypassed MFA via adversary in the middle phishing and hijacked an executive cloud SSO session token.',
-    debrief: 'CompTIA CySA+ CS0 004 Domain 3.0 & AWS CCP: Modern token theft bypasses MFA by stealing active session cookies. Revoking active OAuth and IAM tokens, isolating the targeted directory controller, and blocking rogue mail forwarding rules neutralizes the takeover.',
-    steps: [
-      {
-        objective: 'Revoke the hijacked cloud SSO and IAM session tokens immediately.',
-        targetNode: 'AWSIAM',
-        requiredAction: 'revokekey',
-        hintTab: 'cloud',
-        logs: {
-          siem: [
-            { ts: '09:40:11', text: 'HIGH: Impossible travel alert for CFO account on AWSIAM', crit: true }
-          ],
-          proc: [
-            { ts: '09:40:02', text: 'WEB01 // Load balancer health OK', crit: false }
-          ],
-          net: [
-            { ts: '09:40:09', text: 'EDGEFW // OAuth callback from evilproxy.loginauth.co', crit: true }
-          ],
-          cloud: [
-            { ts: '09:40:14', text: 'CLOUDTRAIL // Stolen OAuth RefreshToken replayed from 91.214.124.88 on AWSIAM', crit: true, clue: true }
-          ]
-        }
-      },
-      {
-        objective: 'Quarantine the mail gateway to stop automated inbox forwarding rules exfiltrating M&A emails.',
-        targetNode: 'MAILGW',
-        requiredAction: 'quarantine',
-        hintTab: 'siem',
-        logs: {
-          siem: [
-            { ts: '09:41:05', text: 'CRITICAL: Hidden inbox rule forwarding all PDF attachments externally on MAILGW', crit: true, clue: true }
-          ],
-          proc: [
-            { ts: '09:41:02', text: 'ADDC01 // Group Policy replication normal', crit: false }
-          ],
-          net: [
-            { ts: '09:41:06', text: 'MAILGW // SMTP relay queue spike to external domain', crit: true }
-          ],
-          cloud: [
-            { ts: '09:41:00', text: 'AWSIAM // Session tokens invalidated', crit: false }
-          ]
-        }
-      },
-      {
-        objective: 'Block outbound SMTP data leak traffic at the perimeter firewall.',
-        targetNode: 'EDGEFW',
-        requiredAction: 'blockegress',
-        hintTab: 'net',
-        logs: {
-          siem: [
-            { ts: '09:42:00', text: 'ALERT: Outbound SMTP port 587 burst detected at perimeter', crit: true }
-          ],
-          proc: [
-            { ts: '09:41:55', text: 'DBPROD // Transaction log backup complete', crit: false }
-          ],
-          net: [
-            { ts: '09:42:04', text: 'EDGEFW // Egress stream to unauthorized mail drop 185.100.87.202:587', crit: true, clue: true }
-          ],
-          cloud: [
-            { ts: '09:41:50', text: 'AWSIAM // MFA enforcement verified', crit: false }
-          ]
-        }
-      }
-    ]
+    debrief: 'CompTIA CySA+ CS0 004 Domain 3.0 & AWS CCP: Revoking active OAuth tokens, isolating mail forwarding rules, and blocking rogue SMTP streams neutralizes session hijacking.',
+    steps: STORIES[1].steps
   },
   {
     id: 'insider',
@@ -1748,7 +1958,7 @@ const MISSIONS = [
     certs: ['SEC+', 'PENTEST+'],
     certLabels: ['SEC+ SY0 801', 'PENTEST+ PT0 003'],
     desc: 'An offboarding privileged contractor is staging proprietary database records and tunneling data out via encoded DNS.',
-    debrief: 'CompTIA Security+ SY0 801 Domain 4.0 & PenTest+ PT0 003 Domain 4.0: Covert DNS tunneling encodes stolen bytes inside subdomain queries to evade standard firewall blocks. Revoking the contractor privileges, killing the staging script, and blocking egress stops data loss.',
+    debrief: 'CompTIA Security+ SY0 801 Domain 4.0 & PenTest+ PT0 003 Domain 4.0: Revoking contractor privileges, killing staging scripts, and blocking covert UDP 53 streams stops DNS tunneling.',
     steps: [
       {
         objective: 'Revoke the privileged contractor credentials querying sensitive tables after hours.',
@@ -1756,18 +1966,10 @@ const MISSIONS = [
         requiredAction: 'revokekey',
         hintTab: 'cloud',
         logs: {
-          siem: [
-            { ts: '23:12:04', text: 'HIGH: Terminated contractor ID temp_eng09 authenticated via VPN', crit: true }
-          ],
-          proc: [
-            { ts: '23:12:01', text: 'WEB01 // Idle state', crit: false }
-          ],
-          net: [
-            { ts: '23:12:08', text: 'DBPROD // Large query executed by temp_eng09', crit: true }
-          ],
-          cloud: [
-            { ts: '23:12:10', text: 'CLOUDTRAIL // Privileged token temp_eng09 active past offboarding window on AWSIAM', crit: true, clue: true }
-          ]
+          siem: [{ ts: '23:12:04', text: 'HIGH: Terminated contractor ID temp_eng09 authenticated via VPN', crit: true }],
+          proc: [{ ts: '23:12:01', text: 'WEB01 // Idle state', crit: false }],
+          net: [{ ts: '23:12:08', text: 'DBPROD // Large query executed by temp_eng09', crit: true }],
+          cloud: [{ ts: '23:12:10', text: 'CLOUDTRAIL // Privileged token temp_eng09 active past offboarding window on AWSIAM', crit: true, clue: true }]
         }
       },
       {
@@ -1776,18 +1978,10 @@ const MISSIONS = [
         requiredAction: 'killproc',
         hintTab: 'proc',
         logs: {
-          siem: [
-            { ts: '23:13:15', text: 'CRITICAL: Data Loss Prevention alert on DBPROD archive staging', crit: true }
-          ],
-          proc: [
-            { ts: '23:13:18', text: 'DBPROD // PID 7749 python3 dnstunnel.py encoding schema_dump.zip', crit: true, clue: true }
-          ],
-          net: [
-            { ts: '23:13:20', text: 'DBPROD // 9,400 UDP port 53 TXT queries/min to exfil.ns1tunnel.org', crit: true }
-          ],
-          cloud: [
-            { ts: '23:13:05', text: 'AWSIAM // Contractor account disabled', crit: false }
-          ]
+          siem: [{ ts: '23:13:15', text: 'CRITICAL: Data Loss Prevention alert on DBPROD archive staging', crit: true }],
+          proc: [{ ts: '23:13:18', text: 'DBPROD // PID 7749 python3 dnstunnel.py encoding schema_dump.zip', crit: true, clue: true }],
+          net: [{ ts: '23:13:20', text: 'DBPROD // 9,400 UDP port 53 TXT queries/min to exfil.ns1tunnel.org', crit: true }],
+          cloud: [{ ts: '23:13:05', text: 'AWSIAM // Contractor account disabled', crit: false }]
         }
       },
       {
@@ -1796,18 +1990,10 @@ const MISSIONS = [
         requiredAction: 'blockegress',
         hintTab: 'net',
         logs: {
-          siem: [
-            { ts: '23:14:02', text: 'ALERT: High entropy DNS TXT payloads detected at edge', crit: true }
-          ],
-          proc: [
-            { ts: '23:13:55', text: 'MAILGW // Antispam definitions updated', crit: false }
-          ],
-          net: [
-            { ts: '23:14:05', text: 'EDGEFW // Unauthorized external UDP 53 stream to exfil.ns1tunnel.org', crit: true, clue: true }
-          ],
-          cloud: [
-            { ts: '23:13:50', text: 'AWSIAM // Audit trail locked', crit: false }
-          ]
+          siem: [{ ts: '23:14:02', text: 'ALERT: High entropy DNS TXT payloads detected at edge', crit: true }],
+          proc: [{ ts: '23:13:55', text: 'MAILGW // Antispam definitions updated', crit: false }],
+          net: [{ ts: '23:14:05', text: 'EDGEFW // Unauthorized external UDP 53 stream to exfil.ns1tunnel.org', crit: true, clue: true }],
+          cloud: [{ ts: '23:13:50', text: 'AWSIAM // Audit trail locked', crit: false }]
         }
       }
     ]
@@ -1837,9 +2023,11 @@ const LINKS = [
 let state = {
   filter: 'ALL',
   activeMission: null,
+  isStory: false,
   stepIndex: 0,
   integrity: 100,
   timeLeft: 120,
+  zappedCount: 0,
   selectedNode: null,
   activeTab: 'siem',
   frozen: false,
@@ -1847,6 +2035,8 @@ let state = {
   hintRevealed: false,
   usedAbilities: { freeze: false, scan: false, auto: false },
   timerInterval: null,
+  enemyPackets: [],
+  explosions: [],
   progress: JSON.parse(localStorage.getItem('coderedprogress') || '{}')
 };
 
@@ -1862,7 +2052,7 @@ document.getElementById('navtabsbar').addEventListener('click', e => {
     exitToLobby();
   }
 
-  ['tabcommand', 'tabintel', 'tabmatrix', 'tabmanual'].forEach(id => {
+  ['tabcommand', 'tabstory', 'tabintel', 'tabmatrix', 'tabmanual'].forEach(id => {
     document.getElementById(id).classList.add('hidden');
   });
   document.getElementById('tab' + view).classList.remove('hidden');
@@ -1872,20 +2062,53 @@ document.getElementById('navtabsbar').addEventListener('click', e => {
   }
 });
 
+function renderStoryCards(containerId) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  container.innerHTML = '';
+
+  STORIES.forEach(s => {
+    const saved = state.progress[s.id];
+    const card = document.createElement('div');
+    card.className = 'storycard';
+    card.innerHTML = `
+      <div>
+        <div class="charheader">
+          <canvas class="charavatar" width="54" height="54" data-char="${s.charId}"></canvas>
+          <div>
+            <div class="charname">${s.charName}</div>
+            <div class="charrole">${s.charRole}</div>
+          </div>
+        </div>
+        <div class="storytitle">${s.title.toUpperCase()} ${saved ? '[' + saved.rank + ']' : ''}</div>
+        <div class="storydesc">${s.desc}</div>
+      </div>
+      <button class="storybtn">${saved ? 'REPLAY STORY CAMPAIGN' : 'PLAY STORY CAMPAIGN'} &rarr;</button>
+    `;
+    card.addEventListener('click', () => startOperation(s, true));
+    container.appendChild(card);
+    const canvas = card.querySelector('canvas');
+    drawCharacterAvatar(canvas, s.charId);
+  });
+}
+
 function renderLobby() {
+  renderStoryCards('storygridmain');
+  renderStoryCards('storygridtab');
+
   const grid = document.getElementById('missionsgrid');
   grid.innerHTML = '';
 
   let clearedCount = 0;
   let sRankCount = 0;
-  MISSIONS.forEach(m => {
-    if (state.progress[m.id]) {
+  [...STORIES, ...MISSIONS].forEach(item => {
+    if (state.progress[item.id]) {
       clearedCount++;
-      if (state.progress[m.id].rank === 'S RANK') sRankCount++;
+      if (state.progress[item.id].rank === 'S RANK') sRankCount++;
     }
   });
 
-  document.getElementById('clearedstat').textContent = `${clearedCount} / ${MISSIONS.length}`;
+  document.getElementById('clearedstat').textContent = `${clearedCount} / 10`;
   document.getElementById('srankstat').textContent = sRankCount;
 
   const filtered = state.filter === 'ALL'
@@ -1910,7 +2133,7 @@ function renderLobby() {
       </div>
       <button class="launchbtn">DEPLOY INCIDENT COMMAND &rarr;</button>
     `;
-    card.addEventListener('click', () => startMission(m.id));
+    card.addEventListener('click', () => startOperation(m, false));
     grid.appendChild(card);
   });
 }
@@ -1925,36 +2148,56 @@ document.getElementById('filtergroup').addEventListener('click', e => {
 });
 
 document.getElementById('soundtoggle').addEventListener('click', e => {
-  AudioEngine.enabled = !AudioEngine.enabled;
-  e.target.textContent = AudioEngine.enabled ? 'SFX: ON' : 'SFX: OFF';
-  if (AudioEngine.enabled) AudioEngine.play('click');
+  AudioEngine.sfxEnabled = !AudioEngine.sfxEnabled;
+  e.target.textContent = AudioEngine.sfxEnabled ? 'SFX: ON' : 'SFX: OFF';
+  if (AudioEngine.sfxEnabled) AudioEngine.play('click');
 });
 
-function startMission(id) {
+document.getElementById('voicetoggle').addEventListener('click', e => {
+  AudioEngine.voiceEnabled = !AudioEngine.voiceEnabled;
+  e.target.textContent = AudioEngine.voiceEnabled ? 'VOICE: ON' : 'VOICE: OFF';
+  if (!AudioEngine.voiceEnabled && 'speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+  }
+});
+
+function startOperation(opObj, isStory) {
   AudioEngine.play('ability');
-  const mission = MISSIONS.find(m => m.id === id);
-  state.activeMission = mission;
+  state.activeMission = opObj;
+  state.isStory = isStory;
   state.stepIndex = 0;
   state.integrity = 100;
   state.timeLeft = 120;
+  state.zappedCount = 0;
   state.selectedNode = null;
   state.activeTab = 'siem';
   state.frozen = false;
   state.freezeTimer = 0;
   state.hintRevealed = false;
   state.usedAbilities = { freeze: false, scan: false, auto: false };
+  state.enemyPackets = [];
+  state.explosions = [];
 
   document.getElementById('lobbyview').classList.add('hidden');
   document.getElementById('navtabsbar').classList.add('hidden');
   document.getElementById('gameview').classList.remove('hidden');
   document.getElementById('abortbtn').classList.remove('hidden');
   document.getElementById('defcontext').textContent = 'CONDITION 1 // ACTIVE BREACH';
+  document.getElementById('zappedlbl').textContent = '0';
+
+  const radioBar = document.getElementById('radiobar');
+  if (isStory) {
+    radioBar.classList.remove('hidden');
+    drawCharacterAvatar(document.getElementById('radioportrait'), opObj.charId);
+  } else {
+    radioBar.classList.add('hidden');
+  }
 
   ['abfreeze', 'abscan', 'abauto'].forEach(bid => {
     document.getElementById(bid).disabled = false;
   });
 
-  setFeedback('Select a compromised server node on the map, inspect telemetry tabs, and run the matching containment command.', 'neutral');
+  setFeedback('Click moving red attacker packets to zap them, select the compromised server node, and run the matching containment command.', 'neutral');
   resizeCanvases();
   updateMissionUI();
 
@@ -1974,10 +2217,6 @@ function tickClock() {
   }
 
   state.timeLeft--;
-  if (state.timeLeft % 15 === 0 && state.timeLeft > 0) {
-    state.integrity = Math.max(0, state.integrity - 4);
-  }
-
   updateHUD();
 
   if (state.timeLeft <= 0 || state.integrity <= 0) {
@@ -2015,8 +2254,15 @@ function updateMissionUI() {
 
   document.getElementById('hudtitle').textContent = m.title.toUpperCase();
   document.getElementById('hudphase').textContent = `${state.stepIndex + 1} / ${m.steps.length}`;
-  document.getElementById('objbadge').textContent = `PHASE ${state.stepIndex + 1} OBJECTIVE:`;
+  document.getElementById('objbadge').textContent = `STAGE ${state.stepIndex + 1} OBJECTIVE:`;
   document.getElementById('objdesc').textContent = step.objective;
+
+  if (state.isStory && step.radio) {
+    AudioEngine.play('radio');
+    document.getElementById('radiospeakername').textContent = step.speaker;
+    document.getElementById('radioline').textContent = step.radio;
+    AudioEngine.speak(step.radio, m.pitch);
+  }
 
   updateHUD();
   renderLogs();
@@ -2029,7 +2275,7 @@ function updateSelectedNodeLabel() {
   if (!state.selectedNode) {
     lbl.textContent = 'NONE SELECTED';
     lbl.style.color = 'var(--cyan)';
-    status.textContent = 'CLICK ANY NODE ABOVE';
+    status.textContent = 'CLICK SERVER OR RED PACKET';
     status.style.color = 'var(--muted)';
     return;
   }
@@ -2090,7 +2336,7 @@ document.querySelectorAll('.cmdbtn').forEach(btn => {
       if (state.stepIndex >= state.activeMission.steps.length) {
         endMission(true);
       } else {
-        setFeedback(`CONTAINMENT VERIFIED ON ${state.selectedNode}. Advancing to Phase ${state.stepIndex + 1}.`, 'good');
+        setFeedback(`CONTAINMENT VERIFIED ON ${state.selectedNode}. Advancing to Stage ${state.stepIndex + 1}.`, 'good');
         updateMissionUI();
       }
     } else {
@@ -2136,7 +2382,7 @@ document.getElementById('abfreeze').addEventListener('click', e => {
   AudioEngine.play('ability');
   state.frozen = true;
   state.freezeTimer = 10;
-  setFeedback('PACKET FREEZE DEPLOYED: Attacker lateral movement and containment clock paused for 10 seconds.', 'good');
+  setFeedback('PACKET FREEZE DEPLOYED: Attacker packets and containment clock paused for 10 seconds.', 'good');
   updateHUD();
 });
 
@@ -2164,6 +2410,7 @@ document.getElementById('abauto').addEventListener('click', e => {
 
 function endMission(won) {
   clearInterval(state.timerInterval);
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
   const m = state.activeMission;
   const modal = document.getElementById('debriefmodal');
   const rankEl = document.getElementById('debriefrank');
@@ -2187,13 +2434,13 @@ function endMission(won) {
     rankEl.textContent = `${rank} // INCIDENT COMMANDER`;
     rankEl.classList.remove('fail');
     titleEl.textContent = `${m.title} Contained`;
-    metaEl.textContent = `INTEGRITY: ${state.integrity}% // TIME REMAINING: ${timeStr} // ${m.certLabels.join(' · ')}`;
+    metaEl.textContent = `INTEGRITY: ${state.integrity}% // PACKETS ZAPPED: ${state.zappedCount} // ${m.certLabels.join(' · ')}`;
     AudioEngine.play('good');
   } else {
     rankEl.textContent = 'SYSTEM COMPROMISED // BREACH LOST';
     rankEl.classList.add('fail');
     titleEl.textContent = `${m.title} Escalated`;
-    metaEl.textContent = `INTEGRITY: ${state.integrity}% // TIME REMAINING: ${timeStr}`;
+    metaEl.textContent = `INTEGRITY: ${state.integrity}% // PACKETS ZAPPED: ${state.zappedCount}`;
     AudioEngine.play('bad');
   }
 
@@ -2201,7 +2448,7 @@ function endMission(won) {
   modal.classList.remove('hidden');
 
   document.getElementById('copyscorebtn').onclick = () => {
-    const shareText = `CODE//RED Incident Command Report\nMission: ${m.title} (${m.certLabels.join(' / ')})\nResult: ${rank} | Integrity: ${state.integrity}% | Time Left: ${timeStr}\nPlay free at camerynpurvey.com`;
+    const shareText = `CODE//RED Incident Command Report\nOperation: ${m.title} (${m.certLabels.join(' / ')})\nResult: ${rank} | Integrity: ${state.integrity}% | Packets Zapped: ${state.zappedCount}\nPlay free at camerynpurvey.com`;
     navigator.clipboard.writeText(shareText);
     document.getElementById('copyscorebtn').textContent = 'COPIED TO CLIPBOARD!';
     setTimeout(() => {
@@ -2212,6 +2459,7 @@ function endMission(won) {
 
 function exitToLobby() {
   clearInterval(state.timerInterval);
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
   state.activeMission = null;
   document.getElementById('debriefmodal').classList.add('hidden');
   document.getElementById('gameview').classList.add('hidden');
@@ -2226,7 +2474,6 @@ function exitToLobby() {
 document.getElementById('backlobbybtn').addEventListener('click', exitToLobby);
 document.getElementById('abortbtn').addEventListener('click', exitToLobby);
 
-/* Canvas 1: Dotted Matrix SOC World Map */
 const worldCanvas = document.getElementById('worldcanvas');
 const wCtx = worldCanvas.getContext('2d');
 let arcs = [];
@@ -2378,7 +2625,6 @@ function drawWorldMap() {
   requestAnimationFrame(drawWorldMap);
 }
 
-/* Canvas 2: Interactive Topology Map with Vector Server Icons */
 const topoCanvas = document.getElementById('topocanvas');
 const tCtx = topoCanvas.getContext('2d');
 let pulsePhase = 0;
@@ -2388,6 +2634,24 @@ topoCanvas.addEventListener('click', e => {
   const rect = topoCanvas.getBoundingClientRect();
   const mx = e.clientX - rect.left;
   const my = e.clientY - rect.top;
+
+  let zapped = false;
+  for (let i = state.enemyPackets.length - 1; i >= 0; i--) {
+    const pkt = state.enemyPackets[i];
+    const dist = Math.hypot(mx - pkt.x, my - pkt.y);
+    if (dist <= 22) {
+      AudioEngine.play('zap');
+      state.enemyPackets.splice(i, 1);
+      state.zappedCount++;
+      state.integrity = Math.min(100, state.integrity + 2);
+      document.getElementById('zappedlbl').textContent = state.zappedCount;
+      updateHUD();
+      state.explosions.push({ x: pkt.x, y: pkt.y, r: 4, alpha: 1 });
+      zapped = true;
+      break;
+    }
+  }
+  if (zapped) return;
 
   NODES.forEach(node => {
     const nx = node.rx * topoCanvas.width;
@@ -2400,6 +2664,25 @@ topoCanvas.addEventListener('click', e => {
     }
   });
 });
+
+function spawnEnemyPacket(w, h, targetId) {
+  const targetNode = NODES.find(n => n.id === targetId) || NODES[1];
+  const validLinks = LINKS.filter(([a, b]) => a === targetNode.id || b === targetNode.id);
+  const chosen = validLinks[Math.floor(Math.random() * validLinks.length)];
+  const sourceId = chosen[0] === targetNode.id ? chosen[1] : chosen[0];
+  const sourceNode = NODES.find(n => n.id === sourceId);
+
+  state.enemyPackets.push({
+    sx: sourceNode.rx * w,
+    sy: sourceNode.ry * h,
+    tx: targetNode.rx * w,
+    ty: targetNode.ry * h,
+    x: sourceNode.rx * w,
+    y: sourceNode.ry * h,
+    t: 0,
+    speed: 0.0045 + Math.random() * 0.003
+  });
+}
 
 function drawNodeGlyph(ctx, id, nx, ny, color) {
   ctx.strokeStyle = color;
@@ -2469,6 +2752,10 @@ function drawTopoMap() {
   const step = state.activeMission.steps[state.stepIndex];
   const targetId = step ? step.targetNode : null;
 
+  if (!state.frozen && Math.random() < 0.025 && state.enemyPackets.length < 4 && targetId) {
+    spawnEnemyPacket(w, h, targetId);
+  }
+
   LINKS.forEach(([idA, idB]) => {
     const nA = NODES.find(n => n.id === idA);
     const nB = NODES.find(n => n.id === idB);
@@ -2476,8 +2763,8 @@ function drawTopoMap() {
     const x2 = nB.rx * w, y2 = nB.ry * h;
 
     const isHot = (idA === targetId || idB === targetId);
-    tCtx.strokeStyle = isHot ? 'rgba(255, 42, 75, 0.6)' : 'rgba(176, 150, 159, 0.28)';
-    tCtx.lineWidth = isHot ? 2.5 : 1.6;
+    tCtx.strokeStyle = isHot ? 'rgba(255, 42, 75, 0.55)' : 'rgba(176, 150, 159, 0.25)';
+    tCtx.lineWidth = isHot ? 2.4 : 1.6;
     tCtx.beginPath();
     tCtx.moveTo(x1, y1);
     tCtx.lineTo(x2, y2);
@@ -2486,9 +2773,9 @@ function drawTopoMap() {
     const t = (pulsePhase + (idA.length * 0.2)) % 1;
     const px = x1 + (x2 - x1) * t;
     const py = y1 + (y2 - y1) * t;
-    tCtx.fillStyle = isHot ? '#ff2a4b' : '#00e5ff';
+    tCtx.fillStyle = '#00e5ff';
     tCtx.beginPath();
-    tCtx.arc(px, py, isHot ? 4.4 : 2.8, 0, Math.PI * 2);
+    tCtx.arc(px, py, 2.5, 0, Math.PI * 2);
     tCtx.fill();
   });
 
@@ -2500,7 +2787,7 @@ function drawTopoMap() {
 
     if (isTarget) {
       const haloR = 32 + Math.sin(pulsePhase * 3) * 6;
-      tCtx.strokeStyle = 'rgba(255, 42, 75, 0.7)';
+      tCtx.strokeStyle = 'rgba(255, 42, 75, 0.72)';
       tCtx.lineWidth = 2.2;
       tCtx.beginPath();
       tCtx.arc(nx, ny, haloR, 0, Math.PI * 2);
@@ -2534,6 +2821,52 @@ function drawTopoMap() {
     tCtx.font = '11px Courier New, monospace';
     tCtx.fillText(node.role, nx, ny + 54);
   });
+
+  for (let i = state.enemyPackets.length - 1; i >= 0; i--) {
+    const pkt = state.enemyPackets[i];
+    if (!state.frozen) {
+      pkt.t += pkt.speed;
+    }
+    pkt.x = pkt.sx + (pkt.tx - pkt.sx) * pkt.t;
+    pkt.y = pkt.sy + (pkt.ty - pkt.sy) * pkt.t;
+
+    tCtx.strokeStyle = 'rgba(255, 170, 0, 0.85)';
+    tCtx.lineWidth = 1.6;
+    tCtx.beginPath();
+    tCtx.arc(pkt.x, pkt.y, 11, 0, Math.PI * 2);
+    tCtx.stroke();
+
+    tCtx.fillStyle = '#ff2a4b';
+    tCtx.beginPath();
+    tCtx.arc(pkt.x, pkt.y, 6.5, 0, Math.PI * 2);
+    tCtx.fill();
+
+    if (pkt.t >= 1) {
+      state.enemyPackets.splice(i, 1);
+      state.integrity = Math.max(0, state.integrity - 4);
+      AudioEngine.play('bad');
+      updateHUD();
+      if (state.integrity <= 0) {
+        endMission(false);
+        return;
+      }
+    }
+  }
+
+  for (let i = state.explosions.length - 1; i >= 0; i--) {
+    const ex = state.explosions[i];
+    ex.r += 2.2;
+    ex.alpha -= 0.06;
+    if (ex.alpha <= 0) {
+      state.explosions.splice(i, 1);
+      continue;
+    }
+    tCtx.strokeStyle = `rgba(0, 255, 136, ${ex.alpha})`;
+    tCtx.lineWidth = 2.5;
+    tCtx.beginPath();
+    tCtx.arc(ex.x, ex.y, ex.r, 0, Math.PI * 2);
+    tCtx.stroke();
+  }
 
   requestAnimationFrame(drawTopoMap);
 }
