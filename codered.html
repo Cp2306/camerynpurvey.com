@@ -2885,7 +2885,19 @@ document.getElementById('nextpbqbtn').addEventListener('click', () => {
 });
 
 document.getElementById('resetpbqbtn').addEventListener('click', () => {
-  openPbqLab(state.activePbqIdx, examSession ? examSession.current : state.activeQIdx);
+  AudioEngine.play('click');
+  if (examSession) {
+    delete examSession.results[examSession.current];
+    openPbqLab(0, examSession.current);
+  } else {
+    const lab = PBQ_LABS[state.activePbqIdx];
+    lab.questions.forEach((_, idx) => {
+      delete state.pbqSolved[`${lab.id}_${idx}`];
+      delete state.pbqFlags[`${lab.id}_${idx}`];
+    });
+    localStorage.setItem('coderedpbqsolved', JSON.stringify(state.pbqSolved));
+    openPbqLab(state.activePbqIdx, 0);
+  }
 });
 
 document.getElementById('submitpbqbtn').addEventListener('click', () => {
