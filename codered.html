@@ -205,6 +205,115 @@
   .modalactions button, .modalactions a { flex: 1; min-width: 160px; text-align: center; text-decoration: none; padding: 13px 14px; border-radius: 6px; font-family: var(--fontmono); font-size: 13px; font-weight: 800; cursor: pointer; }
   .btnprimary { background: var(--red); color: #fff; border: none; }
   .btnsecondary { background: var(--panel2); color: var(--cyan); border: 1px solid var(--cyan); }
+   .mobilepad {
+    display: none;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--panel2);
+    border: 1px solid var(--borderbright);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-top: 10px;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .dpadgrid {
+    display: grid;
+    grid-template-columns: repeat(3, 52px);
+    grid-template-rows: repeat(2, 52px);
+    gap: 6px;
+  }
+
+  .dpadbtn {
+    background: #140d14;
+    border: 1px solid var(--cyan);
+    color: #fff;
+    font-family: var(--fontmono);
+    font-size: 18px;
+    font-weight: 900;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    touch-action: manipulation;
+  }
+
+  .dpadbtn:active {
+    background: var(--cyan);
+    color: #050305;
+  }
+
+  .pbqtablewrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  @media (max-width: 900px) {
+    .mobilepad {
+      display: flex;
+    }
+    #threewrap {
+      height: 340px !important;
+    }
+    #arcadecanvas {
+      height: 340px !important;
+      touch-action: none;
+    }
+    #threecontainer canvas {
+      touch-action: none;
+    }
+  }
+
+  @media (max-width: 640px) {
+    header {
+      padding: 12px 14px;
+    }
+    .logo {
+      font-size: 22px;
+    }
+    .container {
+      padding: 14px 12px 44px;
+    }
+    .navtabsbar {
+      padding: 0 12px;
+    }
+    .navtab {
+      padding: 11px 12px;
+      font-size: 12px;
+    }
+    .pbqtable th, .pbqtable td {
+      padding: 8px 8px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .pbqselect {
+      font-size: 12px;
+      padding: 6px;
+      max-width: 150px;
+    }
+    #decodergrid {
+      grid-template-columns: repeat(3, 86px) !important;
+      gap: 10px !important;
+    }
+    .scriptoverlay {
+      padding: 10px;
+      align-items: center;
+    }
+    .dialoguebox {
+      padding: 14px;
+      max-height: 90%;
+      overflow-y: auto;
+    }
+    .dialoguetext {
+      font-size: 14px;
+    }
+    .choicebtn {
+      font-size: 12px;
+      padding: 10px 12px;
+    }
+  }
 </style>
 </head>
 <body>
