@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CODE//RED | Enterprise Breach &amp; PBQ Incident Command Simulator</title>
+<title>CODE//RED | Live Enterprise Breach &amp; Incident Command Simulator</title>
 <style>
   :root {
-    --bg: #070507;
-    --panel: #0f0a0e;
-    --panel2: #160e14;
-    --border: #2e1620;
-    --borderbright: #6b1d32;
+    --bg: #070508;
+    --panel: #100b10;
+    --panel2: #181017;
+    --border: #331824;
+    --borderbright: #752038;
     --red: #ff2a4b;
-    --redglow: rgba(255, 42, 75, 0.35);
+    --redglow: rgba(255, 42, 75, 0.38);
     --amber: #ffaa00;
     --cyan: #00e5ff;
     --green: #00ff88;
-    --text: #f3e9ec;
-    --muted: #9c828b;
+    --text: #f5edf0;
+    --muted: #b0969f;
     --fontmono: 'Courier New', Courier, monospace;
     --fontsans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   }
@@ -32,13 +32,14 @@
     background: var(--bg);
     color: var(--text);
     font-family: var(--fontsans);
+    font-size: 16px;
     min-height: 100vh;
     overflow-x: hidden;
     background-image:
-      radial-gradient(circle at 50% 0%, rgba(255, 42, 75, 0.12), transparent 55%),
+      radial-gradient(circle at 50% 0%, rgba(255, 42, 75, 0.14), transparent 55%),
       linear-gradient(rgba(255, 42, 75, 0.03) 1px, transparent 1px),
       linear-gradient(90deg, rgba(255, 42, 75, 0.03) 1px, transparent 1px);
-    background-size: 100% 100%, 32px 32px, 32px 32px;
+    background-size: 100% 100%, 36px 36px, 36px 36px;
   }
 
   body.shake {
@@ -55,7 +56,7 @@
   .flashoverlay {
     position: fixed;
     inset: 0;
-    background: rgba(255, 42, 75, 0.22);
+    background: rgba(255, 42, 75, 0.24);
     pointer-events: none;
     opacity: 0;
     transition: opacity 0.25s ease;
@@ -66,15 +67,16 @@
     opacity: 1;
   }
 
+  /* Top Telemetry Ticker */
   .tickerbar {
-    background: #12060a;
+    background: #14070c;
     border-bottom: 1px solid var(--borderbright);
-    height: 30px;
+    height: 36px;
     display: flex;
     align-items: center;
     overflow: hidden;
     font-family: var(--fontmono);
-    font-size: 11px;
+    font-size: 13px;
     letter-spacing: 0.6px;
   }
 
@@ -82,7 +84,7 @@
     background: var(--red);
     color: #fff;
     font-weight: 800;
-    padding: 0 12px;
+    padding: 0 16px;
     height: 100%;
     display: flex;
     align-items: center;
@@ -93,9 +95,9 @@
   .tickertrack {
     display: flex;
     white-space: nowrap;
-    animation: tickerroll 42s linear infinite;
-    padding-left: 20px;
-    color: #e2b8c2;
+    animation: tickerroll 46s linear infinite;
+    padding-left: 24px;
+    color: #ebd0d7;
   }
 
   @keyframes tickerroll {
@@ -103,73 +105,75 @@
     100% { transform: translateX(-50%); }
   }
 
+  /* Header Bar */
   header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 14px 24px;
+    padding: 16px 28px;
     border-bottom: 1px solid var(--border);
-    background: rgba(15, 10, 14, 0.92);
+    background: rgba(16, 11, 16, 0.94);
     backdrop-filter: blur(8px);
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 14px;
   }
 
   .brandleft {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 18px;
     flex-wrap: wrap;
   }
 
   .portfoliolink {
     text-decoration: none;
-    color: var(--muted);
+    color: var(--text);
     font-family: var(--fontmono);
-    font-size: 11px;
+    font-size: 13px;
+    font-weight: 700;
     border: 1px solid var(--borderbright);
-    padding: 6px 10px;
-    border-radius: 4px;
-    background: rgba(255, 42, 75, 0.06);
+    padding: 8px 14px;
+    border-radius: 5px;
+    background: rgba(255, 42, 75, 0.08);
     transition: all 0.2s;
   }
 
   .portfoliolink:hover {
     color: #fff;
     border-color: var(--red);
-    background: rgba(255, 42, 75, 0.18);
+    background: rgba(255, 42, 75, 0.22);
   }
 
   .logo {
     font-family: var(--fontmono);
-    font-size: 24px;
+    font-size: 28px;
     font-weight: 900;
     letter-spacing: 2px;
     color: #fff;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
   }
 
   .logo span {
     color: var(--red);
-    text-shadow: 0 0 14px var(--redglow);
+    text-shadow: 0 0 16px var(--redglow);
   }
 
   .headerright {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 14px;
   }
 
   .defconpill {
     font-family: var(--fontmono);
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 800;
-    padding: 6px 12px;
-    border-radius: 4px;
+    padding: 8px 14px;
+    border-radius: 5px;
     border: 1px solid var(--red);
-    background: rgba(255, 42, 75, 0.14);
+    background: rgba(255, 42, 75, 0.15);
     color: var(--red);
     display: flex;
     align-items: center;
@@ -177,11 +181,11 @@
   }
 
   .pulsedot {
-    width: 8px;
-    height: 8px;
+    width: 9px;
+    height: 9px;
     border-radius: 50%;
     background: var(--red);
-    box-shadow: 0 0 8px var(--red);
+    box-shadow: 0 0 10px var(--red);
     animation: blink 1s infinite;
   }
 
@@ -195,9 +199,10 @@
     border: 1px solid var(--borderbright);
     color: var(--text);
     font-family: var(--fontmono);
-    font-size: 12px;
-    padding: 6px 12px;
-    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 14px;
+    border-radius: 5px;
     cursor: pointer;
     transition: 0.2s;
   }
@@ -207,30 +212,52 @@
     color: #fff;
   }
 
+  /* War Room Navigation Tabs */
+  .navtabsbar {
+    background: #0c080c;
+    border-bottom: 1px solid var(--border);
+    padding: 0 28px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+  }
+
+  .navtab {
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    color: var(--muted);
+    font-family: var(--fontmono);
+    font-size: 14px;
+    font-weight: 800;
+    padding: 14px 18px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.2s;
+  }
+
+  .navtab:hover {
+    color: #fff;
+  }
+
+  .navtab.active {
+    color: #fff;
+    border-bottom-color: var(--red);
+    background: linear-gradient(180deg, transparent, rgba(255, 42, 75, 0.1));
+  }
+
+  /* Container */
   .container {
-    max-width: 1320px;
+    max-width: 1400px;
     margin: 0 auto;
-    padding: 20px 24px 48px;
-  }
-
-  .herogrid {
-    display: grid;
-    grid-template-columns: 1.35fr 1fr;
-    gap: 20px;
-    margin-bottom: 24px;
-  }
-
-  @media (max-width: 960px) {
-    .herogrid {
-      grid-template-columns: 1fr;
-    }
+    padding: 24px 28px 56px;
   }
 
   .card {
     background: var(--panel);
     border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 18px;
+    border-radius: 10px;
+    padding: 22px;
     position: relative;
     overflow: hidden;
   }
@@ -243,15 +270,29 @@
     right: 0;
     height: 2px;
     background: linear-gradient(90deg, transparent, var(--red), transparent);
-    opacity: 0.65;
+    opacity: 0.7;
+  }
+
+  /* Hero Dashboard Grid */
+  .herogrid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 22px;
+    margin-bottom: 28px;
+  }
+
+  @media (max-width: 1024px) {
+    .herogrid {
+      grid-template-columns: 1fr;
+    }
   }
 
   .mapwrap {
     position: relative;
-    height: 250px;
-    background: #060406;
+    height: 300px;
+    background: #060407;
     border: 1px solid var(--borderbright);
-    border-radius: 6px;
+    border-radius: 8px;
     overflow: hidden;
   }
 
@@ -263,105 +304,110 @@
 
   .mapoverlaytext {
     position: absolute;
-    top: 10px;
-    left: 12px;
+    top: 12px;
+    left: 14px;
     font-family: var(--fontmono);
-    font-size: 11px;
+    font-size: 12px;
+    font-weight: 700;
     color: var(--red);
-    background: rgba(7, 5, 7, 0.8);
-    padding: 4px 8px;
+    background: rgba(7, 5, 8, 0.86);
+    padding: 6px 10px;
     border: 1px solid var(--borderbright);
-    border-radius: 3px;
+    border-radius: 4px;
   }
 
   .mapstats {
     position: absolute;
-    bottom: 10px;
-    left: 12px;
-    right: 12px;
+    bottom: 12px;
+    left: 14px;
+    right: 14px;
     display: flex;
     justify-content: space-between;
     font-family: var(--fontmono);
-    font-size: 11px;
+    font-size: 12px;
     color: var(--muted);
-    background: rgba(7, 5, 7, 0.82);
-    padding: 6px 10px;
+    background: rgba(7, 5, 8, 0.88);
+    padding: 8px 12px;
     border: 1px solid var(--border);
-    border-radius: 4px;
+    border-radius: 5px;
+    flex-wrap: wrap;
+    gap: 8px;
   }
 
   .briefbox h1 {
-    font-size: 24px;
+    font-size: 28px;
     font-weight: 800;
-    letter-spacing: 0.5px;
-    margin-bottom: 8px;
+    letter-spacing: 0.4px;
+    margin-bottom: 10px;
+    line-height: 1.2;
   }
 
   .briefbox p {
     color: var(--muted);
-    font-size: 14px;
-    line-height: 1.5;
-    margin-bottom: 14px;
+    font-size: 16px;
+    line-height: 1.55;
+    margin-bottom: 16px;
   }
 
   .certstrip {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-bottom: 16px;
+    margin-bottom: 18px;
   }
 
   .certpill {
     font-family: var(--fontmono);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
-    padding: 4px 9px;
-    border-radius: 4px;
-    background: rgba(0, 229, 255, 0.08);
-    border: 1px solid rgba(0, 229, 255, 0.35);
+    padding: 5px 11px;
+    border-radius: 5px;
+    background: rgba(0, 229, 255, 0.09);
+    border: 1px solid rgba(0, 229, 255, 0.38);
     color: var(--cyan);
   }
 
   .statrow {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
+    gap: 12px;
   }
 
   .statbox {
     background: var(--panel2);
     border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 10px;
+    border-radius: 8px;
+    padding: 12px;
     text-align: center;
   }
 
   .statval {
     font-family: var(--fontmono);
-    font-size: 20px;
+    font-size: 22px;
     font-weight: 800;
     color: #fff;
   }
 
   .statlbl {
     font-family: var(--fontmono);
-    font-size: 10px;
+    font-size: 11px;
     color: var(--muted);
-    margin-top: 2px;
+    margin-top: 4px;
   }
 
+  /* Filter & Missions */
   .sectionhead {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 14px;
+    margin-bottom: 16px;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 12px;
   }
 
   .sectiontitle {
     font-family: var(--fontmono);
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 800;
     letter-spacing: 1.2px;
     color: var(--red);
@@ -378,10 +424,10 @@
     border: 1px solid var(--border);
     color: var(--muted);
     font-family: var(--fontmono);
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 700;
-    padding: 6px 12px;
-    border-radius: 4px;
+    padding: 8px 14px;
+    border-radius: 5px;
     cursor: pointer;
     transition: 0.2s;
   }
@@ -389,22 +435,22 @@
   .filterbtn.active, .filterbtn:hover {
     border-color: var(--red);
     color: #fff;
-    background: rgba(255, 42, 75, 0.16);
+    background: rgba(255, 42, 75, 0.18);
   }
 
   .missionsgrid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
+    gap: 18px;
   }
 
-  @media (max-width: 1024px) {
+  @media (max-width: 1080px) {
     .missionsgrid {
       grid-template-columns: repeat(2, 1fr);
     }
   }
 
-  @media (max-width: 680px) {
+  @media (max-width: 720px) {
     .missionsgrid {
       grid-template-columns: 1fr;
     }
@@ -413,8 +459,8 @@
   .missioncard {
     background: var(--panel);
     border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 18px;
+    border-radius: 10px;
+    padding: 20px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -425,28 +471,28 @@
   .missioncard:hover {
     transform: translateY(-3px);
     border-color: var(--red);
-    box-shadow: 0 8px 24px rgba(255, 42, 75, 0.16);
+    box-shadow: 0 10px 28px rgba(255, 42, 75, 0.18);
   }
 
   .mtop {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
   }
 
   .mcode {
     font-family: var(--fontmono);
-    font-size: 11px;
+    font-size: 13px;
     color: var(--amber);
-    font-weight: 700;
+    font-weight: 800;
   }
 
   .mrank {
     font-family: var(--fontmono);
-    font-size: 11px;
-    padding: 2px 8px;
-    border-radius: 3px;
+    font-size: 12px;
+    padding: 3px 9px;
+    border-radius: 4px;
     background: rgba(255, 255, 255, 0.06);
     color: var(--muted);
   }
@@ -458,34 +504,34 @@
   }
 
   .mtitle {
-    font-size: 18px;
+    font-size: 21px;
     font-weight: 800;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
     color: #fff;
   }
 
   .mdesc {
-    font-size: 13px;
+    font-size: 15px;
     color: var(--muted);
-    line-height: 1.45;
-    margin-bottom: 14px;
+    line-height: 1.5;
+    margin-bottom: 16px;
   }
 
   .mtags {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 16px;
+    gap: 8px;
+    margin-bottom: 18px;
   }
 
   .mtag {
     font-family: var(--fontmono);
-    font-size: 10px;
-    padding: 3px 7px;
-    border-radius: 3px;
-    background: rgba(255, 42, 75, 0.1);
-    border: 1px solid rgba(255, 42, 75, 0.3);
-    color: #ff9eb0;
+    font-size: 12px;
+    padding: 4px 9px;
+    border-radius: 4px;
+    background: rgba(255, 42, 75, 0.12);
+    border: 1px solid rgba(255, 42, 75, 0.34);
+    color: #ffadc0;
   }
 
   .launchbtn {
@@ -493,10 +539,10 @@
     background: linear-gradient(90deg, #b81430, #ff2a4b);
     color: #fff;
     border: none;
-    border-radius: 5px;
-    padding: 10px;
+    border-radius: 6px;
+    padding: 12px;
     font-family: var(--fontmono);
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 800;
     letter-spacing: 1px;
     cursor: pointer;
@@ -505,9 +551,107 @@
 
   .launchbtn:hover {
     filter: brightness(1.15);
-    box-shadow: 0 0 16px var(--redglow);
+    box-shadow: 0 0 18px var(--redglow);
   }
 
+  /* Secondary War Room Tabs */
+  .intelgrid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 20px;
+  }
+
+  @media (max-width: 960px) {
+    .intelgrid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .vectorrow {
+    margin-bottom: 16px;
+  }
+
+  .vectorhead {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--fontmono);
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+
+  .vectortrack {
+    height: 12px;
+    background: #1a0d14;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .vectorfill {
+    height: 100%;
+    background: linear-gradient(90deg, #b81430, #ff2a4b);
+  }
+
+  .matrixgrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  @media (max-width: 960px) {
+    .matrixgrid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .matrixcard {
+    background: var(--panel2);
+    border: 1px solid var(--borderbright);
+    border-radius: 8px;
+    padding: 18px;
+  }
+
+  .matrixtactic {
+    font-family: var(--fontmono);
+    font-size: 12px;
+    color: var(--cyan);
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+
+  .matrixtech {
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+
+  .matrixdesc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .manualgrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+
+  @media (max-width: 900px) {
+    .manualgrid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .stepnum {
+    font-family: var(--fontmono);
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--amber);
+    margin-bottom: 8px;
+  }
+
+  /* Active Gameplay Console */
   .hidden {
     display: none !important;
   }
@@ -515,7 +659,7 @@
   .hudbar {
     display: grid;
     grid-template-columns: 1.4fr 1fr 1fr 0.8fr;
-    gap: 12px;
+    gap: 14px;
     margin-bottom: 16px;
   }
 
@@ -528,13 +672,13 @@
   .hudbox {
     background: var(--panel);
     border: 1px solid var(--borderbright);
-    border-radius: 6px;
-    padding: 12px 14px;
+    border-radius: 8px;
+    padding: 14px 16px;
   }
 
   .hudlbl {
     font-family: var(--fontmono);
-    font-size: 10px;
+    font-size: 12px;
     color: var(--muted);
     margin-bottom: 4px;
     letter-spacing: 0.8px;
@@ -542,14 +686,14 @@
 
   .hudval {
     font-family: var(--fontmono);
-    font-size: 18px;
+    font-size: 22px;
     font-weight: 800;
   }
 
   .integritytrack {
-    height: 8px;
+    height: 10px;
     background: #1f0d14;
-    border-radius: 4px;
+    border-radius: 5px;
     overflow: hidden;
     margin-top: 6px;
   }
@@ -562,21 +706,21 @@
   }
 
   .objectivebanner {
-    background: linear-gradient(90deg, rgba(255, 42, 75, 0.18), rgba(15, 10, 14, 0.95));
+    background: linear-gradient(90deg, rgba(255, 42, 75, 0.2), rgba(16, 11, 16, 0.96));
     border: 1px solid var(--red);
-    border-radius: 6px;
-    padding: 12px 16px;
-    margin-bottom: 16px;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 18px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 12px;
   }
 
   .objtext {
     font-family: var(--fontmono);
-    font-size: 13px;
+    font-size: 15px;
     font-weight: 700;
     color: #fff;
   }
@@ -589,8 +733,8 @@
   .playgrid {
     display: grid;
     grid-template-columns: 1.15fr 1fr;
-    gap: 16px;
-    margin-bottom: 16px;
+    gap: 18px;
+    margin-bottom: 18px;
   }
 
   @media (max-width: 980px) {
@@ -601,10 +745,10 @@
 
   .topocanvaswrap {
     position: relative;
-    height: 360px;
-    background: #060406;
+    height: 390px;
+    background: #060407;
     border: 1px solid var(--borderbright);
-    border-radius: 6px;
+    border-radius: 8px;
     overflow: hidden;
   }
 
@@ -619,19 +763,19 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-top: 10px;
-    padding: 10px 12px;
+    margin-top: 12px;
+    padding: 12px 14px;
     background: var(--panel2);
     border: 1px solid var(--border);
     border-radius: 6px;
     font-family: var(--fontmono);
-    font-size: 12px;
+    font-size: 14px;
   }
 
   .tabrow {
     display: flex;
-    gap: 6px;
-    margin-bottom: 10px;
+    gap: 8px;
+    margin-bottom: 12px;
     flex-wrap: wrap;
   }
 
@@ -640,15 +784,15 @@
     border: 1px solid var(--border);
     color: var(--muted);
     font-family: var(--fontmono);
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 700;
-    padding: 7px 11px;
-    border-radius: 4px;
+    padding: 8px 13px;
+    border-radius: 5px;
     cursor: pointer;
   }
 
   .tabbtn.active {
-    background: rgba(0, 229, 255, 0.12);
+    background: rgba(0, 229, 255, 0.14);
     border-color: var(--cyan);
     color: var(--cyan);
   }
@@ -656,42 +800,42 @@
   .logconsole {
     background: #050305;
     border: 1px solid var(--border);
-    border-radius: 6px;
-    height: 318px;
-    padding: 12px;
+    border-radius: 8px;
+    height: 344px;
+    padding: 14px;
     overflow-y: auto;
     font-family: var(--fontmono);
-    font-size: 12px;
-    line-height: 1.55;
+    font-size: 14px;
+    line-height: 1.6;
   }
 
   .logline {
-    padding: 6px 8px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-    border-radius: 3px;
-    margin-bottom: 4px;
+    padding: 8px 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+    margin-bottom: 6px;
   }
 
   .logline.crit {
-    color: #ff8095;
-    background: rgba(255, 42, 75, 0.08);
+    color: #ff94a6;
+    background: rgba(255, 42, 75, 0.1);
   }
 
   .logline.hinted {
     border: 1px solid var(--amber);
-    background: rgba(255, 170, 0, 0.16);
+    background: rgba(255, 170, 0, 0.18);
     color: #fff;
   }
 
   .logts {
     color: var(--muted);
-    margin-right: 8px;
+    margin-right: 10px;
   }
 
   .dockgrid {
     display: grid;
     grid-template-columns: 1.4fr 1fr;
-    gap: 16px;
+    gap: 18px;
   }
 
   @media (max-width: 900px) {
@@ -703,18 +847,18 @@
   .actionbtns {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-    margin-top: 10px;
+    gap: 12px;
+    margin-top: 12px;
   }
 
   .cmdbtn {
     background: var(--panel2);
     border: 1px solid var(--borderbright);
     color: #fff;
-    padding: 12px;
-    border-radius: 6px;
+    padding: 14px;
+    border-radius: 7px;
     font-family: var(--fontmono);
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 800;
     cursor: pointer;
     text-align: left;
@@ -723,32 +867,32 @@
 
   .cmdbtn:hover {
     border-color: var(--red);
-    background: rgba(255, 42, 75, 0.16);
+    background: rgba(255, 42, 75, 0.18);
   }
 
   .cmdbtn small {
     display: block;
     font-weight: 400;
-    font-size: 10px;
+    font-size: 12px;
     color: var(--muted);
-    margin-top: 3px;
+    margin-top: 4px;
   }
 
   .abilitybtns {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    margin-top: 10px;
+    gap: 10px;
+    margin-top: 12px;
   }
 
   .abbtn {
-    background: rgba(0, 229, 255, 0.08);
-    border: 1px solid rgba(0, 229, 255, 0.35);
+    background: rgba(0, 229, 255, 0.1);
+    border: 1px solid rgba(0, 229, 255, 0.38);
     color: var(--cyan);
-    padding: 10px 8px;
-    border-radius: 6px;
+    padding: 12px 10px;
+    border-radius: 7px;
     font-family: var(--fontmono);
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 800;
     cursor: pointer;
     text-align: center;
@@ -756,7 +900,7 @@
   }
 
   .abbtn:hover:not(:disabled) {
-    background: rgba(0, 229, 255, 0.2);
+    background: rgba(0, 229, 255, 0.22);
     color: #fff;
   }
 
@@ -768,11 +912,12 @@
   }
 
   .feedbacktoast {
-    margin-top: 12px;
-    padding: 10px 14px;
+    margin-top: 14px;
+    padding: 12px 16px;
     border-radius: 6px;
     font-family: var(--fontmono);
-    font-size: 12px;
+    font-size: 14px;
+    line-height: 1.45;
     background: var(--panel2);
     border-left: 4px solid var(--cyan);
     color: var(--text);
@@ -780,12 +925,12 @@
 
   .feedbacktoast.bad {
     border-left-color: var(--red);
-    background: rgba(255, 42, 75, 0.12);
+    background: rgba(255, 42, 75, 0.14);
   }
 
   .feedbacktoast.good {
     border-left-color: var(--green);
-    background: rgba(0, 255, 136, 0.1);
+    background: rgba(0, 255, 136, 0.12);
   }
 
   .modalbackdrop {
@@ -804,10 +949,10 @@
     background: var(--panel);
     border: 1px solid var(--red);
     border-radius: 10px;
-    max-width: 640px;
+    max-width: 680px;
     width: 100%;
-    padding: 24px;
-    box-shadow: 0 0 40px rgba(255, 42, 75, 0.28);
+    padding: 28px;
+    box-shadow: 0 0 44px rgba(255, 42, 75, 0.3);
   }
 
   .rankbadge {
@@ -815,12 +960,12 @@
     font-family: var(--fontmono);
     font-size: 22px;
     font-weight: 900;
-    padding: 6px 14px;
+    padding: 7px 16px;
     border-radius: 6px;
     background: rgba(0, 255, 136, 0.14);
     border: 1px solid var(--green);
     color: var(--green);
-    margin-bottom: 12px;
+    margin-bottom: 14px;
   }
 
   .rankbadge.fail {
@@ -832,30 +977,30 @@
   .debriefbox {
     background: #060406;
     border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 14px;
-    margin: 14px 0;
-    font-size: 13px;
-    line-height: 1.55;
-    color: #dfd0d5;
+    border-radius: 8px;
+    padding: 16px;
+    margin: 16px 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #e6d7dc;
   }
 
   .modalactions {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 16px;
+    gap: 12px;
+    margin-top: 18px;
   }
 
   .modalactions button, .modalactions a {
     flex: 1;
-    min-width: 160px;
+    min-width: 170px;
     text-align: center;
     text-decoration: none;
-    padding: 11px 14px;
+    padding: 13px 16px;
     border-radius: 6px;
     font-family: var(--fontmono);
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 800;
     cursor: pointer;
   }
@@ -908,67 +1053,185 @@
   </div>
 </header>
 
+<div class="navtabsbar" id="navtabsbar">
+  <button class="navtab active" data-view="command">COMMAND CENTER</button>
+  <button class="navtab" data-view="intel">LIVE THREAT INTEL</button>
+  <button class="navtab" data-view="matrix">ATTACK MATRIX</button>
+  <button class="navtab" data-view="manual">FIELD MANUAL</button>
+</div>
+
 <div class="container">
 
   <div id="lobbyview">
-    <div class="herogrid">
-      <div class="card">
-        <div class="mapwrap">
-          <canvas id="worldcanvas"></canvas>
-          <div class="mapoverlaytext">GLOBAL THREAT TELEMETRY // LIVE PACKET INTERCEPT</div>
-          <div class="mapstats">
-            <span>ACTIVE C2 NODES: 14</span>
-            <span>PACKETS INTERCEPTED: <strong id="pktcount" style="color:#fff">1,408</strong></span>
-            <span style="color:var(--green)">ZERO INSTALL // FREE PBQ LAB</span>
+
+    <!-- TAB 1: COMMAND CENTER -->
+    <div id="tabcommand">
+      <div class="herogrid">
+        <div class="card">
+          <div class="mapwrap">
+            <canvas id="worldcanvas"></canvas>
+            <div class="mapoverlaytext">GLOBAL SOC RADAR // LIVE PACKET INTERCEPT</div>
+            <div class="mapstats">
+              <span>ACTIVE C2 NODES: 14</span>
+              <span>PACKETS INTERCEPTED: <strong id="pktcount" style="color:#fff">1,408</strong></span>
+              <span style="color:var(--green)">BUILT FOR EVERYONE // FREE</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card briefbox">
+          <h1>Live Enterprise Breach &amp; Incident Command</h1>
+          <p>Step into an interactive cyber defense simulation built for everyone. Click live network nodes, trace multi system logs, intercept moving attack packets, and contain active breaches in real time.</p>
+          <div class="certstrip">
+            <span class="certpill">INTERACTIVE TOPOLOGY</span>
+            <span class="certpill">SEC+ SY0 801</span>
+            <span class="certpill">CYSA+ CS0 004</span>
+            <span class="certpill">PENTEST+ PT0 003</span>
+            <span class="certpill">AWS CCP</span>
+          </div>
+          <div class="statrow">
+            <div class="statbox">
+              <div class="statval" id="clearedstat">0 / 6</div>
+              <div class="statlbl">BREACHES CONTAINED</div>
+            </div>
+            <div class="statbox">
+              <div class="statval" id="srankstat">0</div>
+              <div class="statlbl">S RANKS EARNED</div>
+            </div>
+            <div class="statbox">
+              <div class="statval" style="color:var(--cyan)">LIVE</div>
+              <div class="statlbl">TACTICAL MODE</div>
+            </div>
           </div>
         </div>
       </div>
 
-      <div class="card briefbox">
-        <h1>Enterprise Breach &amp; PBQ Command</h1>
-        <p>Step into an active SOC war room. Click live network nodes, trace multi tab SIEM and CloudTrail logs, intercept moving attack packets, and contain breaches before integrity hits zero.</p>
-        <div class="certstrip">
-          <span class="certpill">SEC+ SY0 801</span>
-          <span class="certpill">CYSA+ CS0 004</span>
-          <span class="certpill">PENTEST+ PT0 003</span>
-          <span class="certpill">AWS CCP</span>
+      <div class="sectionhead">
+        <div class="sectiontitle">SELECT ACTIVE INCIDENT // FILTER BY SCENARIO OR CERT TRACK</div>
+        <div class="filtergroup" id="filtergroup">
+          <button class="filterbtn active" data-filter="ALL">ALL SCENARIOS (6)</button>
+          <button class="filterbtn" data-filter="SEC+">SEC+ SY0 801</button>
+          <button class="filterbtn" data-filter="CYSA+">CYSA+ CS0 004</button>
+          <button class="filterbtn" data-filter="PENTEST+">PENTEST+ PT0 003</button>
+          <button class="filterbtn" data-filter="AWS">AWS CCP</button>
         </div>
-        <div class="statrow">
-          <div class="statbox">
-            <div class="statval" id="clearedstat">0 / 6</div>
-            <div class="statlbl">BREACHES CONTAINED</div>
+      </div>
+
+      <div class="missionsgrid" id="missionsgrid"></div>
+    </div>
+
+    <!-- TAB 2: LIVE THREAT INTEL -->
+    <div id="tabintel" class="hidden">
+      <div class="intelgrid">
+        <div class="card">
+          <div class="sectiontitle" style="margin-bottom:16px">GLOBAL ATTACK VECTOR TELEMETRY (24H SENSOR STREAM)</div>
+          <div class="vectorrow">
+            <div class="vectorhead"><span>CREDENTIAL &amp; OAUTH TOKEN REPLAY</span><span style="color:var(--red)">38%</span></div>
+            <div class="vectortrack"><div class="vectorfill" style="width:38%"></div></div>
           </div>
-          <div class="statbox">
-            <div class="statval" id="srankstat">0</div>
-            <div class="statlbl">S RANKS EARNED</div>
+          <div class="vectorrow">
+            <div class="vectorhead"><span>RANSOMWARE &amp; ENCODED POWERSHELL</span><span style="color:var(--red)">27%</span></div>
+            <div class="vectortrack"><div class="vectorfill" style="width:27%"></div></div>
           </div>
-          <div class="statbox">
-            <div class="statval" style="color:var(--cyan)">PBQ</div>
-            <div class="statlbl">HANDS ON MODE</div>
+          <div class="vectorrow">
+            <div class="vectorhead"><span>PERIMETER ZERO DAY &amp; WEB SHELLS</span><span style="color:var(--amber)">19%</span></div>
+            <div class="vectortrack"><div class="vectorfill" style="width:19%;background:var(--amber)"></div></div>
+          </div>
+          <div class="vectorrow">
+            <div class="vectorhead"><span>COVERT DNS TUNNEL EXFILTRATION</span><span style="color:var(--cyan)">16%</span></div>
+            <div class="vectortrack"><div class="vectorfill" style="width:16%;background:var(--cyan)"></div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="sectiontitle" style="margin-bottom:14px">HIGH PRIORITY TARGETED PROTOCOLS</div>
+          <div class="matrixcard" style="margin-bottom:12px">
+            <div class="matrixtactic">TCP 445 // INTERNAL SMB</div>
+            <div class="matrixdesc">Used for lateral encryption spread between compromised endpoints and Active Directory controllers.</div>
+          </div>
+          <div class="matrixcard" style="margin-bottom:12px">
+            <div class="matrixtactic">UDP 53 // DNS TXT TUNNELING</div>
+            <div class="matrixdesc">Encodes stolen database archives into high entropy subdomain queries to bypass outbound firewall rules.</div>
+          </div>
+          <div class="matrixcard">
+            <div class="matrixtactic">HTTPS 443 // CLOUD IAM API</div>
+            <div class="matrixdesc">Abused via leaked access keys and stolen OAuth refresh tokens for silent S3 bucket exfiltration.</div>
           </div>
         </div>
       </div>
     </div>
 
-    <div class="sectionhead">
-      <div class="sectiontitle">SELECT ACTIVE INCIDENT // FILTER BY EXAM TRACK</div>
-      <div class="filtergroup" id="filtergroup">
-        <button class="filterbtn active" data-filter="ALL">ALL MISSIONS (6)</button>
-        <button class="filterbtn" data-filter="SEC+">SEC+ SY0 801</button>
-        <button class="filterbtn" data-filter="CYSA+">CYSA+ CS0 004</button>
-        <button class="filterbtn" data-filter="PENTEST+">PENTEST+ PT0 003</button>
-        <button class="filterbtn" data-filter="AWS">AWS CCP</button>
+    <!-- TAB 3: ATTACK MATRIX -->
+    <div id="tabmatrix" class="hidden">
+      <div class="sectionhead">
+        <div class="sectiontitle">ADVERSARY TACTICS &amp; TECHNIQUES COVERED ACROSS MISSIONS</div>
+      </div>
+      <div class="matrixgrid">
+        <div class="matrixcard">
+          <div class="matrixtactic">T1566 // INITIAL ACCESS</div>
+          <div class="matrixtech">Phishing &amp; Edge Exploits</div>
+          <div class="matrixdesc">Practiced in Ransomware Outbreak and Zero Day Edge Exploit via weaponized documents and unauthenticated web RCE.</div>
+        </div>
+        <div class="matrixcard">
+          <div class="matrixtactic">T1059 // EXECUTION</div>
+          <div class="matrixtech">Command &amp; Scripting Interpreters</div>
+          <div class="matrixdesc">Spot encoded PowerShell payloads, interactive reverse shells, and unsigned vendor update binaries in the Process Tree tab.</div>
+        </div>
+        <div class="matrixcard">
+          <div class="matrixtactic">T1078 // PRIVILEGE ESCALATION</div>
+          <div class="matrixtech">Valid Cloud Accounts &amp; Tokens</div>
+          <div class="matrixdesc">Investigate CloudTrail logs in AWS IAM Takeover and OAuth Token Theft to revoke compromised keys before mass data loss.</div>
+        </div>
+        <div class="matrixcard">
+          <div class="matrixtactic">T1021 // LATERAL MOVEMENT</div>
+          <div class="matrixtech">Remote SMB &amp; Internal Pivots</div>
+          <div class="matrixdesc">Use network topology alerts to quarantine infected servers before ransomware reaches ADDC01 or DBPROD.</div>
+        </div>
+        <div class="matrixcard">
+          <div class="matrixtactic">T1195 // SUPPLY CHAIN</div>
+          <div class="matrixtech">Compromised Software Packages</div>
+          <div class="matrixdesc">Identify SHA256 hash mismatches on third party mail gateway updates and sever downstream service principals.</div>
+        </div>
+        <div class="matrixcard">
+          <div class="matrixtactic">T1048 // EXFILTRATION</div>
+          <div class="matrixtech">Alternative Protocol &amp; DNS Tunneling</div>
+          <div class="matrixdesc">Detect covert UDP 53 data streams and unauthorized SMTP forwarding rules at the perimeter firewall.</div>
+        </div>
       </div>
     </div>
 
-    <div class="missionsgrid" id="missionsgrid"></div>
+    <!-- TAB 4: FIELD MANUAL -->
+    <div id="tabmanual" class="hidden">
+      <div class="sectionhead">
+        <div class="sectiontitle">HOW TO PLAY // 60 SECOND INCIDENT COMMAND BRIEFING</div>
+      </div>
+      <div class="manualgrid">
+        <div class="card">
+          <div class="stepnum">STEP 01 // INSPECT TELEMETRY</div>
+          <div class="mtitle">Read the Live Logs</div>
+          <p class="mdesc">Switch between SIEM Alerts, Process Tree, Network &amp; DNS, and CloudTrail tabs to spot which server is compromised and what the attacker is doing.</p>
+        </div>
+        <div class="card">
+          <div class="stepnum">STEP 02 // TARGET THE NODE</div>
+          <div class="mtitle">Click the Server on the Map</div>
+          <p class="mdesc">Click directly on the pulsing server node (such as WEB01, ADDC01, or AWSIAM) on the live network topology map to lock your target.</p>
+        </div>
+        <div class="card">
+          <div class="stepnum">STEP 03 // CONTAIN THE BREACH</div>
+          <div class="mtitle">Execute Countermeasures</div>
+          <p class="mdesc">Trigger Quarantine Host, Kill Rogue Process, Block C2 Egress, or Revoke IAM Key from your command dock—or deploy Packet Freeze and Deep Scan when under pressure.</p>
+        </div>
+      </div>
+    </div>
+
   </div>
 
+  <!-- ACTIVE MISSION VIEW -->
   <div id="gameview" class="hidden">
     <div class="hudbar">
       <div class="hudbox">
         <div class="hudlbl">ACTIVE INCIDENT</div>
-        <div class="hudval" id="hudtitle" style="font-size:15px;color:#fff">RANSOMWARE OUTBREAK</div>
+        <div class="hudval" id="hudtitle" style="font-size:17px;color:#fff">RANSOMWARE OUTBREAK</div>
       </div>
       <div class="hudbox">
         <div class="hudlbl">NETWORK INTEGRITY</div>
@@ -987,12 +1250,12 @@
 
     <div class="objectivebanner">
       <div class="objtext"><span id="objbadge">PHASE 1 OBJECTIVE:</span><span id="objdesc" style="color:#fff">Inspect telemetry and contain the entry point.</span></div>
-      <div style="font-family:var(--fontmono);font-size:11px;color:var(--muted)">CLICK A SERVER NODE ON THE MAP TO TARGET IT</div>
+      <div style="font-family:var(--fontmono);font-size:12px;color:var(--muted)">CLICK A SERVER NODE ON THE MAP TO TARGET IT</div>
     </div>
 
     <div class="playgrid">
       <div class="card">
-        <div class="sectiontitle" style="margin-bottom:8px">LIVE ENTERPRISE NETWORK TOPOLOGY</div>
+        <div class="sectiontitle" style="margin-bottom:10px">LIVE ENTERPRISE NETWORK TOPOLOGY</div>
         <div class="topocanvaswrap">
           <canvas id="topocanvas"></canvas>
         </div>
@@ -1003,7 +1266,7 @@
       </div>
 
       <div class="card">
-        <div class="sectiontitle" style="margin-bottom:8px">MULTI SYSTEM TELEMETRY CONSOLE</div>
+        <div class="sectiontitle" style="margin-bottom:10px">MULTI SYSTEM TELEMETRY CONSOLE</div>
         <div class="tabrow" id="tabrow">
           <button class="tabbtn active" data-tab="siem">SIEM ALERTS</button>
           <button class="tabbtn" data-tab="proc">PROCESS TREE</button>
@@ -1043,18 +1306,18 @@
         <div class="abilitybtns">
           <button class="abbtn" id="abfreeze">
             PACKET FREEZE
-            <br><span style="font-size:9px;color:var(--muted)">PAUSE CLOCK 10S</span>
+            <br><span style="font-size:10px;color:var(--muted)">PAUSE CLOCK 10S</span>
           </button>
           <button class="abbtn" id="abscan">
             DEEP SCAN
-            <br><span style="font-size:9px;color:var(--muted)">HIGHLIGHT CLUE</span>
+            <br><span style="font-size:10px;color:var(--muted)">HIGHLIGHT CLUE</span>
           </button>
           <button class="abbtn" id="abauto">
             AUTO SHIELD
-            <br><span style="font-size:9px;color:var(--muted)">RESTORE +15% HP</span>
+            <br><span style="font-size:10px;color:var(--muted)">RESTORE +15% HP</span>
           </button>
         </div>
-        <div style="margin-top:14px;font-family:var(--fontmono);font-size:11px;color:var(--muted);line-height:1.45">
+        <div style="margin-top:16px;font-family:var(--fontmono);font-size:12px;color:var(--muted);line-height:1.5">
           TIP: Wrong containment actions or targeting healthy servers drains Network Integrity. Use Deep Scan if you need a log clue highlighted.
         </div>
       </div>
@@ -1066,8 +1329,8 @@
 <div class="modalbackdrop hidden" id="debriefmodal">
   <div class="modalcard">
     <div class="rankbadge" id="debriefrank">S RANK // INCIDENT COMMANDER</div>
-    <h2 id="debrieftitle" style="font-size:22px;margin-bottom:4px">Ransomware Outbreak Contained</h2>
-    <div id="debriefmeta" style="font-family:var(--fontmono);font-size:12px;color:var(--cyan)">INTEGRITY: 95% // TIME LEFT: 01:14</div>
+    <h2 id="debrieftitle" style="font-size:24px;margin-bottom:6px">Ransomware Outbreak Contained</h2>
+    <div id="debriefmeta" style="font-family:var(--fontmono);font-size:13px;color:var(--cyan)">INTEGRITY: 95% // TIME LEFT: 01:14</div>
     <div class="debriefbox" id="debriefbody"></div>
     <div class="modalactions">
       <button class="btnprimary" id="copyscorebtn">COPY SCORECARD FOR LINKEDIN</button>
@@ -1565,7 +1828,7 @@ const MISSIONS = [
 ];
 
 const NODES = [
-  { id: 'EDGEFW', label: 'EDGEFW', role: 'Perimeter Firewall', rx: 0.16, ry: 0.50 },
+  { id: 'EDGEFW', label: 'EDGEFW', role: 'Perimeter Firewall', rx: 0.15, ry: 0.50 },
   { id: 'WEB01',  label: 'WEB01',  role: 'Public App Tier',   rx: 0.42, ry: 0.24 },
   { id: 'MAILGW', label: 'MAILGW', role: 'Secure Mail Relay', rx: 0.42, ry: 0.76 },
   { id: 'ADDC01', label: 'ADDC01', role: 'Domain Controller', rx: 0.68, ry: 0.24 },
@@ -1599,6 +1862,29 @@ let state = {
   timerInterval: null,
   progress: JSON.parse(localStorage.getItem('coderedprogress') || '{}')
 };
+
+/* Top Navigation Tab Switching */
+document.getElementById('navtabsbar').addEventListener('click', e => {
+  if (!e.target.classList.contains('navtab')) return;
+  AudioEngine.play('click');
+  const view = e.target.dataset.view;
+
+  document.querySelectorAll('.navtab').forEach(t => t.classList.remove('active'));
+  e.target.classList.add('active');
+
+  if (state.activeMission) {
+    exitToLobby();
+  }
+
+  ['tabcommand', 'tabintel', 'tabmatrix', 'tabmanual'].forEach(id => {
+    document.getElementById(id).classList.add('hidden');
+  });
+  document.getElementById('tab' + view).classList.remove('hidden');
+
+  if (view === 'command') {
+    resizeCanvases();
+  }
+});
 
 function renderLobby() {
   const grid = document.getElementById('missionsgrid');
@@ -1673,6 +1959,7 @@ function startMission(id) {
   state.usedAbilities = { freeze: false, scan: false, auto: false };
 
   document.getElementById('lobbyview').classList.add('hidden');
+  document.getElementById('navtabsbar').classList.add('hidden');
   document.getElementById('gameview').classList.remove('hidden');
   document.getElementById('abortbtn').classList.remove('hidden');
   document.getElementById('defcontext').textContent = 'CONDITION 1 // ACTIVE BREACH';
@@ -1924,7 +2211,7 @@ function endMission(won) {
     AudioEngine.play('bad');
   }
 
-  bodyEl.innerHTML = `<strong>INCIDENT COMMANDER &amp; EXAM DEBRIEF:</strong><br><br>${m.debrief}`;
+  bodyEl.innerHTML = `<strong>INCIDENT COMMANDER &amp; TECHNICAL DEBRIEF:</strong><br><br>${m.debrief}`;
   modal.classList.remove('hidden');
 
   document.getElementById('copyscorebtn').onclick = () => {
@@ -1944,6 +2231,7 @@ function exitToLobby() {
   document.getElementById('gameview').classList.add('hidden');
   document.getElementById('abortbtn').classList.add('hidden');
   document.getElementById('lobbyview').classList.remove('hidden');
+  document.getElementById('navtabsbar').classList.remove('hidden');
   document.getElementById('defcontext').textContent = 'CONDITION 2 // HIGH ALERT';
   resizeCanvases();
   renderLobby();
@@ -1952,10 +2240,12 @@ function exitToLobby() {
 document.getElementById('backlobbybtn').addEventListener('click', exitToLobby);
 document.getElementById('abortbtn').addEventListener('click', exitToLobby);
 
+/* Canvas 1: Upgraded SOC Global Radar & Continent Map */
 const worldCanvas = document.getElementById('worldcanvas');
 const wCtx = worldCanvas.getContext('2d');
 let arcs = [];
 let pktTotal = 1408;
+let radarAngle = 0;
 
 function resizeCanvases() {
   if (worldCanvas && worldCanvas.parentElement) {
@@ -1977,20 +2267,25 @@ function resizeCanvases() {
 }
 window.addEventListener('resize', resizeCanvases);
 
+const SOC_HUBS = [
+  { name: 'US EAST // IAD', x: 0.25, y: 0.40 },
+  { name: 'US WEST // SFO', x: 0.14, y: 0.42 },
+  { name: 'EU WEST // LHR', x: 0.46, y: 0.31 },
+  { name: 'EU CENT // FRA', x: 0.52, y: 0.34 },
+  { name: 'APAC // NRT',    x: 0.81, y: 0.41 },
+  { name: 'SA EAST // GRU', x: 0.33, y: 0.72 },
+  { name: 'AU EAST // SYD', x: 0.84, y: 0.74 }
+];
+
 function spawnArc() {
-  const hubs = [
-    { x: 0.22, y: 0.38 }, { x: 0.28, y: 0.44 }, { x: 0.48, y: 0.32 },
-    { x: 0.55, y: 0.36 }, { x: 0.74, y: 0.40 }, { x: 0.82, y: 0.68 },
-    { x: 0.33, y: 0.70 }, { x: 0.62, y: 0.52 }
-  ];
-  const a = hubs[Math.floor(Math.random() * hubs.length)];
-  let b = hubs[Math.floor(Math.random() * hubs.length)];
-  if (a === b) b = hubs[(hubs.indexOf(a) + 1) % hubs.length];
+  const a = SOC_HUBS[Math.floor(Math.random() * SOC_HUBS.length)];
+  let b = SOC_HUBS[Math.floor(Math.random() * SOC_HUBS.length)];
+  if (a === b) b = SOC_HUBS[(SOC_HUBS.indexOf(a) + 1) % SOC_HUBS.length];
   arcs.push({
     x1: a.x, y1: a.y, x2: b.x, y2: b.y,
     progress: 0,
-    speed: 0.012 + Math.random() * 0.015,
-    color: Math.random() > 0.25 ? '#ff2a4b' : '#00e5ff'
+    speed: 0.011 + Math.random() * 0.012,
+    color: Math.random() > 0.28 ? '#ff2a4b' : '#00e5ff'
   });
 }
 
@@ -1999,30 +2294,75 @@ function drawWorldMap() {
   const h = worldCanvas.height;
   wCtx.clearRect(0, 0, w, h);
 
-  wCtx.strokeStyle = 'rgba(255, 42, 75, 0.08)';
+  /* Tactical Grid */
+  wCtx.strokeStyle = 'rgba(255, 42, 75, 0.07)';
   wCtx.lineWidth = 1;
-  for (let x = 0; x < w; x += 36) {
+  for (let x = 0; x < w; x += 40) {
     wCtx.beginPath(); wCtx.moveTo(x, 0); wCtx.lineTo(x, h); wCtx.stroke();
   }
-  for (let y = 0; y < h; y += 36) {
+  for (let y = 0; y < h; y += 40) {
     wCtx.beginPath(); wCtx.moveTo(0, y); wCtx.lineTo(w, y); wCtx.stroke();
   }
 
-  const landmasses = [
-    [0.14,0.28,0.16,0.22], [0.27,0.60,0.09,0.22],
-    [0.45,0.24,0.14,0.18], [0.48,0.48,0.11,0.24],
-    [0.64,0.26,0.22,0.24], [0.78,0.64,0.10,0.14]
+  /* Detailed Continent Polygons */
+  const continents = [
+    [[0.09,0.24],[0.27,0.22],[0.30,0.38],[0.23,0.50],[0.15,0.47],[0.11,0.34]],
+    [[0.27,0.55],[0.36,0.58],[0.38,0.74],[0.31,0.85],[0.27,0.72]],
+    [[0.43,0.22],[0.57,0.20],[0.58,0.38],[0.45,0.39]],
+    [[0.45,0.43],[0.56,0.43],[0.59,0.64],[0.52,0.78],[0.47,0.62]],
+    [[0.59,0.22],[0.85,0.24],[0.86,0.49],[0.71,0.54],[0.61,0.44]],
+    [[0.77,0.64],[0.89,0.64],[0.88,0.80],[0.78,0.79]]
   ];
-  wCtx.fillStyle = 'rgba(255, 42, 75, 0.09)';
-  wCtx.strokeStyle = 'rgba(255, 42, 75, 0.25)';
-  landmasses.forEach(([rx, ry, rw, rh]) => {
+
+  wCtx.fillStyle = 'rgba(255, 42, 75, 0.11)';
+  wCtx.strokeStyle = 'rgba(255, 42, 75, 0.34)';
+  wCtx.lineWidth = 1.4;
+  continents.forEach(poly => {
     wCtx.beginPath();
-    wCtx.roundRect(rx * w, ry * h, rw * w, rh * h, 14);
+    poly.forEach(([px, py], i) => {
+      if (i === 0) wCtx.moveTo(px * w, py * h);
+      else wCtx.lineTo(px * w, py * h);
+    });
+    wCtx.closePath();
     wCtx.fill();
     wCtx.stroke();
   });
 
-  if (Math.random() < 0.08 && arcs.length < 10) {
+  /* Rotating Radar Sweep */
+  radarAngle += 0.015;
+  const cx = w * 0.5;
+  const cy = h * 0.5;
+  const rad = Math.max(w, h) * 0.6;
+  const grad = wCtx.createRadialGradient(cx, cy, 10, cx, cy, rad);
+  grad.addColorStop(0, 'rgba(0, 229, 255, 0.06)');
+  grad.addColorStop(1, 'rgba(255, 42, 75, 0)');
+  wCtx.fillStyle = grad;
+  wCtx.beginPath();
+  wCtx.moveTo(cx, cy);
+  wCtx.arc(cx, cy, rad, radarAngle, radarAngle + 0.45);
+  wCtx.closePath();
+  wCtx.fill();
+
+  /* SOC Hub Markers */
+  SOC_HUBS.forEach(hub => {
+    const hx = hub.x * w;
+    const hy = hub.y * h;
+    wCtx.fillStyle = '#00e5ff';
+    wCtx.beginPath();
+    wCtx.arc(hx, hy, 3, 0, Math.PI * 2);
+    wCtx.fill();
+
+    wCtx.strokeStyle = 'rgba(0, 229, 255, 0.35)';
+    wCtx.beginPath();
+    wCtx.arc(hx, hy, 7, 0, Math.PI * 2);
+    wCtx.stroke();
+
+    wCtx.fillStyle = 'rgba(245, 237, 240, 0.72)';
+    wCtx.font = 'bold 10px Courier New, monospace';
+    wCtx.fillText(hub.name, hx + 10, hy + 3);
+  });
+
+  if (Math.random() < 0.08 && arcs.length < 9) {
     spawnArc();
     pktTotal += Math.floor(Math.random() * 5) + 1;
     const pktEl = document.getElementById('pktcount');
@@ -2033,23 +2373,23 @@ function drawWorldMap() {
     arc.progress += arc.speed;
     const sx = arc.x1 * w, sy = arc.y1 * h;
     const ex = arc.x2 * w, ey = arc.y2 * h;
-    const cx = (sx + ex) / 2;
-    const cy = Math.min(sy, ey) - 45;
+    const mx = (sx + ex) / 2;
+    const my = Math.min(sy, ey) - 48;
 
-    wCtx.strokeStyle = arc.color === '#ff2a4b' ? 'rgba(255, 42, 75, 0.28)' : 'rgba(0, 229, 255, 0.25)';
-    wCtx.lineWidth = 1.5;
+    wCtx.strokeStyle = arc.color === '#ff2a4b' ? 'rgba(255, 42, 75, 0.35)' : 'rgba(0, 229, 255, 0.3)';
+    wCtx.lineWidth = 1.6;
     wCtx.beginPath();
     wCtx.moveTo(sx, sy);
-    wCtx.quadraticCurveTo(cx, cy, ex, ey);
+    wCtx.quadraticCurveTo(mx, my, ex, ey);
     wCtx.stroke();
 
     const t = Math.min(1, arc.progress);
-    const px = (1 - t) * (1 - t) * sx + 2 * (1 - t) * t * cx + t * t * ex;
-    const py = (1 - t) * (1 - t) * sy + 2 * (1 - t) * t * cy + t * t * ey;
+    const px = (1 - t) * (1 - t) * sx + 2 * (1 - t) * t * mx + t * t * ex;
+    const py = (1 - t) * (1 - t) * sy + 2 * (1 - t) * t * my + t * t * ey;
 
     wCtx.fillStyle = arc.color;
     wCtx.beginPath();
-    wCtx.arc(px, py, 3.2, 0, Math.PI * 2);
+    wCtx.arc(px, py, 3.6, 0, Math.PI * 2);
     wCtx.fill();
 
     if (arc.progress >= 1.15) arcs.splice(idx, 1);
@@ -2058,6 +2398,7 @@ function drawWorldMap() {
   requestAnimationFrame(drawWorldMap);
 }
 
+/* Canvas 2: Interactive Topology Map with Vector Server Icons */
 const topoCanvas = document.getElementById('topocanvas');
 const tCtx = topoCanvas.getContext('2d');
 let pulsePhase = 0;
@@ -2072,13 +2413,71 @@ topoCanvas.addEventListener('click', e => {
     const nx = node.rx * topoCanvas.width;
     const ny = node.ry * topoCanvas.height;
     const dist = Math.hypot(mx - nx, my - ny);
-    if (dist <= 34) {
+    if (dist <= 38) {
       AudioEngine.play('click');
       state.selectedNode = node.id;
       updateSelectedNodeLabel();
     }
   });
 });
+
+function drawNodeGlyph(ctx, id, nx, ny, color) {
+  ctx.strokeStyle = color;
+  ctx.fillStyle = color;
+  ctx.lineWidth = 1.8;
+
+  if (id === 'EDGEFW') {
+    /* Shield Glyph */
+    ctx.beginPath();
+    ctx.moveTo(nx, ny - 10);
+    ctx.lineTo(nx + 9, ny - 6);
+    ctx.lineTo(nx + 7, ny + 5);
+    ctx.lineTo(nx, ny + 11);
+    ctx.lineTo(nx - 7, ny + 5);
+    ctx.lineTo(nx - 9, ny - 6);
+    ctx.closePath();
+    ctx.stroke();
+  } else if (id === 'WEB01') {
+    /* Server Rack Glyph */
+    ctx.strokeRect(nx - 9, ny - 9, 18, 7);
+    ctx.strokeRect(nx - 9, ny + 1, 18, 7);
+    ctx.fillRect(nx - 6, ny - 6, 2, 2);
+    ctx.fillRect(nx - 6, ny + 4, 2, 2);
+  } else if (id === 'MAILGW') {
+    /* Envelope Glyph */
+    ctx.strokeRect(nx - 9, ny - 7, 18, 14);
+    ctx.beginPath();
+    ctx.moveTo(nx - 9, ny - 7);
+    ctx.lineTo(nx, ny + 1);
+    ctx.lineTo(nx + 9, ny - 7);
+    ctx.stroke();
+  } else if (id === 'ADDC01') {
+    /* Key / Lock Glyph */
+    ctx.strokeRect(nx - 7, ny - 2, 14, 10);
+    ctx.beginPath();
+    ctx.arc(nx, ny - 2, 5, Math.PI, 0);
+    ctx.stroke();
+  } else if (id === 'DBPROD') {
+    /* Database Cylinder Glyph */
+    ctx.beginPath();
+    ctx.ellipse(nx, ny - 6, 9, 4, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(nx - 9, ny - 6);
+    ctx.lineTo(nx - 9, ny + 6);
+    ctx.ellipse(nx, ny + 6, 9, 4, 0, 0, Math.PI);
+    ctx.lineTo(nx + 9, ny - 6);
+    ctx.stroke();
+  } else if (id === 'AWSIAM') {
+    /* Cloud Glyph */
+    ctx.beginPath();
+    ctx.arc(nx - 4, ny + 2, 5, Math.PI * 0.5, Math.PI * 1.5);
+    ctx.arc(nx + 1, ny - 2, 6, Math.PI, 0);
+    ctx.arc(nx + 6, ny + 2, 4, Math.PI * 1.5, Math.PI * 0.5);
+    ctx.closePath();
+    ctx.stroke();
+  }
+}
 
 function drawTopoMap() {
   if (!state.activeMission) {
@@ -2091,7 +2490,7 @@ function drawTopoMap() {
   if (w === 0 || h === 0) resizeCanvases();
 
   tCtx.clearRect(0, 0, w, h);
-  pulsePhase += state.frozen ? 0.005 : 0.035;
+  pulsePhase += state.frozen ? 0.005 : 0.032;
 
   const step = state.activeMission.steps[state.stepIndex];
   const targetId = step ? step.targetNode : null;
@@ -2103,8 +2502,8 @@ function drawTopoMap() {
     const x2 = nB.rx * w, y2 = nB.ry * h;
 
     const isHot = (idA === targetId || idB === targetId);
-    tCtx.strokeStyle = isHot ? 'rgba(255, 42, 75, 0.55)' : 'rgba(156, 130, 139, 0.25)';
-    tCtx.lineWidth = isHot ? 2.2 : 1.4;
+    tCtx.strokeStyle = isHot ? 'rgba(255, 42, 75, 0.6)' : 'rgba(176, 150, 159, 0.28)';
+    tCtx.lineWidth = isHot ? 2.5 : 1.6;
     tCtx.beginPath();
     tCtx.moveTo(x1, y1);
     tCtx.lineTo(x2, y2);
@@ -2115,7 +2514,7 @@ function drawTopoMap() {
     const py = y1 + (y2 - y1) * t;
     tCtx.fillStyle = isHot ? '#ff2a4b' : '#00e5ff';
     tCtx.beginPath();
-    tCtx.arc(px, py, isHot ? 3.8 : 2.4, 0, Math.PI * 2);
+    tCtx.arc(px, py, isHot ? 4.4 : 2.8, 0, Math.PI * 2);
     tCtx.fill();
   });
 
@@ -2126,9 +2525,9 @@ function drawTopoMap() {
     const isSelected = node.id === state.selectedNode;
 
     if (isTarget) {
-      const haloR = 28 + Math.sin(pulsePhase * 3) * 6;
-      tCtx.strokeStyle = 'rgba(255, 42, 75, 0.65)';
-      tCtx.lineWidth = 2;
+      const haloR = 32 + Math.sin(pulsePhase * 3) * 6;
+      tCtx.strokeStyle = 'rgba(255, 42, 75, 0.7)';
+      tCtx.lineWidth = 2.2;
       tCtx.beginPath();
       tCtx.arc(nx, ny, haloR, 0, Math.PI * 2);
       tCtx.stroke();
@@ -2136,28 +2535,30 @@ function drawTopoMap() {
 
     if (isSelected) {
       tCtx.strokeStyle = '#00e5ff';
-      tCtx.lineWidth = 2.5;
+      tCtx.lineWidth = 2.8;
       tCtx.beginPath();
-      tCtx.arc(nx, ny, 26, 0, Math.PI * 2);
+      tCtx.arc(nx, ny, 29, 0, Math.PI * 2);
       tCtx.stroke();
     }
 
-    tCtx.fillStyle = isTarget ? '#2b0912' : '#120d12';
-    tCtx.strokeStyle = isTarget ? '#ff2a4b' : (isSelected ? '#00e5ff' : '#6b1d32');
-    tCtx.lineWidth = 2;
+    tCtx.fillStyle = isTarget ? '#2e0914' : '#140e14';
+    tCtx.strokeStyle = isTarget ? '#ff2a4b' : (isSelected ? '#00e5ff' : '#752038');
+    tCtx.lineWidth = 2.2;
     tCtx.beginPath();
-    tCtx.arc(nx, ny, 20, 0, Math.PI * 2);
+    tCtx.arc(nx, ny, 23, 0, Math.PI * 2);
     tCtx.fill();
     tCtx.stroke();
 
-    tCtx.fillStyle = '#ffffff';
-    tCtx.font = 'bold 11px Courier New, monospace';
-    tCtx.textAlign = 'center';
-    tCtx.fillText(node.label, nx, ny + 34);
+    drawNodeGlyph(tCtx, node.id, nx, ny, isTarget ? '#ff8095' : '#00e5ff');
 
-    tCtx.fillStyle = isTarget ? '#ff8095' : '#9c828b';
-    tCtx.font = '10px Courier New, monospace';
-    tCtx.fillText(node.role, nx, ny + 46);
+    tCtx.fillStyle = '#ffffff';
+    tCtx.font = 'bold 13px Courier New, monospace';
+    tCtx.textAlign = 'center';
+    tCtx.fillText(node.label, nx, ny + 40);
+
+    tCtx.fillStyle = isTarget ? '#ff94a6' : '#b0969f';
+    tCtx.font = '11px Courier New, monospace';
+    tCtx.fillText(node.role, nx, ny + 54);
   });
 
   requestAnimationFrame(drawTopoMap);
