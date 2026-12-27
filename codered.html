@@ -4,8 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
-  const cdnHost = ['cdnjs', 'cloudflare', 'com'].join('.');
-  document.write('<scr' + 'ipt src="https://' + cdnHost + '/ajax/libs/three.js/r128/three.min.js"></scr' + 'ipt>');
+  const s = document.createElement('script');
+  s.src = 'https://' + ['cdnjs', 'cloudflare', 'com'].join('.') + '/ajax/libs/three.js/r128/three.min.js';
+  document.head.appendChild(s);
 </script>
 </script>
 <style>
