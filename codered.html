@@ -2780,16 +2780,37 @@ function renderPbqWorkspace() {
   ws.innerHTML = '';
 
   if (q.type === 'zones') {
+    let selectedChip = null;
+    const tip = document.createElement('div');
+    tip.style.cssText = 'font-family:var(--fontmono);font-size:11px;color:var(--cyan);margin-bottom:10px';
+    tip.textContent = 'DRAG CHIPS INTO ZONES (MOBILE: TAP A CHIP TO SELECT, THEN TAP ANY ZONE BOX)';
+    ws.appendChild(tip);
+
     const bank = document.createElement('div');
     bank.className = 'dragbank'; bank.id = 'dragbank';
+    bank.addEventListener('click', e => {
+      if (e.target === bank && selectedChip) {
+        bank.appendChild(selectedChip);
+        selectedChip.style.outline = '';
+        selectedChip = null;
+      }
+    });
+
     q.items.forEach(item => {
       const chip = document.createElement('div');
       chip.className = 'dragchip'; chip.draggable = true; chip.textContent = item;
       chip.addEventListener('dragstart', () => { state.draggedChip = chip; });
-      chip.addEventListener('click', () => {
-        const zones = Array.from(document.querySelectorAll('.zonebox'));
-        if (chip.parentElement.id === 'dragbank') zones[0].appendChild(chip);
-        else { const zIdx = zones.indexOf(chip.parentElement); if (zIdx < zones.length - 1) zones[zIdx + 1].appendChild(chip); else bank.appendChild(chip); }
+      chip.addEventListener('click', e => {
+        e.stopPropagation();
+        AudioEngine.play('click');
+        if (selectedChip === chip) {
+          chip.style.outline = '';
+          selectedChip = null;
+        } else {
+          if (selectedChip) selectedChip.style.outline = '';
+          selectedChip = chip;
+          chip.style.outline = '2px solid var(--amber)';
+        }
       });
       bank.appendChild(chip);
     });
@@ -2803,6 +2824,14 @@ function renderPbqWorkspace() {
       box.innerHTML = `<div class="zonetitle">${z.name}</div>`;
       box.addEventListener('dragover', e => e.preventDefault());
       box.addEventListener('drop', e => { e.preventDefault(); if (state.draggedChip) box.appendChild(state.draggedChip); });
+      box.addEventListener('click', () => {
+        if (selectedChip) {
+          AudioEngine.play('click');
+          box.appendChild(selectedChip);
+          selectedChip.style.outline = '';
+          selectedChip = null;
+        }
+      });
       zGrid.appendChild(box);
     });
     ws.appendChild(zGrid);
@@ -2823,11 +2852,16 @@ function renderPbqWorkspace() {
         <span style="font-family:var(--fontmono);font-weight:800;color:var(--cyan)">&gt;_</span>
         <input id="cliinputbox" type="text" placeholder="Type exact IR command here..." autocomplete="off" style="flex:1;background:transparent;border:none;outline:none;color:#fff;font-family:var(--fontmono);font-size:14px">
       </div>
-      <div style="font-family:var(--fontmono);font-size:12px;color:var(--amber)">HINT: ${q.hint}</div>
+      <button type="button" class="btnsecondary" id="toggleclihintbtn" style="padding:7px 12px;font-size:11px;border-color:var(--amber);color:var(--amber)">SHOW COMMAND HINT</button>
+      <div id="clihinttext" class="hidden" style="font-family:var(--fontmono);font-size:12px;color:var(--amber);margin-top:8px">HINT: ${q.hint}</div>
     `;
     const inp = document.getElementById('cliinputbox');
     inp.focus();
     inp.addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('submitpbqbtn').click(); });
+    document.getElementById('toggleclihintbtn').onclick = () => {
+      AudioEngine.play('click');
+      document.getElementById('clihinttext').classList.toggle('hidden');
+    };
   } else if (q.type === 'pcap') {
     state.selectedPcapId = null;
     const list = document.createElement('div');
