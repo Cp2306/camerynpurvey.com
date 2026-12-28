@@ -1847,6 +1847,7 @@ function init3DWorld() {
   const container = document.getElementById('threecontainer');
   if (threeRenderer) {
     threeRenderer.dispose();
+    threeRenderer.forceContextLoss();
     threeRenderer = null;
   }
   container.innerHTML = '';
