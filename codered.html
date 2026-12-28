@@ -1003,7 +1003,7 @@ const PBQ_LABS = [
         zones: [{ id: 'OT', name: 'OT CONTROL ZONE', expected: ['Factory Floor PLC', 'SCADA HMI Workstation'] }, { id: 'IDMZ', name: 'INDUSTRIAL DMZ', expected: ['Industrial Data Diode'] }, { id: 'IT', name: 'ENTERPRISE IT LAN', expected: ['Corporate ERP Billing Server'] }],
         explanation: 'SY0-801 Domain 3.0: An industrial DMZ with unidirectional data diodes isolates critical PLCs/SCADA from enterprise IT networks.' },
       { type: 'zones', title: 'SOC Monitoring & Sensor Placement', prompt: 'Place each monitoring tool in the optimal network location.',
-        items: ['External Honeypot', 'Network TAP / SPAN Mirror', 'Offline Cold Backup Vault'],
+        items: ['External Honeypot', 'Network TAP / SPAN Mirror', 'Offline Cold Backup Vault', 'Endpoint EDR Agent'],
         zones: [{ id: 'PERIM', name: 'PERIMETER DECEPTION', expected: ['External Honeypot'] }, { id: 'CORE', name: 'CORE SWITCH TAP', expected: ['Network TAP / SPAN Mirror'] }, { id: 'VAULT', name: 'IMMUTABLE STORAGE', expected: ['Offline Cold Backup Vault', 'Endpoint EDR Agent'] }],
         explanation: 'SY0-801 Domain 4.0: Honeypots lure external scanners at the perimeter, TAPs mirror core switch traffic, and backups stay air-gapped.' },
       { type: 'zones', title: 'Physical Security Defense-in-Depth', prompt: 'Assign each physical control to its facility security ring.',
