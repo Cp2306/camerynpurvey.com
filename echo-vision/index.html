@@ -6,19 +6,19 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#03060c" />
-  <title>ECHO//VISION | Real-Time Sonar &amp; Tactical Visor</title>
+  <title>ECHO//VISION | Real-Time NetHack AR &amp; Quick-Hack Visor</title>
 
   <style>
     :root {
       --bg: #03060c;
-      --panel: rgba(8, 14, 26, 0.85);
-      --border: rgba(0, 229, 255, 0.3);
+      --panel: rgba(7, 13, 24, 0.88);
+      --border: rgba(0, 230, 118, 0.32);
+      --accent: #00e676;
       --cyan: #00e5ff;
-      --emerald: #00e676;
       --amber: #ffaa00;
       --crimson: #ff2a4b;
       --text: #e6f1ff;
-      --muted: #7f92b0;
+      --muted: #8499b8;
       --font-mono: 'SF Mono', 'Fira Code', 'Consolas', monospace;
       --font-sans: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
     }
@@ -40,10 +40,7 @@
       font-family: var(--font-sans);
     }
 
-    /* Hidden Raw Video + Processing Canvases */
-    #raw-video, #proc-canvas {
-      display: none;
-    }
+    #raw-video, #proc-canvas { display: none; }
 
     #visor-canvas {
       position: fixed;
@@ -54,7 +51,6 @@
       touch-action: none;
     }
 
-    /* Tactical HUD Overlay */
     .hud {
       position: fixed;
       inset: 0;
@@ -63,13 +59,13 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: calc(env(safe-area-inset-top, 12px) + 12px) 16px calc(env(safe-area-inset-bottom, 12px) + 16px);
+      padding: calc(env(safe-area-inset-top, 10px) + 10px) 14px calc(env(safe-area-inset-bottom, 12px) + 14px);
     }
 
     .interactive { pointer-events: auto; }
     .hidden { display: none !important; }
 
-    /* Top Bar */
+    /* Top Command Header */
     .top-bar {
       display: flex;
       justify-content: space-between;
@@ -82,7 +78,7 @@
       border: 1px solid var(--border);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      padding: 8px 12px;
+      padding: 7px 12px;
       border-radius: 10px;
       display: flex;
       align-items: center;
@@ -93,9 +89,9 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--cyan);
-      box-shadow: 0 0 10px var(--cyan);
-      animation: blink 1.6s infinite;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      animation: blink 1.5s infinite;
     }
 
     @keyframes blink {
@@ -106,146 +102,197 @@
     .brand-name {
       font-family: var(--font-mono);
       font-weight: 800;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       letter-spacing: 1.5px;
     }
 
-    .brand-name span { color: var(--cyan); }
+    .brand-name span { color: var(--accent); }
 
-    .top-actions {
-      display: flex;
-      gap: 6px;
-    }
+    .top-actions { display: flex; gap: 6px; }
 
     .chip-btn {
       background: var(--panel);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       color: var(--text);
       font-family: var(--font-mono);
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
-      padding: 8px 10px;
-      border-radius: 10px;
+      padding: 7px 9px;
+      border-radius: 9px;
       cursor: pointer;
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
     }
 
     .chip-btn.active {
-      border-color: var(--emerald);
-      color: var(--emerald);
-      box-shadow: 0 0 12px rgba(0, 230, 118, 0.25);
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
-    .chip-btn.hunt-active {
-      border-color: var(--crimson);
-      color: #ff6b81;
-      box-shadow: 0 0 14px rgba(255, 42, 75, 0.3);
-    }
-
-    /* Status Sub-Bar */
-    .sub-bar {
+    /* Telemetry & Meter Bars */
+    .meters-wrap {
       margin-top: 8px;
-      background: rgba(3, 6, 12, 0.75);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .meter-box {
+      background: rgba(4, 8, 16, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 8px;
-      padding: 6px 12px;
+      padding: 6px 10px;
+      backdrop-filter: blur(8px);
+    }
+
+    .meter-label {
+      display: flex;
+      justify-content: space-between;
       font-family: var(--font-mono);
-      font-size: 0.68rem;
+      font-size: 0.64rem;
       color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .meter-track {
+      width: 100%;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 100%;
+      transition: width 0.12s linear;
+    }
+
+    #battery-fill { background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
+    #trace-fill { background: var(--crimson); box-shadow: 0 0 8px var(--crimson); width: 0%; }
+
+    .score-strip {
+      margin-top: 6px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      background: rgba(4, 8, 16, 0.75);
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
     }
 
-    .sub-bar strong { color: var(--cyan); }
+    .score-strip strong { color: var(--accent); }
+    .combo-badge { color: var(--amber); font-weight: 800; }
 
-    /* Center Reticle */
-    .reticle {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      width: 64px;
-      height: 64px;
-      transform: translate(-50%, -50%);
-      border: 1px solid rgba(0, 229, 255, 0.35);
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 5;
-    }
-
-    .reticle::after {
-      content: '';
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 4px;
-      height: 4px;
-      background: var(--cyan);
-      border-radius: 50%;
-      transform: translate(-50%, -50%);
-    }
-
-    /* Start Overlay Card */
-    .start-card {
+    /* Start / Lobby Card */
+    .modal-card {
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 22px;
-      max-width: 440px;
+      padding: 20px;
+      max-width: 460px;
       width: 100%;
       margin: 0 auto;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9);
     }
 
     .tag {
       font-family: var(--font-mono);
-      font-size: 0.68rem;
-      color: var(--emerald);
-      letter-spacing: 1.4px;
+      font-size: 0.66rem;
+      color: var(--accent);
+      letter-spacing: 1.5px;
       margin-bottom: 6px;
     }
 
-    .start-card h1 {
+    .modal-card h1 {
       font-size: 1.45rem;
       font-weight: 800;
       margin-bottom: 8px;
     }
 
-    .start-card p {
-      font-size: 0.85rem;
+    .modal-card p {
+      font-size: 0.84rem;
       color: var(--muted);
       line-height: 1.45;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
-    .launch-btn {
+    .btn-stack { display: grid; gap: 9px; }
+
+    .btn-main, .btn-alt {
       width: 100%;
-      padding: 15px;
+      padding: 14px 16px;
       border-radius: 12px;
-      border: 1px solid var(--cyan);
-      background: linear-gradient(135deg, rgba(0, 229, 255, 0.25), rgba(0, 119, 255, 0.2));
-      color: #fff;
       font-family: var(--font-mono);
       font-weight: 800;
-      font-size: 0.92rem;
-      letter-spacing: 1px;
+      font-size: 0.86rem;
+      letter-spacing: 0.8px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .btn-main {
+      border: 1px solid var(--accent);
+      background: linear-gradient(135deg, rgba(0, 230, 118, 0.24), rgba(0, 229, 255, 0.16));
+      color: #fff;
+    }
+
+    .btn-alt {
+      border: 1px solid rgba(0, 229, 255, 0.4);
+      background: rgba(0, 229, 255, 0.1);
+      color: var(--cyan);
+    }
+
+    /* Theme Selector Row */
+    .theme-row {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .theme-title {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .pal-btn {
+      padding: 8px 4px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.04);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      font-weight: 700;
       cursor: pointer;
     }
 
-    .privacy-note {
-      margin-top: 10px;
-      font-family: var(--font-mono);
-      font-size: 0.65rem;
-      color: var(--muted);
+    .pal-btn.selected {
+      border-color: var(--accent);
+      background: rgba(0, 230, 118, 0.18);
     }
 
-    /* Bottom Visor Mode Dock */
-    .bottom-dock {
-      max-width: 520px;
+    /* Bottom Combat & Quick-Hack Dock */
+    .combat-dock {
+      max-width: 500px;
       width: 100%;
       margin: 0 auto;
       display: flex;
@@ -253,43 +300,64 @@
       gap: 8px;
     }
 
-    .hint-banner {
-      text-align: center;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--cyan);
-      text-shadow: 0 0 8px rgba(0, 229, 255, 0.5);
-    }
-
-    .mode-bar {
+    .action-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      padding: 6px;
-      border-radius: 14px;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      grid-template-columns: 1fr 1.2fr 1fr;
+      gap: 8px;
     }
 
-    .mode-btn {
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--muted);
+    .hack-btn {
+      padding: 14px 8px;
+      border-radius: 12px;
+      border: 1px solid rgba(0, 229, 255, 0.4);
+      background: rgba(7, 14, 28, 0.9);
+      color: var(--cyan);
       font-family: var(--font-mono);
-      font-size: 0.68rem;
       font-weight: 800;
-      padding: 10px 4px;
-      border-radius: 10px;
+      font-size: 0.74rem;
       cursor: pointer;
-      transition: all 0.15s ease;
+      backdrop-filter: blur(12px);
+      text-align: center;
+      transition: transform 0.1s ease;
     }
 
-    .mode-btn.active {
-      background: rgba(0, 229, 255, 0.16);
-      border-color: var(--cyan);
+    .hack-btn:active { transform: scale(0.96); }
+
+    .hack-btn.emp-ready {
+      border-color: var(--amber);
+      background: linear-gradient(135deg, rgba(255, 170, 0, 0.3), rgba(255, 42, 75, 0.25));
       color: #fff;
+      box-shadow: 0 0 20px rgba(255, 170, 0, 0.4);
+      animation: pulseEmp 1s infinite;
+    }
+
+    @keyframes pulseEmp {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    .hack-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      animation: none;
+    }
+
+    /* Receipt Stats */
+    .receipt-box {
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 14px;
+      margin: 12px 0 16px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-align: left;
+      line-height: 1.7;
+    }
+
+    .receipt-box div {
+      display: flex;
+      justify-content: space-between;
     }
   </style>
 </head>
@@ -298,10 +366,9 @@
   <video id="raw-video" playsinline autoplay muted></video>
   <canvas id="proc-canvas"></canvas>
   <canvas id="visor-canvas" class="interactive"></canvas>
-  <div class="reticle"></div>
 
   <div class="hud">
-    <!-- Top Bar -->
+    <!-- Top Telemetry -->
     <div>
       <div class="top-bar interactive">
         <div class="brand-pill">
@@ -310,148 +377,222 @@
         </div>
         <div class="top-actions">
           <button id="btn-mic" class="chip-btn" onclick="toggleMic()">MIC: OFF</button>
-          <button id="btn-flip" class="chip-btn" onclick="flipCamera()">FLIP CAM</button>
-          <button id="btn-hunt" class="chip-btn" onclick="toggleHuntGame()">HUNT: OFF</button>
+          <button id="btn-flip" class="chip-btn" onclick="flipCamera()">FLIP</button>
+          <button id="btn-sfx" class="chip-btn active" onclick="toggleSFX()">SFX: ON</button>
         </div>
       </div>
-      <div class="sub-bar">
-        <span id="status-text">VISOR STANDBY // TAP LAUNCH</span>
-        <span id="hunt-hud">ANOMALIES: <strong id="score-val">0</strong></span>
+
+      <div id="live-meters" class="hidden">
+        <div class="meters-wrap">
+          <div class="meter-box">
+            <div class="meter-label"><span>VISOR BATTERY</span><span id="bat-txt">100%</span></div>
+            <div class="meter-track"><div id="battery-fill" class="meter-fill"></div></div>
+          </div>
+          <div class="meter-box">
+            <div class="meter-label"><span>ctOS TRACE LEVEL</span><span id="trace-txt">0%</span></div>
+            <div class="meter-track"><div id="trace-fill" class="meter-fill"></div></div>
+          </div>
+        </div>
+        <div class="score-strip">
+          <span>WAVE <strong id="wave-val">1</strong> • SCORE <strong id="score-val">0</strong></span>
+          <span class="combo-badge" id="combo-val">1X</span>
+          <span id="timer-val">ENDLESS</span>
+        </div>
       </div>
     </div>
 
-    <!-- Launch Card -->
-    <div id="start-card" class="start-card interactive">
-      <div class="tag">100% ON-DEVICE SHADER • ZERO RECORDING</div>
-      <h1>Real-Time Sonar &amp; Edge Visor</h1>
-      <p>Turns your camera feed into a live wireframe sonar, thermal heat-map, and motion-tracking visor. Tap anywhere—or snap your fingers—to send sonar waves across your room.</p>
-      <button class="launch-btn" onclick="initVisor()">ACTIVATE VISOR →</button>
-      <div class="privacy-note">All camera &amp; audio processing runs locally in RAM. Nothing is saved or sent.</div>
+    <!-- LOBBY VIEW -->
+    <div id="lobby-card" class="modal-card interactive">
+      <div class="tag">NETHACK AR VISOR • 100% ON-DEVICE</div>
+      <h1>Hack Your Real-World Environment</h1>
+      <p>Turns your live room into a glowing wireframe grid. Pulse sonar to expose cloaked ctOS nodes, aim your reticle, and execute quick-hacks before trace hits 100%.</p>
+
+      <div class="btn-stack">
+        <button class="btn-main" onclick="startGame('endless')">
+          <span>⚡ ENDLESS BREACH SURVIVAL</span>
+          <span>PLAY →</span>
+        </button>
+        <button class="btn-alt" onclick="startGame('blitz')">
+          <span>⏱️ 60-SECOND DAILY BLITZ</span>
+          <span>PLAY →</span>
+        </button>
+      </div>
+
+      <div class="theme-row">
+        <div class="theme-title">
+          <span>VISOR SHADER PALETTE</span>
+          <span>SHARDS: <strong id="shard-count" style="color:var(--amber)">0</strong></span>
+        </div>
+        <div class="palette-grid" id="palette-grid"></div>
+      </div>
     </div>
 
-    <!-- Bottom Mode Switcher -->
-    <div id="bottom-dock" class="bottom-dock interactive hidden">
-      <div class="hint-banner" id="hint-banner">TAP ANYWHERE ON SCREEN TO SEND SONAR PULSE</div>
-      <div class="mode-bar">
-        <button class="mode-btn active" data-mode="sonar" onclick="setMode('sonar', this)">SONAR</button>
-        <button class="mode-btn" data-mode="matrix" onclick="setMode('matrix', this)">WIREFRAME</button>
-        <button class="mode-btn" data-mode="thermal" onclick="setMode('thermal', this)">THERMAL</button>
-        <button class="mode-btn" data-mode="motion" onclick="setMode('motion', this)">MOTION</button>
+    <!-- ACTIVE GAME CONTROLS -->
+    <div id="combat-dock" class="combat-dock interactive hidden">
+      <div class="action-grid">
+        <button class="hack-btn" onclick="pulseSonarCenter()">📡 SONAR<br><span style="font-size:0.6rem;color:var(--muted)">-18% BAT</span></button>
+        <button class="hack-btn" style="border-color:var(--accent);color:var(--accent)" onclick="executeQuickHack()">⚡ QUICK-HACK<br><span style="font-size:0.6rem;color:var(--muted)">TAP NODE / LOCK</span></button>
+        <button id="emp-btn" class="hack-btn" disabled onclick="triggerBlackoutEMP()">💥 BLACKOUT<br><span id="emp-sub" style="font-size:0.6rem">0/4 STREAK</span></button>
+      </div>
+    </div>
+
+    <!-- GAME OVER / EXECUTIVE DOSSIER -->
+    <div id="gameover-card" class="modal-card interactive hidden">
+      <div class="tag">CONNECTION SEVERED // TRACE COMPLETE</div>
+      <h1 id="final-rank">RANK: NETRUNNER</h1>
+      <div class="receipt-box">
+        <div><span>FINAL SCORE</span><strong id="res-score" style="color:var(--accent)">0</strong></div>
+        <div><span>NODES HACKED</span><strong id="res-hacks">0</strong></div>
+        <div><span>MAX COMBO</span><strong id="res-combo" style="color:var(--amber)">1X</strong></div>
+        <div><span>SHARDS EARNED</span><strong id="res-shards" style="color:var(--cyan)">+0</strong></div>
+      </div>
+      <div class="btn-stack">
+        <button class="btn-main" onclick="startGame(gameMode)">
+          <span>RE-INITIALIZE VISOR</span>
+          <span>↻</span>
+        </button>
+        <button class="btn-alt" onclick="backToLobby()">
+          <span>VISOR PALETTES &amp; MODES</span>
+          <span>⌂</span>
+        </button>
       </div>
     </div>
   </div>
 
   <script>
+    /* =========================================
+       1. PALETTES & LOCAL PROGRESSION
+       ========================================= */
+    const PALETTES = [
+      { id: 'emerald', name: 'NETHACK', cost: 0, r: 0.0, g: 1.15, b: 0.55, hex: '#00e676' },
+      { id: 'cyan', name: 'SONAR', cost: 0, r: 0.05, g: 0.95, b: 1.25, hex: '#00e5ff' },
+      { id: 'crimson', name: 'PREDATOR', cost: 150, r: 1.25, g: 0.15, b: 0.3, hex: '#ff2a4b' },
+      { id: 'gold', name: 'SOLAR', cost: 350, r: 1.2, g: 0.85, b: 0.1, hex: '#ffaa00' },
+      { id: 'violet', name: 'PHANTOM', cost: 600, r: 0.85, g: 0.25, b: 1.3, hex: '#b388ff' }
+    ];
+
+    let shards = parseInt(localStorage.getItem('echo_shards') || '0', 10);
+    let unlocked = JSON.parse(localStorage.getItem('echo_unlocked') || '["emerald","cyan"]');
+    let activePalette = PALETTES.find(p => p.id === localStorage.getItem('echo_pal')) || PALETTES[0];
+
+    function renderPalettes() {
+      document.getElementById('shard-count').textContent = shards;
+      const grid = document.getElementById('palette-grid');
+      grid.innerHTML = PALETTES.map(p => {
+        const isUnlocked = unlocked.includes(p.id);
+        const isSel = activePalette.id === p.id;
+        return `<button class="pal-btn ${isSel ? 'selected' : ''}" style="border-bottom:2px solid ${p.hex}" onclick="selectPalette('${p.id}')">
+          ${p.name}<br><span style="color:${isUnlocked ? p.hex : '#8499b8'}">${isUnlocked ? (isSel ? 'ACTIVE' : 'USE') : p.cost + '◈'}</span>
+        </button>`;
+      }).join('');
+    }
+
+    function selectPalette(id) {
+      const p = PALETTES.find(x => x.id === id);
+      if (!p) return;
+      if (unlocked.includes(id)) {
+        activePalette = p;
+        localStorage.setItem('echo_pal', id);
+        document.documentElement.style.setProperty('--accent', p.hex);
+        playTone(740, 'sine', 0.1);
+        renderPalettes();
+      } else if (shards >= p.cost) {
+        shards -= p.cost;
+        unlocked.push(id);
+        activePalette = p;
+        localStorage.setItem('echo_shards', shards);
+        localStorage.setItem('echo_unlocked', JSON.stringify(unlocked));
+        localStorage.setItem('echo_pal', id);
+        document.documentElement.style.setProperty('--accent', p.hex);
+        playTone(980, 'triangle', 0.22);
+        renderPalettes();
+      } else {
+        playTone(220, 'sawtooth', 0.15);
+      }
+    }
+    renderPalettes();
+
+    /* =========================================
+       2. SYNTHESIZED CYBER AUDIO
+       ========================================= */
+    let sfxOn = true;
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    function playTone(freq, type = 'sine', dur = 0.14, vol = 0.13) {
+      if (!sfxOn) return;
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + dur);
+    }
+
+    function toggleSFX() {
+      sfxOn = !sfxOn;
+      const btn = document.getElementById('btn-sfx');
+      btn.textContent = `SFX: ${sfxOn ? 'ON' : 'OFF'}`;
+      btn.classList.toggle('active', sfxOn);
+    }
+
+    /* =========================================
+       3. CAMERA & REAL-TIME EDGE SHADER
+       ========================================= */
     const video = document.getElementById('raw-video');
     const procCanvas = document.getElementById('proc-canvas');
     const procCtx = procCanvas.getContext('2d', { willReadFrequently: true });
     const visorCanvas = document.getElementById('visor-canvas');
     const ctx = visorCanvas.getContext('2d');
 
-    let currentMode = 'sonar';
-    let facingMode = 'environment'; // Rear camera by default on phone
+    let facingMode = 'environment';
     let stream = null;
-    let useSimulatedRoom = false;
-    let prevGray = null;
+    let cameraReady = false;
+    let useSimRoom = false;
 
-    // Sonar Pulses Array: { x, y, radius, maxRadius, alpha }
-    let pulses = [];
-
-    // Audio Synthesis for Sonar Pings
-    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    function playSonarPing(pitch = 720) {
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(pitch, audioCtx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(pitch * 0.45, audioCtx.currentTime + 0.35);
-      gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.38);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 0.38);
-    }
-
-    function resizeCanvases() {
+    function resize() {
       visorCanvas.width = window.innerWidth;
       visorCanvas.height = window.innerHeight;
-      // Low-res processing buffer guarantees 60 FPS on any iPhone or laptop
-      procCanvas.width = 240;
-      procCanvas.height = Math.round(240 * (window.innerHeight / window.innerWidth));
-      prevGray = null;
+      procCanvas.width = 220;
+      procCanvas.height = Math.round(220 * (window.innerHeight / window.innerWidth));
     }
-    window.addEventListener('resize', resizeCanvases);
-    resizeCanvases();
+    window.addEventListener('resize', resize);
+    resize();
 
-    async function initVisor() {
-      document.getElementById('start-card').classList.add('hidden');
-      document.getElementById('bottom-dock').classList.remove('hidden');
-      await startCamera();
-      triggerPulse(visorCanvas.width / 2, visorCanvas.height / 2);
-      requestAnimationFrame(renderLoop);
-    }
-
-    async function startCamera() {
-      if (stream) {
-        stream.getTracks().forEach(t => t.stop());
-      }
+    async function ensureCamera() {
+      if (cameraReady) return;
       try {
+        if (stream) stream.getTracks().forEach(t => t.stop());
         stream = await navigator.mediaDevices.getUserMedia({
           video: { facingMode: { ideal: facingMode }, width: { ideal: 640 }, height: { ideal: 480 } },
           audio: false
         });
         video.srcObject = stream;
         await video.play();
-        useSimulatedRoom = false;
-        document.getElementById('status-text').innerHTML = `LIVE OPTIC: <strong>${facingMode === 'environment' ? 'REAR' : 'FRONT'}</strong>`;
-      } catch (err) {
-        // Fallback if user has no webcam or denies camera permission
-        useSimulatedRoom = true;
-        document.getElementById('status-text').innerHTML = `OPTIC: <strong>SIMULATED ROOM GRID</strong>`;
+        cameraReady = true;
+        useSimRoom = false;
+      } catch (e) {
+        useSimRoom = true;
+        cameraReady = true;
       }
     }
 
     function flipCamera() {
       facingMode = facingMode === 'environment' ? 'user' : 'environment';
-      prevGray = null;
-      startCamera();
+      cameraReady = false;
+      ensureCamera();
     }
 
-    function setMode(mode, btn) {
-      currentMode = mode;
-      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      const hints = {
-        sonar: 'TAP ANYWHERE TO SEND SONAR SHOCKWAVE',
-        matrix: 'LIVE WIREFRAME EDGE-TRACE ACTIVE',
-        thermal: 'THERMAL HEAT SIGNATURE VIEW',
-        motion: 'MOVEMENT & VELOCITY TARGET TRACKER'
-      };
-      document.getElementById('hint-banner').textContent = hints[mode];
-      playSonarPing(880);
-    }
-
-    function triggerPulse(x, y) {
-      const maxR = Math.hypot(visorCanvas.width, visorCanvas.height);
-      pulses.push({ x, y, radius: 10, maxRadius: maxR, alpha: 1.0 });
-      playSonarPing(680);
-    }
-
-    /* =========================================
-       OPTIONAL MIC CLAP / SNAP TRIGGER
-       ========================================= */
-    let micEnabled = false;
-    let micStream = null;
-    let analyser = null;
-    let micCooldown = 0;
-
+    /* Optional Mic Clap/Snap Trigger */
+    let micOn = false, micStream = null, analyser = null, micCooldown = 0;
     async function toggleMic() {
       const btn = document.getElementById('btn-mic');
-      if (micEnabled) {
-        micEnabled = false;
+      if (micOn) {
+        micOn = false;
         if (micStream) micStream.getTracks().forEach(t => t.stop());
         btn.textContent = 'MIC: OFF';
         btn.classList.remove('active');
@@ -464,275 +605,511 @@
         analyser = audioCtx.createAnalyser();
         analyser.fftSize = 256;
         src.connect(analyser);
-        micEnabled = true;
+        micOn = true;
         btn.textContent = 'MIC: LIVE';
         btn.classList.add('active');
-        document.getElementById('hint-banner').textContent = 'SNAP FINGERS OR CLAP TO TRIGGER SONAR!';
-      } catch (e) {
-        alert('Microphone access was blocked or unavailable.');
-      }
+      } catch (e) {}
     }
 
-    function checkMicSpike() {
-      if (!micEnabled || !analyser) return;
+    function checkMic() {
+      if (!micOn || !analyser || !isPlaying) return;
       if (micCooldown > 0) { micCooldown--; return; }
-      const data = new Uint8Array(analyser.frequencyBinCount);
-      analyser.getByteTimeDomainData(data);
+      const arr = new Uint8Array(analyser.frequencyBinCount);
+      analyser.getByteTimeDomainData(arr);
       let peak = 0;
-      for (let i = 0; i < data.length; i++) {
-        const v = Math.abs(data[i] - 128);
-        if (v > peak) peak = v;
-      }
+      for (let i = 0; i < arr.length; i++) peak = Math.max(peak, Math.abs(arr[i] - 128));
       if (peak > 28) {
-        triggerPulse(visorCanvas.width / 2, visorCanvas.height / 2);
-        micCooldown = 25; // ~0.4s cooldown
+        pulseSonarCenter();
+        micCooldown = 25;
       }
     }
 
     /* =========================================
-       60-SECOND ANOMALY HUNT MINI-GAME
+       4. WATCH DOGS PROFILER & QUICK-HACK GAME
        ========================================= */
-    let huntActive = false;
-    let huntScore = 0;
-    let anomaly = { x: 0.5, y: 0.5, revealed: 0 };
+    let isPlaying = false;
+    let gameMode = 'endless';
+    let battery = 100;
+    let trace = 0;
+    let score = 0;
+    let hacksCount = 0;
+    let combo = 1;
+    let maxCombo = 1;
+    let empStreak = 0;
+    let wave = 1;
+    let blitzTimer = 60;
+    let blackoutFlash = 0;
+    let glitchShake = 0;
 
-    function spawnAnomaly() {
-      anomaly = {
-        x: 0.18 + Math.random() * 0.64,
-        y: 0.22 + Math.random() * 0.52,
-        revealed: 0
-      };
+    let pulses = [];
+    let nodes = [];
+    let particles = [];
+
+    const NODE_TEMPLATES = [
+      { type: 'iot', title: 'UNSECURED IOT NODE', action: '[SIPHON DATA]', color: '#00e5ff', pts: 250 },
+      { type: 'relay', title: 'ctOS MESH ROUTER', action: '[OVERLOAD]', color: '#00e676', pts: 350 },
+      { type: 'sniper', title: 'HUNTER TRACE DRONE', action: '[COUNTER-ICE]', color: '#ff2a4b', pts: 500 },
+      { type: 'decoy', title: 'HONEYPOT TRAP', action: '[DO NOT HACK]', color: '#ffaa00', pts: -200 }
+    ];
+
+    function spawnNode() {
+      const vw = visorCanvas.width;
+      const vh = visorCanvas.height;
+      // Pick template based on wave difficulty
+      let pool = [NODE_TEMPLATES[0], NODE_TEMPLATES[1]];
+      if (wave >= 2) pool.push(NODE_TEMPLATES[2]);
+      if (wave >= 3 && Math.random() < 0.25) pool.push(NODE_TEMPLATES[3]);
+
+      const tpl = pool[Math.floor(Math.random() * pool.length)];
+      nodes.push({
+        ...tpl,
+        id: Math.random(),
+        x: vw * (0.16 + Math.random() * 0.68),
+        y: vh * (0.24 + Math.random() * 0.48),
+        vx: (Math.random() - 0.5) * (0.4 + wave * 0.15),
+        vy: (Math.random() - 0.5) * (0.4 + wave * 0.15),
+        revealed: 1.0, // Briefly visible on spawn, then cloaks until sonar hits
+        charge: 0 // Used by Hunter Trace Drones
+      });
     }
 
-    function toggleHuntGame() {
-      huntActive = !huntActive;
-      const btn = document.getElementById('btn-hunt');
-      btn.textContent = `HUNT: ${huntActive ? 'ON' : 'OFF'}`;
-      btn.classList.toggle('hunt-active', huntActive);
-      if (huntActive) {
-        huntScore = 0;
-        document.getElementById('score-val').textContent = '0';
-        spawnAnomaly();
-        document.getElementById('hint-banner').textContent = 'PULSE SONAR TO REVEAL CLOAKED ANOMALY, THEN TAP IT!';
+    function spawnExplosion(x, y, color) {
+      for (let i = 0; i < 18; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = 2 + Math.random() * 5;
+        particles.push({
+          x, y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          life: 1.0,
+          color
+        });
       }
     }
 
+    async function startGame(mode) {
+      gameMode = mode;
+      await ensureCamera();
+
+      isPlaying = true;
+      battery = 100;
+      trace = 0;
+      score = 0;
+      hacksCount = 0;
+      combo = 1;
+      maxCombo = 1;
+      empStreak = 0;
+      wave = 1;
+      blitzTimer = 60;
+      nodes = [];
+      pulses = [];
+      particles = [];
+
+      document.getElementById('lobby-card').classList.add('hidden');
+      document.getElementById('gameover-card').classList.add('hidden');
+      document.getElementById('live-meters').classList.remove('hidden');
+      document.getElementById('combat-dock').classList.remove('hidden');
+
+      spawnNode();
+      spawnNode();
+      pulseSonarCenter(true);
+    }
+
+    function pulseSonarCenter(free = false) {
+      if (!isPlaying) return;
+      if (!free) {
+        if (battery < 18) {
+          playTone(180, 'sawtooth', 0.15);
+          return;
+        }
+        battery = Math.max(0, battery - 18);
+      }
+      const cx = visorCanvas.width / 2;
+      const cy = visorCanvas.height / 2;
+      pulses.push({ x: cx, y: cy, radius: 15, maxRadius: Math.hypot(visorCanvas.width, visorCanvas.height), alpha: 1 });
+      playTone(620, 'sine', 0.32);
+    }
+
+    function hackSpecificNode(node) {
+      if (node.type === 'decoy') {
+        // Triggered honeypot trap!
+        trace = Math.min(100, trace + 22);
+        combo = 1;
+        empStreak = 0;
+        glitchShake = 18;
+        playTone(150, 'sawtooth', 0.35, 0.18);
+        spawnExplosion(node.x, node.y, '#ffaa00');
+        nodes = nodes.filter(n => n.id !== node.id);
+        spawnNode();
+        return;
+      }
+
+      // Successful Quick-Hack!
+      const earned = node.pts * combo;
+      score += earned;
+      hacksCount++;
+      combo = Math.min(8, combo + 1);
+      maxCombo = Math.max(maxCombo, combo);
+      empStreak = Math.min(4, empStreak + 1);
+      battery = Math.min(100, battery + 32); // Refund battery on clean hack!
+      trace = Math.max(0, trace - 4);
+
+      if (hacksCount % 5 === 0) wave++;
+
+      playTone(520 + combo * 85, 'triangle', 0.18, 0.15);
+      spawnExplosion(node.x, node.y, node.color);
+      nodes = nodes.filter(n => n.id !== node.id);
+
+      // Maintain active nodes based on wave
+      const targetCount = Math.min(4, 2 + Math.floor(wave / 2));
+      while (nodes.length < targetCount) spawnNode();
+    }
+
+    function executeQuickHack() {
+      if (!isPlaying) return;
+      const cx = visorCanvas.width / 2;
+      const cy = visorCanvas.height / 2;
+
+      // Find closest visible node within lock-on range
+      let best = null;
+      let bestDist = 140;
+      for (const n of nodes) {
+        if (n.revealed < 0.15) continue;
+        const d = Math.hypot(n.x - cx, n.y - cy);
+        if (d < bestDist) {
+          bestDist = d;
+          best = n;
+        }
+      }
+
+      if (best) {
+        hackSpecificNode(best);
+      } else {
+        // Missed hack penalty
+        battery = Math.max(0, battery - 10);
+        combo = 1;
+        playTone(210, 'sawtooth', 0.12);
+      }
+    }
+
+    function triggerBlackoutEMP() {
+      if (!isPlaying || empStreak < 4) return;
+      empStreak = 0;
+      blackoutFlash = 1.0;
+      trace = 0;
+      battery = 100;
+      playTone(110, 'sawtooth', 0.6, 0.22);
+
+      // Wipe all non-decoy nodes for massive points
+      nodes.forEach(n => {
+        if (n.type !== 'decoy') {
+          score += n.pts * combo;
+          hacksCount++;
+          spawnExplosion(n.x, n.y, activePalette.hex);
+        }
+      });
+      nodes = [];
+      spawnNode();
+      spawnNode();
+    }
+
+    // Direct touch/click on screen either hacks a tapped node OR sends a sonar wave there
     visorCanvas.addEventListener('pointerdown', e => {
+      if (!isPlaying) return;
       const x = e.clientX;
       const y = e.clientY;
 
-      // Check if tapping revealed anomaly in Hunt Mode
-      if (huntActive && anomaly.revealed > 0.15) {
-        const ax = anomaly.x * visorCanvas.width;
-        const ay = anomaly.y * visorCanvas.height;
-        if (Math.hypot(x - ax, y - ay) < 65) {
-          huntScore++;
-          document.getElementById('score-val').textContent = huntScore;
-          playSonarPing(1150);
-          spawnAnomaly();
+      for (const n of nodes) {
+        if (n.revealed > 0.15 && Math.hypot(n.x - x, n.y - y) < 62) {
+          hackSpecificNode(n);
           return;
         }
       }
 
-      triggerPulse(x, y);
+      if (battery >= 18) {
+        battery -= 18;
+        pulses.push({ x, y, radius: 12, maxRadius: Math.hypot(visorCanvas.width, visorCanvas.height), alpha: 1 });
+        playTone(660, 'sine', 0.28);
+      }
     });
 
-    /* =========================================
-       SIMULATED ROOM FALLBACK (IF NO CAMERA)
-       ========================================= */
-    function drawSimulatedRoom(w, h, t) {
-      procCtx.fillStyle = '#08101e';
-      procCtx.fillRect(0, 0, w, h);
-      procCtx.strokeStyle = '#3a6ea5';
-      procCtx.lineWidth = 2;
-      // Room perspective walls & desk shapes
-      procCtx.strokeRect(w * 0.25, h * 0.2, w * 0.5, h * 0.45);
-      procCtx.beginPath();
-      procCtx.moveTo(0, 0); procCtx.lineTo(w * 0.25, h * 0.2);
-      procCtx.moveTo(w, 0); procCtx.lineTo(w * 0.75, h * 0.2);
-      procCtx.moveTo(0, h); procCtx.lineTo(w * 0.25, h * 0.65);
-      procCtx.moveTo(w, h); procCtx.lineTo(w * 0.75, h * 0.65);
-      procCtx.stroke();
+    function endGame() {
+      isPlaying = false;
+      const earnedShards = Math.max(10, Math.round(score / 120));
+      shards += earnedShards;
+      localStorage.setItem('echo_shards', shards);
 
-      // Moving simulated silhouette
-      const mx = w * 0.5 + Math.sin(t * 0.002) * (w * 0.2);
-      procCtx.fillStyle = '#7fb3d5';
-      procCtx.fillRect(mx - 15, h * 0.4, 30, 50);
+      document.getElementById('live-meters').classList.add('hidden');
+      document.getElementById('combat-dock').classList.add('hidden');
+      document.getElementById('gameover-card').classList.remove('hidden');
+
+      let rank = 'SCRIPT KIDDIE';
+      if (score >= 15000) rank = 'APEX NETRUNNER // S-RANK';
+      else if (score >= 7500) rank = 'GHOST OPERATIVE // A-RANK';
+      else if (score >= 3000) rank = 'BREACH SPECIALIST // B-RANK';
+
+      document.getElementById('final-rank').textContent = rank;
+      document.getElementById('res-score').textContent = score.toLocaleString();
+      document.getElementById('res-hacks').textContent = hacksCount;
+      document.getElementById('res-combo').textContent = `${maxCombo}X`;
+      document.getElementById('res-shards').textContent = `+${earnedShards} ◈`;
+    }
+
+    function backToLobby() {
+      renderPalettes();
+      document.getElementById('gameover-card').classList.add('hidden');
+      document.getElementById('lobby-card').classList.remove('hidden');
     }
 
     /* =========================================
-       MAIN 60FPS REAL-TIME EDGE & SONAR SHADER
+       5. 60FPS RENDER LOOP & NETHACK HUD
        ========================================= */
-    function renderLoop(timestamp) {
-      checkMicSpike();
+    let lastTime = performance.now();
+
+    function drawSimRoom(pw, ph, t) {
+      procCtx.fillStyle = '#07101e';
+      procCtx.fillRect(0, 0, pw, ph);
+      procCtx.strokeStyle = '#3b6ea5';
+      procCtx.lineWidth = 2;
+      procCtx.strokeRect(pw * 0.22, ph * 0.18, pw * 0.56, ph * 0.48);
+      procCtx.beginPath();
+      procCtx.moveTo(0, 0); procCtx.lineTo(pw * 0.22, ph * 0.18);
+      procCtx.moveTo(pw, 0); procCtx.lineTo(pw * 0.78, ph * 0.18);
+      procCtx.moveTo(0, ph); procCtx.lineTo(pw * 0.22, ph * 0.66);
+      procCtx.moveTo(pw, ph); procCtx.lineTo(pw * 0.78, ph * 0.66);
+      procCtx.stroke();
+    }
+
+    function loop(now) {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      checkMic();
 
       const pw = procCanvas.width;
       const ph = procCanvas.height;
       const vw = visorCanvas.width;
       const vh = visorCanvas.height;
 
-      if (!useSimulatedRoom && video.readyState >= 2) {
-        // Mirror front camera for natural feel
-        procCtx.save();
-        if (facingMode === 'user') {
-          procCtx.translate(pw, 0);
-          procCtx.scale(-1, 1);
+      // 1. Capture & Edge-Trace Camera Frame
+      if (cameraReady) {
+        if (!useSimRoom && video.readyState >= 2) {
+          procCtx.save();
+          if (facingMode === 'user') {
+            procCtx.translate(pw, 0);
+            procCtx.scale(-1, 1);
+          }
+          procCtx.drawImage(video, 0, 0, pw, ph);
+          procCtx.restore();
+        } else {
+          drawSimRoom(pw, ph, now);
         }
-        procCtx.drawImage(video, 0, 0, pw, ph);
-        procCtx.restore();
-      } else {
-        drawSimulatedRoom(pw, ph, timestamp);
+
+        const frame = procCtx.getImageData(0, 0, pw, ph);
+        const data = frame.data;
+        const gray = new Uint8ClampedArray(pw * ph);
+        for (let i = 0, j = 0; i < data.length; i += 4, j++) {
+          gray[j] = data[i] * 0.299 + data[i + 1] * 0.587 + data[i + 2] * 0.114;
+        }
+
+        const out = procCtx.createImageData(pw, ph);
+        const oData = out.data;
+
+        for (let y = 1; y < ph - 1; y++) {
+          for (let x = 1; x < pw - 1; x++) {
+            const idx = y * pw + x;
+            const pIdx = idx * 4;
+            const gx = -gray[idx - pw - 1] + gray[idx - pw + 1] - 2 * gray[idx - 1] + 2 * gray[idx + 1] - gray[idx + pw - 1] + gray[idx + pw + 1];
+            const gy = -gray[idx - pw - 1] - 2 * gray[idx - pw] - gray[idx - pw + 1] + gray[idx + pw - 1] + 2 * gray[idx + pw] + gray[idx + pw + 1];
+            const edge = Math.min(255, Math.hypot(gx, gy) * 0.95);
+
+            const sx = (x / pw) * vw;
+            const sy = (y / ph) * vh;
+            let boost = 0;
+            for (let p = 0; p < pulses.length; p++) {
+              const d = Math.abs(Math.hypot(sx - pulses[p].x, sy - pulses[p].y) - pulses[p].radius);
+              if (d < 55) boost += (1 - d / 55) * pulses[p].alpha * 2.2;
+            }
+
+            const mult = blackoutFlash > 0.2 ? 0.05 : (0.55 + boost);
+            const val = edge > 26 ? edge * mult : 0;
+            oData[pIdx] = Math.min(255, val * activePalette.r);
+            oData[pIdx + 1] = Math.min(255, val * activePalette.g);
+            oData[pIdx + 2] = Math.min(255, val * activePalette.b);
+            oData[pIdx + 3] = 255;
+          }
+        }
+        procCtx.putImageData(out, 0, 0);
       }
 
-      const frame = procCtx.getImageData(0, 0, pw, ph);
-      const data = frame.data;
-      const gray = new Uint8ClampedArray(pw * ph);
-
-      for (let i = 0, j = 0; i < data.length; i += 4, j++) {
-        gray[j] = (data[i] * 0.299 + data[i + 1] * 0.587 + data[i + 2] * 0.114);
+      ctx.save();
+      if (glitchShake > 0) {
+        ctx.translate((Math.random() - 0.5) * 14, (Math.random() - 0.5) * 14);
+        glitchShake--;
       }
 
-      // Update pulses
+      ctx.clearRect(0, 0, vw, vh);
+      if (cameraReady) {
+        ctx.drawImage(procCanvas, 0, 0, vw, vh);
+      }
+
+      // Subtle Watch Dogs Sweeping Scanline
+      const scanY = (now * 0.14) % vh;
+      ctx.fillStyle = 'rgba(0, 229, 255, 0.04)';
+      ctx.fillRect(0, scanY, vw, 3);
+
+      // Update Sonar Pulses
       for (let i = pulses.length - 1; i >= 0; i--) {
-        pulses[i].radius += Math.max(vw, vh) * 0.018;
+        pulses[i].radius += Math.max(vw, vh) * 0.017;
         pulses[i].alpha = Math.max(0, 1 - pulses[i].radius / pulses[i].maxRadius);
+        ctx.beginPath();
+        ctx.arc(pulses[i].x, pulses[i].y, pulses[i].radius, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(0, 229, 255, ${pulses[i].alpha * 0.7})`;
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
         if (pulses[i].alpha <= 0) pulses.splice(i, 1);
       }
 
-      // Check if sonar wave passes over hidden anomaly
-      if (huntActive) {
-        const ax = anomaly.x * vw;
-        const ay = anomaly.y * vh;
-        pulses.forEach(p => {
-          const dist = Math.hypot(ax - p.x, ay - p.y);
-          if (Math.abs(dist - p.radius) < 45) {
-            anomaly.revealed = 1.0;
-          }
-        });
-        anomaly.revealed = Math.max(0, anomaly.revealed - 0.008);
-      }
+      // Update & Draw Gameplay
+      if (isPlaying) {
+        battery = Math.min(100, battery + dt * 9.5);
+        trace = Math.min(100, trace + dt * (1.8 + wave * 0.45));
 
-      // Render Processed Pixels
-      const out = procCtx.createImageData(pw, ph);
-      const oData = out.data;
-
-      let motionMinX = pw, motionMinY = ph, motionMaxX = 0, motionMaxY = 0, motionHits = 0;
-
-      for (let y = 1; y < ph - 1; y++) {
-        for (let x = 1; x < pw - 1; x++) {
-          const idx = y * pw + x;
-          const pIdx = idx * 4;
-
-          // Sobel Edge Detection
-          const gx = -gray[idx - pw - 1] + gray[idx - pw + 1]
-                     - 2 * gray[idx - 1] + 2 * gray[idx + 1]
-                     - gray[idx + pw - 1] + gray[idx + pw + 1];
-          const gy = -gray[idx - pw - 1] - 2 * gray[idx - pw] - gray[idx - pw + 1]
-                     + gray[idx + pw - 1] + 2 * gray[idx + pw] + gray[idx + pw + 1];
-          const edge = Math.min(255, Math.hypot(gx, gy) * 0.9);
-
-          if (currentMode === 'sonar') {
-            // Subtle ambient dark-blue outline + bright cyan shockwave illumination
-            const screenX = (x / pw) * vw;
-            const screenY = (y / ph) * vh;
-            let boost = 0;
-            for (let p = 0; p < pulses.length; p++) {
-              const d = Math.abs(Math.hypot(screenX - pulses[p].x, screenY - pulses[p].y) - pulses[p].radius);
-              if (d < 55) {
-                boost += (1 - d / 55) * pulses[p].alpha * 2.4;
-              }
-            }
-            const intensity = edge > 28 ? edge * (0.24 + boost) : 0;
-            oData[pIdx] = Math.min(255, intensity * 0.1);
-            oData[pIdx + 1] = Math.min(255, intensity * 0.95);
-            oData[pIdx + 2] = Math.min(255, intensity * 1.2 + (edge > 28 ? 22 : 0));
-            oData[pIdx + 3] = 255;
-
-          } else if (currentMode === 'matrix') {
-            const intensity = edge > 26 ? edge * 1.3 : 0;
-            oData[pIdx] = 0;
-            oData[pIdx + 1] = Math.min(255, intensity);
-            oData[pIdx + 2] = Math.min(255, intensity * 0.55);
-            oData[pIdx + 3] = 255;
-
-          } else if (currentMode === 'thermal') {
-            const v = gray[idx];
-            oData[pIdx] = v > 110 ? Math.min(255, (v - 110) * 2.2) : v * 0.5;
-            oData[pIdx + 1] = v > 170 ? (v - 170) * 3 : (v > 80 ? (v - 80) * 0.8 : 0);
-            oData[pIdx + 2] = v < 130 ? Math.min(255, v * 1.6) : Math.max(0, 255 - (v - 130) * 2);
-            oData[pIdx + 3] = 255;
-
-          } else if (currentMode === 'motion') {
-            const diff = prevGray ? Math.abs(gray[idx] - prevGray[idx]) : 0;
-            if (diff > 34) {
-              motionHits++;
-              if (x < motionMinX) motionMinX = x;
-              if (x > motionMaxX) motionMaxX = x;
-              if (y < motionMinY) motionMinY = y;
-              if (y > motionMaxY) motionMaxY = y;
-              oData[pIdx] = 255;
-              oData[pIdx + 1] = 42;
-              oData[pIdx + 2] = 75;
-            } else {
-              oData[pIdx] = edge * 0.1;
-              oData[pIdx + 1] = edge * 0.65;
-              oData[pIdx + 2] = edge * 0.85;
-            }
-            oData[pIdx + 3] = 255;
-          }
+        if (gameMode === 'blitz') {
+          blitzTimer -= dt;
+          document.getElementById('timer-val').textContent = `00:${String(Math.max(0, Math.ceil(blitzTimer))).padStart(2, '0')}`;
+          if (blitzTimer <= 0) { endGame(); ctx.restore(); requestAnimationFrame(loop); return; }
+        } else {
+          document.getElementById('timer-val').textContent = 'ENDLESS';
         }
-      }
 
-      prevGray = gray;
-      procCtx.putImageData(out, 0, 0);
+        if (trace >= 100) { endGame(); ctx.restore(); requestAnimationFrame(loop); return; }
 
-      // Draw Scaled Visor Output to Fullscreen Canvas
-      ctx.clearRect(0, 0, vw, vh);
-      ctx.drawImage(procCanvas, 0, 0, vw, vh);
+        // Update HUD Meters
+        document.getElementById('battery-fill').style.width = `${battery}%`;
+        document.getElementById('bat-txt').textContent = `${Math.round(battery)}%`;
+        document.getElementById('trace-fill').style.width = `${trace}%`;
+        document.getElementById('trace-txt').textContent = `${Math.round(trace)}%`;
+        document.getElementById('wave-val').textContent = wave;
+        document.getElementById('score-val').textContent = score.toLocaleString();
+        document.getElementById('combo-val').textContent = `${combo}X COMBO`;
 
-      // Draw Sonar Ring Visuals
-      pulses.forEach(p => {
+        const empBtn = document.getElementById('emp-btn');
+        if (empStreak >= 4) {
+          empBtn.disabled = false;
+          empBtn.classList.add('emp-ready');
+          document.getElementById('emp-sub').textContent = 'READY TO FIRE!';
+        } else {
+          empBtn.disabled = true;
+          empBtn.classList.remove('emp-ready');
+          document.getElementById('emp-sub').textContent = `${empStreak}/4 STREAK`;
+        }
+
+        const cx = vw / 2;
+        const cy = vh / 2;
+
+        // Draw Center Tactical Reticle
+        ctx.strokeStyle = activePalette.hex;
+        ctx.lineWidth = 1.5;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(0, 229, 255, ${p.alpha * 0.65})`;
-        ctx.lineWidth = 2.5;
+        ctx.arc(cx, cy, 48, 0, Math.PI * 2);
         ctx.stroke();
-      });
 
-      // Draw Motion Target Box
-      if (currentMode === 'motion' && motionHits > 18 && motionMaxX > motionMinX) {
-        const bx = (motionMinX / pw) * vw;
-        const by = (motionMinY / ph) * vh;
-        const bw = ((motionMaxX - motionMinX) / pw) * vw;
-        const bh = ((motionMaxY - motionMinY) / ph) * vh;
-        ctx.strokeStyle = '#ff2a4b';
-        ctx.lineWidth = 2;
-        ctx.strokeRect(bx, by, bw, bh);
-        ctx.fillStyle = '#ff2a4b';
-        ctx.font = 'bold 11px monospace';
-        ctx.fillText('MOTION DETECTED', bx, Math.max(16, by - 6));
+        // Update & Render Watch Dogs Profiler Nodes
+        nodes.forEach(n => {
+          n.x += n.vx;
+          n.y += n.vy;
+          if (n.x < vw * 0.14 || n.x > vw * 0.86) n.vx *= -1;
+          if (n.y < vh * 0.22 || n.y > vh * 0.74) n.vy *= -1;
+
+          // Sonar pulse illuminates cloaked nodes
+          pulses.forEach(p => {
+            if (Math.abs(Math.hypot(n.x - p.x, n.y - p.y) - p.radius) < 55) {
+              n.revealed = 1.0;
+            }
+          });
+          n.revealed = Math.max(0.18, n.revealed - dt * 0.22);
+
+          // Hunter Sniper charging laser beam
+          if (n.type === 'sniper') {
+            n.charge += dt * 0.35;
+            if (n.charge >= 1.0) {
+              n.charge = 0;
+              trace = Math.min(100, trace + 18);
+              glitchShake = 14;
+              playTone(170, 'sawtooth', 0.25);
+            }
+            ctx.strokeStyle = `rgba(255, 42, 75, ${0.25 + n.charge * 0.6})`;
+            ctx.lineWidth = 1 + n.charge * 2.5;
+            ctx.beginPath();
+            ctx.moveTo(n.x, n.y);
+            ctx.lineTo(cx, cy);
+            ctx.stroke();
+          }
+
+          // Watch Dogs White/Cyan Data Line from Center Reticle to Node
+          const locked = Math.hypot(n.x - cx, n.y - cy) < 140;
+          ctx.strokeStyle = locked ? '#ffffff' : `rgba(0, 229, 255, ${n.revealed * 0.5})`;
+          ctx.lineWidth = locked ? 2 : 1;
+          ctx.setLineDash([5, 5]);
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(n.x, n.y);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Node Diamond & Floating Profiler Card
+          ctx.save();
+          ctx.globalAlpha = n.revealed;
+          ctx.strokeStyle = n.color;
+          ctx.lineWidth = 2.5;
+          ctx.strokeRect(n.x - 16, n.y - 16, 32, 32);
+
+          // Profiler Tag Box
+          const boxW = 148;
+          const boxH = 38;
+          const bx = Math.min(vw - boxW - 10, Math.max(10, n.x - boxW / 2));
+          const by = Math.max(95, n.y - 62);
+
+          ctx.fillStyle = 'rgba(5, 10, 20, 0.9)';
+          ctx.fillRect(bx, by, boxW, boxH);
+          ctx.strokeStyle = locked ? '#ffffff' : n.color;
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(bx, by, boxW, boxH);
+
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 9px monospace';
+          ctx.fillText(n.title, bx + 8, by + 15);
+          ctx.fillStyle = n.color;
+          ctx.fillText(locked ? '▶ ' + n.action : n.action, bx + 8, by + 29);
+          ctx.restore();
+        });
       }
 
-      // Draw Revealed Anomaly in Hunt Mode
-      if (huntActive && anomaly.revealed > 0.05) {
-        const ax = anomaly.x * vw;
-        const ay = anomaly.y * vh;
-        ctx.save();
-        ctx.strokeStyle = `rgba(255, 42, 75, ${anomaly.revealed})`;
-        ctx.fillStyle = `rgba(255, 42, 75, ${anomaly.revealed * 0.25})`;
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.arc(ax, ay, 28, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-        ctx.fillStyle = `rgba(255, 255, 255, ${anomaly.revealed})`;
-        ctx.font = 'bold 11px monospace';
-        ctx.fillText('TAP TO CAPTURE', ax - 44, ay - 36);
-        ctx.restore();
+      // Draw Particles
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const pt = particles[i];
+        pt.x += pt.vx;
+        pt.y += pt.vy;
+        pt.life -= dt * 2.2;
+        if (pt.life <= 0) { particles.splice(i, 1); continue; }
+        ctx.fillStyle = pt.color;
+        ctx.globalAlpha = pt.life;
+        ctx.fillRect(pt.x, pt.y, 4, 4);
+      }
+      ctx.globalAlpha = 1;
+
+      if (blackoutFlash > 0) {
+        ctx.fillStyle = `rgba(0, 0, 0, ${blackoutFlash * 0.85})`;
+        ctx.fillRect(0, 0, vw, vh);
+        blackoutFlash = Math.max(0, blackoutFlash - dt * 1.6);
       }
 
-      requestAnimationFrame(renderLoop);
+      ctx.restore();
+      requestAnimationFrame(loop);
     }
+
+    requestAnimationFrame(loop);
   </script>
 </body>
 </html>
