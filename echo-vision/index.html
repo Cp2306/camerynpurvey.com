@@ -70,7 +70,6 @@
     .interactive { pointer-events: auto; }
     .hidden { display: none !important; }
 
-    /* Top Minimal Header */
     .top-bar {
       display: flex;
       justify-content: space-between;
@@ -148,7 +147,6 @@
 
     .sector-strip strong { color: var(--cyan); }
 
-    /* STAGE 1: CONTRACT HUB CARD */
     .card {
       background: var(--panel);
       border: 1px solid var(--border);
@@ -235,7 +233,6 @@
       cursor: pointer;
     }
 
-    /* STAGE 2: CLEAN NETHACK ROOM SCANNER */
     .scan-banner {
       background: rgba(4, 8, 16, 0.88);
       border: 1px solid var(--emerald);
@@ -261,7 +258,6 @@
       color: var(--text);
     }
 
-    /* STAGE 3: CLASSIC WATCH DOGS CIRCUIT PUZZLE */
     .hack-card {
       background: rgba(6, 12, 24, 0.94);
       border: 1px solid var(--cyan);
@@ -321,7 +317,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: background 0.15s ease, border-color 0.15s ease;
     }
 
     .tile.powered {
@@ -352,7 +347,6 @@
       animation: pulse 1.1s infinite;
     }
 
-    /* VICTORY RECEIPT */
     .receipt {
       background: rgba(0, 0, 0, 0.45);
       border: 1px solid rgba(255, 255, 255, 0.1);
@@ -390,7 +384,6 @@
   <canvas id="visor-canvas" class="interactive"></canvas>
 
   <div class="hud">
-    <!-- Top Header -->
     <div>
       <div class="top-bar interactive">
         <div class="brand-pill">
@@ -421,7 +414,7 @@
     <!-- STAGE 2: CLEAN NETHACK ROOM SCAN -->
     <div id="stage-scan" class="scan-banner interactive hidden">
       <div class="scan-title" id="scan-target-title">LOCATING ctOS ACCESS NODE...</div>
-      <div class="scan-sub" id="scan-hint">Move your camera around the room until the glowing node locks on, then tap it.</div>
+      <div class="scan-sub">Tap the glowing ctOS Access Node on screen to initiate circuit bypass.</div>
     </div>
 
     <!-- STAGE 3: WATCH DOGS CIRCUIT BYPASS -->
@@ -441,7 +434,7 @@
     <!-- STAGE 4: CONTRACT COMPLETE RECEIPT -->
     <div id="stage-complete" class="card interactive hidden" style="text-align:center;">
       <div class="tag">BLACKOUT SUCCESSFUL // TRACE CLEARED</div>
-      <h1 id="complete-title">Contract Cleared</h1>
+      <h1>Contract Cleared</h1>
       <div class="receipt">
         <div><span>SECTOR</span><strong id="rec-city" style="color:var(--cyan)">LOCAL GRID</strong></div>
         <div><span>OPERATION</span><strong id="rec-op">STINGRAY HIJACK</strong></div>
@@ -453,9 +446,6 @@
   </div>
 
   <script>
-    /* =========================================
-       1. SYNTHESIZED SOUND EFFECTS
-       ========================================= */
     let sfxOn = true;
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 
@@ -481,9 +471,6 @@
       btn.classList.toggle('active', sfxOn);
     }
 
-    /* =========================================
-       2. AUTOMATIC LOCAL CITY DETECTION
-       ========================================= */
     let detectedCity = 'LOCAL SECTOR';
 
     async function detectLocation() {
@@ -495,8 +482,8 @@
       navigator.geolocation.getCurrentPosition(async (pos) => {
         const { latitude, longitude } = pos.coords;
         try {
-          const geoHost = 'https://' + 'nominatim.' + 'openstreetmap.' + 'org/reverse';
-          const res = await fetch(`${geoHost}?format=json&lat=${latitude}&lon=${longitude}`);
+          const url = 'https://' + 'nominatim.' + 'openstreetmap.' + 'org/reverse?format=json&lat=' + latitude + '&lon=' + longitude;
+          const res = await fetch(url);
           const data = await res.json();
           const addr = data.address || {};
           const city = addr.city || addr.town || addr.village || addr.county || 'LOCAL SECTOR';
@@ -507,7 +494,7 @@
         }
         updateCityUI();
       }, () => {
-        detectedCity = 'ACTIVE METROPLEX';
+        detectedCity = 'DAVIDSON SECTOR';
         updateCityUI();
       }, { timeout: 5000 });
     }
@@ -517,9 +504,6 @@
       generateContracts();
     }
 
-    /* =========================================
-       3. PROGRESSION & PROCEDURAL CONTRACTS
-       ========================================= */
     let xp = parseInt(localStorage.getItem('wd_xp') || '0', 10);
     let activeContract = null;
 
@@ -563,22 +547,19 @@
       }).join('');
     }
 
-    /* =========================================
-       4. EMERALD WIREFRAME CAMERA VISOR
-       ========================================= */
     const video = document.getElementById('raw-video');
     const procCanvas = document.getElementById('proc-canvas');
     const procCtx = procCanvas.getContext('2d', { willReadFrequently: true });
     const visorCanvas = document.getElementById('visor-canvas');
     const ctx = visorCanvas.getContext('2d');
 
-    let facingMode = 'environment';
+    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+    let facingMode = isMobile ? 'environment' : 'user';
     let stream = null;
     let cameraActive = false;
     let useSimRoom = false;
     let blackoutDarkness = 0;
 
-    // Stage 2 AR Node Position
     let scanMode = false;
     let targetNode = { x: 0.5, y: 0.5, vx: 0.12, vy: 0.08 };
 
@@ -595,10 +576,10 @@
       if (cameraActive) return;
       try {
         if (stream) stream.getTracks().forEach(t => t.stop());
-        stream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: { ideal: facingMode }, width: { ideal: 640 }, height: { ideal: 480 } },
-          audio: false
-        });
+        const constraints = isMobile
+          ? { video: { facingMode: { ideal: facingMode } }, audio: false }
+          : { video: true, audio: false };
+        stream = await navigator.mediaDevices.getUserMedia(constraints);
         video.srcObject = stream;
         await video.play();
         cameraActive = true;
@@ -629,22 +610,20 @@
 
       document.getElementById('scan-target-title').textContent = `TRACING: ${contract.code}`;
 
-      // Place target node slightly off-center so player pans to find & tap it
       targetNode = {
-        x: 0.25 + Math.random() * 0.5,
-        y: 0.3 + Math.random() * 0.38,
-        vx: (Math.random() - 0.5) * 0.18,
-        vy: (Math.random() - 0.5) * 0.14
+        x: 0.3 + Math.random() * 0.4,
+        y: 0.32 + Math.random() * 0.32,
+        vx: (Math.random() - 0.5) * 0.15,
+        vy: (Math.random() - 0.5) * 0.12
       };
       scanMode = true;
     }
 
-    // Tapping the glowing ctOS node in Stage 2 opens the Watch Dogs Circuit Hack
     visorCanvas.addEventListener('pointerdown', e => {
       if (!scanMode) return;
       const nx = targetNode.x * visorCanvas.width;
       const ny = targetNode.y * visorCanvas.height;
-      if (Math.hypot(e.clientX - nx, e.clientY - ny) < 85) {
+      if (Math.hypot(e.clientX - nx, e.clientY - ny) < 95) {
         scanMode = false;
         playTone(880, 'sine', 0.18);
         openCircuitHack(activeContract.gridSize);
@@ -653,11 +632,6 @@
       }
     });
 
-    /* =========================================
-       5. PROCEDURAL WATCH DOGS CIRCUIT PUZZLE
-       ========================================= */
-    // Directions: 0=Top, 1=Right, 2=Bottom, 3=Left
-    // Tile types: 'straight' (connects 1 & 3), 'elbow' (connects 0 & 1), 'tee' (connects 0, 1, 2)
     let gridSize = 3;
     let grid = [];
     let hackInterval = null;
@@ -665,11 +639,7 @@
     let puzzleSolved = false;
 
     function getConnections(tile) {
-      const base = {
-        straight: [1, 3],
-        elbow: [0, 1],
-        tee: [0, 1, 2]
-      }[tile.type];
+      const base = { straight: [1, 3], elbow: [0, 1] }[tile.type];
       return base.map(d => (d + tile.rot) % 4);
     }
 
@@ -690,7 +660,7 @@
       clearInterval(hackInterval);
       hackInterval = setInterval(() => {
         if (puzzleSolved) return;
-        tracePct += 2.2;
+        tracePct += 2.0;
         document.getElementById('trace-timer').textContent = `TRACE: ${Math.min(100, Math.round(tracePct))}%`;
         if (tracePct >= 100) {
           clearInterval(hackInterval);
@@ -702,7 +672,6 @@
     }
 
     function buildSolvableGrid(N) {
-      // Create empty grid
       grid = Array.from({ length: N }, () =>
         Array.from({ length: N }, () => ({
           type: Math.random() < 0.5 ? 'elbow' : 'straight',
@@ -711,7 +680,6 @@
         }))
       );
 
-      // Carve a guaranteed valid path from (mid, 0) to (mid, N-1)
       let r = Math.floor(N / 2);
       let c = 0;
       const path = [[r, c]];
@@ -725,7 +693,6 @@
         path.push([r, c]);
       }
 
-      // Assign exact tile shapes along the carved path, then scramble rotation
       for (let i = 0; i < path.length; i++) {
         const [cr, cc] = path[i];
         const prev = i === 0 ? [cr, -1] : path[i - 1];
@@ -736,7 +703,6 @@
 
         const isStraight = Math.abs(d1 - d2) === 2;
         grid[cr][cc].type = isStraight ? 'straight' : 'elbow';
-        // Scramble rotation (avoid already-solved state)
         grid[cr][cc].rot = (Math.floor(Math.random() * 3) + 1) % 4;
       }
     }
@@ -771,7 +737,6 @@
         }
       }
 
-      // Check if exit tile (startRow, gridSize - 1) is powered and connects right (1)
       const endTile = grid[startRow][gridSize - 1];
       if (endTile.powered && getConnections(endTile).includes(1) && !puzzleSolved) {
         puzzleSolved = true;
@@ -851,20 +816,17 @@
       generateContracts();
     }
 
-    /* =========================================
-       6. EMERALD WIREFRAME RENDERER (60 FPS)
-       ========================================= */
     function drawSimRoom(pw, ph) {
-      procCtx.fillStyle = '#06101d';
+      procCtx.fillStyle = '#030812';
       procCtx.fillRect(0, 0, pw, ph);
-      procCtx.strokeStyle = '#3c78a8';
-      procCtx.lineWidth = 2;
-      procCtx.strokeRect(pw * 0.22, ph * 0.2, pw * 0.56, ph * 0.45);
+      procCtx.strokeStyle = '#ffffff';
+      procCtx.lineWidth = 3;
+      procCtx.strokeRect(pw * 0.2, ph * 0.18, pw * 0.6, ph * 0.48);
       procCtx.beginPath();
-      procCtx.moveTo(0, 0); procCtx.lineTo(pw * 0.22, ph * 0.2);
-      procCtx.moveTo(pw, 0); procCtx.lineTo(pw * 0.78, ph * 0.2);
-      procCtx.moveTo(0, ph); procCtx.lineTo(pw * 0.22, ph * 0.65);
-      procCtx.moveTo(pw, ph); procCtx.lineTo(pw * 0.78, ph * 0.65);
+      procCtx.moveTo(0, 0); procCtx.lineTo(pw * 0.2, ph * 0.18);
+      procCtx.moveTo(pw, 0); procCtx.lineTo(pw * 0.8, ph * 0.18);
+      procCtx.moveTo(0, ph); procCtx.lineTo(pw * 0.2, ph * 0.66);
+      procCtx.moveTo(pw, ph); procCtx.lineTo(pw * 0.8, ph * 0.66);
       procCtx.stroke();
     }
 
@@ -909,10 +871,10 @@
             const gy = -gray[idx - pw - 1] - 2 * gray[idx - pw] - gray[idx - pw + 1] + gray[idx + pw - 1] + 2 * gray[idx + pw] + gray[idx + pw + 1];
             const edge = Math.min(255, Math.hypot(gx, gy) * 1.15);
 
-            const val = edge > 26 ? edge : 0;
+            const val = edge > 24 ? edge : 0;
             oData[pIdx] = 0;
-            oData[pIdx + 1] = Math.min(255, val * 1.1);
-            oData[pIdx + 2] = Math.min(255, val * 0.55);
+            oData[pIdx + 1] = Math.min(255, val * 1.15);
+            oData[pIdx + 2] = Math.min(255, val * 0.6);
             oData[pIdx + 3] = 255;
           }
         }
@@ -924,7 +886,6 @@
         ctx.drawImage(procCanvas, 0, 0, vw, vh);
       }
 
-      // Stage 2: Draw Single Clean Target Node in Room
       if (scanMode) {
         targetNode.x += targetNode.vx * dt;
         targetNode.y += targetNode.vy * dt;
@@ -933,42 +894,38 @@
 
         const nx = targetNode.x * vw;
         const ny = targetNode.y * vh;
-        const pulseR = 34 + Math.sin(now * 0.006) * 8;
+        const pulseR = 36 + Math.sin(now * 0.006) * 8;
 
-        // Outer pulsing ring
-        ctx.strokeStyle = 'rgba(0, 229, 255, 0.75)';
-        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#00e5ff';
+        ctx.lineWidth = 2.5;
         ctx.beginPath();
         ctx.arc(nx, ny, pulseR, 0, Math.PI * 2);
         ctx.stroke();
 
-        // Inner solid target core
-        ctx.fillStyle = 'rgba(0, 230, 118, 0.25)';
+        ctx.fillStyle = 'rgba(0, 230, 118, 0.35)';
         ctx.beginPath();
         ctx.arc(nx, ny, 22, 0, Math.PI * 2);
         ctx.fill();
 
-        // Clean Watch Dogs Profiler Callout
-        ctx.fillStyle = 'rgba(4, 10, 20, 0.92)';
-        ctx.fillRect(nx - 68, ny - 64, 136, 26);
+        ctx.fillStyle = 'rgba(4, 10, 20, 0.94)';
+        ctx.fillRect(nx - 72, ny - 68, 144, 28);
         ctx.strokeStyle = '#00e5ff';
         ctx.lineWidth = 1.5;
-        ctx.strokeRect(nx - 68, ny - 64, 136, 26);
+        ctx.strokeRect(nx - 72, ny - 68, 144, 28);
         ctx.fillStyle = '#00e5ff';
         ctx.font = 'bold 11px monospace';
         ctx.textAlign = 'center';
-        ctx.fillText('▶ TAP TO BREACH', nx, ny - 47);
+        ctx.fillText('▶ TAP TO BREACH', nx, ny - 50);
         ctx.textAlign = 'left';
       }
 
-      // Blackout Finisher Darkness Effect
       if (blackoutDarkness > 0) {
         ctx.fillStyle = `rgba(0, 0, 0, ${blackoutDarkness * 0.92})`;
         ctx.fillRect(0, 0, vw, vh);
         blackoutDarkness = Math.max(0, blackoutDarkness - dt * 1.1);
       }
 
-      requestAnimationFrame(loop);
+      requestAnimationFrame(renderLoop);
     }
 
     detectLocation();
