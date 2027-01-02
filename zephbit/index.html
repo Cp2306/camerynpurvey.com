@@ -353,7 +353,93 @@
       border-color: var(--accent);
       color: #fff;
     }
+ /* Futuristic Operative Quiz & Holographic ID Card */
+    .op-choice {
+      width: 100%;
+      text-align: left;
+      background: rgba(3, 8, 18, 0.92);
+      border: 1px solid rgba(0, 229, 255, 0.25);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      line-height: 1.38;
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: border-color 0.15s, background 0.15s;
+    }
 
+    .op-choice:hover, .op-choice:active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .op-hex {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 800;
+      color: var(--accent);
+      background: rgba(0, 229, 255, 0.12);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      padding: 4px 6px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .holo-dossier {
+      position: relative;
+      background: linear-gradient(145deg, rgba(6, 15, 32, 0.98), rgba(4, 26, 44, 0.95));
+      border: 1.5px solid var(--accent);
+      border-radius: 15px;
+      padding: 15px;
+      box-shadow: 0 0 24px rgba(0, 229, 255, 0.16), inset 0 0 20px rgba(0, 229, 255, 0.07);
+      overflow: hidden;
+    }
+
+    .holo-dossier::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 229, 255, 0.03) 0px,
+        rgba(0, 229, 255, 0.03) 1px,
+        transparent 1px,
+        transparent 4px
+      );
+      pointer-events: none;
+    }
+
+    .stat-bar-row {
+      margin-bottom: 7px;
+    }
+
+    .stat-bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .stat-bar-track {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .stat-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #00e5ff, #00e676);
+      border-radius: 99px;
+      transition: width 0.5s ease;
+    }
     /* Master Dock Wrapper: COMMAND CENTER on top + 5x2 Grid below */
     .dock-shell {
       background: var(--panel);
@@ -901,7 +987,65 @@
       </div>
 
     </div>
+      <div id="tab-operative" class="tab-pane">
+        <div id="op-quiz-card" class="card">
+          <div class="card-header-row">
+            <span class="card-tag">BEHAVIORAL THREAT ASSESSMENT</span>
+            <span class="card-tag" style="color:var(--emerald)">QUESTION <strong id="op-q-num">01</strong> / 10</span>
+          </div>
+          <h2>Cyber Operative Assessment</h2>
+          <p id="op-q-text" style="color:#fff;font-size:0.82rem;font-weight:600;margin-bottom:10px;"></p>
+          <div id="op-choices-box" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
 
+        <div id="op-result-card" style="display:none;flex-direction:column;gap:10px;">
+          <div class="holo-dossier">
+            <div class="card-header-row" style="margin-bottom:8px;">
+              <span class="card-tag">CLEARANCE VERIFIED // <span id="op-serial">ZB8492</span></span>
+              <span class="sample-btn">TIER 01</span>
+            </div>
+            <div id="op-arch-sub" style="font-family:var(--font-mono);font-size:0.68rem;color:var(--emerald);letter-spacing:1.2px;margin-bottom:2px;">ZERO TRACE PHANTOM</div>
+            <h2 id="op-arch-title" style="font-size:1.35rem;font-weight:900;letter-spacing:0.8px;margin-bottom:6px;color:#fff;">THE GHOST</h2>
+            <p id="op-arch-desc" style="font-size:0.76rem;color:#c9dcf5;line-height:1.45;margin-bottom:12px;"></p>
+
+            <div class="stat-bar-row">
+              <div class="stat-bar-label"><span>STEALTH &amp; OPSEC</span><strong id="val-ghost" style="color:var(--accent)">0%</strong></div>
+              <div class="stat-bar-track"><div id="bar-ghost" class="stat-bar-fill" style="width:0%"></div></div>
+            </div>
+            <div class="stat-bar-row">
+              <div class="stat-bar-label"><span>THREAT INTERCEPTION</span><strong id="val-sentinel" style="color:var(--accent)">0%</strong></div>
+              <div class="stat-bar-track"><div id="bar-sentinel" class="stat-bar-fill" style="width:0%"></div></div>
+            </div>
+            <div class="stat-bar-row">
+              <div class="stat-bar-label"><span>CRYPTOGRAPHIC DEFENSE</span><strong id="val-crypto" style="color:var(--accent)">0%</strong></div>
+              <div class="stat-bar-track"><div id="bar-crypto" class="stat-bar-fill" style="width:0%"></div></div>
+            </div>
+            <div class="stat-bar-row" style="margin-bottom:12px;">
+              <div class="stat-bar-label"><span>SIGNAL &amp; RECON</span><strong id="val-recon" style="color:var(--accent)">0%</strong></div>
+              <div class="stat-bar-track"><div id="bar-recon" class="stat-bar-fill" style="width:0%"></div></div>
+            </div>
+
+            <div class="audit-row" style="background:rgba(0,229,255,0.08);border-color:var(--border);">
+              <span>SIGNATURE LOADOUT</span>
+              <strong id="op-loadout" style="color:var(--accent)">EXIF//XRAY &amp; CLEAN//LINK</strong>
+            </div>
+          </div>
+
+          <canvas id="op-id-canvas" style="display:none"></canvas>
+
+          <div class="btn-row">
+            <button class="btn btn-emerald" onclick="exportOperativeCard()">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+              <span>SAVE ID CARD PNG</span>
+            </button>
+            <button class="btn" onclick="startOperativeQuiz()">
+              <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+              <span>RETAKE ASSESSMENT</span>
+            </button>
+          </div>
+        </div>
+      </div>
+ 
     <!-- Master Dock: COMMAND CENTER on top + 10 Tactical Modules Below -->
     <div class="dock-shell">
       <button id="boss-nav-btn" class="boss-btn active" onclick="switchTab('command', this)">
@@ -950,7 +1094,11 @@
           <svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
           <span>PIXEL//DROP</span>
         </button>
-      </div>
+          </div>
+      <button id="op-nav-btn" class="boss-btn" onclick="switchTab('operative', this)">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        <span>OPERATIVE PROFILE</span>
+      </button>
     </div>
   </div>
     <script>
@@ -2364,6 +2512,258 @@
       document.getElementById('stego-output').textContent =
         chars.startsWith('ZBPT:') ? `EXTRACTED SECRET: "${chars.slice(5)}"` : 'NO HIDDEN ZEPH//BIT PAYLOAD FOUND IN THIS IMAGE.';
     }
+        const OPERATIVE_QUESTIONS = [
+      {
+        q: 'You take a great photo at home and want to post it publicly. What is your move?',
+        opts: [
+          { t: 'Strip hidden location headers first so nobody can trace where I live', a: 'ghost' },
+          { t: 'Check the background carefully for anything sensitive before uploading', a: 'recon' },
+          { t: 'Keep original copies locked inside an encrypted local folder', a: 'crypto' },
+          { t: 'Warn friends in the group chat about oversharing personal photos', a: 'sentinel' }
+        ]
+      },
+      {
+        q: 'A text message arrives claiming a package delivery failed and includes a short link. How do you react?',
+        opts: [
+          { t: 'Inspect the domain structure offline without ever opening the link', a: 'sentinel' },
+          { t: 'Delete the message immediately and block the sender number', a: 'ghost' },
+          { t: 'Check the tracking number directly inside the official carrier app', a: 'recon' },
+          { t: 'Log into my account using a unique generated password to verify', a: 'crypto' }
+        ]
+      },
+      {
+        q: 'You sit down at a coffee shop or airport and need to get work done on your device. What do you do first?',
+        opts: [
+          { t: 'Inspect the local network encryption and gateway behavior before browsing', a: 'recon' },
+          { t: 'Avoid public networks completely and stay strictly offline', a: 'ghost' },
+          { t: 'Keep all sensitive notes locked behind a local cipher password', a: 'crypto' },
+          { t: 'Watch out for fake hotspot names trying to mimic the venue', a: 'sentinel' }
+        ]
+      },
+      {
+        q: 'A friend wants to share a funny video link in your group chat. How do you handle links you send?',
+        opts: [
+          { t: 'Scrub all hidden tracking tags so platforms cannot link our accounts', a: 'ghost' },
+          { t: 'Verify the destination domain is legitimate before forwarding it', a: 'sentinel' },
+          { t: 'Check how much browser telemetry the site collects on visitors', a: 'recon' },
+          { t: 'Share sensitive notes only as encrypted cipher blocks', a: 'crypto' }
+        ]
+      },
+      {
+        q: 'You need to save important account recovery codes so you never lose access. Where do they go?',
+        opts: [
+          { t: 'Encrypted locally with AES protection and a secondary decoy password', a: 'crypto' },
+          { t: 'Hidden invisibly inside the pixels of an ordinary image file', a: 'ghost' },
+          { t: 'Stored offline with zero cloud sync or external backups', a: 'recon' },
+          { t: 'Protected behind multi factor hardware verification', a: 'sentinel' }
+        ]
+      },
+      {
+        q: 'You walk up to a parking meter or restaurant table that uses a printed QR sticker. What happens next?',
+        opts: [
+          { t: 'Preview the raw QR URL first to confirm it matches the real business', a: 'sentinel' },
+          { t: 'Check whether a fake sticker was placed over the original code', a: 'recon' },
+          { t: 'Avoid scanning public codes and pay directly inside the official app', a: 'ghost' },
+          { t: 'Use a virtual card alias with a unique randomized login', a: 'crypto' }
+        ]
+      },
+      {
+        q: 'Someone asks you to create a brand new password for an important account. What is your style?',
+        opts: [
+          { t: 'Forge a high entropy multi word passphrase with mathematical randomness', a: 'crypto' },
+          { t: 'Use a completely separate identity alias for every service', a: 'ghost' },
+          { t: 'Verify the login page certificate before typing any credentials', a: 'sentinel' },
+          { t: 'Audit how long an offline graphics processor would need to crack it', a: 'recon' }
+        ]
+      },
+      {
+        q: 'You walk into a hotel room or rental space for the weekend. What is your instinctive habit?',
+        opts: [
+          { t: 'Sweep the room with optical filters and check the local router setup', a: 'recon' },
+          { t: 'Keep personal devices disconnected from unfamiliar local networks', a: 'ghost' },
+          { t: 'Keep sensitive documents sealed inside encrypted storage', a: 'crypto' },
+          { t: 'Verify front desk messages before trusting any room service links', a: 'sentinel' }
+        ]
+      },
+      {
+        q: 'A website asks you to accept tracking cookies and browser permissions. What is your response?',
+        opts: [
+          { t: 'Minimize my digital footprint so advertisers cannot follow me around', a: 'ghost' },
+          { t: 'Inspect my device canvas and GPU fingerprint exposure first', a: 'recon' },
+          { t: 'Check if the site shows signs of spoofing or deceptive redirects', a: 'sentinel' },
+          { t: 'Use isolated local tools that never transmit data to servers', a: 'crypto' }
+        ]
+      },
+      {
+        q: 'If your friends or coworkers called you for help with a tech problem, what would it be?',
+        opts: [
+          { t: 'Figuring out whether a weird text message or email is a scam trap', a: 'sentinel' },
+          { t: 'Setting up unbreakable passwords and locked private vaults', a: 'crypto' },
+          { t: 'Locking down their privacy settings so apps stop tracking them', a: 'ghost' },
+          { t: 'Checking why a network or device is acting strangely', a: 'recon' }
+        ]
+      }
+    ];
+
+    const ARCHETYPE_DATA = {
+      ghost: {
+        title: 'THE GHOST',
+        sub: 'ZERO TRACE PHANTOM',
+        desc: 'You leave almost zero digital footprint behind. You strip hidden photo location tags, scrub tracking parameters from shared links, and keep your personal life off surveillance grids.',
+        loadout: 'EXIF//XRAY & CLEAN//LINK'
+      },
+      sentinel: {
+        title: 'THE SENTINEL',
+        sub: 'THREAT HUNTER & SHIELD',
+        desc: 'You spot phishing traps, fake delivery texts, and malicious QR codes before anyone else clicks. Friends and family rely on your instincts to stop scams cold.',
+        loadout: 'LINK//XRAY & QR//SHIELD'
+      },
+      crypto: {
+        title: 'THE CRYPTOGRAPHER',
+        sub: 'CIPHER & VAULT ARCHITECT',
+        desc: 'You trust math over promises. From high entropy passphrases to dual password decoy vaults and hidden pixel payloads, your data stays locked under your control.',
+        loadout: 'VAULT//KEY & PIXEL//DROP'
+      },
+      recon: {
+        title: 'THE RECON ANALYST',
+        sub: 'SIGNAL & ENVIRONMENT SCOUT',
+        desc: 'You observe everything before connecting. You audit browser fingerprints, verify network transport security, and sweep physical spaces with optical precision.',
+        loadout: 'ROOM//SWEEP & TRACE//XRAY'
+      }
+    };
+
+    let opStep = 0;
+    let opScores = { ghost: 0, sentinel: 0, crypto: 0, recon: 0 };
+    let lastWinningKey = 'ghost';
+    let lastSerialCode = 'ZB8492';
+
+    function startOperativeQuiz() {
+      opStep = 0;
+      opScores = { ghost: 0, sentinel: 0, crypto: 0, recon: 0 };
+      document.getElementById('op-quiz-card').style.display = 'block';
+      document.getElementById('op-result-card').style.display = 'none';
+      renderOperativeQuestion();
+    }
+
+    function renderOperativeQuestion() {
+      const item = OPERATIVE_QUESTIONS[opStep];
+      document.getElementById('op-q-num').textContent = String(opStep + 1).padStart(2, '0');
+      document.getElementById('op-q-text').textContent = item.q;
+
+      const shuffled = [...item.opts].sort(() => Math.random() - 0.5);
+      const codes = ['01', '02', '03', '04'];
+      document.getElementById('op-choices-box').innerHTML = shuffled.map((opt, idx) =>
+        `<button class="op-choice" onclick="pickOperativeChoice('${opt.a}')">
+          <span class="op-hex">${codes[idx]}</span>
+          <span>${opt.t}</span>
+        </button>`
+      ).join('');
+    }
+
+    function pickOperativeChoice(archetypeKey) {
+      opScores[archetypeKey] = (opScores[archetypeKey] || 0) + 1;
+      opStep++;
+      if (opStep < OPERATIVE_QUESTIONS.length) {
+        renderOperativeQuestion();
+      } else {
+        finishOperativeQuiz();
+      }
+    }
+
+    function finishOperativeQuiz() {
+      document.getElementById('op-quiz-card').style.display = 'none';
+      const resCard = document.getElementById('op-result-card');
+      resCard.style.display = 'flex';
+
+      let best = 'ghost';
+      let maxVal = -1;
+      for (const k of ['ghost', 'sentinel', 'crypto', 'recon']) {
+        if (opScores[k] > maxVal) {
+          maxVal = opScores[k];
+          best = k;
+        }
+      }
+      lastWinningKey = best;
+      lastSerialCode = 'ZB' + Math.floor(1000 + Math.random() * 9000);
+
+      const info = ARCHETYPE_DATA[best];
+      document.getElementById('op-serial').textContent = lastSerialCode;
+      document.getElementById('op-arch-sub').textContent = info.sub;
+      document.getElementById('op-arch-title').textContent = info.title;
+      document.getElementById('op-arch-desc').textContent = info.desc;
+      document.getElementById('op-loadout').textContent = info.loadout;
+
+      const pcts = {
+        ghost: Math.min(98, 22 + opScores.ghost * 18),
+        sentinel: Math.min(98, 22 + opScores.sentinel * 18),
+        crypto: Math.min(98, 22 + opScores.crypto * 18),
+        recon: Math.min(98, 22 + opScores.recon * 18)
+      };
+
+      setTimeout(() => {
+        for (const k of ['ghost', 'sentinel', 'crypto', 'recon']) {
+          document.getElementById('val-' + k).textContent = pcts[k] + '%';
+          document.getElementById('bar-' + k).style.width = pcts[k] + '%';
+        }
+      }, 60);
+    }
+
+    function exportOperativeCard() {
+      const info = ARCHETYPE_DATA[lastWinningKey];
+      const c = document.getElementById('op-id-canvas');
+      c.width = 720;
+      c.height = 420;
+      const ctx = c.getContext('2d');
+
+      const grad = ctx.createLinearGradient(0, 0, 720, 420);
+      grad.addColorStop(0, '#040916');
+      grad.addColorStop(1, '#071c30');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 720, 420);
+
+      ctx.strokeStyle = '#00e5ff';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(18, 18, 684, 384);
+
+      ctx.fillStyle = '#00e5ff';
+      ctx.font = 'bold 16px monospace';
+      ctx.fillText(`ZEPH//BIT OPERATIVE DOSSIER // ID ${lastSerialCode}`, 42, 58);
+
+      ctx.fillStyle = '#00e676';
+      ctx.font = 'bold 15px monospace';
+      ctx.fillText(info.sub, 42, 102);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 42px sans-serif';
+      ctx.fillText(info.title, 42, 152);
+
+      ctx.fillStyle = '#c9dcf5';
+      ctx.font = '17px sans-serif';
+      const words = info.desc.split(' ');
+      let line = '';
+      let y = 196;
+      for (const w of words) {
+        const test = line + w + ' ';
+        if (ctx.measureText(test).width > 620) {
+          ctx.fillText(line, 42, y);
+          line = w + ' ';
+          y += 26;
+        } else {
+          line = test;
+        }
+      }
+      ctx.fillText(line, 42, y);
+
+      ctx.fillStyle = 'rgba(0, 229, 255, 0.14)';
+      ctx.fillRect(42, 326, 636, 48);
+      ctx.fillStyle = '#00e5ff';
+      ctx.font = 'bold 16px monospace';
+      ctx.fillText(`SIGNATURE LOADOUT: ${info.loadout}`, 58, 356);
+
+      saveCanvasFile(c, `zephbit_operative_${lastWinningKey}.png`);
+    }
+
+    startOperativeQuiz();
   </script>
 </body>
 </html>
