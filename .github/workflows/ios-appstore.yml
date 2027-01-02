@@ -31,7 +31,6 @@ jobs:
         run: |
           PLIST="ios-build/ios/App/App/Info.plist"
           /usr/libexec/PlistBuddy -c "Add :NSCameraUsageDescription string 'Used locally for optical room sweeps and QR destination inspection.'" "$PLIST" || true
-          /usr/libexec/PlistBuddy -c "Add :NSMicrophoneUsageDescription string 'Used locally for optional audio-reactive optical visor visualization.'" "$PLIST" || true
           /usr/libexec/PlistBuddy -c "Add :NSPhotoLibraryAddUsageDescription string 'Used to save metadata-scrubbed and cloaked PNG photos to your Photo Library.'" "$PLIST" || true
 
       - name: Decode Apple Signing Certificate & Provisioning Profile
