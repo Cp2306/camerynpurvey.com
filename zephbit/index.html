@@ -372,7 +372,6 @@
       color: #fff;
     }
 
-    /* 5x2 Tactical 10-Module Bottom Grid */
     .nav-bar {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -406,7 +405,6 @@
       color: #fff;
     }
 
-    /* Theme & Lifetime Stats Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -440,7 +438,6 @@
 </head>
 <body>
 
-  <!-- HUD Theme & Lifetime Privacy Telemetry Modal -->
   <div id="dossier-modal" class="modal-backdrop" onclick="if(event.target===this) toggleDossierModal(false)">
     <div class="modal-box">
       <div class="card-header-row">
@@ -610,7 +607,7 @@
           <h2>Password Crack Time Auditor</h2>
           <p>Tests any sample password locally in RAM to calculate bit entropy and offline GPU crack time, or generates a high entropy passphrase in one tap.</p>
 
-          <input type="text" id="pass-input" placeholder="Type test password or tap FORGE STRONG KEY..." oninput="auditPasswordLive()" />
+          <input type="text" id="pass-input" autocomplete="off" placeholder="Type test password or tap FORGE STRONG KEY..." oninput="auditPasswordLive()" />
 
           <div class="btn-row">
             <button class="btn btn-emerald" onclick="forgePassphrase()">
@@ -775,11 +772,11 @@
           <textarea id="burn-real-msg" rows="2" placeholder="Secret note (or paste ZB1:... cipher block to unlock)..."></textarea>
 
           <div class="btn-row">
-            <input type="password" id="burn-real-pass" placeholder="Real Password" />
-            <input type="password" id="burn-decoy-pass" placeholder="Decoy Pass (Optional)" />
+            <input type="text" id="burn-real-pass" autocomplete="off" placeholder="Real Password" />
+            <input type="text" id="burn-decoy-pass" autocomplete="off" placeholder="Decoy Pass (Optional)" />
           </div>
 
-          <input type="text" id="burn-decoy-msg" placeholder="Fake decoy note if decoy password is entered..." />
+          <input type="text" id="burn-decoy-msg" autocomplete="off" placeholder="Fake decoy note if decoy password is entered..." />
 
           <div class="btn-row">
             <button class="btn btn-emerald" onclick="encryptBurnNote()">
@@ -828,7 +825,7 @@
           <img id="stego-preview" class="preview-img" alt="Stego Preview" />
           <canvas id="stego-canvas" style="display:none"></canvas>
 
-          <input type="text" id="stego-secret" placeholder="Enter secret note to hide inside pixels..." />
+          <input type="text" id="stego-secret" autocomplete="off" placeholder="Enter secret note to hide inside pixels..." />
 
           <div class="btn-row">
             <button class="btn btn-emerald" onclick="encodeStego()">
@@ -894,7 +891,7 @@
       </button>
     </div>
   </div>
-    <script>
+   <script>
     /* =========================================
        HUD THEME & LIFETIME PROTECTION STATS
        ========================================= */
@@ -1392,6 +1389,15 @@
         return;
       }
 
+      if (/1234|password|qwerty|admin|letmein/i.test(pw)) {
+        document.getElementById('pass-bits').textContent = '12 BITS (WEAK)';
+        document.getElementById('pass-time').textContent = 'INSTANT (< 1 SEC)';
+        document.getElementById('pass-time').style.color = 'var(--crimson)';
+        document.getElementById('pass-warn').textContent = 'COMMON DICTIONARY PATTERN';
+        document.getElementById('pass-warn').style.color = 'var(--crimson)';
+        return;
+      }
+
       let pool = 0;
       if (/[a-z]/.test(pw)) pool += 26;
       if (/[A-Z]/.test(pw)) pool += 26;
@@ -1415,10 +1421,7 @@
       document.getElementById('pass-time').textContent = timeStr;
       document.getElementById('pass-time').style.color = color;
 
-      if (/1234|password|qwerty|admin|letmein/i.test(pw)) {
-        document.getElementById('pass-warn').textContent = 'COMMON DICTIONARY PATTERN';
-        document.getElementById('pass-warn').style.color = 'var(--crimson)';
-      } else if (pw.length < 12) {
+      if (pw.length < 12) {
         document.getElementById('pass-warn').textContent = 'USE 14+ CHARS FOR RESISTANCE';
         document.getElementById('pass-warn').style.color = 'var(--amber)';
       } else {
@@ -1775,8 +1778,8 @@
 
     function loadSampleQr() {
       bumpStat('qrScanned');
-      document.getElementById('qr-output').textContent =
-        'DECODED QR PAYLOAD: https://parkingportal.top[WARNING] UNVERIFIED .TOP DOMAIN DETECTED. DO NOT ENTER CARD DETAILS.';
+      document.getElementById('qr-output').innerHTML =
+        'DECODED QR PAYLOAD: https://parkingportal.top<br><span style="color:var(--crimson)">[WARNING] UNVERIFIED .TOP DOMAIN DETECTED. DO NOT ENTER CARD DETAILS.</span>';
     }
 
     async function toggleQrScanner() {
@@ -1877,12 +1880,15 @@
       return dec.decode(plainBuf);
     }
 
-    function loadSampleVault() {
+    async function loadSampleVault() {
       document.getElementById('burn-real-msg').value = 'Recovery Code: 8841 9920 3314';
       document.getElementById('burn-real-pass').value = 'alpha123';
       document.getElementById('burn-decoy-pass').value = 'guest123';
       document.getElementById('burn-decoy-msg').value = 'WiFi Password: CoffeeGuest2026';
-      encryptBurnNote();
+      await encryptBurnNote();
+      document.getElementById('burn-real-pass').value = 'alpha123';
+      document.getElementById('burn-output').textContent =
+        'SAMPLE ENCRYPTED! Tap UNLOCK with "alpha123" for Real Note, or type "guest123" for Decoy Note.';
     }
 
     async function encryptBurnNote() {
