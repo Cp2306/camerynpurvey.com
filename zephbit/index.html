@@ -1420,23 +1420,144 @@
         flags.length ? flags.join('\n') : 'No common phishing patterns, spoofed hosts, or urgency traps detected.';
     }
 
-    const SCAM_DRILLS = [
+     const SCAM_DRILLS = [
       { text: 'Chase Fraud Alert: Did you attempt a $412.00 charge at BestBuy? Reply YES or NO. Do not share codes.', isScam: false, why: 'Legitimate bank fraud alerts ask YES/NO without clickable links or asking for passwords.' },
       { text: 'Apple ID Notice: Your iCloud storage is full and account locks in 2 hours. Update billing at http://appleidverify.xyz', isScam: true, why: 'Spoofed .xyz domain plus artificial 2 hour account lock urgency.' },
       { text: 'IRS Final Warning: Unpaid tax balance of $1,840. Pay via gift card or wire today at http://198.51.100', isScam: true, why: 'Raw IP address URL and gift card demand are classic IRS impersonation.' },
       { text: 'Your pharmacy prescription #4821 is ready for pickup at Walgreens on Main St. Reply STOP to opt out.', isScam: false, why: 'Standard pharmacy pickup notice with no suspicious external link or credential request.' },
-      { text: 'PayPa1 Security: Unusual login from Moscow. Cancel transfer immediately: https://paypa1.com', isScam: true, why: 'Homoglyph substitution replacing the lowercase L with the number 1 in paypa1.com.' }
+      { text: 'PayPa1 Security: Unusual login from Moscow. Cancel transfer immediately: https://paypa1.com', isScam: true, why: 'Homoglyph substitution replacing the lowercase L with the number 1 in paypa1.com.' },
+      { text: 'USPS: Your parcel #940011 has an invalid zip code and is on hold. Confirm address at https://usps-redeliver-fee.top', isScam: true, why: 'Official USPS texts never use .top domains or ask for redelivery fees via link.' },
+      { text: 'Your one-time verification code is 849201. It expires in 10 minutes. Do not share this code with anyone.', isScam: false, why: 'Standard 2FA security code with no clickable links or pressure to reply.' },
+      { text: 'NCDOT Toll Services: You have an unpaid SunPass/QuickPass balance of $6.85. Pay today to avoid license suspension: http://ncdot-tolls.click', isScam: true, why: 'Classic toll-road smishing trap using a .click domain and fake license suspension threat.' },
+      { text: 'Netflix: Your monthly payment failed. Update your card within 24 hours at https://netflix-account-billing.work', isScam: true, why: 'Lookalike .work domain designed to harvest credit card numbers.' },
+      { text: 'Dentist Reminder: You have an appointment tomorrow at 2:30 PM. Reply C to confirm or call our office directly.', isScam: false, why: 'Normal appointment reminder asking for a simple letter reply with no external links.' },
+      { text: 'Zelle Alert: Someone sent you $350.00! Upgrade to a Business Account by clicking http://zelle-claim-funds.xyz', isScam: true, why: 'Zelle never requires clicking an external .xyz link or upgrading accounts to receive money.' },
+      { text: 'Amazon: Your package has been delivered and left near the front porch. View delivery details in the official Amazon app.', isScam: false, why: 'Directs you to check the official app yourself instead of embedding a sketchy link.' },
+      { text: 'HR Payroll Dept: Please review the attached Q1 Bonus PDF and sign in with your Microsoft 365 credentials at http://hr-bonus-portal.gq', isScam: true, why: 'Fake HR bonus lure using a high-risk .gq domain to steal corporate login credentials.' },
+      { text: 'Coinbase Security: A withdrawal of 0.45 BTC was initiated. If this was NOT you, lock your wallet at https://coinbase-support-desk.com', isScam: true, why: 'Hyphenated lookalike support domain designed to steal crypto seed phrases.' },
+      { text: 'American Airlines: Gate change for Flight 1402 to Charlotte. Now departing from Gate B12 at 4:15 PM.', isScam: false, why: 'Informational flight update containing zero links or requests for personal data.' },
+      { text: 'Bank of America: Your checking account balance fell below $100.00. Log in to the mobile app to review recent activity.', isScam: false, why: 'Legitimate low-balance alert with no embedded phishing URL.' },
+      { text: 'FedEx Express: Customs duty of $2.99 required before delivery. Pay now at http://fedex-customs-clearance.xyz', isScam: true, why: 'Small-fee customs smishing lure on an unrelated .xyz domain.' },
+      { text: 'Venmo Security: We noticed a new sign-in from Android in Ohio. If this was you, ignore this text. Otherwise reset password in the Venmo app.', isScam: false, why: 'Genuine security notice directing you to the official app without a clickable link.' },
+      { text: 'DMV Notice: Your driver license renewal is overdue and will be revoked tonight. Verify identity at http://dmv-verify-id.top', isScam: true, why: 'Government agencies do not threaten overnight license revocation via .top text links.' },
+      { text: 'CVS Pharmacy: Refill reminder for your prescription ending in 402. Reply YES to refill or CALL for questions.', isScam: false, why: 'Standard automated pharmacy refill prompt with zero external URLs.' },
+      { text: 'UPS Delivery: Driver could not reach your door. Reschedule delivery window at http://ups-parcel-track99.com', isScam: true, why: 'Unrelated numbered lookalike domain mimicking UPS.' },
+      { text: 'Google Security: Use code 591034 to verify your recovery phone number. Nobody from Google will ever ask for this code.', isScam: false, why: 'Authentic Google verification SMS warning users never to share the code.' },
+      { text: 'Wells Fargo Alert: Your debit card is temporarily locked due to unusual activity. Restore access at https://wellsfargo-unlock-card.info', isScam: true, why: 'Hyphenated .info domain impersonating Wells Fargo.' },
+      { text: 'Uber: Your driver Marcus is arriving now in a silver Toyota Camry (License 8TR-412).', isScam: false, why: 'Standard ride arrival notification with no links or credential prompts.' },
+      { text: 'Meta / Instagram: Copyright infringement detected on your page. Appeal within 6 hours or account will be deleted: http://ig-copyright-appeal.tk', isScam: true, why: 'High-abuse .tk domain paired with false 6-hour account deletion panic.' },
+      { text: 'Duke Energy: Your monthly electric bill is ready. View your statement by signing in at duke-energy.com.', isScam: false, why: 'Directs you to the official domain without a tracking-heavy phishing link.' },
+      { text: 'BestBuy Geek Squad: Auto-renewal of $399.99 for TotalTech charged today. Call 1-888-555-0192 immediately to cancel and get refund.', isScam: true, why: 'Classic callback refund scam trying to get you on the phone to install remote access software.' },
+      { text: 'Capital One: Free credit score update available in your Capital One mobile app. Reply STOP to end alerts.', isScam: false, why: 'Normal informational alert with no external phishing URL.' },
+      { text: 'Cash App: You received a $750.00 promotional reward! Claim before midnight at http://cashapp-reward-claim.ml', isScam: true, why: 'Free money lure on an unrelated .ml domain.' },
+      { text: 'Atrium Health: New lab results are ready in your MyAtriumHealth portal. Open the app or visit myatriumhealth.org.', isScam: false, why: 'Legitimate patient portal notification referencing the official healthcare domain.' },
+      { text: 'Microsoft 365: Your password expires in 1 hour. Keep your current password by logging in at https://micosoft-auth-login.com', isScam: true, why: 'Typosquatted domain misspelling Microsoft as "micosoft".' },
+      { text: 'Delta Air Lines: Check-in is now open for tomorrow flight to Atlanta. Open the Fly Delta app to get your boarding pass.', isScam: false, why: 'Standard check-in reminder with no suspicious external link.' },
+      { text: 'WhatsApp: Your verification code is 773-910. Tap here if you did not request it: http://whatsapp-verify-check.xyz', isScam: true, why: 'Real WhatsApp codes never include a third-party .xyz link.' },
+      { text: 'Target Circle: Your curbside pickup order #8821 is ready at the Huntersville store. Tap I am on my way in the Target app.', isScam: false, why: 'Normal retail pickup notice instructing you to use the official store app.' },
+      { text: 'Spotify: Your Premium subscription was declined. Update payment method at http://spotify-renew-billing.top', isScam: true, why: 'Fake billing failure on a .top domain.' },
+      { text: 'USPS Informed Delivery: You have 2 mailpieces and 1 package scheduled for delivery today.', isScam: false, why: 'Standard daily mail digest notice with no payment demand or sketchy link.' },
+      { text: 'Amazon Prime: Someone ordered an iPhone 16 Pro ($1,199) on your account. Cancel order at http://amzn-order-cancel.work', isScam: true, why: 'High-ticket fake order panic designed to make you log into a fake .work site.' },
+      { text: 'Discover Card: A purchase of $84.19 at Trader Joes was approved. No action needed if you recognize this charge.', isScam: false, why: 'Standard transaction alert with zero links or urgency.' },
+      { text: 'Social Security Admin: Your SSN has been suspended due to suspicious activity in Texas. Call immediately to avoid arrest.', isScam: true, why: 'The SSA never suspends Social Security numbers or threatens arrest over text/phone.' },
+      { text: 'DoorDash: Your dasher Elena has picked up your order and is heading your way.', isScam: false, why: 'Normal food delivery status text with no links.' },
+      { text: 'AT&T Billing: Overpayment of $84.50 detected on your wireless bill. Claim refund to your debit card at http://att-refund-portal.xyz', isScam: true, why: 'Carrier refund lure on an unrelated .xyz domain.' },
+      { text: 'Labcorp: Your appointment check-in code is 9482. Enter this at the kiosk when you arrive.', isScam: false, why: 'Simple numeric check-in code with no external URL.' },
+      { text: 'PayPal Invoice: You have been billed $649.00 for Bitcoin Exchange. If unauthorized, call support at +1-800-555-0148.', isScam: true, why: 'Fake invoice callback scam using PayPal invoice notes to push a fraudulent support number.' },
+      { text: 'Southwest Airlines: Boarding begins in 30 minutes at Gate C4. Have your mobile boarding pass ready.', isScam: false, why: 'Routine gate boarding reminder with no links.' },
+      { text: 'LinkedIn Security: Someone viewed your profile from a recruiter account and messaged you. Read at http://linkedin-msg-view.click', isScam: true, why: 'Phishing lure on a .click domain mimicking LinkedIn notifications.' },
+      { text: 'T-Mobile: Thank you for your payment of $75.00. Your account balance is now $0.00.', isScam: false, why: 'Standard payment confirmation receipt with no links.' },
+      { text: 'iCloud Mail: 47 viruses detected on your iPhone! Clean device immediately at http://apple-defender-scan.top', isScam: true, why: 'Fake virus scare tactic on a .top domain—iPhones do not send virus scan texts.' },
+      { text: 'Public Library: Your hold item is ready for pickup at the Davidson branch until Friday.', isScam: false, why: 'Local library hold notification with no links or personal data requests.' },
+      { text: 'Remote Job Offer: Earn $450/day rating apps from home! Message our recruiter on WhatsApp immediately to start.', isScam: true, why: 'Classic task-scam recruitment lure promising unrealistic daily pay via WhatsApp.' },
+      { text: 'Comcast Xfinity: Planned network maintenance in your area tonight from 1:00 AM to 4:00 AM. No action required.', isScam: false, why: 'Routine outage notice requiring zero user action.' },
+      { text: 'Robinhood: Your recurring deposit of $50.00 has completed. Open the app to view your portfolio.', isScam: false, why: 'Standard brokerage deposit notice with no embedded phishing links.' },
+      { text: 'Bank Alert: Unusual Zelle transfer of $1,250.00 pending. Reply NO to cancel or verify at http://zelle-secure-cancel.xyz', isScam: true, why: 'Fake transfer alert pushing a .xyz phishing site.' },
+      { text: 'United Airlines: Your bag has been loaded onto Flight 814 to Denver.', isScam: false, why: 'Automated baggage tracking update with zero links.' },
+      { text: 'DocuSign: You have a confidential settlement agreement to sign. Review document at http://docusign-viewer-auth.top', isScam: true, why: 'Fake DocuSign lure on a .top domain designed to harvest email logins.' },
+      { text: 'Citi Bank: Your monthly statement is ready to view online at citi.com.', isScam: false, why: 'Standard statement notification referencing the official domain.' },
+      { text: 'DHL Express: Your international parcel is held at customs. Pay $3.40 clearance fee at http://dhl-track-fee.click', isScam: true, why: 'Micro-fee customs smishing trap on a .click domain.' },
+      { text: 'Instacart: Your shopper David has started shopping your order at Harris Teeter.', isScam: false, why: 'Routine grocery order progress text with no links.' },
+      { text: 'Steam Security: Someone is trying to trade your CS2 inventory. Block trade immediately at https://steamcommunity-trade-guard.com', isScam: true, why: 'Lookalike Steam domain designed to hijack gaming accounts.' },
+      { text: 'Airbnb: Reminder — check-in for your stay in Asheville begins tomorrow at 3:00 PM.', isScam: false, why: 'Standard reservation reminder with no external phishing links.' },
+      { text: 'Student Loan Forgiveness: Final notice to qualify for 100% federal loan cancellation. Apply now at http://fed-loan-relief.gq', isScam: true, why: 'High-abuse .gq domain impersonating federal student aid programs.' },
+      { text: 'Amex Alert: A card-not-present charge of $19.99 was made at apple.com. Reply HELP for support.', isScam: false, why: 'Standard card activity notification with no suspicious URL.' },
+      { text: 'TikTok Creator Fund: Your video qualified for a $920 payout! Claim rewards at http://tiktok-creator-payout.xyz', isScam: true, why: 'Creator payout lure on an unrelated .xyz domain.' },
+      { text: 'Quest Diagnostics: Your test results have been posted to your MyQuest account.', isScam: false, why: 'Standard lab result alert with no links or credential prompts.' },
+      { text: 'Geek Squad Billing: Your annual PC protection plan ($449.00) will auto-debit today. Call 800-555-0177 to dispute.', isScam: true, why: 'Classic fake invoice phone-scam trying to trick callers into giving remote PC control.' },
+      { text: 'Lyft: Your driver Priya is 2 minutes away in a blue Honda Civic.', isScam: false, why: 'Normal rideshare status update with no links.' },
+      { text: 'DropBox File Share: HR shared "2027_Salary_Adjustments.xlsx" with you. Sign in at http://dropbox-file-auth.work', isScam: true, why: 'Salary curiosity lure on a .work credential-harvesting domain.' },
+      { text: 'OptumRx: Your home delivery order has shipped via USPS. Track inside your OptumRx member portal.', isScam: false, why: 'Legitimate prescription shipping notice directing you to your member portal.' },
+      { text: 'Crypto Tax Notice: Unreported digital asset gains flagged on your wallet. Verify KYC at http://irs-crypto-compliance.top', isScam: true, why: 'Fake crypto tax audit threat using a .top domain.' },
+      { text: 'Chewy: Your Autoship order is packing and will ship soon. Need to make changes? Visit chewy.com.', isScam: false, why: 'Routine pet supply reminder referencing the real chewy.com website.' },
+      { text: 'Apple Pay: Your Apple Cash account is restricted due to unverified SSN. Restore at http://applecash-verify-id.info', isScam: true, why: 'Apple Pay restrictions are handled inside iOS Wallet, never via .info text links.' },
+      { text: 'Panera Bread: Your rapid pick-up order is ready on the shelf.', isScam: false, why: 'Simple restaurant pickup notification with no links.' },
+      { text: 'Discord Nitro: You were gifted 3 months of Nitro! Claim your gift at https://dlscord-gift-nitro.com', isScam: true, why: 'Homoglyph domain spelling Discord with an L ("dlscord") to steal tokens.' },
+      { text: 'Vanguard: Your quarterly tax document is now available in your secure message center.', isScam: false, why: 'Standard financial document alert with no clickable phishing link.' },
+      { text: 'EZPass Violation: Unpaid toll invoice #77219. Pay $11.50 within 12 hours to avoid $150 late penalty: http://ezpass-pay-now.xyz', isScam: true, why: 'Fake toll penalty deadline using a .xyz domain.' },
+      { text: 'Spectrum: Auto-pay of $89.99 is scheduled for the 15th of this month.', isScam: false, why: 'Routine billing schedule reminder with no links.' },
+      { text: 'Binance Alert: New API key created from IP 185.220.101.4. Disable immediately at http://binance-api-security.click', isScam: true, why: 'Fake API alert pushing a .click phishing link.' },
+      { text: 'Walgreens: Your flu shot appointment is confirmed for Saturday at 10:15 AM.', isScam: false, why: 'Standard appointment confirmation text with zero links.' },
+      { text: 'Facebook Security: Someone requested a password reset for your account. If this was not you, secure account at http://fb-recover-login.tk', isScam: true, why: 'High-risk .tk domain impersonating Facebook account recovery.' },
+      { text: 'Fidelity Alerts: Limit order to buy 5 shares of VOO executed at $512.40.', isScam: false, why: 'Standard trade execution confirmation with no links.' },
+      { text: 'US Customs: A package addressed to you contains restricted items. Resolve case #4401 at http://cbp-case-resolve.top', isScam: true, why: 'Fake customs seizure scare tactic on a .top domain.' },
+      { text: 'Chick-fil-A: Your mobile order is being prepared. Head inside to pick it up at the counter.', isScam: false, why: 'Routine food order alert with no links.' },
+      { text: 'Adobe Creative Cloud: Your trial ended and $599.88 will be charged today. Cancel at http://adobe-billing-support.work', isScam: true, why: 'Fake high-dollar software charge panic on a .work domain.' },
+      { text: 'JetBlue: Flight 512 is on time for departure at 6:40 PM.', isScam: false, why: 'Simple flight status update with no links.' },
+      { text: 'Recruiter Text: Hi! I am Sarah from Indeed. We have a part-time remote data entry role paying $65/hr. Reply YES for details.', isScam: true, why: 'Unsolicited high-hourly remote job text—classic entry point for check/task scams.' },
+      { text: 'Home Depot: Your online order is ready for pickup at Locker #4 near the front entrance.', isScam: false, why: 'Normal store locker pickup notice with no links.' },
+      { text: 'Norton 360: Thank you for renewing your protection for $389.99! Call 1-855-555-0139 if you did not authorize this.', isScam: true, why: 'Fake antivirus renewal callback lure.' },
+      { text: 'Hulu: Welcome back! Your subscription is active and ready to stream.', isScam: false, why: 'Standard subscription confirmation with no phishing links.' },
+      { text: 'Snapchat Team: Your account will be permanently locked for violating terms. Appeal at http://snap-support-appeal.xyz', isScam: true, why: 'Account ban threat on an unrelated .xyz domain.' },
+      { text: 'Piedmont Natural Gas: Thank you for scheduling your service visit for Tuesday morning.', isScam: false, why: 'Routine utility appointment text with no links.' },
+      { text: 'McAfee Security: Your PC license expired today! Renew with 80% discount at http://mcafee-renew-offer.click', isScam: true, why: 'Fake expiration alert on a .click domain.' },
+      { text: 'Ticketmaster: Your mobile tickets for Friday night concert are ready in the Ticketmaster app.', isScam: false, why: 'Directs you to the official Ticketmaster app with no sketchy link.' },
+      { text: 'IRS Tax Refund: You are eligible for an additional $1,420.00 stimulus refund. Submit direct deposit info at http://irs-refund-claim.gq', isScam: true, why: 'The IRS never texts taxpayers to claim refunds via .gq links.' },
+      { text: 'Starbucks: You earned 50 Bonus Stars on today order! View your rewards in the app.', isScam: false, why: 'Standard loyalty reward update with no external URL.' },
+      { text: 'Telegram Security: Your account was logged into from a new device. Terminate session at http://telegram-auth-check.top', isScam: true, why: 'Phishing link on a .top domain trying to steal your 2FA login code.' },
+      { text: 'Kaiser Permanente: Reply 1 to confirm your upcoming telehealth video visit tomorrow.', isScam: false, why: 'Standard numeric reply confirmation with no links.' },
+      { text: 'Costco Wholesale: Congratulations! You won a free Dyson Vacuum in our member survey. Claim at http://costco-member-prize.xyz', isScam: true, why: 'Fake giveaway survey on a .xyz domain.' },
+      { text: 'PetSmart: Your grooming appointment for Max is scheduled for Sunday at 11:00 AM.', isScam: false, why: 'Routine grooming reminder with no links.' },
+      { text: 'iTunes Store: Unauthorized purchase of $149.99 for Roblox Robux detected. Request refund at http://apple-refund-center.work', isScam: true, why: 'Fake in-app purchase panic on a .work domain.' },
+      { text: 'Schwab Alerts: Your wire transfer request has been received and is being processed.', isScam: false, why: 'Standard account notification with no clickable phishing URL.' },
+      { text: 'UPS Customs: Invalid street number on parcel #1Z999AA1. Update delivery address at http://ups-address-fix.info', isScam: true, why: 'Lookalike .info domain mimicking UPS delivery tracking.' }
     ];
 
+    let drillDeck = [...SCAM_DRILLS].sort(() => Math.random() - 0.5);
     let quizIdx = 0;
     let scamStreak = parseInt(localStorage.getItem('zb_scam_streak') || '0', 10);
     document.getElementById('scam-streak').textContent = scamStreak;
 
     function renderScamQuiz() {
-      const q = SCAM_DRILLS[quizIdx % SCAM_DRILLS.length];
+      if (quizIdx >= drillDeck.length) {
+        drillDeck = [...SCAM_DRILLS].sort(() => Math.random() - 0.5);
+        quizIdx = 0;
+      }
+      const q = drillDeck[quizIdx];
       document.getElementById('quiz-msg').textContent = `"${q.text}"`;
     }
     renderScamQuiz();
+
+    function answerScamQuiz(userSaysScam) {
+      const q = drillDeck[quizIdx];
+      const fb = document.getElementById('quiz-feedback');
+      if (userSaysScam === q.isScam) {
+        scamStreak++;
+        bumpStat('scamDrillsPassed');
+        localStorage.setItem('zb_scam_streak', scamStreak);
+        document.getElementById('scam-streak').textContent = scamStreak;
+        fb.style.color = 'var(--emerald)';
+        fb.textContent = `CORRECT: ${q.why}`;
+      } else {
+        scamStreak = 0;
+        localStorage.setItem('zb_scam_streak', 0);
+        document.getElementById('scam-streak').textContent = 0;
+        fb.style.color = 'var(--crimson)';
+        fb.textContent = `MISSED: ${q.why}`;
+      }
+      quizIdx++;
+      setTimeout(renderScamQuiz, 1800);
+    }
 
     function answerScamQuiz(userSaysScam) {
       const q = SCAM_DRILLS[quizIdx % SCAM_DRILLS.length];
