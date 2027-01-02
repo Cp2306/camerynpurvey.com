@@ -43,12 +43,11 @@
       display: flex;
       flex-direction: column;
       height: 100dvh;
-      max-width: 540px;
+      max-width: 560px;
       margin: 0 auto;
-      padding: calc(env(safe-area-inset-top, 10px) + 10px) 14px calc(env(safe-area-inset-bottom, 10px) + 12px);
+      padding: calc(env(safe-area-inset-top, 10px) + 10px) 12px calc(env(safe-area-inset-bottom, 10px) + 12px);
     }
 
-    /* Top Brand Bar */
     .header {
       display: flex;
       justify-content: space-between;
@@ -101,7 +100,6 @@
       font-weight: 700;
     }
 
-    /* Scrollable Main Workspace */
     .workspace {
       flex: 1;
       overflow-y: auto;
@@ -144,7 +142,7 @@
       border: 1px solid rgba(0, 229, 255, 0.35);
       color: var(--cyan);
       font-family: var(--font-mono);
-      font-size: 0.62rem;
+      font-size: 0.61rem;
       font-weight: 800;
       padding: 4px 8px;
       border-radius: 6px;
@@ -178,9 +176,7 @@
       resize: none;
     }
 
-    textarea:focus, input:focus {
-      border-color: var(--cyan);
-    }
+    textarea:focus, input:focus { border-color: var(--cyan); }
 
     .btn-row {
       display: grid;
@@ -197,8 +193,8 @@
       color: #fff;
       font-family: var(--font-mono);
       font-weight: 800;
-      font-size: 0.72rem;
-      letter-spacing: 0.5px;
+      font-size: 0.71rem;
+      letter-spacing: 0.4px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -209,8 +205,8 @@
     .btn:active { transform: scale(0.98); }
 
     .btn svg, .img-drop svg, .nav-btn svg {
-      width: 15px;
-      height: 15px;
+      width: 14px;
+      height: 14px;
       stroke: currentColor;
       fill: none;
       stroke-width: 2;
@@ -219,10 +215,7 @@
       flex-shrink: 0;
     }
 
-    .nav-btn svg {
-      width: 17px;
-      height: 17px;
-    }
+    .nav-btn svg { width: 16px; height: 16px; }
 
     .btn-emerald {
       border-color: var(--emerald);
@@ -233,6 +226,12 @@
       border-color: var(--amber);
       background: rgba(255, 170, 0, 0.14);
       color: var(--amber);
+    }
+
+    .btn-danger {
+      border-color: var(--crimson);
+      background: rgba(255, 42, 75, 0.2);
+      color: #ff6b81;
     }
 
     .img-drop {
@@ -254,7 +253,7 @@
 
     .preview-img {
       max-width: 100%;
-      max-height: 165px;
+      max-height: 170px;
       border-radius: 10px;
       margin: 0 auto 10px;
       display: none;
@@ -267,9 +266,9 @@
       border-radius: 10px;
       padding: 11px;
       font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--emerald);
-      min-height: 54px;
+      min-height: 52px;
       word-break: break-word;
       line-height: 1.5;
     }
@@ -278,7 +277,7 @@
       display: grid;
       gap: 6px;
       font-family: var(--font-mono);
-      font-size: 0.71rem;
+      font-size: 0.7rem;
     }
 
     .audit-row {
@@ -294,7 +293,6 @@
 
     .audit-row span { color: var(--muted); }
 
-    /* Threat Score Bar */
     .score-meter {
       display: flex;
       align-items: center;
@@ -307,16 +305,19 @@
       font-family: var(--font-mono);
     }
 
-    .score-num {
-      font-size: 1.35rem;
-      font-weight: 900;
+    .score-num { font-size: 1.35rem; font-weight: 900; }
+
+    .quiz-choices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
     }
 
-    /* ROOM//SWEEP Optical Visor */
     #visor-video, #visor-proc { display: none; }
     #visor-canvas {
       width: 100%;
-      height: 220px;
+      height: 215px;
       background: #02050a;
       border-radius: 12px;
       border: 1px solid var(--emerald);
@@ -327,8 +328,8 @@
 
     .filter-strip {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 5px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
       margin-bottom: 9px;
     }
 
@@ -337,7 +338,7 @@
       border: 1px solid rgba(255, 255, 255, 0.12);
       color: var(--muted);
       font-family: var(--font-mono);
-      font-size: 0.62rem;
+      font-size: 0.58rem;
       font-weight: 800;
       padding: 7px 2px;
       border-radius: 7px;
@@ -350,14 +351,13 @@
       color: #fff;
     }
 
-    /* Bottom 5-Tab Navigation Bar */
     .nav-bar {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 4px;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 3px;
       background: var(--panel);
       border: 1px solid var(--border);
-      padding: 5px;
+      padding: 4px;
       border-radius: 14px;
       flex-shrink: 0;
     }
@@ -367,10 +367,10 @@
       border: 1px solid transparent;
       color: var(--muted);
       font-family: var(--font-mono);
-      font-size: 0.56rem;
+      font-size: 0.52rem;
       font-weight: 800;
-      padding: 8px 2px;
-      border-radius: 10px;
+      padding: 8px 1px;
+      border-radius: 9px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
@@ -388,7 +388,6 @@
 <body>
 
   <div class="app-shell">
-    <!-- Top Bar -->
     <div class="header">
       <div class="brand">
         <div class="pulse-dot"></div>
@@ -397,12 +396,9 @@
       <div class="offline-badge">100% LOCAL / ZERO CLOUD</div>
     </div>
 
-    <!-- Main Scrollable Workspace -->
     <div class="workspace">
 
-      <!-- =====================================
-           TAB 1: EXIF//XRAY (PHOTO GPS STRIPPER)
-           ===================================== -->
+      <!-- TAB 1: EXIF//XRAY -->
       <div id="tab-exif" class="tab-pane active">
         <div class="card">
           <div class="card-header-row">
@@ -410,7 +406,7 @@
             <button class="sample-btn" onclick="loadExifSample()">LOAD SAMPLE PHOTO</button>
           </div>
           <h2>Photo Tracker &amp; EXIF Stripper</h2>
-          <p>Inspect any photo for embedded GPS house coordinates, camera serial tags, and timestamps, then export a clean, zero metadata copy before posting online.</p>
+          <p>Inspect any photo for embedded GPS house coordinates, camera serial tags, and timestamps, then export a clean copy straight to your Photos library.</p>
 
           <label class="img-drop" for="exif-file">
             <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
@@ -429,7 +425,7 @@
 
         <div class="card">
           <div class="card-tag">EMBEDDED HEADER TELEMETRY</div>
-          <div class="audit-grid" id="exif-telemetry">
+          <div class="audit-grid">
             <div class="audit-row"><span>GPS LOCATION TAGS</span><strong id="exif-gps" style="color:var(--muted)">AWAITING FILE</strong></div>
             <div class="audit-row"><span>CAMERA / DEVICE HEADER</span><strong id="exif-dev" style="color:var(--muted)">AWAITING FILE</strong></div>
             <div class="audit-row"><span>EXIF / APP1 SEGMENT</span><strong id="exif-seg" style="color:var(--muted)">AWAITING FILE</strong></div>
@@ -438,9 +434,7 @@
         </div>
       </div>
 
-      <!-- =====================================
-           TAB 2: MIRAGE (ANTI AI PHOTO CLOAK)
-           ===================================== -->
+      <!-- TAB 2: MIRAGE -->
       <div id="tab-mirage" class="tab-pane">
         <div class="card">
           <div class="card-header-row">
@@ -448,7 +442,7 @@
             <button class="sample-btn" onclick="loadMirageSample()">LOAD SAMPLE PORTRAIT</button>
           </div>
           <h2>Mirage Anti AI Photo Cloak</h2>
-          <p>Applies high frequency adversarial pixel perturbations to personal photos so facial recognition scrapers and deepfake generators fail to clone your likeness.</p>
+          <p>Applies high frequency adversarial pixel perturbations to personal photos so facial recognition scrapers fail to clone your likeness.</p>
 
           <label class="img-drop" for="mirage-file">
             <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
@@ -459,7 +453,7 @@
           <img id="mirage-preview" class="preview-img" alt="Mirage Preview" />
           <canvas id="mirage-canvas" style="display:none"></canvas>
 
-          <div class="btn-row">
+          <div class="btn-row" style="margin-bottom:8px;">
             <button class="btn btn-amber" onclick="applyMirageCloak('medium')">
               <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
               <span>STEALTH CLOAK</span>
@@ -469,17 +463,19 @@
               <span>MAX AI POISON</span>
             </button>
           </div>
+          <button id="heatmap-btn" class="btn" onclick="toggleMirageHeatmap()">
+            <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            <span>VIEW AI NOISE HEATMAP</span>
+          </button>
         </div>
 
         <div class="card">
           <div class="card-tag">PERTURBATION ENGINE LOG</div>
-          <div id="mirage-output" class="terminal-out">Load any photo (or tap LOAD SAMPLE PORTRAIT) to apply adversarial pixel defense and export a protected PNG.</div>
+          <div id="mirage-output" class="terminal-out">Load any photo (or tap LOAD SAMPLE PORTRAIT) to apply adversarial pixel defense and inspect the noise heatmap.</div>
         </div>
       </div>
 
-      <!-- =====================================
-           TAB 3: LINK//XRAY (SCAM & URL DETONATOR)
-           ===================================== -->
+      <!-- TAB 3: LINK//XRAY -->
       <div id="tab-link" class="tab-pane">
         <div class="card">
           <div class="card-header-row">
@@ -487,9 +483,9 @@
             <button class="sample-btn" onclick="loadSampleScam()">LOAD SAMPLE SCAM</button>
           </div>
           <h2>Link &amp; Text Threat Detonator</h2>
-          <p>Paste any suspicious SMS, email, or URL. Dissects lookalike domains, hidden trackers, raw IP hosts, and social engineering triggers locally without visiting the link.</p>
+          <p>Paste any suspicious SMS, email, or URL to dissect lookalike domains, trackers, and manipulation triggers offline without visiting the link.</p>
 
-          <textarea id="link-input" rows="3" placeholder="Paste sketchy text message or URL here..."></textarea>
+          <textarea id="link-input" rows="2" placeholder="Paste sketchy text message or URL here..."></textarea>
 
           <div class="btn-row">
             <button class="btn btn-emerald" onclick="analyzeSuspiciousInput()">
@@ -508,17 +504,28 @@
           <div class="score-meter">
             <div>
               <div style="font-size:0.64rem;color:var(--muted)">RISK VERDICT</div>
-              <div id="link-verdict" style="font-size:0.88rem;font-weight:800;color:var(--cyan)">AWAITING INPUT</div>
+              <div id="link-verdict" style="font-size:0.86rem;font-weight:800;color:var(--cyan)">AWAITING INPUT</div>
             </div>
             <div class="score-num" id="link-score" style="color:var(--cyan)">0/100</div>
           </div>
           <div id="link-findings" class="terminal-out">Paste a message or tap LOAD SAMPLE SCAM to inspect red flags offline.</div>
         </div>
+
+        <div class="card">
+          <div class="card-header-row">
+            <span class="card-tag">DAILY SCAM IMMUNITY DRILL</span>
+            <span class="card-tag" style="color:var(--amber)">STREAK: <strong id="scam-streak">0</strong></span>
+          </div>
+          <p id="quiz-msg" style="color:#fff;font-family:var(--font-mono);font-size:0.75rem;background:#02050a;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.1);"></p>
+          <div class="quiz-choices">
+            <button class="btn btn-emerald" onclick="answerScamQuiz(false)">LEGITIMATE</button>
+            <button class="btn btn-danger" onclick="answerScamQuiz(true)">PHISHING TRAP</button>
+          </div>
+          <div id="quiz-feedback" style="margin-top:8px;font-family:var(--font-mono);font-size:0.72rem;color:var(--cyan);"></div>
+        </div>
       </div>
 
-      <!-- =====================================
-           TAB 4: PASS//AUDIT (ENTROPY & FORGE)
-           ===================================== -->
+      <!-- TAB 4: PASS//AUDIT -->
       <div id="tab-pass" class="tab-pane">
         <div class="card">
           <div class="card-header-row">
@@ -552,9 +559,7 @@
         </div>
       </div>
 
-      <!-- =====================================
-           TAB 5: ROOM//SWEEP (OPTICAL VISOR & WI FI)
-           ===================================== -->
+      <!-- TAB 5: ROOM//SWEEP -->
       <div id="tab-sweep" class="tab-pane">
         <div class="card">
           <div class="card-header-row">
@@ -562,7 +567,7 @@
             <button class="sample-btn" onclick="captureVisorSnapshot()">SAVE SNAPSHOT</button>
           </div>
           <h2>Room Optical &amp; Wi Fi Sweeper</h2>
-          <p>Switch between live <strong>NetHack Wireframe, Sonar Pulse, Thermal Heat, and IR Lens</strong> modes to sweep dark rooms, or check your current Wi Fi connection.</p>
+          <p>Switch between live <strong>NetHack Wireframe, Sonar Pulse, Thermal Heat, IR Lens, and Music Beat</strong> modes to sweep rooms, or check public Wi Fi.</p>
 
           <video id="visor-video" playsinline autoplay muted></video>
           <canvas id="visor-proc"></canvas>
@@ -573,6 +578,7 @@
             <button class="f-chip" onclick="setSweepFilter('sonar', this)">SONAR</button>
             <button class="f-chip" onclick="setSweepFilter('thermal', this)">THERMAL</button>
             <button class="f-chip" onclick="setSweepFilter('ir', this)">IR LENS</button>
+            <button class="f-chip" id="mic-beat-chip" onclick="toggleMicBeat(this)">MIC BEAT</button>
           </div>
 
           <div class="btn-row">
@@ -597,9 +603,31 @@
         </div>
       </div>
 
+      <!-- TAB 6: TRACE//XRAY -->
+      <div id="tab-trace" class="tab-pane">
+        <div class="card">
+          <div class="card-header-row">
+            <span class="card-tag">MODULE 06 // SILENT TRACKER EXPOSURE</span>
+            <button class="sample-btn" onclick="runFingerprintScan()">RE SCAN DEVICE</button>
+          </div>
+          <h2>Device Fingerprint XRay</h2>
+          <p>Reveals the exact hardware, GPU, Canvas hash, and timezone identifiers websites silently read to track your phone or computer without cookies.</p>
+
+          <div class="score-meter">
+            <div>
+              <div style="font-size:0.64rem;color:var(--muted)">TRACKING UNIQUENESS</div>
+              <div id="fp-verdict" style="font-size:0.86rem;font-weight:800;color:var(--amber)">HIGHLY IDENTIFIABLE</div>
+            </div>
+            <div class="score-num" id="fp-score" style="color:var(--amber)">84/100</div>
+          </div>
+
+          <div class="audit-grid" id="fp-grid"></div>
+        </div>
+      </div>
+
     </div>
 
-    <!-- Bottom 5-Tab Navigation Bar -->
+    <!-- Bottom 6-Tab Navigation Bar -->
     <div class="nav-bar">
       <button class="nav-btn active" onclick="switchTab('exif', this)">
         <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
@@ -621,23 +649,49 @@
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"></circle><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"></path></svg>
         <span>ROOM//SWEEP</span>
       </button>
+      <button class="nav-btn" onclick="switchTab('trace', this)">
+        <svg viewBox="0 0 24 24"><path d="M2 12h4l3-9 6 18 3-9h4"></path></svg>
+        <span>TRACE//XRAY</span>
+      </button>
     </div>
   </div>
-
-  <script>
-    /* =========================================
-       TAB NAVIGATION
-       ========================================= */
+    <script>
     function switchTab(tabId, btn) {
       document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
       document.getElementById('tab-' + tabId).classList.add('active');
       btn.classList.add('active');
+      if (tabId === 'trace') runFingerprintScan();
     }
 
-    /* =========================================
-       MODULE 1: EXIF//XRAY BINARY HEADER PARSER
-       ========================================= */
+    function saveCanvasFile(canvas, filename, onComplete) {
+      canvas.toBlob(async (blob) => {
+        if (!blob) return;
+        const file = new File([blob], filename, { type: 'image/png' });
+
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({ files: [file], title: filename });
+            if (onComplete) onComplete();
+            return;
+          } catch (err) {
+            if (err.name === 'AbortError') return;
+          }
+        }
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.download = filename;
+        link.href = url;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        if (onComplete) onComplete();
+      }, 'image/png');
+    }
+
+    /* MODULE 1: EXIF//XRAY */
     let exifImageObj = null;
 
     function handleExifUpload(e) {
@@ -675,7 +729,6 @@
         const b = view.getUint8(i);
         if (b >= 32 && b <= 126) asciiDump += String.fromCharCode(b);
         else asciiDump += ' ';
-
         if (view.getUint16(i, false) === 0xFFE1) hasExif = true;
       }
 
@@ -742,24 +795,22 @@
       canvas.height = exifImageObj.height;
       ctx.drawImage(exifImageObj, 0, 0);
 
-      const link = document.createElement('a');
-      link.download = 'zephbit_scrubbed.png';
-      link.href = canvas.toDataURL('image/png');
-      link.click();
-
-      document.getElementById('exif-gps').textContent = 'WIPED (0 BYTES)';
-      document.getElementById('exif-gps').style.color = 'var(--emerald)';
-      document.getElementById('exif-dev').textContent = 'WIPED (0 BYTES)';
-      document.getElementById('exif-dev').style.color = 'var(--emerald)';
-      document.getElementById('exif-seg').textContent = 'PURGED';
-      document.getElementById('exif-seg').style.color = 'var(--emerald)';
-      document.getElementById('exif-clean').textContent = 'SAVED zephbit_scrubbed.png';
+      saveCanvasFile(canvas, 'zephbit_scrubbed.png', () => {
+        document.getElementById('exif-gps').textContent = 'WIPED (0 BYTES)';
+        document.getElementById('exif-gps').style.color = 'var(--emerald)';
+        document.getElementById('exif-dev').textContent = 'WIPED (0 BYTES)';
+        document.getElementById('exif-dev').style.color = 'var(--emerald)';
+        document.getElementById('exif-seg').textContent = 'PURGED';
+        document.getElementById('exif-seg').style.color = 'var(--emerald)';
+        document.getElementById('exif-clean').textContent = 'SAVED CLEAN PNG';
+      });
     }
 
-    /* =========================================
-       MODULE 2: MIRAGE ANTI AI PHOTO CLOAK
-       ========================================= */
+    /* MODULE 2: MIRAGE + HEATMAP */
     let mirageImageObj = null;
+    let lastCloakedUrl = null;
+    let lastHeatmapUrl = null;
+    let showingHeatmap = false;
 
     function handleMirageUpload(e) {
       const file = e.target.files[0];
@@ -769,6 +820,9 @@
         const img = new Image();
         img.onload = () => {
           mirageImageObj = img;
+          lastCloakedUrl = null;
+          lastHeatmapUrl = null;
+          showingHeatmap = false;
           const prev = document.getElementById('mirage-preview');
           prev.src = ev.target.result;
           prev.style.display = 'block';
@@ -802,6 +856,9 @@
       const img = new Image();
       img.onload = () => {
         mirageImageObj = img;
+        lastCloakedUrl = null;
+        lastHeatmapUrl = null;
+        showingHeatmap = false;
         const prev = document.getElementById('mirage-preview');
         prev.src = dataUrl;
         prev.style.display = 'block';
@@ -826,6 +883,13 @@
       const w = canvas.width;
       const amp = level === 'heavy' ? 16 : 7;
 
+      const heatCanvas = document.createElement('canvas');
+      heatCanvas.width = canvas.width;
+      heatCanvas.height = canvas.height;
+      const heatCtx = heatCanvas.getContext('2d');
+      const heatImg = heatCtx.createImageData(canvas.width, canvas.height);
+      const hd = heatImg.data;
+
       for (let i = 0; i < d.length; i += 4) {
         const px = (i / 4) % w;
         const py = Math.floor((i / 4) / w);
@@ -833,24 +897,40 @@
         d[i] = Math.min(255, Math.max(0, d[i] + wave));
         d[i + 1] = Math.min(255, Math.max(0, d[i + 1] - wave));
         d[i + 2] = Math.min(255, Math.max(0, d[i + 2] + wave * 0.75));
+
+        const mag = Math.min(255, Math.abs(wave) * 14);
+        hd[i] = 0;
+        hd[i + 1] = mag;
+        hd[i + 2] = Math.round(mag * 0.65);
+        hd[i + 3] = 255;
       }
 
       ctx.putImageData(imgData, 0, 0);
-      const outUrl = canvas.toDataURL('image/png');
-      document.getElementById('mirage-preview').src = outUrl;
+      heatCtx.putImageData(heatImg, 0, 0);
 
-      const link = document.createElement('a');
-      link.download = `zephbit_cloaked_${level}.png`;
-      link.href = outUrl;
-      link.click();
+      lastCloakedUrl = canvas.toDataURL('image/png');
+      lastHeatmapUrl = heatCanvas.toDataURL('image/png');
+      showingHeatmap = false;
+      document.getElementById('mirage-preview').src = lastCloakedUrl;
 
-      document.getElementById('mirage-output').textContent =
-        `APPLIED ${level.toUpperCase()} ADVERSARIAL PERTURBATION (${amp} RGB SHIFT) & EXPORTED CLEAN PNG.`;
+      saveCanvasFile(canvas, `zephbit_cloaked_${level}.png`, () => {
+        document.getElementById('mirage-output').textContent =
+          `APPLIED ${level.toUpperCase()} ADVERSARIAL PERTURBATION (${amp} RGB SHIFT). TAP VIEW AI NOISE HEATMAP TO INSPECT.`;
+      });
     }
 
-    /* =========================================
-       MODULE 3: LINK//XRAY THREAT DETONATOR
-       ========================================= */
+    function toggleMirageHeatmap() {
+      if (!lastHeatmapUrl) {
+        document.getElementById('mirage-output').textContent = 'APPLY STEALTH CLOAK OR MAX AI POISON FIRST TO GENERATE HEATMAP.';
+        return;
+      }
+      showingHeatmap = !showingHeatmap;
+      document.getElementById('mirage-preview').src = showingHeatmap ? lastHeatmapUrl : lastCloakedUrl;
+      document.getElementById('heatmap-btn').querySelector('span').textContent =
+        showingHeatmap ? 'SHOW CLOAKED PHOTO' : 'VIEW AI NOISE HEATMAP';
+    }
+
+    /* MODULE 3: LINK//XRAY + SCAM DRILL */
     function loadSampleScam() {
       document.getElementById('link-input').value =
         'URGENT: Your USPS package delivery failed due to incomplete address. Verify immediately within 12 hours or parcel returns: http://uspsdeliverytrack.top';
@@ -936,9 +1016,45 @@
         flags.length ? flags.join('\n') : 'No common phishing patterns, spoofed hosts, or urgency traps detected.';
     }
 
-    /* =========================================
-       MODULE 4: PASS//AUDIT ENTROPY & FORGE
-       ========================================= */
+    const SCAM_DRILLS = [
+      { text: 'Chase Fraud Alert: Did you attempt a $412.00 charge at BestBuy? Reply YES or NO. Do not share codes.', isScam: false, why: 'Legitimate bank fraud alerts ask YES/NO without clickable links or asking for passwords.' },
+      { text: 'Apple ID Notice: Your iCloud storage is full and account locks in 2 hours. Update billing at http://appleidverify.xyz', isScam: true, why: 'Spoofed .xyz domain plus artificial 2 hour account lock urgency.' },
+      { text: 'IRS Final Warning: Unpaid tax balance of $1,840. Pay via gift card or wire today at http://198.51.100', isScam: true, why: 'Raw IP address URL and gift card demand are classic IRS impersonation.' },
+      { text: 'Your pharmacy prescription #4821 is ready for pickup at Walgreens on Main St. Reply STOP to opt out.', isScam: false, why: 'Standard pharmacy pickup notice with no suspicious external link or credential request.' },
+      { text: 'PayPa1 Security: Unusual login from Moscow. Cancel transfer immediately: https://paypa1.com', isScam: true, why: 'Homoglyph substitution replacing the lowercase L with the number 1 in paypa1.com.' }
+    ];
+
+    let quizIdx = 0;
+    let scamStreak = parseInt(localStorage.getItem('zb_scam_streak') || '0', 10);
+    document.getElementById('scam-streak').textContent = scamStreak;
+
+    function renderScamQuiz() {
+      const q = SCAM_DRILLS[quizIdx % SCAM_DRILLS.length];
+      document.getElementById('quiz-msg').textContent = `"${q.text}"`;
+    }
+    renderScamQuiz();
+
+    function answerScamQuiz(userSaysScam) {
+      const q = SCAM_DRILLS[quizIdx % SCAM_DRILLS.length];
+      const fb = document.getElementById('quiz-feedback');
+      if (userSaysScam === q.isScam) {
+        scamStreak++;
+        localStorage.setItem('zb_scam_streak', scamStreak);
+        document.getElementById('scam-streak').textContent = scamStreak;
+        fb.style.color = 'var(--emerald)';
+        fb.textContent = `CORRECT: ${q.why}`;
+      } else {
+        scamStreak = 0;
+        localStorage.setItem('zb_scam_streak', 0);
+        document.getElementById('scam-streak').textContent = 0;
+        fb.style.color = 'var(--crimson)';
+        fb.textContent = `MISSED: ${q.why}`;
+      }
+      quizIdx++;
+      setTimeout(renderScamQuiz, 1800);
+    }
+
+    /* MODULE 4: PASS//AUDIT */
     const WORD_BANK = [
       'cipher', 'falcon', 'granite', 'horizon', 'kinetic', 'lantern', 'monolith',
       'nebula', 'obsidian', 'phantom', 'quantum', 'reactor', 'sentinel', 'titanium',
@@ -1011,9 +1127,7 @@
       }
     }
 
-    /* =========================================
-       MODULE 5: ROOM//SWEEP OPTICAL VISOR & WI FI
-       ========================================= */
+    /* MODULE 5: ROOM//SWEEP */
     const visorVideo = document.getElementById('visor-video');
     const visorProc = document.getElementById('visor-proc');
     const visorProcCtx = visorProc.getContext('2d', { willReadFrequently: true });
@@ -1024,10 +1138,13 @@
     let visorStream = null;
     let sweepFilter = 'nethack';
     let sonarPulses = [];
+    let micBeatActive = false;
+    let micBeatStream = null;
+    let micAnalyser = null;
 
     function drawStandbyVisor() {
       visorCanvas.width = visorCanvas.offsetWidth || 320;
-      visorCanvas.height = 220;
+      visorCanvas.height = 215;
       visorCtx.fillStyle = '#02050a';
       visorCtx.fillRect(0, 0, visorCanvas.width, visorCanvas.height);
       visorCtx.strokeStyle = 'rgba(0, 230, 118, 0.25)';
@@ -1042,10 +1159,34 @@
 
     function setSweepFilter(f, btn) {
       sweepFilter = f;
-      document.querySelectorAll('.f-chip').forEach(c => c.classList.remove('active'));
+      document.querySelectorAll('.f-chip').forEach(c => {
+        if (c.id !== 'mic-beat-chip') c.classList.remove('active');
+      });
       btn.classList.add('active');
       if (f === 'sonar') {
         sonarPulses.push({ x: visorCanvas.width / 2, y: visorCanvas.height / 2, r: 8, maxR: 380, a: 1 });
+      }
+    }
+
+    async function toggleMicBeat(btn) {
+      if (micBeatActive) {
+        micBeatActive = false;
+        if (micBeatStream) micBeatStream.getTracks().forEach(t => t.stop());
+        btn.classList.remove('active');
+        return;
+      }
+      try {
+        const aCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (aCtx.state === 'suspended') await aCtx.resume();
+        micBeatStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const src = aCtx.createMediaStreamSource(micBeatStream);
+        micAnalyser = aCtx.createAnalyser();
+        micAnalyser.fftSize = 128;
+        src.connect(micAnalyser);
+        micBeatActive = true;
+        btn.classList.add('active');
+      } catch (e) {
+        alert('Microphone access is needed for Music Beat mode.');
       }
     }
 
@@ -1082,7 +1223,7 @@
         btn.querySelector('span').textContent = 'STOP VISOR';
 
         visorCanvas.width = visorCanvas.offsetWidth || 320;
-        visorCanvas.height = 220;
+        visorCanvas.height = 215;
         visorProc.width = 200;
         visorProc.height = 135;
 
@@ -1092,6 +1233,14 @@
           const ph = visorProc.height;
           const vw = visorCanvas.width;
           const vh = visorCanvas.height;
+
+          let bassBoost = 1.0;
+          if (micBeatActive && micAnalyser) {
+            const bins = new Uint8Array(micAnalyser.frequencyBinCount);
+            micAnalyser.getByteFrequencyData(bins);
+            const avg = (bins[1] + bins[2] + bins[3] + bins[4]) / 4;
+            bassBoost = 0.7 + (avg / 255) * 1.9;
+          }
 
           visorProcCtx.drawImage(visorVideo, 0, 0, pw, ph);
           const frame = visorProcCtx.getImageData(0, 0, pw, ph);
@@ -1117,11 +1266,11 @@
               const pIdx = idx * 4;
               const gx = -gray[idx - pw - 1] + gray[idx - pw + 1] - 2 * gray[idx - 1] + 2 * gray[idx + 1] - gray[idx + pw - 1] + gray[idx + pw + 1];
               const gy = -gray[idx - pw - 1] - 2 * gray[idx - pw] - gray[idx - pw + 1] + gray[idx + pw - 1] + 2 * gray[idx + pw] + gray[idx + pw + 1];
-              const edge = Math.min(255, Math.hypot(gx, gy) * 1.15);
+              const edge = Math.min(255, Math.hypot(gx, gy) * 1.15 * bassBoost);
               const val = edge > 24 ? edge : 0;
 
               if (sweepFilter === 'nethack') {
-                oData[pIdx] = 0;
+                oData[pIdx] = micBeatActive ? Math.min(255, (bassBoost - 1) * 180) : 0;
                 oData[pIdx + 1] = Math.min(255, val * 1.15);
                 oData[pIdx + 2] = Math.min(255, val * 0.55);
               } else if (sweepFilter === 'sonar') {
@@ -1173,10 +1322,7 @@
     }
 
     function captureVisorSnapshot() {
-      const link = document.createElement('a');
-      link.download = `zephbit_${sweepFilter}_visor.png`;
-      link.href = visorCanvas.toDataURL('image/png');
-      link.click();
+      saveCanvasFile(visorCanvas, `zephbit_${sweepFilter}_visor.png`);
     }
 
     async function runNetworkSweep() {
@@ -1195,6 +1341,62 @@
 
       const hasRTC = !!(window.RTCPeerConnection);
       document.getElementById('rtc-stat').textContent = hasRTC ? 'WEBRTC ACTIVE (USE VPN)' : 'PROTECTED';
+    }
+
+    /* MODULE 6: TRACE//XRAY */
+    function computeCanvasHash() {
+      const c = document.createElement('canvas');
+      c.width = 220; c.height = 40;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#0a192f';
+      ctx.fillRect(0, 0, 220, 40);
+      ctx.fillStyle = '#00e5ff';
+      ctx.font = '14px sans-serif';
+      ctx.fillText('ZEPHBIT_FP_PROBE_99', 8, 24);
+      const str = c.toDataURL();
+      let hash = 0;
+      for (let i = 0; i < str.length; i++) {
+        hash = ((hash << 5) - hash) + str.charCodeAt(i);
+        hash |= 0;
+      }
+      return '0x' + Math.abs(hash).toString(16).toUpperCase().padStart(8, '0');
+    }
+
+    function runFingerprintScan() {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UNKNOWN';
+      const screenSig = `${window.screen.width}x${window.screen.height} @${window.devicePixelRatio || 1}x`;
+      const cores = navigator.hardwareConcurrency ? `${navigator.hardwareConcurrency} CORES` : 'MASKED';
+      const canvasHash = computeCanvasHash();
+      const dnt = navigator.doNotTrack === '1' ? 'ENABLED' : 'DISABLED';
+
+      let gpu = 'MASKED / SOFTWARE';
+      try {
+        const gl = document.createElement('canvas').getContext('webgl');
+        const dbg = gl && gl.getExtension('WEBGL_debug_renderer_info');
+        if (dbg) gpu = gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL).slice(0, 26);
+      } catch (e) {}
+
+      let score = 62;
+      if (navigator.hardwareConcurrency) score += 8;
+      if (gpu !== 'MASKED / SOFTWARE') score += 12;
+      if (dnt === 'DISABLED') score += 6;
+      score = Math.min(99, score);
+
+      document.getElementById('fp-score').textContent = `${score}/100`;
+      document.getElementById('fp-verdict').textContent = score >= 80 ? 'HIGHLY IDENTIFIABLE' : 'MODERATELY MASKED';
+
+      const rows = [
+        ['CANVAS FINGERPRINT HASH', canvasHash, 'var(--crimson)'],
+        ['GPU RENDERER LEAK', gpu, 'var(--amber)'],
+        ['DISPLAY PIXEL MATRIX', screenSig, 'var(--cyan)'],
+        ['CPU THREAD COUNT', cores, 'var(--amber)'],
+        ['TIMEZONE IDENTIFIER', tz, 'var(--cyan)'],
+        ['DO NOT TRACK HEADER', dnt, dnt === 'ENABLED' ? 'var(--emerald)' : 'var(--crimson)']
+      ];
+
+      document.getElementById('fp-grid').innerHTML = rows.map(r =>
+        `<div class="audit-row"><span>${r[0]}</span><strong style="color:${r[2]}">${r[1]}</strong></div>`
+      ).join('');
     }
   </script>
 </body>
