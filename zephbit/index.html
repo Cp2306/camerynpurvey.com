@@ -24,24 +24,6 @@
       --font-sans: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
     }
 
-    body.theme-emerald {
-      --border: rgba(0, 230, 118, 0.32);
-      --accent: #00e676;
-      --accent-soft: rgba(0, 230, 118, 0.16);
-    }
-
-    body.theme-amber {
-      --border: rgba(255, 170, 0, 0.32);
-      --accent: #ffaa00;
-      --accent-soft: rgba(255, 170, 0, 0.16);
-    }
-
-    body.theme-crimson {
-      --border: rgba(255, 42, 75, 0.35);
-      --accent: #ff2a4b;
-      --accent-soft: rgba(255, 42, 75, 0.18);
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
@@ -469,24 +451,21 @@
 </head>
 <body>
 
-  <div id="dossier-modal" class="modal-backdrop" onclick="if(event.target===this) toggleDossierModal(false)">
+   <div id="dossier-modal" class="modal-backdrop" onclick="if(event.target===this) toggleDossierModal(false)">
     <div class="modal-box">
       <div class="card-header-row">
-        <span class="card-tag">DEVICE TELEMETRY &amp; HUD THEME</span>
+        <span class="card-tag">LOCAL PRIVACY TELEMETRY</span>
         <button class="sample-btn" onclick="toggleDossierModal(false)">CLOSE</button>
       </div>
-      <h2 style="font-size:1.12rem;margin-bottom:4px;">HUD Color Skin</h2>
-      <p style="font-size:0.75rem;color:var(--muted);margin-bottom:8px;">Switch interface theme anytime. All modules run 100% locally with zero cloud servers.</p>
+      <h2 style="font-size:1.12rem;margin-bottom:4px;">AirGap Protection Log</h2>
+      <p style="font-size:0.75rem;color:var(--muted);margin-bottom:10px;">Stored strictly on this device. Zero cloud sync, zero external servers, zero tracking.</p>
 
-      <div class="theme-grid">
-        <button class="btn" style="border-color:#00e5ff;color:#00e5ff;" onclick="setHudTheme('cyan')">CYBER CYAN</button>
-        <button class="btn" style="border-color:#00e676;color:#00e676;" onclick="setHudTheme('emerald')">EMERALD MATRIX</button>
-        <button class="btn" style="border-color:#ffaa00;color:#ffaa00;" onclick="setHudTheme('amber')">AMBER TACTICAL</button>
-        <button class="btn" style="border-color:#ff2a4b;color:#ff2a4b;" onclick="setHudTheme('crimson')">CRIMSON NIGHT</button>
-      </div>
+      <div class="audit-grid" id="lifetime-stats-grid" style="margin-bottom:12px;"></div>
 
-      <div class="card-tag" style="margin-bottom:6px;">LIFETIME LOCAL PROTECTION STATS</div>
-      <div class="audit-grid" id="lifetime-stats-grid"></div>
+      <button class="btn btn-danger" onclick="resetLocalTelemetry()">
+        <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path></svg>
+        <span>PURGE LOCAL STATS &amp; CACHE</span>
+      </button>
     </div>
   </div>
 
@@ -496,7 +475,7 @@
         <div class="pulse-dot"></div>
         <div class="brand-title">ZEPH<span>//</span>BIT</div>
       </div>
-      <button class="dossier-btn" onclick="toggleDossierModal(true)">THEME &amp; STATS</button>
+      <button class="dossier-btn" onclick="toggleDossierModal(true)">STATS &amp; WIPE</button>
     </div>
 
     <div class="workspace">
@@ -1024,6 +1003,14 @@
       } else {
         modal.classList.remove('open');
       }
+    }
+          function resetLocalTelemetry() {
+      zephStats = Object.assign({}, DEFAULT_STATS);
+      localStorage.removeItem('zb_stats');
+      localStorage.removeItem('zb_scam_streak');
+      localStorage.removeItem('zb_theme');
+      document.getElementById('scam-streak').textContent = '0';
+      toggleDossierModal(true);
     }
 
     /* =========================================
