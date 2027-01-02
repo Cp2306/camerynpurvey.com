@@ -1674,40 +1674,48 @@
     }
 
     function runFingerprintScan() {
-      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UNKNOWN';
-      const screenSig = `${window.screen.width}x${window.screen.height} @${window.devicePixelRatio || 1}x`;
-      const cores = navigator.hardwareConcurrency ? `${navigator.hardwareConcurrency} CORES` : 'MASKED';
-      const canvasHash = computeCanvasHash();
-      const dnt = navigator.doNotTrack === '1' ? 'ENABLED' : 'DISABLED';
+      const grid = document.getElementById('fp-grid');
+      const verdict = document.getElementById('fp-verdict');
+      verdict.textContent = 'PROBING HARDWARE...';
+      grid.style.opacity = '0.35';
 
-      let gpu = 'MASKED / SOFTWARE';
-      try {
-        const gl = document.createElement('canvas').getContext('webgl');
-        const dbg = gl && gl.getExtension('WEBGL_debug_renderer_info');
-        if (dbg) gpu = gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL).slice(0, 26);
-      } catch (e) {}
+      setTimeout(() => {
+        grid.style.opacity = '1';
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UNKNOWN';
+        const screenSig = `${window.screen.width}x${window.screen.height} @${window.devicePixelRatio || 1}x`;
+        const cores = navigator.hardwareConcurrency ? `${navigator.hardwareConcurrency} CORES` : 'MASKED';
+        const canvasHash = computeCanvasHash();
+        const dnt = navigator.doNotTrack === '1' ? 'ENABLED' : 'DISABLED';
 
-      let score = 62;
-      if (navigator.hardwareConcurrency) score += 8;
-      if (gpu !== 'MASKED / SOFTWARE') score += 12;
-      if (dnt === 'DISABLED') score += 6;
-      score = Math.min(99, score);
+        let gpu = 'MASKED / SOFTWARE';
+        try {
+          const gl = document.createElement('canvas').getContext('webgl');
+          const dbg = gl && gl.getExtension('WEBGL_debug_renderer_info');
+          if (dbg) gpu = gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL).slice(0, 26);
+        } catch (e) {}
 
-      document.getElementById('fp-score').textContent = `${score}/100`;
-      document.getElementById('fp-verdict').textContent = score >= 80 ? 'HIGHLY IDENTIFIABLE' : 'MODERATELY MASKED';
+        let score = 62;
+        if (navigator.hardwareConcurrency) score += 8;
+        if (gpu !== 'MASKED / SOFTWARE') score += 12;
+        if (dnt === 'DISABLED') score += 6;
+        score = Math.min(99, score);
 
-      const rows = [
-        ['CANVAS FINGERPRINT HASH', canvasHash, 'var(--crimson)'],
-        ['GPU RENDERER LEAK', gpu, 'var(--amber)'],
-        ['DISPLAY PIXEL MATRIX', screenSig, 'var(--accent)'],
-        ['CPU THREAD COUNT', cores, 'var(--amber)'],
-        ['TIMEZONE IDENTIFIER', tz, 'var(--accent)'],
-        ['DO NOT TRACK HEADER', dnt, dnt === 'ENABLED' ? 'var(--emerald)' : 'var(--crimson)']
-      ];
+        document.getElementById('fp-score').textContent = `${score}/100`;
+        verdict.textContent = score >= 80 ? 'HIGHLY IDENTIFIABLE' : 'MODERATELY MASKED';
 
-      document.getElementById('fp-grid').innerHTML = rows.map(r =>
-        `<div class="audit-row"><span>${r[0]}</span><strong style="color:${r[2]}">${r[1]}</strong></div>`
-      ).join('');
+        const rows = [
+          ['CANVAS FINGERPRINT HASH', canvasHash, 'var(--crimson)'],
+          ['GPU RENDERER LEAK', gpu, 'var(--amber)'],
+          ['DISPLAY PIXEL MATRIX', screenSig, 'var(--accent)'],
+          ['CPU THREAD COUNT', cores, 'var(--amber)'],
+          ['TIMEZONE IDENTIFIER', tz, 'var(--accent)'],
+          ['DO NOT TRACK HEADER', dnt, dnt === 'ENABLED' ? 'var(--emerald)' : 'var(--crimson)']
+        ];
+
+        grid.innerHTML = rows.map(r =>
+          `<div class="audit-row"><span>${r[0]}</span><strong style="color:${r[2]}">${r[1]}</strong></div>`
+        ).join('');
+      }, 220);
     }
 
     /* =========================================
