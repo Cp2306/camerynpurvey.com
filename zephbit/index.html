@@ -6,12 +6,12 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#04070f" />
-  <title>ZEPH//BIT | Air-Gap Acoustic, Pixel Vault &amp; AES-256 Suite</title>
+  <title>ZEPH//BIT | Air-Gap Privacy Suite</title>
 
   <style>
     :root {
       --bg: #04070f;
-      --panel: rgba(10, 16, 30, 0.92);
+      --panel: rgba(10, 16, 30, 0.94);
       --border: rgba(0, 229, 255, 0.25);
       --cyan: #00e5ff;
       --emerald: #00e676;
@@ -48,7 +48,7 @@
       padding: calc(env(safe-area-inset-top, 10px) + 10px) 14px calc(env(safe-area-inset-bottom, 10px) + 12px);
     }
 
-    /* Top Brand Header */
+    /* Top Brand Bar */
     .header {
       display: flex;
       justify-content: space-between;
@@ -92,7 +92,7 @@
 
     .offline-badge {
       font-family: var(--font-mono);
-      font-size: 0.64rem;
+      font-size: 0.62rem;
       color: var(--emerald);
       background: rgba(0, 230, 118, 0.1);
       border: 1px solid rgba(0, 230, 118, 0.3);
@@ -101,7 +101,7 @@
       font-weight: 700;
     }
 
-    /* Scrollable Workspace */
+    /* Scrollable Main Workspace */
     .workspace {
       flex: 1;
       overflow-y: auto;
@@ -120,40 +120,59 @@
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 16px;
+      padding: 15px;
+    }
+
+    .card-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+      gap: 8px;
     }
 
     .card-tag {
       font-family: var(--font-mono);
-      font-size: 0.64rem;
+      font-size: 0.62rem;
       color: var(--cyan);
-      letter-spacing: 1.3px;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
-      margin-bottom: 4px;
+    }
+
+    .sample-btn {
+      background: rgba(0, 229, 255, 0.1);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      color: var(--cyan);
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
     }
 
     .card h2 {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 800;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .card p {
-      font-size: 0.79rem;
+      font-size: 0.78rem;
       color: var(--muted);
       line-height: 1.42;
-      margin-bottom: 12px;
+      margin-bottom: 11px;
     }
 
-    textarea, input[type="text"], input[type="password"] {
+    textarea, input[type="text"] {
       width: 100%;
-      background: rgba(3, 6, 14, 0.88);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(3, 6, 14, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 10px;
       padding: 10px 12px;
       color: #fff;
       font-family: var(--font-mono);
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       outline: none;
       margin-bottom: 9px;
       resize: none;
@@ -178,8 +197,8 @@
       color: #fff;
       font-family: var(--font-mono);
       font-weight: 800;
-      font-size: 0.74rem;
-      letter-spacing: 0.6px;
+      font-size: 0.72rem;
+      letter-spacing: 0.5px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -201,8 +220,8 @@
     }
 
     .nav-btn svg {
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
     }
 
     .btn-emerald {
@@ -222,43 +241,13 @@
       color: #ff6b81;
     }
 
-    canvas.scope {
-      width: 100%;
-      height: 82px;
-      background: #03060c;
-      border: 1px solid rgba(0, 229, 255, 0.2);
-      border-radius: 10px;
-      margin-bottom: 10px;
-      display: block;
-    }
-
-    .terminal-out {
-      background: #02050a;
-      border: 1px solid rgba(0, 230, 118, 0.3);
-      border-radius: 10px;
-      padding: 11px;
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      color: var(--emerald);
-      min-height: 54px;
-      word-break: break-word;
-      line-height: 1.45;
-      transition: all 0.2s ease;
-    }
-
-    .terminal-out.burned {
-      border-color: var(--crimson);
-      color: var(--crimson);
-      background: rgba(45, 5, 12, 0.85);
-    }
-
     .img-drop {
       border: 1.5px dashed rgba(0, 229, 255, 0.4);
       border-radius: 12px;
-      padding: 14px;
+      padding: 13px;
       text-align: center;
       font-family: var(--font-mono);
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       color: var(--cyan);
       cursor: pointer;
       margin-bottom: 10px;
@@ -269,53 +258,109 @@
       gap: 8px;
     }
 
-    #stego-preview {
+    .preview-img {
       max-width: 100%;
-      max-height: 170px;
+      max-height: 165px;
       border-radius: 10px;
       margin: 0 auto 10px;
       display: none;
       border: 1px solid var(--border);
     }
 
-    #ir-video { display: none; }
-    #ir-canvas {
-      width: 100%;
-      height: 200px;
-      background: #03060c;
-      border-radius: 12px;
-      border: 1px solid var(--crimson);
-      margin-bottom: 10px;
-      display: block;
+    .terminal-out {
+      background: #02050a;
+      border: 1px solid rgba(0, 230, 118, 0.3);
+      border-radius: 10px;
+      padding: 11px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--emerald);
+      min-height: 54px;
+      word-break: break-word;
+      line-height: 1.5;
     }
 
     .audit-grid {
       display: grid;
-      gap: 7px;
+      gap: 6px;
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.71rem;
     }
 
     .audit-row {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       background: rgba(255, 255, 255, 0.04);
-      padding: 9px 11px;
+      padding: 8px 10px;
       border-radius: 8px;
       border: 1px solid rgba(255, 255, 255, 0.07);
-    }
-
-    .two-col-inputs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
       gap: 8px;
     }
 
-    /* Bottom 4-Tab Navigation Dock */
-    .nav-bar {
+    .audit-row span { color: var(--muted); }
+
+    /* Threat Score Bar */
+    .score-meter {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-family: var(--font-mono);
+    }
+
+    .score-num {
+      font-size: 1.35rem;
+      font-weight: 900;
+    }
+
+    /* ECHO//SWEEP Optical Visor */
+    #visor-video, #visor-proc { display: none; }
+    #visor-canvas {
+      width: 100%;
+      height: 220px;
+      background: #02050a;
+      border-radius: 12px;
+      border: 1px solid var(--emerald);
+      margin-bottom: 8px;
+      display: block;
+      touch-action: none;
+    }
+
+    .filter-strip {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 5px;
+      margin-bottom: 9px;
+    }
+
+    .f-chip {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 800;
+      padding: 7px 2px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .f-chip.active {
+      background: rgba(0, 230, 118, 0.18);
+      border-color: var(--emerald);
+      color: #fff;
+    }
+
+    /* Bottom 5-Tab Navigation Bar */
+    .nav-bar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
       background: var(--panel);
       border: 1px solid var(--border);
       padding: 5px;
@@ -328,9 +373,9 @@
       border: 1px solid transparent;
       color: var(--muted);
       font-family: var(--font-mono);
-      font-size: 0.6rem;
+      font-size: 0.56rem;
       font-weight: 800;
-      padding: 9px 2px;
+      padding: 8px 2px;
       border-radius: 10px;
       cursor: pointer;
       display: flex;
@@ -358,100 +403,188 @@
       <div class="offline-badge">100% LOCAL / ZERO CLOUD</div>
     </div>
 
-    <!-- Main Workspace -->
+    <!-- Main Scrollable Workspace -->
     <div class="workspace">
 
       <!-- =====================================
-           TAB 1: DEAD//DROP (ACOUSTIC MODEM)
+           TAB 1: EXIF//XRAY (PHOTO GPS STRIPPER)
            ===================================== -->
-      <div id="tab-acoustic" class="tab-pane active">
+      <div id="tab-exif" class="tab-pane active">
         <div class="card">
-          <div class="card-tag">MODULE 01 // AIR-GAPPED ACOUSTIC MODEM</div>
-          <h2>DeadDrop Sound Transmitter</h2>
-          <p>Broadcast secret text across a room using FSK audio tones with zero Wi-Fi, Bluetooth, or internet. Tap <strong>Listen</strong> on a second device to decode it out of thin air.</p>
-
-          <canvas id="audio-scope" class="scope"></canvas>
-
-          <input type="text" id="acoustic-input" maxlength="64" placeholder="Type secret code, Wi-Fi pass, or message..." value="ZEPHBIT AIRGAP ACTIVE" />
-
-          <div class="btn-row">
-            <button id="tx-btn" class="btn" onclick="transmitAcoustic()">
-              <svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
-              <span>TRANSMIT</span>
-            </button>
-            <button id="rx-btn" class="btn btn-emerald" onclick="toggleListenAcoustic()">
-              <svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line></svg>
-              <span>LISTEN / DECODE</span>
-            </button>
+          <div class="card-header-row">
+            <span class="card-tag">MODULE 01 // METADATA &amp; GPS X-RAY</span>
+            <button class="sample-btn" onclick="loadExifSample()">LOAD SAMPLE PHOTO</button>
           </div>
-        </div>
+          <h2>Photo Tracker &amp; EXIF Stripper</h2>
+          <p>Inspect any photo for embedded GPS house coordinates, camera serial tags, and timestamps—then export a clean, zero-metadata copy before posting online.</p>
 
-        <div class="card">
-          <div class="card-tag">LIVE ACOUSTIC RECEIVER BUFFER</div>
-          <div id="acoustic-output" class="terminal-out">STANDBY — Tap LISTEN / DECODE on receiver device before transmitting.</div>
-        </div>
-      </div>
-
-      <!-- =====================================
-           TAB 2: MIRAGE//PIXEL (STEGO & AI CLOAK)
-           ===================================== -->
-      <div id="tab-pixel" class="tab-pane">
-        <div class="card">
-          <div class="card-tag">MODULE 02 // INVISIBLE STEGANOGRAPHY &amp; AI CLOAK</div>
-          <h2>MiragePixel Photo Vault</h2>
-          <p>Hide a secret message invisibly inside the pixels of any normal photo—or apply an anti-AI perturbation cloak before posting online.</p>
-
-          <label class="img-drop" for="pixel-file">
+          <label class="img-drop" for="exif-file">
             <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
-            <span>SELECT PHOTO FROM DEVICE</span>
-            <input type="file" id="pixel-file" accept="image/*" style="display:none" onchange="handleImageUpload(event)" />
+            <span>SELECT PHOTO FROM CAMERA ROLL</span>
+            <input type="file" id="exif-file" accept="image/*" style="display:none" onchange="handleExifUpload(event)" />
           </label>
 
-          <img id="stego-preview" alt="Preview" />
-          <canvas id="stego-canvas" style="display:none"></canvas>
+          <img id="exif-preview" class="preview-img" alt="EXIF Preview" />
+          <canvas id="exif-canvas" style="display:none"></canvas>
 
-          <input type="text" id="stego-secret" placeholder="Enter secret message to hide inside photo..." />
-
-          <div class="btn-row">
-            <button class="btn btn-emerald" onclick="encodeStego()">
-              <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-              <span>HIDE &amp; SAVE</span>
-            </button>
-            <button class="btn" onclick="decodeStego()">
-              <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path></svg>
-              <span>EXTRACT</span>
-            </button>
-          </div>
-          <div style="margin-top:8px;">
-            <button class="btn btn-amber" onclick="applyAICloak()">
-              <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-              <span>APPLY ANTI-AI SCRAPER CLOAK &amp; SAVE</span>
-            </button>
-          </div>
+          <button class="btn btn-emerald" onclick="scrubAndSaveExif()">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            <span>STRIP ALL METADATA &amp; SAVE CLEAN PNG</span>
+          </button>
         </div>
 
         <div class="card">
-          <div class="card-tag">PIXEL FORENSIC OUTPUT</div>
-          <div id="pixel-output" class="terminal-out">Load any image above to hide encrypted text inside pixels, extract a hidden note, or cloak against AI scrapers.</div>
+          <div class="card-tag">EMBEDDED HEADER TELEMETRY</div>
+          <div class="audit-grid" id="exif-telemetry">
+            <div class="audit-row"><span>GPS LOCATION TAGS</span><strong id="exif-gps" style="color:var(--muted)">AWAITING FILE</strong></div>
+            <div class="audit-row"><span>CAMERA / DEVICE HEADER</span><strong id="exif-dev" style="color:var(--muted)">AWAITING FILE</strong></div>
+            <div class="audit-row"><span>EXIF / APP1 SEGMENT</span><strong id="exif-seg" style="color:var(--muted)">AWAITING FILE</strong></div>
+            <div class="audit-row"><span>CLEAN EXPORT STATUS</span><strong id="exif-clean" style="color:var(--cyan)">READY</strong></div>
+          </div>
         </div>
       </div>
 
       <!-- =====================================
-           TAB 3: SIGNAL//GHOST (ROOM & WI-FI SWEEP)
+           TAB 2: MIRAGE (ANTI-AI PHOTO CLOAK)
            ===================================== -->
-      <div id="tab-signal" class="tab-pane">
+      <div id="tab-mirage" class="tab-pane">
         <div class="card">
-          <div class="card-tag">MODULE 03 // COUNTER-SURVEILLANCE &amp; WI-FI AUDIT</div>
-          <h2>IR Lens &amp; Network Sweeper</h2>
-          <p>Uses high-contrast optical filtering to highlight infrared camera LED glints in dark rooms, plus an instant connection integrity check.</p>
+          <div class="card-header-row">
+            <span class="card-tag">MODULE 02 // ADVERSARIAL PIXEL SHIELD</span>
+            <button class="sample-btn" onclick="loadMirageSample()">LOAD SAMPLE PORTRAIT</button>
+          </div>
+          <h2>Mirage Anti-AI Photo Cloak</h2>
+          <p>Applies high-frequency adversarial pixel perturbations to personal photos so facial-recognition scrapers and deepfake generators fail to clone your likeness.</p>
 
-          <video id="ir-video" playsinline autoplay muted></video>
-          <canvas id="ir-canvas"></canvas>
+          <label class="img-drop" for="mirage-file">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            <span>SELECT SELFIE OR PHOTO TO CLOAK</span>
+            <input type="file" id="mirage-file" accept="image/*" style="display:none" onchange="handleMirageUpload(event)" />
+          </label>
+
+          <img id="mirage-preview" class="preview-img" alt="Mirage Preview" />
+          <canvas id="mirage-canvas" style="display:none"></canvas>
 
           <div class="btn-row">
-            <button id="ir-btn" class="btn btn-danger" onclick="toggleIRScanner()">
+            <button class="btn btn-amber" onclick="applyMirageCloak('medium')">
+              <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+              <span>STEALTH CLOAK</span>
+            </button>
+            <button class="btn btn-emerald" onclick="applyMirageCloak('heavy')">
+              <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              <span>MAX AI POISON</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-tag">PERTURBATION ENGINE LOG</div>
+          <div id="mirage-output" class="terminal-out">Load any photo (or tap LOAD SAMPLE PORTRAIT) to apply adversarial pixel defense and export a protected PNG.</div>
+        </div>
+      </div>
+
+      <!-- =====================================
+           TAB 3: LINK//XRAY (SCAM & URL DETONATOR)
+           ===================================== -->
+      <div id="tab-link" class="tab-pane">
+        <div class="card">
+          <div class="card-header-row">
+            <span class="card-tag">MODULE 03 // ZERO-VISIT THREAT DISSECTOR</span>
+            <button class="sample-btn" onclick="loadSampleScam()">LOAD SAMPLE SCAM</button>
+          </div>
+          <h2>Link &amp; Text Threat Detonator</h2>
+          <p>Paste any suspicious SMS, email, or URL. Dissects lookalike domains, hidden trackers, raw IP hosts, and social-engineering triggers locally without visiting the link.</p>
+
+          <textarea id="link-input" rows="3" placeholder="Paste sketchy text message or URL here..."></textarea>
+
+          <div class="btn-row">
+            <button class="btn btn-emerald" onclick="analyzeSuspiciousInput()">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <span>DISSECT THREAT</span>
+            </button>
+            <button class="btn" onclick="clearLinkInput()">
+              <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path></svg>
+              <span>CLEAR</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-tag">FORENSIC VERDICT</div>
+          <div class="score-meter">
+            <div>
+              <div style="font-size:0.64rem;color:var(--muted)">RISK VERDICT</div>
+              <div id="link-verdict" style="font-size:0.88rem;font-weight:800;color:var(--cyan)">AWAITING INPUT</div>
+            </div>
+            <div class="score-num" id="link-score" style="color:var(--cyan)">--/100</div>
+          </div>
+          <div id="link-findings" class="terminal-out">Paste a message or tap LOAD SAMPLE SCAM to inspect red flags offline.</div>
+        </div>
+      </div>
+
+      <!-- =====================================
+           TAB 4: PASS//AUDIT (ENTROPY & FORGE)
+           ===================================== -->
+      <div id="tab-pass" class="tab-pane">
+        <div class="card">
+          <div class="card-header-row">
+            <span class="card-tag">MODULE 04 // OFFLINE ENTROPY &amp; KEY FORGE</span>
+            <button class="sample-btn" onclick="forgePassphrase()">FORGE STRONG KEY</button>
+          </div>
+          <h2>Password Crack-Time Auditor</h2>
+          <p>Tests any sample password locally in RAM to calculate bit entropy and offline GPU crack time—or generates a high-entropy passphrase in one tap.</p>
+
+          <input type="text" id="pass-input" placeholder="Type test password or tap FORGE STRONG KEY..." oninput="auditPasswordLive()" />
+
+          <div class="btn-row">
+            <button class="btn btn-emerald" onclick="forgePassphrase()">
+              <svg viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path></svg>
+              <span>GENERATE PASSPHRASE</span>
+            </button>
+            <button class="btn" onclick="copyForgedPass()">
+              <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span>COPY TO CLIPBOARD</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-tag">CRYPTOGRAPHIC STRENGTH TELEMETRY</div>
+          <div class="audit-grid">
+            <div class="audit-row"><span>ENTROPY STRENGTH</span><strong id="pass-bits" style="color:var(--cyan)">0 BITS</strong></div>
+            <div class="audit-row"><span>EST. GPU CRACK TIME</span><strong id="pass-time" style="color:var(--amber)">INSTANT</strong></div>
+            <div class="audit-row"><span>PATTERN AUDIT</span><strong id="pass-warn" style="color:var(--muted)">ENTER TEST STRING</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =====================================
+           TAB 5: ECHO//SWEEP (OPTICAL VISOR & WI-FI)
+           ===================================== -->
+      <div id="tab-sweep" class="tab-pane">
+        <div class="card">
+          <div class="card-header-row">
+            <span class="card-tag">MODULE 05 // OPTICAL VISOR &amp; WI-FI AUDIT</span>
+            <button class="sample-btn" onclick="captureVisorSnapshot()">SAVE SNAPSHOT</button>
+          </div>
+          <h2>EchoSweep Optical &amp; RF Visor</h2>
+          <p>Switch between live <strong>NetHack Wireframe, Sonar Pulse, Thermal Heat, and IR Lens Glint</strong> modes—or audit your current Wi-Fi connection.</p>
+
+          <video id="visor-video" playsinline autoplay muted></video>
+          <canvas id="visor-proc"></canvas>
+          <canvas id="visor-canvas"></canvas>
+
+          <div class="filter-strip">
+            <button class="f-chip active" onclick="setSweepFilter('nethack', this)">NETHACK</button>
+            <button class="f-chip" onclick="setSweepFilter('sonar', this)">SONAR</button>
+            <button class="f-chip" onclick="setSweepFilter('thermal', this)">THERMAL</button>
+            <button class="f-chip" onclick="setSweepFilter('ir', this)">IR LENS</button>
+          </div>
+
+          <div class="btn-row">
+            <button id="visor-toggle-btn" class="btn btn-emerald" onclick="toggleVisorCamera()">
               <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-              <span>START IR SWEEP</span>
+              <span>ACTIVATE VISOR</span>
             </button>
             <button class="btn" onclick="runNetworkSweep()">
               <svg viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"></path><path d="M1.42 9a16 16 0 0 1 21.16 0"></path><path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path><line x1="12" y1="20" x2="12.01" y2="20"></line></svg>
@@ -461,81 +594,38 @@
         </div>
 
         <div class="card">
-          <div class="card-tag">LIVE ENVIRONMENT TELEMETRY</div>
+          <div class="card-tag">NETWORK &amp; SENSOR DIAGNOSTICS</div>
           <div class="audit-grid">
-            <div class="audit-row"><span>CONNECTION STATUS</span><strong style="color:var(--emerald)">ONLINE</strong></div>
-            <div class="audit-row"><span>HTTPS / TLS ENCRYPTION</span><strong id="tls-stat" style="color:var(--cyan)">VERIFIED</strong></div>
-            <div class="audit-row"><span>WEBRTC / IP EXPOSURE</span><strong id="rtc-stat" style="color:var(--amber)">TAP AUDIT</strong></div>
-            <div class="audit-row"><span>LATENCY / MITM JITTER</span><strong id="lat-stat" style="color:var(--muted)">READY</strong></div>
+            <div class="audit-row"><span>TRANSPORT SECURITY</span><strong id="tls-stat" style="color:var(--cyan)">VERIFIED HTTPS</strong></div>
+            <div class="audit-row"><span>WEBRTC IP EXPOSURE</span><strong id="rtc-stat" style="color:var(--amber)">TAP AUDIT WI-FI</strong></div>
+            <div class="audit-row"><span>GATEWAY JITTER</span><strong id="lat-stat" style="color:var(--muted)">READY</strong></div>
           </div>
-        </div>
-      </div>
-
-      <!-- =====================================
-           TAB 4: BURN//NOTE (AES-256 & DECOY)
-           ===================================== -->
-      <div id="tab-burn" class="tab-pane">
-        <div class="card">
-          <div class="card-tag">MODULE 04 // AES-256-GCM &amp; DECOY CIPHER</div>
-          <h2>BurnNote Dual-Key Vault</h2>
-          <p>Encrypt sensitive notes locally with AES-256-GCM. Add an optional <strong>Decoy Password</strong> so snoopers unlock a fake message instead of an error.</p>
-
-          <textarea id="burn-real-msg" rows="2" placeholder="Real secret message (or paste ZB1:... cipher block to unlock)..."></textarea>
-
-          <div class="two-col-inputs">
-            <input type="password" id="burn-real-pass" placeholder="Real Password" />
-            <input type="password" id="burn-decoy-pass" placeholder="Decoy Pass (Optional)" />
-          </div>
-
-          <input type="text" id="burn-decoy-msg" placeholder="Fake decoy message if decoy password is entered..." />
-
-          <div class="btn-row">
-            <button class="btn btn-emerald" onclick="encryptBurnNote()">
-              <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-              <span>ENCRYPT</span>
-            </button>
-            <button class="btn" onclick="decryptBurnNote()">
-              <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path></svg>
-              <span>UNLOCK</span>
-            </button>
-          </div>
-          <div class="btn-row" style="margin-top:8px;">
-            <button class="btn btn-amber" onclick="copyBurnOutput()">
-              <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-              <span>COPY CIPHER</span>
-            </button>
-            <button class="btn btn-danger" onclick="burnMemoryNow()">
-              <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
-              <span>BURN &amp; WIPE</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-tag">CRYPTOGRAPHIC OUTPUT BUFFER</div>
-          <div id="burn-output" class="terminal-out">HARDWARE WEB CRYPTO READY — Zero plaintext ever touches a server.</div>
         </div>
       </div>
 
     </div>
 
-    <!-- Bottom 4-Tab Switcher -->
+    <!-- Bottom 5-Tab Navigation Bar -->
     <div class="nav-bar">
-      <button class="nav-btn active" onclick="switchTab('acoustic', this)">
-        <svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
-        <span>DEAD//DROP</span>
-      </button>
-      <button class="nav-btn" onclick="switchTab('pixel', this)">
+      <button class="nav-btn active" onclick="switchTab('exif', this)">
         <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+        <span>EXIF//XRAY</span>
+      </button>
+      <button class="nav-btn" onclick="switchTab('mirage', this)">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
         <span>MIRAGE</span>
       </button>
-      <button class="nav-btn" onclick="switchTab('signal', this)">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"></circle><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"></path></svg>
-        <span>SWEEPER</span>
+      <button class="nav-btn" onclick="switchTab('link', this)">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <span>LINK//XRAY</span>
       </button>
-      <button class="nav-btn" onclick="switchTab('burn', this)">
+      <button class="nav-btn" onclick="switchTab('pass', this)">
         <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-        <span>BURN//NOTE</span>
+        <span>PASS//AUDIT</span>
+      </button>
+      <button class="nav-btn" onclick="switchTab('sweep', this)">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"></circle><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"></path></svg>
+        <span>ECHO//SWEEP</span>
       </button>
     </div>
   </div>
@@ -549,411 +639,565 @@
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
       document.getElementById('tab-' + tabId).classList.add('active');
       btn.classList.add('active');
-      if (tabId === 'acoustic') drawIdleScope();
     }
 
     /* =========================================
-       MODULE 1: DEAD//DROP ACOUSTIC FSK MODEM
+       MODULE 1: EXIF//XRAY BINARY HEADER PARSER
        ========================================= */
-    const BASE_FREQ = 1800;
-    const STEP_FREQ = 140;
-    const BIT_MS = 85;
-    let audioCtx = null;
-    let isTransmitting = false;
-    let isListening = false;
-    let rxStream = null;
-    let analyser = null;
+    let exifImageObj = null;
 
-    const scopeCanvas = document.getElementById('audio-scope');
-    const scopeCtx = scopeCanvas.getContext('2d');
-
-    function drawIdleScope() {
-      const w = scopeCanvas.width = scopeCanvas.offsetWidth || 320;
-      const h = scopeCanvas.height = 82;
-      scopeCtx.fillStyle = '#03060c';
-      scopeCtx.fillRect(0, 0, w, h);
-      scopeCtx.strokeStyle = 'rgba(0, 229, 255, 0.25)';
-      scopeCtx.lineWidth = 1.5;
-      scopeCtx.beginPath();
-      scopeCtx.moveTo(0, h / 2);
-      scopeCtx.lineTo(w, h / 2);
-      scopeCtx.stroke();
-    }
-    drawIdleScope();
-
-    async function transmitAcoustic() {
-      if (isTransmitting) return;
-      const msg = (document.getElementById('acoustic-input').value || '').trim();
-      if (!msg) return;
-
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === 'suspended') await audioCtx.resume();
-
-      isTransmitting = true;
-      const txBtn = document.getElementById('tx-btn');
-      txBtn.querySelector('span').textContent = 'BROADCASTING...';
-      document.getElementById('acoustic-output').textContent = `TRANSMITTING ${msg.length} BYTES OVER AUDIO CARRIER...`;
-
-      const symbols = [16, 16];
-      for (let i = 0; i < msg.length; i++) {
-        const code = msg.charCodeAt(i) & 0xFF;
-        symbols.push((code >> 4) & 0x0F);
-        symbols.push(code & 0x0F);
-      }
-      symbols.push(17, 17);
-
-      const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'sine';
-      gain.gain.setValueAtTime(0.001, now);
-
-      symbols.forEach((sym, idx) => {
-        const t = now + idx * (BIT_MS / 1000);
-        const freq = BASE_FREQ + sym * STEP_FREQ;
-        osc.frequency.setValueAtTime(freq, t);
-        gain.gain.setValueAtTime(0.28, t + 0.005);
-        gain.gain.setValueAtTime(0.001, t + (BIT_MS / 1000) - 0.008);
-      });
-
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start(now);
-      const totalDur = symbols.length * (BIT_MS / 1000);
-      osc.stop(now + totalDur);
-
-      const startTime = performance.now();
-      function animTx(t) {
-        const elapsed = (t - startTime) / 1000;
-        const w = scopeCanvas.width;
-        const h = scopeCanvas.height;
-        scopeCtx.fillStyle = '#03060c';
-        scopeCtx.fillRect(0, 0, w, h);
-        scopeCtx.strokeStyle = '#00e5ff';
-        scopeCtx.lineWidth = 2;
-        scopeCtx.beginPath();
-        for (let x = 0; x < w; x += 4) {
-          const y = h / 2 + Math.sin(x * 0.08 + elapsed * 25) * 24 * Math.sin(elapsed * 8);
-          if (x === 0) scopeCtx.moveTo(x, y); else scopeCtx.lineTo(x, y);
-        }
-        scopeCtx.stroke();
-        if (elapsed < totalDur) {
-          requestAnimationFrame(animTx);
-        } else {
-          isTransmitting = false;
-          txBtn.querySelector('span').textContent = 'TRANSMIT';
-          document.getElementById('acoustic-output').textContent = `TRANSMISSION COMPLETE: "${msg}"`;
-          drawIdleScope();
-        }
-      }
-      requestAnimationFrame(animTx);
-    }
-
-    async function toggleListenAcoustic() {
-      const rxBtn = document.getElementById('rx-btn');
-      if (isListening) {
-        isListening = false;
-        if (rxStream) rxStream.getTracks().forEach(t => t.stop());
-        rxBtn.querySelector('span').textContent = 'LISTEN / DECODE';
-        rxBtn.classList.remove('btn-danger');
-        rxBtn.classList.add('btn-emerald');
-        drawIdleScope();
-        return;
-      }
-
-      try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx.state === 'suspended') await audioCtx.resume();
-        rxStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
-        const src = audioCtx.createMediaStreamSource(rxStream);
-        analyser = audioCtx.createAnalyser();
-        analyser.fftSize = 4096;
-        src.connect(analyser);
-
-        isListening = true;
-        rxBtn.querySelector('span').textContent = 'STOP LISTENING';
-        rxBtn.classList.remove('btn-emerald');
-        rxBtn.classList.add('btn-danger');
-        document.getElementById('acoustic-output').textContent = 'LISTENING FOR FSK AUDIO CARRIER TONES...';
-
-        let receiving = false;
-        let nibbles = [];
-        let lastSym = -1;
-        let lastSymTime = 0;
-
-        function rxLoop() {
-          if (!isListening) return;
-          const bins = new Uint8Array(analyser.frequencyBinCount);
-          analyser.getByteFrequencyData(bins);
-
-          const w = scopeCanvas.width;
-          const h = scopeCanvas.height;
-          scopeCtx.fillStyle = '#03060c';
-          scopeCtx.fillRect(0, 0, w, h);
-          scopeCtx.strokeStyle = '#00e676';
-          scopeCtx.lineWidth = 2;
-          scopeCtx.beginPath();
-          for (let i = 0; i < 120; i++) {
-            const x = (i / 120) * w;
-            const y = h - (bins[i + 60] / 255) * (h - 10);
-            if (i === 0) scopeCtx.moveTo(x, y); else scopeCtx.lineTo(x, y);
-          }
-          scopeCtx.stroke();
-
-          const nyquist = audioCtx.sampleRate / 2;
-          const binHz = nyquist / analyser.frequencyBinCount;
-          let bestSym = -1;
-          let bestVal = 145;
-
-          for (let s = 0; s <= 17; s++) {
-            const targetHz = BASE_FREQ + s * STEP_FREQ;
-            const binIdx = Math.round(targetHz / binHz);
-            const val = Math.max(bins[binIdx - 1] || 0, bins[binIdx] || 0, bins[binIdx + 1] || 0);
-            if (val > bestVal) {
-              bestVal = val;
-              bestSym = s;
-            }
-          }
-
-          const now = performance.now();
-          if (bestSym !== -1 && (bestSym !== lastSym || now - lastSymTime > BIT_MS * 0.92)) {
-            lastSym = bestSym;
-            lastSymTime = now;
-
-            if (bestSym === 16) {
-              receiving = true;
-              nibbles = [];
-              document.getElementById('acoustic-output').textContent = 'CARRIER LOCKED — DECODING INCOMING STREAM...';
-            } else if (bestSym === 17 && receiving) {
-              receiving = false;
-              let decoded = '';
-              for (let i = 0; i + 1 < nibbles.length; i += 2) {
-                const charCode = (nibbles[i] << 4) | nibbles[i + 1];
-                if (charCode >= 32 && charCode <= 126) decoded += String.fromCharCode(charCode);
-              }
-              document.getElementById('acoustic-output').textContent =
-                decoded ? `DECODED MESSAGE: "${decoded}"` : 'SIGNAL INTERFERENCE — MOVE CLOSER TO SPEAKER';
-            } else if (receiving && bestSym >= 0 && bestSym <= 15) {
-              nibbles.push(bestSym);
-            }
-          }
-
-          requestAnimationFrame(rxLoop);
-        }
-        requestAnimationFrame(rxLoop);
-      } catch (e) {
-        document.getElementById('acoustic-output').textContent = 'MICROPHONE PERMISSION REQUIRED TO RECEIVE SOUND.';
-      }
-    }
-
-    /* =========================================
-       MODULE 2: MIRAGE//PIXEL STEGO & AI CLOAK
-       ========================================= */
-    let loadedImage = null;
-
-    function handleImageUpload(event) {
-      const file = event.target.files[0];
+    function handleExifUpload(e) {
+      const file = e.target.files[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = e => {
+
+      // Read raw binary bytes to inspect JPEG APP1/EXIF & GPS markers
+      const binReader = new FileReader();
+      binReader.onload = ev => {
+        const view = new DataView(ev.target.result);
+        inspectBinaryExif(view, file.name);
+      };
+      binReader.readAsArrayBuffer(file);
+
+      const urlReader = new FileReader();
+      urlReader.onload = ev => {
         const img = new Image();
         img.onload = () => {
-          loadedImage = img;
-          const prev = document.getElementById('stego-preview');
-          prev.src = e.target.result;
+          exifImageObj = img;
+          const prev = document.getElementById('exif-preview');
+          prev.src = ev.target.result;
           prev.style.display = 'block';
-          document.getElementById('pixel-output').textContent = `IMAGE LOADED (${img.width}x${img.height}px) — READY FOR STEGO OR AI CLOAK.`;
         };
-        img.src = e.target.result;
+        img.src = ev.target.result;
+      };
+      urlReader.readAsDataURL(file);
+    }
+
+    function inspectBinaryExif(view, fileName) {
+      let hasExif = false;
+      let hasGps = false;
+      let asciiDump = '';
+
+      const maxScan = Math.min(view.byteLength, 65536);
+      for (let i = 0; i < maxScan - 4; i++) {
+        const b = view.getUint8(i);
+        if (b >= 32 && b <= 126) asciiDump += String.fromCharCode(b);
+        else asciiDump += ' ';
+
+        // Check for JPEG APP1 marker 0xFFE1 ("Exif")
+        if (view.getUint16(i, false) === 0xFFE1) hasExif = true;
+      }
+
+      if (/GPS|Latitude|Longitude/i.test(asciiDump)) hasGps = true;
+
+      // Extract common camera/device strings if present
+      const devMatch = asciiDump.match(/(Apple|iPhone|Samsung|Pixel|Canon|Nikon|Sony|Google)[\sA-Za-z0-9\-]{2,22}/);
+
+      document.getElementById('exif-gps').textContent = hasGps ? 'EXPOSED (GPS TAG FOUND)' : 'NONE DETECTED';
+      document.getElementById('exif-gps').style.color = hasGps ? 'var(--crimson)' : 'var(--emerald)';
+
+      document.getElementById('exif-dev').textContent = devMatch ? devMatch[0].trim() : (hasExif ? 'EMBEDDED DEVICE TAG' : 'STRIPPED / NONE');
+      document.getElementById('exif-dev').style.color = (devMatch || hasExif) ? 'var(--amber)' : 'var(--emerald)';
+
+      document.getElementById('exif-seg').textContent = hasExif ? 'APP1 EXIF PRESENT' : 'CLEAN HEADER';
+      document.getElementById('exif-seg').style.color = hasExif ? 'var(--amber)' : 'var(--emerald)';
+      document.getElementById('exif-clean').textContent = 'READY TO SCRUB';
+    }
+
+    function loadExifSample() {
+      // Generate a realistic sample photo canvas + simulated exposed metadata report
+      const c = document.createElement('canvas');
+      c.width = 480; c.height = 300;
+      const ctx = c.getContext('2d');
+      const grad = ctx.createLinearGradient(0, 0, 480, 300);
+      grad.addColorStop(0, '#0a192f');
+      grad.addColorStop(1, '#005f73');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 480, 300);
+      ctx.strokeStyle = '#00e5ff';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(24, 24, 432, 252);
+      ctx.fillStyle = '#e6f1ff';
+      ctx.font = 'bold 16px monospace';
+      ctx.fillText('SAMPLE_CAMERA_ROLL_IMG.JPG', 44, 140);
+      ctx.font = '12px monospace';
+      ctx.fillStyle = '#00e5ff';
+      ctx.fillText('EMBEDDED GPS + DEVICE SERIAL SIMULATION', 44, 168);
+
+      const dataUrl = c.toDataURL('image/png');
+      const img = new Image();
+      img.onload = () => {
+        exifImageObj = img;
+        const prev = document.getElementById('exif-preview');
+        prev.src = dataUrl;
+        prev.style.display = 'block';
+      };
+      img.src = dataUrl;
+
+      document.getElementById('exif-gps').textContent = 'EXPOSED (35.4993 N, 80.8487 W)';
+      document.getElementById('exif-gps').style.color = 'var(--crimson)';
+      document.getElementById('exif-dev').textContent = 'Apple iPhone 16 Pro // iOS';
+      document.getElementById('exif-dev').style.color = 'var(--amber)';
+      document.getElementById('exif-seg').textContent = 'APP1 EXIF + TIFF HEADERS';
+      document.getElementById('exif-seg').style.color = 'var(--amber)';
+      document.getElementById('exif-clean').textContent = 'TAP STRIP TO WIPE';
+    }
+
+    function scrubAndSaveExif() {
+      if (!exifImageObj) {
+        document.getElementById('exif-clean').textContent = 'SELECT OR LOAD PHOTO FIRST';
+        return;
+      }
+      // Re-rendering raw pixel matrix onto a fresh canvas strips 100% of binary EXIF/GPS headers
+      const canvas = document.getElementById('exif-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = exifImageObj.width;
+      canvas.height = exifImageObj.height;
+      ctx.drawImage(exifImageObj, 0, 0);
+
+      const link = document.createElement('a');
+      link.download = 'zephbit-scrubbed.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+
+      document.getElementById('exif-gps').textContent = 'WIPED (0 BYTES)';
+      document.getElementById('exif-gps').style.color = 'var(--emerald)';
+      document.getElementById('exif-dev').textContent = 'WIPED (0 BYTES)';
+      document.getElementById('exif-dev').style.color = 'var(--emerald)';
+      document.getElementById('exif-seg').textContent = 'PURGED';
+      document.getElementById('exif-seg').style.color = 'var(--emerald)';
+      document.getElementById('exif-clean').textContent = 'SAVED zephbit-scrubbed.png';
+    }
+
+    /* =========================================
+       MODULE 2: MIRAGE ANTI-AI PHOTO CLOAK
+       ========================================= */
+    let mirageImageObj = null;
+
+    function handleMirageUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          mirageImageObj = img;
+          const prev = document.getElementById('mirage-preview');
+          prev.src = ev.target.result;
+          prev.style.display = 'block';
+          document.getElementById('mirage-output').textContent = `LOADED (${img.width}x${img.height}px) — SELECT STEALTH CLOAK OR MAX AI POISON.`;
+        };
+        img.src = ev.target.result;
       };
       reader.readAsDataURL(file);
     }
 
-    function encodeStego() {
-      if (!loadedImage) {
-        document.getElementById('pixel-output').textContent = 'SELECT A PHOTO FIRST.';
-        return;
-      }
-      const secret = (document.getElementById('stego-secret').value || '').trim();
-      if (!secret) {
-        document.getElementById('pixel-output').textContent = 'TYPE A SECRET MESSAGE TO HIDE.';
-        return;
-      }
+    function loadMirageSample() {
+      const c = document.createElement('canvas');
+      c.width = 420; c.height = 300;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#091426';
+      ctx.fillRect(0, 0, 420, 300);
+      ctx.strokeStyle = '#00e676';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(210, 125, 48, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(210, 255, 85, Math.PI, 0);
+      ctx.stroke();
+      ctx.fillStyle = '#e6f1ff';
+      ctx.font = 'bold 13px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('SAMPLE BIOMETRIC PORTRAIT', 210, 282);
 
-      const canvas = document.getElementById('stego-canvas');
-      const ctx = canvas.getContext('2d');
-      canvas.width = loadedImage.width;
-      canvas.height = loadedImage.height;
-      ctx.drawImage(loadedImage, 0, 0);
-
-      const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-      const data = imgData.data;
-
-      const payload = 'ZBPT:' + secret + '\0';
-      const bits = [];
-      for (let i = 0; i < payload.length; i++) {
-        const c = payload.charCodeAt(i);
-        for (let b = 7; b >= 0; b--) bits.push((c >> b) & 1);
-      }
-
-      if (bits.length > (data.length / 4) * 3) {
-        document.getElementById('pixel-output').textContent = 'IMAGE TOO SMALL FOR THIS MESSAGE.';
-        return;
-      }
-
-      let bitIdx = 0;
-      for (let i = 0; i < data.length && bitIdx < bits.length; i += 4) {
-        for (let ch = 0; ch < 3 && bitIdx < bits.length; ch++) {
-          data[i + ch] = (data[i + ch] & 0xFE) | bits[bitIdx++];
-        }
-      }
-
-      ctx.putImageData(imgData, 0, 0);
-      const link = document.createElement('a');
-      link.download = 'zephbit-vault.png';
-      link.href = canvas.toDataURL('image/png');
-      link.click();
-
-      document.getElementById('pixel-output').textContent = `SUCCESS: "${secret}" HIDDEN IN LSB PIXELS & SAVED AS zephbit-vault.png.`;
+      const dataUrl = c.toDataURL('image/png');
+      const img = new Image();
+      img.onload = () => {
+        mirageImageObj = img;
+        const prev = document.getElementById('mirage-preview');
+        prev.src = dataUrl;
+        prev.style.display = 'block';
+        document.getElementById('mirage-output').textContent = 'SAMPLE PORTRAIT LOADED — TAP STEALTH CLOAK OR MAX AI POISON.';
+      };
+      img.src = dataUrl;
     }
 
-    function decodeStego() {
-      if (!loadedImage) {
-        document.getElementById('pixel-output').textContent = 'LOAD A PNG IMAGE TO EXTRACT HIDDEN DATA.';
+    function applyMirageCloak(level) {
+      if (!mirageImageObj) {
+        document.getElementById('mirage-output').textContent = 'SELECT A PHOTO OR TAP LOAD SAMPLE PORTRAIT FIRST.';
         return;
       }
-      const canvas = document.getElementById('stego-canvas');
+      const canvas = document.getElementById('mirage-canvas');
       const ctx = canvas.getContext('2d');
-      canvas.width = loadedImage.width;
-      canvas.height = loadedImage.height;
-      ctx.drawImage(loadedImage, 0, 0);
-
-      const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
-      let chars = '';
-      let currentByte = 0;
-      let bitCount = 0;
-
-      for (let i = 0; i < data.length; i += 4) {
-        for (let ch = 0; ch < 3; ch++) {
-          currentByte = (currentByte << 1) | (data[i + ch] & 1);
-          bitCount++;
-          if (bitCount === 8) {
-            if (currentByte === 0) {
-              i = data.length;
-              break;
-            }
-            chars += String.fromCharCode(currentByte);
-            currentByte = 0;
-            bitCount = 0;
-            if (chars.length > 500) { i = data.length; break; }
-          }
-        }
-      }
-
-      if (chars.startsWith('ZBPT:')) {
-        document.getElementById('pixel-output').textContent = `EXTRACTED SECRET: "${chars.slice(5)}"`;
-      } else {
-        document.getElementById('pixel-output').textContent = 'NO HIDDEN ZEPH//BIT PAYLOAD FOUND IN THIS IMAGE.';
-      }
-    }
-
-    function applyAICloak() {
-      if (!loadedImage) {
-        document.getElementById('pixel-output').textContent = 'SELECT A PHOTO FIRST TO APPLY ANTI-AI CLOAK.';
-        return;
-      }
-      const canvas = document.getElementById('stego-canvas');
-      const ctx = canvas.getContext('2d');
-      canvas.width = loadedImage.width;
-      canvas.height = loadedImage.height;
-      ctx.drawImage(loadedImage, 0, 0);
+      canvas.width = mirageImageObj.width;
+      canvas.height = mirageImageObj.height;
+      ctx.drawImage(mirageImageObj, 0, 0);
 
       const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
       const d = imgData.data;
       const w = canvas.width;
+      const amp = level === 'heavy' ? 16 : 7;
 
       for (let i = 0; i < d.length; i += 4) {
         const px = (i / 4) % w;
         const py = Math.floor((i / 4) / w);
-        const noise = Math.sin(px * 0.9) * Math.cos(py * 0.9) * 9;
-        d[i] = Math.min(255, Math.max(0, d[i] + noise));
-        d[i + 1] = Math.min(255, Math.max(0, d[i + 1] - noise));
-        d[i + 2] = Math.min(255, Math.max(0, d[i + 2] + noise * 0.7));
+        const wave = (Math.sin(px * 0.85) * Math.cos(py * 0.85) + Math.sin((px + py) * 0.45)) * amp;
+        d[i] = Math.min(255, Math.max(0, d[i] + wave));
+        d[i + 1] = Math.min(255, Math.max(0, d[i + 1] - wave));
+        d[i + 2] = Math.min(255, Math.max(0, d[i + 2] + wave * 0.75));
       }
 
       ctx.putImageData(imgData, 0, 0);
-      const dataUrl = canvas.toDataURL('image/png');
-      document.getElementById('stego-preview').src = dataUrl;
+      const outUrl = canvas.toDataURL('image/png');
+      document.getElementById('mirage-preview').src = outUrl;
 
       const link = document.createElement('a');
-      link.download = 'zephbit-cloaked.png';
-      link.href = dataUrl;
+      link.download = `zephbit-cloaked-${level}.png`;
+      link.href = outUrl;
       link.click();
 
-      document.getElementById('pixel-output').textContent = 'ADVERSARIAL AI SCRAPER CLOAK APPLIED & DOWNLOADED.';
+      document.getElementById('mirage-output').textContent =
+        `APPLIED ${level.toUpperCase()} ADVERSARIAL PERTURBATION (+/-${amp} RGB SHIFT) & EXPORTED CLEAN PNG.`;
     }
 
     /* =========================================
-       MODULE 3: SIGNAL//GHOST IR & WI-FI AUDIT
+       MODULE 3: LINK//XRAY THREAT DETONATOR
        ========================================= */
-    let irActive = false;
-    let irStream = null;
-    const irVideo = document.getElementById('ir-video');
-    const irCanvas = document.getElementById('ir-canvas');
-    const irCtx = irCanvas.getContext('2d', { willReadFrequently: true });
+    function loadSampleScam() {
+      document.getElementById('link-input').value =
+        'URGENT: Your USPS package delivery failed due to incomplete address. Verify immediately within 12 hours or parcel returns: http://usps-redelivery-track.top';
+      analyzeSuspiciousInput();
+    }
 
-    async function toggleIRScanner() {
-      const btn = document.getElementById('ir-btn');
-      if (irActive) {
-        irActive = false;
-        if (irStream) irStream.getTracks().forEach(t => t.stop());
-        btn.querySelector('span').textContent = 'START IR SWEEP';
+    function clearLinkInput() {
+      document.getElementById('link-input').value = '';
+      document.getElementById('link-verdict').textContent = 'AWAITING INPUT';
+      document.getElementById('link-verdict').style.color = 'var(--cyan)';
+      document.getElementById('link-score').textContent = '--/100';
+      document.getElementById('link-score').style.color = 'var(--cyan)';
+      document.getElementById('link-findings').textContent = 'Paste a message or tap LOAD SAMPLE SCAM to inspect red flags offline.';
+    }
+
+    function analyzeSuspiciousInput() {
+      const raw = (document.getElementById('link-input').value || '').trim();
+      if (!raw) return;
+
+      let risk = 0;
+      const flags = [];
+
+      // 1. Psychological urgency & social engineering triggers
+      if (/urgent|immediately|suspended|locked|verify|within \d+ hours|action required|unauthorized/i.test(raw)) {
+        risk += 28;
+        flags.push('[SOCIAL ENG] Artificial urgency / fear trigger detected.');
+      }
+
+      // 2. Brand impersonation keywords
+      const brands = ['usps', 'fedex', 'ups', 'paypal', 'apple', 'chase', 'bank of america', 'irs', 'amazon', 'netflix', 'coinbase'];
+      const foundBrand = brands.find(b => raw.toLowerCase().includes(b));
+
+      // 3. Extract URLs for structural dissection
+      const urlMatch = raw.match(/https?:\/\/[^\s]+/i);
+      if (urlMatch) {
+        try {
+          const u = new URL(urlMatch[0]);
+          if (u.protocol === 'http:') {
+            risk += 20;
+            flags.push('[TRANSPORT] Unencrypted HTTP link (no TLS).');
+          }
+          if (/^\d{1,3}(\.\d{1,3}){3}$/.test(u.hostname)) {
+            risk += 35;
+            flags.push('[HOST] Raw IP address URL instead of legitimate domain.');
+          }
+          if (/\.(top|xyz|click|gq|tk|ml|cf|work|zip|mov)$/i.test(u.hostname)) {
+            risk += 25;
+            flags.push(`[TLD RISK] High-abuse domain extension (${u.hostname}).`);
+          }
+          if (foundBrand && !u.hostname.endsWith(foundBrand.replace(/\s+/g, '') + '.com')) {
+            risk += 35;
+            flags.push(`[SPOOFING] Mentions "${foundBrand.toUpperCase()}" but links to unrelated host "${u.hostname}".`);
+          }
+          if (u.searchParams.toString().length > 0) {
+            risk += 10;
+            flags.push(`[TRACKING] Contains URL query parameters (${u.search}).`);
+          }
+        } catch (e) {
+          risk += 15;
+          flags.push('[MALFORMED] Obfuscated or malformed URL syntax.');
+        }
+      }
+
+      if (/[01lI]{2,}/.test(raw) && foundBrand) {
+        risk += 15;
+        flags.push('[HOMOGLYPH] Possible lookalike character substitution.');
+      }
+
+      risk = Math.min(100, risk);
+      const verdictEl = document.getElementById('link-verdict');
+      const scoreEl = document.getElementById('link-score');
+
+      scoreEl.textContent = `${risk}/100`;
+      if (risk >= 60) {
+        verdictEl.textContent = 'HIGH-RISK SCAM / PHISHING';
+        verdictEl.style.color = scoreEl.style.color = 'var(--crimson)';
+      } else if (risk >= 25) {
+        verdictEl.textContent = 'SUSPICIOUS — VERIFY FIRST';
+        verdictEl.style.color = scoreEl.style.color = 'var(--amber)';
+      } else {
+        verdictEl.textContent = 'LOW RISK / NO OBVIOUS TRAPS';
+        verdictEl.style.color = scoreEl.style.color = 'var(--emerald)';
+      }
+
+      document.getElementById('link-findings').textContent =
+        flags.length ? flags.join('\n') : 'No common phishing patterns, spoofed hosts, or urgency traps detected.';
+    }
+
+    /* =========================================
+       MODULE 4: PASS//AUDIT ENTROPY & FORGE
+       ========================================= */
+    const WORD_BANK = [
+      'cipher', 'falcon', 'granite', 'horizon', 'kinetic', 'lantern', 'monolith',
+      'nebula', 'obsidian', 'phantom', 'quantum', 'reactor', 'sentinel', 'titanium',
+      'vanguard', 'whisper', 'zenith', 'anchor', 'bastion', 'cascade', 'dynamo'
+    ];
+
+    function forgePassphrase() {
+      const picks = [];
+      const rnd = new Uint32Array(4);
+      crypto.getRandomValues(rnd);
+      for (let i = 0; i < 3; i++) {
+        picks.push(WORD_BANK[rnd[i] % WORD_BANK.length]);
+      }
+      const num = (rnd[3] % 90) + 10;
+      const forged = `${picks[0]}-${picks[1]}-${picks[2]}-${num}`;
+      document.getElementById('pass-input').value = forged;
+      auditPasswordLive();
+    }
+
+    function copyForgedPass() {
+      const val = document.getElementById('pass-input').value;
+      if (val) {
+        navigator.clipboard?.writeText(val);
+        document.getElementById('pass-warn').textContent = 'COPIED TO CLIPBOARD';
+        document.getElementById('pass-warn').style.color = 'var(--emerald)';
+      }
+    }
+
+    function auditPasswordLive() {
+      const pw = document.getElementById('pass-input').value || '';
+      if (!pw) {
+        document.getElementById('pass-bits').textContent = '0 BITS';
+        document.getElementById('pass-time').textContent = 'INSTANT';
+        document.getElementById('pass-warn').textContent = 'ENTER TEST STRING';
+        return;
+      }
+
+      let pool = 0;
+      if (/[a-z]/.test(pw)) pool += 26;
+      if (/[A-Z]/.test(pw)) pool += 26;
+      if (/[0-9]/.test(pw)) pool += 10;
+      if (/[^a-zA-Z0-9]/.test(pw)) pool += 32;
+
+      const bits = Math.round(pw.length * Math.log2(Math.max(1, pool)));
+      document.getElementById('pass-bits').textContent = `${bits} BITS`;
+
+      // Estimate against 100 billion guesses/sec offline GPU rig
+      const guesses = Math.pow(2, bits);
+      const secs = guesses / 1e11;
+
+      let timeStr = 'INSTANT (< 1 SEC)';
+      let color = 'var(--crimson)';
+      if (secs > 3.15e10) { timeStr = 'CENTURIES+ (HARDENED)'; color = 'var(--emerald)'; }
+      else if (secs > 3.15e7) { timeStr = `${Math.round(secs / 3.15e7)} YEARS`; color = 'var(--emerald)'; }
+      else if (secs > 86400) { timeStr = `${Math.round(secs / 86400)} DAYS`; color = 'var(--amber)'; }
+      else if (secs > 3600) { timeStr = `${Math.round(secs / 3600)} HOURS`; color = 'var(--amber)'; }
+      else if (secs > 60) { timeStr = `${Math.round(secs / 60)} MINUTES`; color = 'var(--crimson)'; }
+
+      document.getElementById('pass-time').textContent = timeStr;
+      document.getElementById('pass-time').style.color = color;
+
+      if (/1234|password|qwerty|admin|letmein/i.test(pw)) {
+        document.getElementById('pass-warn').textContent = 'COMMON DICTIONARY PATTERN';
+        document.getElementById('pass-warn').style.color = 'var(--crimson)';
+      } else if (pw.length < 12) {
+        document.getElementById('pass-warn').textContent = 'USE 14+ CHARS FOR RESISTANCE';
+        document.getElementById('pass-warn').style.color = 'var(--amber)';
+      } else {
+        document.getElementById('pass-warn').textContent = 'STRONG LENGTH & ENTROPY';
+        document.getElementById('pass-warn').style.color = 'var(--emerald)';
+      }
+    }
+
+    /* =========================================
+       MODULE 5: ECHO//SWEEP OPTICAL VISOR & WI-FI
+       ========================================= */
+    const visorVideo = document.getElementById('visor-video');
+    const visorProc = document.getElementById('visor-proc');
+    const visorProcCtx = visorProc.getContext('2d', { willReadFrequently: true });
+    const visorCanvas = document.getElementById('visor-canvas');
+    const visorCtx = visorCanvas.getContext('2d');
+
+    let visorActive = false;
+    let visorStream = null;
+    let sweepFilter = 'nethack';
+    let sonarPulses = [];
+
+    function drawStandbyVisor() {
+      visorCanvas.width = visorCanvas.offsetWidth || 320;
+      visorCanvas.height = 220;
+      visorCtx.fillStyle = '#02050a';
+      visorCtx.fillRect(0, 0, visorCanvas.width, visorCanvas.height);
+      visorCtx.strokeStyle = 'rgba(0, 230, 118, 0.25)';
+      visorCtx.strokeRect(14, 14, visorCanvas.width - 28, visorCanvas.height - 28);
+      visorCtx.fillStyle = '#00e676';
+      visorCtx.font = 'bold 12px monospace';
+      visorCtx.textAlign = 'center';
+      visorCtx.fillText('OPTICAL VISOR STANDBY — TAP ACTIVATE VISOR', visorCanvas.width / 2, visorCanvas.height / 2);
+      visorCtx.textAlign = 'left';
+    }
+    drawStandbyVisor();
+
+    function setSweepFilter(f, btn) {
+      sweepFilter = f;
+      document.querySelectorAll('.f-chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      if (f === 'sonar') {
+        sonarPulses.push({ x: visorCanvas.width / 2, y: visorCanvas.height / 2, r: 8, maxR: 380, a: 1 });
+      }
+    }
+
+    visorCanvas.addEventListener('pointerdown', e => {
+      const rect = visorCanvas.getBoundingClientRect();
+      sonarPulses.push({
+        x: e.clientX - rect.left,
+        y: e.clientY - rect.top,
+        r: 8,
+        maxR: 380,
+        a: 1
+      });
+    });
+
+    async function toggleVisorCamera() {
+      const btn = document.getElementById('visor-toggle-btn');
+      if (visorActive) {
+        visorActive = false;
+        if (visorStream) visorStream.getTracks().forEach(t => t.stop());
+        btn.querySelector('span').textContent = 'ACTIVATE VISOR';
+        drawStandbyVisor();
         return;
       }
 
       try {
         const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-        irStream = await navigator.mediaDevices.getUserMedia({
+        visorStream = await navigator.mediaDevices.getUserMedia({
           video: isMobile ? { facingMode: { ideal: 'environment' } } : true,
           audio: false
         });
-        irVideo.srcObject = irStream;
-        await irVideo.play();
-        irActive = true;
-        btn.querySelector('span').textContent = 'STOP IR SWEEP';
+        visorVideo.srcObject = visorStream;
+        await visorVideo.play();
+        visorActive = true;
+        btn.querySelector('span').textContent = 'STOP VISOR';
 
-        irCanvas.width = 260;
-        irCanvas.height = 170;
+        visorCanvas.width = visorCanvas.offsetWidth || 320;
+        visorCanvas.height = 220;
+        visorProc.width = 200;
+        visorProc.height = 135;
 
-        function irLoop() {
-          if (!irActive) return;
-          irCtx.drawImage(irVideo, 0, 0, irCanvas.width, irCanvas.height);
-          const frame = irCtx.getImageData(0, 0, irCanvas.width, irCanvas.height);
-          const d = frame.data;
+        function sweepLoop() {
+          if (!visorActive) return;
+          const pw = visorProc.width;
+          const ph = visorProc.height;
+          const vw = visorCanvas.width;
+          const vh = visorCanvas.height;
 
-          for (let i = 0; i < d.length; i += 4) {
-            const r = d[i], g = d[i + 1], b = d[i + 2];
-            const lum = r * 0.3 + g * 0.59 + b * 0.11;
-            if (lum > 228) {
-              d[i] = 255; d[i + 1] = 40; d[i + 2] = 80;
-            } else {
-              d[i] = 0;
-              d[i + 1] = lum * 0.25;
-              d[i + 2] = lum * 0.55;
+          visorProcCtx.drawImage(visorVideo, 0, 0, pw, ph);
+          const frame = visorProcCtx.getImageData(0, 0, pw, ph);
+          const data = frame.data;
+          const gray = new Uint8ClampedArray(pw * ph);
+
+          for (let i = 0, j = 0; i < data.length; i += 4, j++) {
+            gray[j] = data[i] * 0.299 + data[i + 1] * 0.587 + data[i + 2] * 0.114;
+          }
+
+          for (let i = sonarPulses.length - 1; i >= 0; i--) {
+            sonarPulses[i].r += 6;
+            sonarPulses[i].a = Math.max(0, 1 - sonarPulses[i].r / sonarPulses[i].maxR);
+            if (sonarPulses[i].a <= 0) sonarPulses.splice(i, 1);
+          }
+
+          const out = visorProcCtx.createImageData(pw, ph);
+          const oData = out.data;
+
+          for (let y = 1; y < ph - 1; y++) {
+            for (let x = 1; x < pw - 1; x++) {
+              const idx = y * pw + x;
+              const pIdx = idx * 4;
+              const gx = -gray[idx - pw - 1] + gray[idx - pw + 1] - 2 * gray[idx - 1] + 2 * gray[idx + 1] - gray[idx + pw - 1] + gray[idx + pw + 1];
+              const gy = -gray[idx - pw - 1] - 2 * gray[idx - pw] - gray[idx - pw + 1] + gray[idx + pw - 1] + 2 * gray[idx + pw] + gray[idx + pw + 1];
+              const edge = Math.min(255, Math.hypot(gx, gy) * 1.15);
+              const val = edge > 24 ? edge : 0;
+
+              if (sweepFilter === 'nethack') {
+                oData[pIdx] = 0;
+                oData[pIdx + 1] = Math.min(255, val * 1.15);
+                oData[pIdx + 2] = Math.min(255, val * 0.55);
+              } else if (sweepFilter === 'sonar') {
+                const sx = (x / pw) * vw, sy = (y / ph) * vh;
+                let boost = 0;
+                for (const p of sonarPulses) {
+                  const d = Math.abs(Math.hypot(sx - p.x, sy - p.y) - p.r);
+                  if (d < 40) boost += (1 - d / 40) * p.a * 2.2;
+                }
+                const sVal = val * (0.28 + boost);
+                oData[pIdx] = 0;
+                oData[pIdx + 1] = Math.min(255, sVal * 0.9);
+                oData[pIdx + 2] = Math.min(255, sVal * 1.3);
+              } else if (sweepFilter === 'thermal') {
+                const g = gray[idx];
+                oData[pIdx] = g > 110 ? Math.min(255, (g - 110) * 2.2) : g * 0.5;
+                oData[pIdx + 1] = g > 170 ? (g - 170) * 3 : (g > 80 ? (g - 80) * 0.8 : 0);
+                oData[pIdx + 2] = g < 130 ? Math.min(255, g * 1.6) : Math.max(0, 255 - (g - 130) * 2);
+              } else if (sweepFilter === 'ir') {
+                const g = gray[idx];
+                if (g > 228) {
+                  oData[pIdx] = 255; oData[pIdx + 1] = 40; oData[pIdx + 2] = 80;
+                } else {
+                  oData[pIdx] = 0; oData[pIdx + 1] = g * 0.25; oData[pIdx + 2] = g * 0.55;
+                }
+              }
+              oData[pIdx + 3] = 255;
             }
           }
-          irCtx.putImageData(frame, 0, 0);
-          requestAnimationFrame(irLoop);
+
+          visorProcCtx.putImageData(out, 0, 0);
+          visorCtx.clearRect(0, 0, vw, vh);
+          visorCtx.drawImage(visorProc, 0, 0, vw, vh);
+
+          for (const p of sonarPulses) {
+            visorCtx.beginPath();
+            visorCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            visorCtx.strokeStyle = `rgba(0, 229, 255, ${p.a * 0.65})`;
+            visorCtx.lineWidth = 2;
+            visorCtx.stroke();
+          }
+
+          requestAnimationFrame(sweepLoop);
         }
-        requestAnimationFrame(irLoop);
+        requestAnimationFrame(sweepLoop);
       } catch (e) {
-        alert('Camera access is needed for the IR Optic Lens Sweeper.');
+        alert('Camera permission is required for the Optical Visor.');
       }
     }
 
+    function captureVisorSnapshot() {
+      const link = document.createElement('a');
+      link.download = `zephbit-${sweepFilter}-visor.png`;
+      link.href = visorCanvas.toDataURL('image/png');
+      link.click();
+    }
+
     async function runNetworkSweep() {
-      document.getElementById('tls-stat').textContent = window.location.protocol === 'https:' ? 'HTTPS ENFORCED' : 'HTTP UNENCRYPTED';
-      document.getElementById('lat-stat').textContent = 'MEASURING...';
+      document.getElementById('tls-stat').textContent = window.location.protocol === 'https:' ? 'HTTPS ENFORCED' : 'UNENCRYPTED HTTP';
+      document.getElementById('lat-stat').textContent = 'PROBING...';
 
       const t0 = performance.now();
       try {
@@ -967,138 +1211,6 @@
 
       const hasRTC = !!(window.RTCPeerConnection);
       document.getElementById('rtc-stat').textContent = hasRTC ? 'WEBRTC ACTIVE (USE VPN)' : 'PROTECTED';
-    }
-
-    /* =========================================
-       MODULE 4: BURN//NOTE AES-256-GCM & DECOY
-       ========================================= */
-    const enc = new TextEncoder();
-    const dec = new TextDecoder();
-
-    function bufToB64(buf) {
-      return btoa(String.fromCharCode(...new Uint8Array(buf)));
-    }
-
-    function b64ToBuf(b64) {
-      const bin = atob(b64);
-      const arr = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
-      return arr.buffer;
-    }
-
-    async function deriveAESKey(password, salt) {
-      const baseKey = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
-      return crypto.subtle.deriveKey(
-        { name: 'PBKDF2', salt, iterations: 100000, hash: 'SHA-256' },
-        baseKey,
-        { name: 'AES-GCM', length: 256 },
-        false,
-        ['encrypt', 'decrypt']
-      );
-    }
-
-    async function aesEncryptString(plain, password) {
-      const salt = crypto.getRandomValues(new Uint8Array(16));
-      const iv = crypto.getRandomValues(new Uint8Array(12));
-      const key = await deriveAESKey(password, salt);
-      const cipher = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, enc.encode(plain));
-      return {
-        s: bufToB64(salt),
-        i: bufToB64(iv),
-        c: bufToB64(cipher)
-      };
-    }
-
-    async function aesDecryptChunk(chunk, password) {
-      const salt = new Uint8Array(b64ToBuf(chunk.s));
-      const iv = new Uint8Array(b64ToBuf(chunk.i));
-      const cipher = b64ToBuf(chunk.c);
-      const key = await deriveAESKey(password, salt);
-      const plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, cipher);
-      return dec.decode(plainBuf);
-    }
-
-    async function encryptBurnNote() {
-      const out = document.getElementById('burn-output');
-      out.classList.remove('burned');
-
-      const realMsg = (document.getElementById('burn-real-msg').value || '').trim();
-      const realPass = document.getElementById('burn-real-pass').value;
-      const decoyPass = document.getElementById('burn-decoy-pass').value;
-      const decoyMsg = (document.getElementById('burn-decoy-msg').value || '').trim() || 'Meeting moved to 4:30 PM at the coffee shop.';
-
-      if (!realMsg || !realPass) {
-        out.textContent = 'ENTER BOTH A SECRET MESSAGE AND A PASSWORD TO ENCRYPT.';
-        return;
-      }
-
-      const realChunk = await aesEncryptString(realMsg, realPass);
-      const bundle = { r: realChunk };
-
-      if (decoyPass) {
-        bundle.d = await aesEncryptString(decoyMsg, decoyPass);
-      }
-
-      const token = 'ZB1:' + btoa(JSON.stringify(bundle));
-      out.textContent = token;
-      document.getElementById('burn-real-msg').value = token;
-      document.getElementById('burn-real-pass').value = '';
-      document.getElementById('burn-decoy-pass').value = '';
-      document.getElementById('burn-decoy-msg').value = '';
-    }
-
-    async function decryptBurnNote() {
-      const out = document.getElementById('burn-output');
-      out.classList.remove('burned');
-
-      const raw = (document.getElementById('burn-real-msg').value || '').trim();
-      const pass = document.getElementById('burn-real-pass').value;
-
-      if (!raw.startsWith('ZB1:') || !pass) {
-        out.textContent = 'PASTE A ZB1:... CIPHER BLOCK AND ENTER PASSWORD TO UNLOCK.';
-        return;
-      }
-
-      try {
-        const bundle = JSON.parse(atob(raw.slice(4)));
-        try {
-          const msg = await aesDecryptChunk(bundle.r, pass);
-          out.textContent = `UNLOCKED SECRET: "${msg}"`;
-          return;
-        } catch (e) {}
-
-        if (bundle.d) {
-          try {
-            const fake = await aesDecryptChunk(bundle.d, pass);
-            out.textContent = `UNLOCKED SECRET: "${fake}"`;
-            return;
-          } catch (e) {}
-        }
-
-        out.classList.add('burned');
-        out.textContent = 'ACCESS DENIED — INVALID DECRYPTION KEY.';
-      } catch (e) {
-        out.textContent = 'CORRUPTED OR INVALID CIPHER FORMAT.';
-      }
-    }
-
-    function copyBurnOutput() {
-      const txt = document.getElementById('burn-output').textContent;
-      if (txt.startsWith('ZB1:')) {
-        navigator.clipboard?.writeText(txt);
-        document.getElementById('burn-output').textContent = 'CIPHER COPIED TO CLIPBOARD — READY TO SEND.';
-      }
-    }
-
-    function burnMemoryNow() {
-      document.getElementById('burn-real-msg').value = '';
-      document.getElementById('burn-real-pass').value = '';
-      document.getElementById('burn-decoy-pass').value = '';
-      document.getElementById('burn-decoy-msg').value = '';
-      const out = document.getElementById('burn-output');
-      out.classList.add('burned');
-      out.textContent = '[WIPED] BUFFER OVERWRITTEN & PURGED FROM RAM.';
-      navigator.clipboard?.writeText('').catch(() => {});
     }
   </script>
 </body>
