@@ -45,24 +45,25 @@
       height: 100dvh;
       max-width: 560px;
       margin: 0 auto;
-      padding: calc(env(safe-area-inset-top, 10px) + 10px) 12px calc(env(safe-area-inset-bottom, 10px) + 12px);
+      padding: calc(env(safe-area-inset-top, 10px) + 8px) 12px calc(env(safe-area-inset-bottom, 10px) + 10px);
     }
 
     .header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      margin-bottom: 6px;
       flex-shrink: 0;
+      gap: 8px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       background: var(--panel);
       border: 1px solid var(--border);
-      padding: 8px 13px;
+      padding: 7px 12px;
       border-radius: 10px;
     }
 
@@ -83,42 +84,59 @@
     .brand-title {
       font-family: var(--font-mono);
       font-weight: 800;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       letter-spacing: 1.5px;
     }
 
     .brand-title span { color: var(--cyan); }
 
-    .offline-badge {
+    .rank-pill {
       font-family: var(--font-mono);
       font-size: 0.62rem;
-      color: var(--emerald);
-      background: rgba(0, 230, 118, 0.1);
-      border: 1px solid rgba(0, 230, 118, 0.3);
-      padding: 6px 9px;
-      border-radius: 8px;
-      font-weight: 700;
+      color: var(--amber);
+      background: rgba(255, 170, 0, 0.1);
+      border: 1px solid rgba(255, 170, 0, 0.35);
+      padding: 7px 10px;
+      border-radius: 9px;
+      font-weight: 800;
+    }
+
+    .xp-track {
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 4px;
+      margin-bottom: 8px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .xp-fill {
+      height: 100%;
+      width: 10%;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+      transition: width 0.3s ease;
     }
 
     .workspace {
       flex: 1;
       overflow-y: auto;
-      padding-bottom: 12px;
+      padding-bottom: 10px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .workspace::-webkit-scrollbar { display: none; }
 
-    .tab-pane { display: none; flex-direction: column; gap: 12px; }
+    .tab-pane { display: none; flex-direction: column; gap: 10px; }
     .tab-pane.active { display: flex; }
 
     .card {
       background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 15px;
+      border-radius: 15px;
+      padding: 14px;
     }
 
     .card-header-row {
@@ -131,9 +149,9 @@
 
     .card-tag {
       font-family: var(--font-mono);
-      font-size: 0.62rem;
+      font-size: 0.6rem;
       color: var(--cyan);
-      letter-spacing: 1.2px;
+      letter-spacing: 1.1px;
       text-transform: uppercase;
     }
 
@@ -142,7 +160,7 @@
       border: 1px solid rgba(0, 229, 255, 0.35);
       color: var(--cyan);
       font-family: var(--font-mono);
-      font-size: 0.61rem;
+      font-size: 0.6rem;
       font-weight: 800;
       padding: 4px 8px;
       border-radius: 6px;
@@ -150,29 +168,29 @@
     }
 
     .card h2 {
-      font-size: 1.12rem;
+      font-size: 1.08rem;
       font-weight: 800;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
 
     .card p {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--muted);
-      line-height: 1.42;
-      margin-bottom: 11px;
+      line-height: 1.4;
+      margin-bottom: 10px;
     }
 
-    textarea, input[type="text"] {
+    textarea, input[type="text"], input[type="password"] {
       width: 100%;
       background: rgba(3, 6, 14, 0.9);
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 10px;
-      padding: 10px 12px;
+      padding: 9px 11px;
       color: #fff;
       font-family: var(--font-mono);
-      font-size: 0.79rem;
+      font-size: 0.78rem;
       outline: none;
-      margin-bottom: 9px;
+      margin-bottom: 8px;
       resize: none;
     }
 
@@ -186,14 +204,14 @@
 
     .btn {
       width: 100%;
-      padding: 12px 10px;
-      border-radius: 11px;
+      padding: 11px 9px;
+      border-radius: 10px;
       border: 1px solid var(--cyan);
       background: linear-gradient(135deg, rgba(0, 229, 255, 0.22), rgba(0, 119, 255, 0.16));
       color: #fff;
       font-family: var(--font-mono);
       font-weight: 800;
-      font-size: 0.71rem;
+      font-size: 0.7rem;
       letter-spacing: 0.4px;
       cursor: pointer;
       display: inline-flex;
@@ -215,7 +233,7 @@
       flex-shrink: 0;
     }
 
-    .nav-btn svg { width: 16px; height: 16px; }
+    .nav-btn svg { width: 15px; height: 15px; }
 
     .btn-emerald {
       border-color: var(--emerald);
@@ -236,14 +254,14 @@
 
     .img-drop {
       border: 1.5px dashed rgba(0, 229, 255, 0.4);
-      border-radius: 12px;
-      padding: 13px;
+      border-radius: 11px;
+      padding: 12px;
       text-align: center;
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--cyan);
       cursor: pointer;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
       background: rgba(0, 229, 255, 0.04);
       display: flex;
       align-items: center;
@@ -253,9 +271,9 @@
 
     .preview-img {
       max-width: 100%;
-      max-height: 170px;
+      max-height: 155px;
       border-radius: 10px;
-      margin: 0 auto 10px;
+      margin: 0 auto 9px;
       display: none;
       border: 1px solid var(--border);
     }
@@ -264,20 +282,20 @@
       background: #02050a;
       border: 1px solid rgba(0, 230, 118, 0.3);
       border-radius: 10px;
-      padding: 11px;
+      padding: 10px;
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       color: var(--emerald);
-      min-height: 52px;
+      min-height: 48px;
       word-break: break-word;
-      line-height: 1.5;
+      line-height: 1.48;
     }
 
     .audit-grid {
       display: grid;
       gap: 6px;
       font-family: var(--font-mono);
-      font-size: 0.7rem;
+      font-size: 0.69rem;
     }
 
     .audit-row {
@@ -285,7 +303,7 @@
       justify-content: space-between;
       align-items: center;
       background: rgba(255, 255, 255, 0.04);
-      padding: 8px 10px;
+      padding: 7px 10px;
       border-radius: 8px;
       border: 1px solid rgba(255, 255, 255, 0.07);
       gap: 8px;
@@ -300,12 +318,12 @@
       background: rgba(0, 0, 0, 0.45);
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 10px;
-      padding: 10px 12px;
+      padding: 9px 12px;
       margin-bottom: 8px;
       font-family: var(--font-mono);
     }
 
-    .score-num { font-size: 1.35rem; font-weight: 900; }
+    .score-num { font-size: 1.3rem; font-weight: 900; }
 
     .quiz-choices {
       display: grid;
@@ -314,10 +332,10 @@
       margin-top: 8px;
     }
 
-    #visor-video, #visor-proc { display: none; }
-    #visor-canvas {
+    #visor-video, #visor-proc, #qr-video { display: none; }
+    #visor-canvas, #qr-canvas {
       width: 100%;
-      height: 215px;
+      height: 195px;
       background: #02050a;
       border-radius: 12px;
       border: 1px solid var(--emerald);
@@ -328,9 +346,9 @@
 
     .filter-strip {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 4px;
-      margin-bottom: 9px;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 3px;
+      margin-bottom: 8px;
     }
 
     .f-chip {
@@ -338,10 +356,10 @@
       border: 1px solid rgba(255, 255, 255, 0.12);
       color: var(--muted);
       font-family: var(--font-mono);
-      font-size: 0.58rem;
+      font-size: 0.54rem;
       font-weight: 800;
-      padding: 7px 2px;
-      border-radius: 7px;
+      padding: 7px 1px;
+      border-radius: 6px;
       cursor: pointer;
     }
 
@@ -351,14 +369,15 @@
       color: #fff;
     }
 
+    /* 5x2 Tactical 10-Module Bottom Grid */
     .nav-bar {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       gap: 3px;
       background: var(--panel);
       border: 1px solid var(--border);
       padding: 4px;
-      border-radius: 14px;
+      border-radius: 13px;
       flex-shrink: 0;
     }
 
@@ -367,15 +386,15 @@
       border: 1px solid transparent;
       color: var(--muted);
       font-family: var(--font-mono);
-      font-size: 0.52rem;
+      font-size: 0.5rem;
       font-weight: 800;
-      padding: 8px 1px;
-      border-radius: 9px;
+      padding: 6px 1px;
+      border-radius: 8px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
     }
 
     .nav-btn.active {
@@ -393,12 +412,13 @@
         <div class="pulse-dot"></div>
         <div class="brand-title">ZEPH<span>//</span>BIT</div>
       </div>
-      <div class="offline-badge">100% LOCAL / ZERO CLOUD</div>
+      <div class="rank-pill" id="rank-pill">LVL 1: EXPOSED (0 XP)</div>
     </div>
+    <div class="xp-track"><div class="xp-fill" id="xp-fill"></div></div>
 
     <div class="workspace">
 
-      <!-- TAB 1: EXIF//XRAY -->
+      <!-- 1. EXIF//XRAY -->
       <div id="tab-exif" class="tab-pane active">
         <div class="card">
           <div class="card-header-row">
@@ -406,7 +426,7 @@
             <button class="sample-btn" onclick="loadExifSample()">LOAD SAMPLE PHOTO</button>
           </div>
           <h2>Photo Tracker &amp; EXIF Stripper</h2>
-          <p>Inspect any photo for embedded GPS house coordinates, camera serial tags, and timestamps, then export a clean copy straight to your Photos library.</p>
+          <p>Inspect any photo for embedded GPS house coordinates and device tags, then export a clean copy to your Photos library or Downloads.</p>
 
           <label class="img-drop" for="exif-file">
             <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
@@ -419,7 +439,7 @@
 
           <button class="btn btn-emerald" onclick="scrubAndSaveExif()">
             <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-            <span>STRIP ALL METADATA &amp; SAVE CLEAN PNG</span>
+            <span>STRIP METADATA &amp; SAVE PNG (+50 XP)</span>
           </button>
         </div>
 
@@ -434,7 +454,7 @@
         </div>
       </div>
 
-      <!-- TAB 2: MIRAGE -->
+      <!-- 2. MIRAGE -->
       <div id="tab-mirage" class="tab-pane">
         <div class="card">
           <div class="card-header-row">
@@ -475,7 +495,7 @@
         </div>
       </div>
 
-      <!-- TAB 3: LINK//XRAY -->
+      <!-- 3. LINK//XRAY -->
       <div id="tab-link" class="tab-pane">
         <div class="card">
           <div class="card-header-row">
@@ -513,19 +533,19 @@
 
         <div class="card">
           <div class="card-header-row">
-            <span class="card-tag">DAILY SCAM IMMUNITY DRILL</span>
+            <span class="card-tag">DAILY SCAM IMMUNITY DRILL (+40 XP)</span>
             <span class="card-tag" style="color:var(--amber)">STREAK: <strong id="scam-streak">0</strong></span>
           </div>
-          <p id="quiz-msg" style="color:#fff;font-family:var(--font-mono);font-size:0.75rem;background:#02050a;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.1);"></p>
+          <p id="quiz-msg" style="color:#fff;font-family:var(--font-mono);font-size:0.74rem;background:#02050a;padding:9px;border-radius:8px;border:1px solid rgba(255,255,255,0.1);"></p>
           <div class="quiz-choices">
             <button class="btn btn-emerald" onclick="answerScamQuiz(false)">LEGITIMATE</button>
             <button class="btn btn-danger" onclick="answerScamQuiz(true)">PHISHING TRAP</button>
           </div>
-          <div id="quiz-feedback" style="margin-top:8px;font-family:var(--font-mono);font-size:0.72rem;color:var(--cyan);"></div>
+          <div id="quiz-feedback" style="margin-top:8px;font-family:var(--font-mono);font-size:0.71rem;color:var(--cyan);"></div>
         </div>
       </div>
 
-      <!-- TAB 4: PASS//AUDIT -->
+      <!-- 4. PASS//AUDIT -->
       <div id="tab-pass" class="tab-pane">
         <div class="card">
           <div class="card-header-row">
@@ -559,7 +579,7 @@
         </div>
       </div>
 
-      <!-- TAB 5: ROOM//SWEEP -->
+      <!-- 5. ROOM//SWEEP -->
       <div id="tab-sweep" class="tab-pane">
         <div class="card">
           <div class="card-header-row">
@@ -567,7 +587,7 @@
             <button class="sample-btn" onclick="captureVisorSnapshot()">SAVE SNAPSHOT</button>
           </div>
           <h2>Room Optical &amp; Wi Fi Sweeper</h2>
-          <p>Switch between live <strong>NetHack Wireframe, Sonar Pulse, Thermal Heat, IR Lens, and Music Beat</strong> modes to sweep rooms, or check public Wi Fi.</p>
+          <p>Switch between live optical filters and unlock new visor shaders as you earn XP, or check your current Wi Fi connection.</p>
 
           <video id="visor-video" playsinline autoplay muted></video>
           <canvas id="visor-proc"></canvas>
@@ -578,7 +598,8 @@
             <button class="f-chip" onclick="setSweepFilter('sonar', this)">SONAR</button>
             <button class="f-chip" onclick="setSweepFilter('thermal', this)">THERMAL</button>
             <button class="f-chip" onclick="setSweepFilter('ir', this)">IR LENS</button>
-            <button class="f-chip" id="mic-beat-chip" onclick="toggleMicBeat(this)">MIC BEAT</button>
+            <button class="f-chip" onclick="setSweepFilter('gold', this)">GOLD</button>
+            <button class="f-chip" id="mic-beat-chip" onclick="toggleMicBeat(this)">BEAT</button>
           </div>
 
           <div class="btn-row">
@@ -603,7 +624,7 @@
         </div>
       </div>
 
-      <!-- TAB 6: TRACE//XRAY -->
+      <!-- 6. TRACE//XRAY -->
       <div id="tab-trace" class="tab-pane">
         <div class="card">
           <div class="card-header-row">
@@ -625,9 +646,156 @@
         </div>
       </div>
 
+      <!-- 7. CLEAN//LINK -->
+      <div id="tab-cleanlink" class="tab-pane">
+        <div class="card">
+          <div class="card-header-row">
+            <span class="card-tag">MODULE 07 // SPY PARAMETER SCRUBBER</span>
+            <button class="sample-btn" onclick="loadSampleDirtyLink()">LOAD SAMPLE LINK</button>
+          </div>
+          <h2>Social &amp; Shopping Link Cleaner</h2>
+          <p>Paste any bloated Instagram, TikTok, YouTube, or Amazon share link to strip hidden user tracking IDs so nobody can tie shared links back to your account.</p>
+
+          <textarea id="dirty-link-input" rows="2" placeholder="Paste share link with tracking tags..."></textarea>
+
+          <div class="btn-row">
+            <button class="btn btn-emerald" onclick="cleanTrackingUrl()">
+              <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              <span>SCRUB TRACKERS (+30 XP)</span>
+            </button>
+            <button class="btn" onclick="copyCleanUrl()">
+              <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span>COPY CLEAN LINK</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-tag">SANITIZED URL OUTPUT</div>
+          <div id="clean-link-output" class="terminal-out">Paste any social or shopping link above to strip hidden tracking parameters.</div>
+        </div>
+      </div>
+
+      <!-- 8. QR//SHIELD -->
+      <div id="tab-qr" class="tab-pane">
+        <div class="card">
+          <div class="card-header-row">
+            <span class="card-tag">MODULE 08 // SAFE QR SCANNER &amp; CHECKER</span>
+            <button class="sample-btn" onclick="loadSampleQr()">TEST SAMPLE QR</button>
+          </div>
+          <h2>QR Code Destination Inspector</h2>
+          <p>Scan any physical QR code with your camera before opening it so you can inspect the raw destination URL for hidden redirects or phishing traps.</p>
+
+          <video id="qr-video" playsinline autoplay muted></video>
+          <canvas id="qr-canvas"></canvas>
+
+          <div class="btn-row">
+            <button id="qr-scan-btn" class="btn btn-emerald" onclick="toggleQrScanner()">
+              <svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path></svg>
+              <span>SCAN QR CAMERA</span>
+            </button>
+            <button class="btn" onclick="copyQrResult()">
+              <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span>COPY DECODED URL</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-tag">QR PAYLOAD INSPECTION</div>
+          <div id="qr-output" class="terminal-out">Tap SCAN QR CAMERA (or TEST SAMPLE QR) to inspect any QR code safely without opening Safari.</div>
+        </div>
+      </div>
+
+      <!-- 9. VAULT//KEY -->
+      <div id="tab-vault" class="tab-pane">
+        <div class="card">
+          <div class="card-header-row">
+            <span class="card-tag">MODULE 09 // AES 256 &amp; DECOY LOCKER</span>
+            <button class="sample-btn" onclick="loadSampleVault()">LOAD SAMPLE VAULT</button>
+          </div>
+          <h2>Dual Password Cipher Vault</h2>
+          <p>Encrypt sensitive backup codes locally with AES 256 GCM. Add an optional <strong>Decoy Password</strong> so snoopers unlock a fake note instead of an error.</p>
+
+          <textarea id="burn-real-msg" rows="2" placeholder="Secret note (or paste ZB1:... cipher block to unlock)..."></textarea>
+
+          <div class="btn-row">
+            <input type="password" id="burn-real-pass" placeholder="Real Password" />
+            <input type="password" id="burn-decoy-pass" placeholder="Decoy Pass (Optional)" />
+          </div>
+
+          <input type="text" id="burn-decoy-msg" placeholder="Fake decoy note if decoy password is entered..." />
+
+          <div class="btn-row">
+            <button class="btn btn-emerald" onclick="encryptBurnNote()">
+              <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+              <span>ENCRYPT (+40 XP)</span>
+            </button>
+            <button class="btn" onclick="decryptBurnNote()">
+              <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path></svg>
+              <span>UNLOCK</span>
+            </button>
+          </div>
+          <div class="btn-row" style="margin-top:8px;">
+            <button class="btn btn-amber" onclick="copyBurnOutput()">
+              <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span>COPY CIPHER</span>
+            </button>
+            <button class="btn btn-danger" onclick="burnMemoryNow()">
+              <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path></svg>
+              <span>WIPE RAM</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-tag">CRYPTOGRAPHIC OUTPUT BUFFER</div>
+          <div id="burn-output" class="terminal-out">HARDWARE WEB CRYPTO READY. Zero plaintext ever leaves your device.</div>
+        </div>
+      </div>
+
+      <!-- 10. PIXEL//DROP -->
+      <div id="tab-pixel" class="tab-pane">
+        <div class="card">
+          <div class="card-header-row">
+            <span class="card-tag">MODULE 10 // INVISIBLE STEGANOGRAPHY</span>
+            <button class="sample-btn" onclick="loadStegoSample()">LOAD SAMPLE VAULT IMG</button>
+          </div>
+          <h2>Secret Message Photo Hider</h2>
+          <p>Hide a private note or recovery key invisibly inside the LSB pixels of any normal photo, or extract hidden notes from a ZephBit PNG.</p>
+
+          <label class="img-drop" for="stego-file">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+            <span>SELECT PHOTO FROM DEVICE</span>
+            <input type="file" id="stego-file" accept="image/*" style="display:none" onchange="handleStegoUpload(event)" />
+          </label>
+
+          <img id="stego-preview" class="preview-img" alt="Stego Preview" />
+          <canvas id="stego-canvas" style="display:none"></canvas>
+
+          <input type="text" id="stego-secret" placeholder="Enter secret note to hide inside pixels..." />
+
+          <div class="btn-row">
+            <button class="btn btn-emerald" onclick="encodeStego()">
+              <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+              <span>HIDE &amp; SAVE (+50 XP)</span>
+            </button>
+            <button class="btn" onclick="decodeStego()">
+              <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path></svg>
+              <span>EXTRACT NOTE</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-tag">PIXEL FORENSIC OUTPUT</div>
+          <div id="stego-output" class="terminal-out">Load any photo above (or tap LOAD SAMPLE VAULT IMG) to hide or extract secret pixel payloads.</div>
+        </div>
+      </div>
+
     </div>
 
-    <!-- Bottom 6-Tab Navigation Bar -->
+    <!-- 5x2 Tactical 10-Module Bottom Navigation Grid -->
     <div class="nav-bar">
       <button class="nav-btn active" onclick="switchTab('exif', this)">
         <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
@@ -642,20 +810,65 @@
         <span>LINK//XRAY</span>
       </button>
       <button class="nav-btn" onclick="switchTab('pass', this)">
-        <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        <svg viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5"></path></svg>
         <span>PASS//AUDIT</span>
       </button>
       <button class="nav-btn" onclick="switchTab('sweep', this)">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"></circle><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"></path></svg>
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"></circle><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49"></path></svg>
         <span>ROOM//SWEEP</span>
       </button>
       <button class="nav-btn" onclick="switchTab('trace', this)">
         <svg viewBox="0 0 24 24"><path d="M2 12h4l3-9 6 18 3-9h4"></path></svg>
         <span>TRACE//XRAY</span>
       </button>
+      <button class="nav-btn" onclick="switchTab('cleanlink', this)">
+        <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+        <span>CLEAN//LINK</span>
+      </button>
+      <button class="nav-btn" onclick="switchTab('qr', this)">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect></svg>
+        <span>QR//SHIELD</span>
+      </button>
+      <button class="nav-btn" onclick="switchTab('vault', this)">
+        <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        <span>VAULT//KEY</span>
+      </button>
+      <button class="nav-btn" onclick="switchTab('pixel', this)">
+        <svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+        <span>PIXEL//DROP</span>
+      </button>
     </div>
   </div>
-    <script>
+   <script>
+    /* =========================================
+       XP GAMIFICATION & RANK PROGRESSION
+       ========================================= */
+    let zephXP = parseInt(localStorage.getItem('zb_xp') || '0', 10);
+
+    function getZephRank(pts) {
+      if (pts >= 1000) return 'LVL 4: AIRGAPPED';
+      if (pts >= 500) return 'LVL 3: PHANTOM';
+      if (pts >= 150) return 'LVL 2: CLOAKED';
+      return 'LVL 1: EXPOSED';
+    }
+
+    function updateXPUI() {
+      const rank = getZephRank(zephXP);
+      document.getElementById('rank-pill').textContent = `${rank} (${zephXP} XP)`;
+      const pct = Math.min(100, Math.max(8, (zephXP % 250) / 2.5));
+      document.getElementById('xp-fill').style.width = `${pct}%`;
+    }
+
+    function awardXP(amount) {
+      zephXP += amount;
+      localStorage.setItem('zb_xp', zephXP);
+      updateXPUI();
+    }
+    updateXPUI();
+
+    /* =========================================
+       NAVIGATION & SMART IPHONE / DESKTOP SAVE
+       ========================================= */
     function switchTab(tabId, btn) {
       document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
@@ -667,9 +880,10 @@
     function saveCanvasFile(canvas, filename, onComplete) {
       canvas.toBlob(async (blob) => {
         if (!blob) return;
+        const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
         const file = new File([blob], filename, { type: 'image/png' });
 
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        if (isMobile && navigator.canShare && navigator.canShare({ files: [file] })) {
           try {
             await navigator.share({ files: [file], title: filename });
             if (onComplete) onComplete();
@@ -691,7 +905,9 @@
       }, 'image/png');
     }
 
-    /* MODULE 1: EXIF//XRAY */
+    /* =========================================
+       MODULE 01: EXIF//XRAY
+       ========================================= */
     let exifImageObj = null;
 
     function handleExifUpload(e) {
@@ -700,8 +916,7 @@
 
       const binReader = new FileReader();
       binReader.onload = ev => {
-        const view = new DataView(ev.target.result);
-        inspectBinaryExif(view);
+        inspectBinaryExif(new DataView(ev.target.result));
       };
       binReader.readAsArrayBuffer(file);
 
@@ -727,8 +942,7 @@
       const maxScan = Math.min(view.byteLength, 65536);
       for (let i = 0; i < maxScan - 4; i++) {
         const b = view.getUint8(i);
-        if (b >= 32 && b <= 126) asciiDump += String.fromCharCode(b);
-        else asciiDump += ' ';
+        asciiDump += (b >= 32 && b <= 126) ? String.fromCharCode(b) : ' ';
         if (view.getUint16(i, false) === 0xFFE1) hasExif = true;
       }
 
@@ -737,10 +951,8 @@
 
       document.getElementById('exif-gps').textContent = hasGps ? 'EXPOSED (GPS TAG FOUND)' : 'NONE DETECTED';
       document.getElementById('exif-gps').style.color = hasGps ? 'var(--crimson)' : 'var(--emerald)';
-
       document.getElementById('exif-dev').textContent = devMatch ? devMatch[0].trim() : (hasExif ? 'EMBEDDED DEVICE TAG' : 'STRIPPED / NONE');
       document.getElementById('exif-dev').style.color = (devMatch || hasExif) ? 'var(--amber)' : 'var(--emerald)';
-
       document.getElementById('exif-seg').textContent = hasExif ? 'APP1 EXIF PRESENT' : 'CLEAN HEADER';
       document.getElementById('exif-seg').style.color = hasExif ? 'var(--amber)' : 'var(--emerald)';
       document.getElementById('exif-clean').textContent = 'READY TO SCRUB';
@@ -796,17 +1008,20 @@
       ctx.drawImage(exifImageObj, 0, 0);
 
       saveCanvasFile(canvas, 'zephbit_scrubbed.png', () => {
+        awardXP(50);
         document.getElementById('exif-gps').textContent = 'WIPED (0 BYTES)';
         document.getElementById('exif-gps').style.color = 'var(--emerald)';
         document.getElementById('exif-dev').textContent = 'WIPED (0 BYTES)';
         document.getElementById('exif-dev').style.color = 'var(--emerald)';
         document.getElementById('exif-seg').textContent = 'PURGED';
         document.getElementById('exif-seg').style.color = 'var(--emerald)';
-        document.getElementById('exif-clean').textContent = 'SAVED CLEAN PNG';
+        document.getElementById('exif-clean').textContent = 'SAVED CLEAN PNG (+50 XP)';
       });
     }
 
-    /* MODULE 2: MIRAGE + HEATMAP */
+    /* =========================================
+       MODULE 02: MIRAGE + HEATMAP
+       ========================================= */
     let mirageImageObj = null;
     let lastCloakedUrl = null;
     let lastHeatmapUrl = null;
@@ -914,8 +1129,9 @@
       document.getElementById('mirage-preview').src = lastCloakedUrl;
 
       saveCanvasFile(canvas, `zephbit_cloaked_${level}.png`, () => {
+        awardXP(60);
         document.getElementById('mirage-output').textContent =
-          `APPLIED ${level.toUpperCase()} ADVERSARIAL PERTURBATION (${amp} RGB SHIFT). TAP VIEW AI NOISE HEATMAP TO INSPECT.`;
+          `APPLIED ${level.toUpperCase()} ADVERSARIAL PERTURBATION (+60 XP). TAP VIEW AI NOISE HEATMAP TO INSPECT.`;
       });
     }
 
@@ -930,7 +1146,9 @@
         showingHeatmap ? 'SHOW CLOAKED PHOTO' : 'VIEW AI NOISE HEATMAP';
     }
 
-    /* MODULE 3: LINK//XRAY + SCAM DRILL */
+    /* =========================================
+       MODULE 03: LINK//XRAY + SCAM DRILL
+       ========================================= */
     function loadSampleScam() {
       document.getElementById('link-input').value =
         'URGENT: Your USPS package delivery failed due to incomplete address. Verify immediately within 12 hours or parcel returns: http://uspsdeliverytrack.top';
@@ -1039,10 +1257,11 @@
       const fb = document.getElementById('quiz-feedback');
       if (userSaysScam === q.isScam) {
         scamStreak++;
+        awardXP(40);
         localStorage.setItem('zb_scam_streak', scamStreak);
         document.getElementById('scam-streak').textContent = scamStreak;
         fb.style.color = 'var(--emerald)';
-        fb.textContent = `CORRECT: ${q.why}`;
+        fb.textContent = `CORRECT (+40 XP): ${q.why}`;
       } else {
         scamStreak = 0;
         localStorage.setItem('zb_scam_streak', 0);
@@ -1054,7 +1273,9 @@
       setTimeout(renderScamQuiz, 1800);
     }
 
-    /* MODULE 4: PASS//AUDIT */
+    /* =========================================
+       MODULE 04: PASS//AUDIT
+       ========================================= */
     const WORD_BANK = [
       'cipher', 'falcon', 'granite', 'horizon', 'kinetic', 'lantern', 'monolith',
       'nebula', 'obsidian', 'phantom', 'quantum', 'reactor', 'sentinel', 'titanium',
@@ -1127,7 +1348,9 @@
       }
     }
 
-    /* MODULE 5: ROOM//SWEEP */
+    /* =========================================
+       MODULE 05: ROOM//SWEEP
+       ========================================= */
     const visorVideo = document.getElementById('visor-video');
     const visorProc = document.getElementById('visor-proc');
     const visorProcCtx = visorProc.getContext('2d', { willReadFrequently: true });
@@ -1144,7 +1367,7 @@
 
     function drawStandbyVisor() {
       visorCanvas.width = visorCanvas.offsetWidth || 320;
-      visorCanvas.height = 215;
+      visorCanvas.height = 195;
       visorCtx.fillStyle = '#02050a';
       visorCtx.fillRect(0, 0, visorCanvas.width, visorCanvas.height);
       visorCtx.strokeStyle = 'rgba(0, 230, 118, 0.25)';
@@ -1186,7 +1409,7 @@
         micBeatActive = true;
         btn.classList.add('active');
       } catch (e) {
-        alert('Microphone access is needed for Music Beat mode.');
+        alert('Microphone access is needed for Beat mode.');
       }
     }
 
@@ -1223,9 +1446,9 @@
         btn.querySelector('span').textContent = 'STOP VISOR';
 
         visorCanvas.width = visorCanvas.offsetWidth || 320;
-        visorCanvas.height = 215;
+        visorCanvas.height = 195;
         visorProc.width = 200;
-        visorProc.height = 135;
+        visorProc.height = 130;
 
         function sweepLoop() {
           if (!visorActive) return;
@@ -1296,6 +1519,10 @@
                 } else {
                   oData[pIdx] = 0; oData[pIdx + 1] = g * 0.25; oData[pIdx + 2] = g * 0.55;
                 }
+              } else if (sweepFilter === 'gold') {
+                oData[pIdx] = Math.min(255, val * 1.25);
+                oData[pIdx + 1] = Math.min(255, val * 0.9);
+                oData[pIdx + 2] = Math.min(255, val * 0.15);
               }
               oData[pIdx + 3] = 255;
             }
@@ -1322,7 +1549,7 @@
     }
 
     function captureVisorSnapshot() {
-      saveCanvasFile(visorCanvas, `zephbit_${sweepFilter}_visor.png`);
+      saveCanvasFile(visorCanvas, `zephbit_${sweepFilter}_visor.png`, () => awardXP(25));
     }
 
     async function runNetworkSweep() {
@@ -1335,6 +1562,7 @@
         const ms = Math.round(performance.now() - t0);
         document.getElementById('lat-stat').textContent = `${ms}ms (${ms < 180 ? 'CLEAN' : 'HIGH JITTER'})`;
         document.getElementById('lat-stat').style.color = ms < 180 ? 'var(--emerald)' : 'var(--amber)';
+        awardXP(20);
       } catch (e) {
         document.getElementById('lat-stat').textContent = 'OFFLINE / AIRGAPPED';
       }
@@ -1343,7 +1571,9 @@
       document.getElementById('rtc-stat').textContent = hasRTC ? 'WEBRTC ACTIVE (USE VPN)' : 'PROTECTED';
     }
 
-    /* MODULE 6: TRACE//XRAY */
+    /* =========================================
+       MODULE 06: TRACE//XRAY
+       ========================================= */
     function computeCanvasHash() {
       const c = document.createElement('canvas');
       c.width = 220; c.height = 40;
@@ -1397,6 +1627,383 @@
       document.getElementById('fp-grid').innerHTML = rows.map(r =>
         `<div class="audit-row"><span>${r[0]}</span><strong style="color:${r[2]}">${r[1]}</strong></div>`
       ).join('');
+    }
+
+    /* =========================================
+       MODULE 07: CLEAN//LINK TRACKER STRIPPER
+       ========================================= */
+    function loadSampleDirtyLink() {
+      document.getElementById('dirty-link-input').value =
+        'https://instagram.com';
+      cleanTrackingUrl();
+    }
+
+    function cleanTrackingUrl() {
+      const raw = (document.getElementById('dirty-link-input').value || '').trim();
+      const out = document.getElementById('clean-link-output');
+      if (!raw) return;
+
+      try {
+        const u = new URL(raw);
+        const trackerKeys = [
+          'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content',
+          'fbclid', 'gclid', 'igsh', 'igshid', 'si', 'ref', 'ref_', 'tag', 'mc_cid', 'mc_eid'
+        ];
+        let removed = 0;
+        for (const k of [...u.searchParams.keys()]) {
+          if (trackerKeys.includes(k.toLowerCase()) || k.toLowerCase().startsWith('utm_')) {
+            u.searchParams.delete(k);
+            removed++;
+          }
+        }
+        out.textContent = u.toString();
+        if (removed > 0) awardXP(30);
+      } catch (e) {
+        out.textContent = 'ENTER A VALID FULL URL STARTING WITH HTTPS://';
+      }
+    }
+
+    function copyCleanUrl() {
+      const txt = document.getElementById('clean-link-output').textContent;
+      if (txt.startsWith('http')) {
+        navigator.clipboard?.writeText(txt);
+        document.getElementById('clean-link-output').textContent = `COPIED CLEAN URL: ${txt}`;
+      }
+    }
+
+    /* =========================================
+       MODULE 08: QR//SHIELD SAFE SCANNER
+       ========================================= */
+    let qrActive = false;
+    let qrStream = null;
+    const qrVideo = document.getElementById('qr-video');
+    const qrCanvas = document.getElementById('qr-canvas');
+    const qrCtx = qrCanvas.getContext('2d');
+
+    function drawStandbyQr() {
+      qrCanvas.width = qrCanvas.offsetWidth || 320;
+      qrCanvas.height = 195;
+      qrCtx.fillStyle = '#02050a';
+      qrCtx.fillRect(0, 0, qrCanvas.width, qrCanvas.height);
+      qrCtx.strokeStyle = 'rgba(0, 229, 255, 0.3)';
+      qrCtx.strokeRect(qrCanvas.width / 2 - 55, 42, 110, 110);
+      qrCtx.fillStyle = '#00e5ff';
+      qrCtx.font = 'bold 11px monospace';
+      qrCtx.textAlign = 'center';
+      qrCtx.fillText('QR INSPECTOR STANDBY', qrCanvas.width / 2, 175);
+      qrCtx.textAlign = 'left';
+    }
+    drawStandbyQr();
+
+    function loadSampleQr() {
+      document.getElementById('qr-output').textContent =
+        'DECODED QR PAYLOAD: https://parking-pay-portal.top[WARNING] UNVERIFIED .TOP DOMAIN DETECTED. DO NOT ENTER CARD DETAILS.';
+    }
+
+    async function toggleQrScanner() {
+      const btn = document.getElementById('qr-scan-btn');
+      if (qrActive) {
+        qrActive = false;
+        if (qrStream) qrStream.getTracks().forEach(t => t.stop());
+        btn.querySelector('span').textContent = 'SCAN QR CAMERA';
+        drawStandbyQr();
+        return;
+      }
+
+      try {
+        const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+        qrStream = await navigator.mediaDevices.getUserMedia({
+          video: isMobile ? { facingMode: { ideal: 'environment' } } : true,
+          audio: false
+        });
+        qrVideo.srcObject = qrStream;
+        await qrVideo.play();
+        qrActive = true;
+        btn.querySelector('span').textContent = 'STOP QR SCAN';
+
+        const detector = ('BarcodeDetector' in window) ? new BarcodeDetector({ formats: ['qr_code'] }) : null;
+
+        async function qrLoop() {
+          if (!qrActive) return;
+          qrCanvas.width = qrCanvas.offsetWidth || 320;
+          qrCanvas.height = 195;
+          qrCtx.drawImage(qrVideo, 0, 0, qrCanvas.width, qrCanvas.height);
+
+          if (detector) {
+            try {
+              const codes = await detector.detect(qrVideo);
+              if (codes.length > 0) {
+                const rawVal = codes[0].rawValue;
+                document.getElementById('qr-output').textContent = `DECODED QR PAYLOAD: ${rawVal}`;
+                awardXP(35);
+              }
+            } catch (e) {}
+          }
+          requestAnimationFrame(qrLoop);
+        }
+        requestAnimationFrame(qrLoop);
+      } catch (e) {
+        alert('Camera permission is required to scan QR codes.');
+      }
+    }
+
+    function copyQrResult() {
+      const txt = document.getElementById('qr-output').textContent;
+      const match = txt.match(/https?:\/\/[^\s]+/i);
+      if (match) navigator.clipboard?.writeText(match[0]);
+    }
+
+    /* =========================================
+       MODULE 09: VAULT//KEY AES 256 & DECOY
+       ========================================= */
+    const enc = new TextEncoder();
+    const dec = new TextDecoder();
+
+    function bufToB64(buf) {
+      return btoa(String.fromCharCode(...new Uint8Array(buf)));
+    }
+
+    function b64ToBuf(b64) {
+      const bin = atob(b64);
+      const arr = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      return arr.buffer;
+    }
+
+    async function deriveAESKey(password, salt) {
+      const baseKey = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
+      return crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt, iterations: 100000, hash: 'SHA-256' },
+        baseKey,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['encrypt', 'decrypt']
+      );
+    }
+
+    async function aesEncryptString(plain, password) {
+      const salt = crypto.getRandomValues(new Uint8Array(16));
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const key = await deriveAESKey(password, salt);
+      const cipher = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, enc.encode(plain));
+      return { s: bufToB64(salt), i: bufToB64(iv), c: bufToB64(cipher) };
+    }
+
+    async function aesDecryptChunk(chunk, password) {
+      const salt = new Uint8Array(b64ToBuf(chunk.s));
+      const iv = new Uint8Array(b64ToBuf(chunk.i));
+      const cipher = b64ToBuf(chunk.c);
+      const key = await deriveAESKey(password, salt);
+      const plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, cipher);
+      return dec.decode(plainBuf);
+    }
+
+    function loadSampleVault() {
+      document.getElementById('burn-real-msg').value = 'Recovery Code: 8841 9920 3314';
+      document.getElementById('burn-real-pass').value = 'alpha123';
+      document.getElementById('burn-decoy-pass').value = 'guest123';
+      document.getElementById('burn-decoy-msg').value = 'WiFi Password: CoffeeGuest2026';
+      encryptBurnNote();
+    }
+
+    async function encryptBurnNote() {
+      const out = document.getElementById('burn-output');
+      const realMsg = (document.getElementById('burn-real-msg').value || '').trim();
+      const realPass = document.getElementById('burn-real-pass').value;
+      const decoyPass = document.getElementById('burn-decoy-pass').value;
+      const decoyMsg = (document.getElementById('burn-decoy-msg').value || '').trim() || 'Guest WiFi: Welcome2026';
+
+      if (!realMsg || !realPass) {
+        out.textContent = 'ENTER BOTH A SECRET NOTE AND PASSWORD TO ENCRYPT.';
+        return;
+      }
+
+      const realChunk = await aesEncryptString(realMsg, realPass);
+      const bundle = { r: realChunk };
+      if (decoyPass) bundle.d = await aesEncryptString(decoyMsg, decoyPass);
+
+      const token = 'ZB1:' + btoa(JSON.stringify(bundle));
+      out.textContent = token;
+      document.getElementById('burn-real-msg').value = token;
+      document.getElementById('burn-real-pass').value = '';
+      document.getElementById('burn-decoy-pass').value = '';
+      document.getElementById('burn-decoy-msg').value = '';
+      awardXP(40);
+    }
+
+    async function decryptBurnNote() {
+      const out = document.getElementById('burn-output');
+      const raw = (document.getElementById('burn-real-msg').value || '').trim();
+      const pass = document.getElementById('burn-real-pass').value;
+
+      if (!raw.startsWith('ZB1:') || !pass) {
+        out.textContent = 'PASTE A ZB1:... CIPHER BLOCK AND ENTER PASSWORD TO UNLOCK.';
+        return;
+      }
+
+      try {
+        const bundle = JSON.parse(atob(raw.slice(4)));
+        try {
+          const msg = await aesDecryptChunk(bundle.r, pass);
+          out.textContent = `UNLOCKED REAL NOTE: "${msg}"`;
+          return;
+        } catch (e) {}
+
+        if (bundle.d) {
+          try {
+            const fake = await aesDecryptChunk(bundle.d, pass);
+            out.textContent = `UNLOCKED NOTE: "${fake}"`;
+            return;
+          } catch (e) {}
+        }
+
+        out.textContent = 'ACCESS DENIED: INVALID DECRYPTION PASSWORD.';
+      } catch (e) {
+        out.textContent = 'INVALID CIPHER BLOCK FORMAT.';
+      }
+    }
+
+    function copyBurnOutput() {
+      const txt = document.getElementById('burn-output').textContent;
+      if (txt.startsWith('ZB1:')) {
+        navigator.clipboard?.writeText(txt);
+        document.getElementById('burn-output').textContent = 'CIPHER COPIED TO CLIPBOARD.';
+      }
+    }
+
+    function burnMemoryNow() {
+      document.getElementById('burn-real-msg').value = '';
+      document.getElementById('burn-real-pass').value = '';
+      document.getElementById('burn-decoy-pass').value = '';
+      document.getElementById('burn-decoy-msg').value = '';
+      document.getElementById('burn-output').textContent = 'BUFFER OVERWRITTEN & PURGED FROM RAM.';
+      navigator.clipboard?.writeText('').catch(() => {});
+    }
+
+    /* =========================================
+       MODULE 10: PIXEL//DROP STEGANOGRAPHY
+       ========================================= */
+    let stegoImageObj = null;
+
+    function handleStegoUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          stegoImageObj = img;
+          const prev = document.getElementById('stego-preview');
+          prev.src = ev.target.result;
+          prev.style.display = 'block';
+          document.getElementById('stego-output').textContent = `LOADED (${img.width}x${img.height}px). READY TO HIDE OR EXTRACT.`;
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function loadStegoSample() {
+      const c = document.createElement('canvas');
+      c.width = 400; c.height = 260;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#071326';
+      ctx.fillRect(0, 0, 400, 260);
+      ctx.strokeStyle = '#00e5ff';
+      ctx.strokeRect(20, 20, 360, 220);
+      ctx.fillStyle = '#e6f1ff';
+      ctx.font = 'bold 14px monospace';
+      ctx.fillText('SAMPLE_PIXEL_CARRIER.PNG', 40, 135);
+
+      const dataUrl = c.toDataURL('image/png');
+      const img = new Image();
+      img.onload = () => {
+        stegoImageObj = img;
+        const prev = document.getElementById('stego-preview');
+        prev.src = dataUrl;
+        prev.style.display = 'block';
+        document.getElementById('stego-secret').value = 'BACKUP KEY 4491 8820';
+        document.getElementById('stego-output').textContent = 'SAMPLE CARRIER LOADED. TAP HIDE & SAVE TO EMBED SECRET.';
+      };
+      img.src = dataUrl;
+    }
+
+    function encodeStego() {
+      if (!stegoImageObj) {
+        document.getElementById('stego-output').textContent = 'SELECT A PHOTO OR TAP LOAD SAMPLE VAULT IMG FIRST.';
+        return;
+      }
+      const secret = (document.getElementById('stego-secret').value || '').trim();
+      if (!secret) {
+        document.getElementById('stego-output').textContent = 'TYPE A SECRET NOTE TO HIDE.';
+        return;
+      }
+
+      const canvas = document.getElementById('stego-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = stegoImageObj.width;
+      canvas.height = stegoImageObj.height;
+      ctx.drawImage(stegoImageObj, 0, 0);
+
+      const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const data = imgData.data;
+
+      const payload = 'ZBPT:' + secret + '\0';
+      const bits = [];
+      for (let i = 0; i < payload.length; i++) {
+        const c = payload.charCodeAt(i);
+        for (let b = 7; b >= 0; b--) bits.push((c >> b) & 1);
+      }
+
+      let bitIdx = 0;
+      for (let i = 0; i < data.length && bitIdx < bits.length; i += 4) {
+        for (let ch = 0; ch < 3 && bitIdx < bits.length; ch++) {
+          data[i + ch] = (data[i + ch] & 0xFE) | bits[bitIdx++];
+        }
+      }
+
+      ctx.putImageData(imgData, 0, 0);
+      saveCanvasFile(canvas, 'zephbit_pixel_vault.png', () => {
+        awardXP(50);
+        document.getElementById('stego-output').textContent = `EMBEDDED "${secret}" IN LSB PIXELS & EXPORTED CLEAN PNG (+50 XP).`;
+      });
+    }
+
+    function decodeStego() {
+      if (!stegoImageObj) {
+        document.getElementById('stego-output').textContent = 'LOAD A PNG IMAGE TO EXTRACT HIDDEN DATA.';
+        return;
+      }
+      const canvas = document.getElementById('stego-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = stegoImageObj.width;
+      canvas.height = stegoImageObj.height;
+      ctx.drawImage(stegoImageObj, 0, 0);
+
+      const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      let chars = '';
+      let currentByte = 0;
+      let bitCount = 0;
+
+      for (let i = 0; i < data.length; i += 4) {
+        for (let ch = 0; ch < 3; ch++) {
+          currentByte = (currentByte << 1) | (data[i + ch] & 1);
+          bitCount++;
+          if (bitCount === 8) {
+            if (currentByte === 0) {
+              i = data.length;
+              break;
+            }
+            chars += String.fromCharCode(currentByte);
+            currentByte = 0;
+            bitCount = 0;
+            if (chars.length > 500) { i = data.length; break; }
+          }
+        }
+      }
+
+      document.getElementById('stego-output').textContent =
+        chars.startsWith('ZBPT:') ? `EXTRACTED SECRET: "${chars.slice(5)}"` : 'NO HIDDEN ZEPH//BIT PAYLOAD FOUND IN THIS IMAGE.';
     }
   </script>
 </body>
