@@ -1880,22 +1880,24 @@
       return dec.decode(plainBuf);
     }
 
-    async function loadSampleVault() {
-      document.getElementById('burn-real-msg').value = 'Recovery Code: 8841 9920 3314';
+      async function loadSampleVault() {
+      const realChunk = await aesEncryptString('Recovery Code: 8841 9920 3314', 'alpha123');
+      const decoyChunk = await aesEncryptString('WiFi Password: CoffeeGuest2026', 'guest123');
+      const token = 'ZB1:' + btoa(JSON.stringify({ r: realChunk, d: decoyChunk }));
+
+      document.getElementById('burn-real-msg').value = token;
       document.getElementById('burn-real-pass').value = 'alpha123';
-      document.getElementById('burn-decoy-pass').value = 'guest123';
-      document.getElementById('burn-decoy-msg').value = 'WiFi Password: CoffeeGuest2026';
-      await encryptBurnNote();
-      document.getElementById('burn-real-pass').value = 'alpha123';
+      document.getElementById('burn-decoy-pass').value = '';
+      document.getElementById('burn-decoy-msg').value = '';
       document.getElementById('burn-output').textContent =
-        'SAMPLE ENCRYPTED! Tap UNLOCK with "alpha123" for Real Note, or type "guest123" for Decoy Note.';
+        'SAMPLE LOCKED! Tap UNLOCK with "alpha123" for Real Note, or type "guest123" for Decoy Note.';
     }
 
     async function encryptBurnNote() {
       const out = document.getElementById('burn-output');
       const realMsg = (document.getElementById('burn-real-msg').value || '').trim();
-      const realPass = document.getElementById('burn-real-pass').value;
-      const decoyPass = document.getElementById('burn-decoy-pass').value;
+      const realPass = (document.getElementById('burn-real-pass').value || '').trim();
+      const decoyPass = (document.getElementById('burn-decoy-pass').value || '').trim();
       const decoyMsg = (document.getElementById('burn-decoy-msg').value || '').trim() || 'Guest WiFi: Welcome2026';
 
       if (!realMsg || !realPass) {
@@ -1905,7 +1907,9 @@
 
       const realChunk = await aesEncryptString(realMsg, realPass);
       const bundle = { r: realChunk };
-      if (decoyPass) bundle.d = await aesEncryptString(decoyMsg, decoyPass);
+      if (decoyPass.length > 0) {
+        bundle.d = await aesEncryptString(decoyMsg, decoyPass);
+      }
 
       const token = 'ZB1:' + btoa(JSON.stringify(bundle));
       out.textContent = token;
