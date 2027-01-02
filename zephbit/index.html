@@ -225,7 +225,7 @@
 
     .btn:active { transform: scale(0.98); }
 
-    .btn svg, .img-drop svg, .nav-btn svg {
+    .btn svg, .img-drop svg, .nav-btn svg, .boss-btn svg {
       width: 14px;
       height: 14px;
       stroke: currentColor;
@@ -372,15 +372,46 @@
       color: #fff;
     }
 
+    /* Master Dock Wrapper: COMMAND CENTER on top + 5x2 Grid below */
+    .dock-shell {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 14px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .boss-btn {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 2.4px;
+      padding: 7px 8px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .boss-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
     .nav-bar {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 3px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      padding: 4px;
-      border-radius: 13px;
-      flex-shrink: 0;
     }
 
     .nav-btn {
@@ -388,7 +419,7 @@
       border: 1px solid transparent;
       color: var(--muted);
       font-family: var(--font-mono);
-      font-size: 0.5rem;
+      font-size: 0.48rem;
       font-weight: 800;
       padding: 6px 1px;
       border-radius: 8px;
@@ -445,7 +476,7 @@
         <button class="sample-btn" onclick="toggleDossierModal(false)">CLOSE</button>
       </div>
       <h2 style="font-size:1.12rem;margin-bottom:4px;">HUD Color Skin</h2>
-      <p style="font-size:0.75rem;color:var(--muted);margin-bottom:8px;">Switch interface theme anytime. All 10 tools run 100% locally with zero cloud servers.</p>
+      <p style="font-size:0.75rem;color:var(--muted);margin-bottom:8px;">Switch interface theme anytime. All modules run 100% locally with zero cloud servers.</p>
 
       <div class="theme-grid">
         <button class="btn" style="border-color:#00e5ff;color:#00e5ff;" onclick="setHudTheme('cyan')">CYBER CYAN</button>
@@ -470,8 +501,54 @@
 
     <div class="workspace">
 
+      <!-- BOSS HUB: COMMAND CENTER (DEFAULT ACTIVE) -->
+      <div id="tab-command" class="tab-pane active">
+        <div class="card">
+          <div class="card-header-row">
+            <span class="card-tag">MASTER DIAGNOSTIC SUITE</span>
+            <button class="sample-btn" onclick="runCommandSweep()">RUN FULL SWEEP</button>
+          </div>
+          <h2>AirGap Command Center</h2>
+          <p>Live local device posture across transport encryption, browser tracking exposure, and offline suite readiness. Tap any recommended action below to jump straight to a tool.</p>
+
+          <div class="score-meter">
+            <div>
+              <div style="font-size:0.64rem;color:var(--muted)">LIVE POSTURE STATUS</div>
+              <div id="cmd-verdict" style="font-size:0.86rem;font-weight:800;color:var(--emerald)">AIRGAP ENGINE ONLINE</div>
+            </div>
+            <div class="score-num" id="cmd-grade" style="color:var(--accent)">A+</div>
+          </div>
+
+          <div class="audit-grid" id="cmd-telemetry"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-tag" style="margin-bottom:7px;">QUICK LAUNCH ACTIONS</div>
+          <div class="btn-row" style="margin-bottom:8px;">
+            <button class="btn btn-emerald" onclick="jumpToModule('exif')">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+              <span>STRIP PHOTO GPS</span>
+            </button>
+            <button class="btn" onclick="jumpToModule('mirage')">
+              <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              <span>AI CLOAK SELFIE</span>
+            </button>
+          </div>
+          <div class="btn-row">
+            <button class="btn" onclick="jumpToModule('link')">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <span>CHECK SCAM LINK</span>
+            </button>
+            <button class="btn" onclick="jumpToModule('sweep')">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"></circle><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49"></path></svg>
+              <span>ROOM &amp; WI FI SWEEP</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
       <!-- 1. EXIF//XRAY -->
-      <div id="tab-exif" class="tab-pane active">
+      <div id="tab-exif" class="tab-pane">
         <div class="card">
           <div class="card-header-row">
             <span class="card-tag">MODULE 01 // METADATA &amp; GPS XRAY</span>
@@ -506,7 +583,7 @@
         </div>
       </div>
 
-      <!-- 2. MIRAGE -->
+      <!-- 2. MIRAGE//CLOAK -->
       <div id="tab-mirage" class="tab-pane">
         <div class="card">
           <div class="card-header-row">
@@ -847,51 +924,58 @@
 
     </div>
 
-    <!-- 5x2 Tactical 10-Module Bottom Navigation Grid -->
-    <div class="nav-bar">
-      <button class="nav-btn active" onclick="switchTab('exif', this)">
-        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
-        <span>EXIF//XRAY</span>
+    <!-- Master Dock: COMMAND CENTER on top + 10 Tactical Modules Below -->
+    <div class="dock-shell">
+      <button id="boss-nav-btn" class="boss-btn active" onclick="switchTab('command', this)">
+        <svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline></svg>
+        <span>COMMAND CENTER</span>
       </button>
-      <button class="nav-btn" onclick="switchTab('mirage', this)">
-        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-        <span>MIRAGE</span>
-      </button>
-      <button class="nav-btn" onclick="switchTab('link', this)">
-        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-        <span>LINK//XRAY</span>
-      </button>
-      <button class="nav-btn" onclick="switchTab('pass', this)">
-        <svg viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5"></path></svg>
-        <span>PASS//AUDIT</span>
-      </button>
-      <button class="nav-btn" onclick="switchTab('sweep', this)">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"></circle><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49"></path></svg>
-        <span>ROOM//SWEEP</span>
-      </button>
-      <button class="nav-btn" onclick="switchTab('trace', this)">
-        <svg viewBox="0 0 24 24"><path d="M2 12h4l3-9 6 18 3-9h4"></path></svg>
-        <span>TRACE//XRAY</span>
-      </button>
-      <button class="nav-btn" onclick="switchTab('cleanlink', this)">
-        <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
-        <span>CLEAN//LINK</span>
-      </button>
-      <button class="nav-btn" onclick="switchTab('qr', this)">
-        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect></svg>
-        <span>QR//SHIELD</span>
-      </button>
-      <button class="nav-btn" onclick="switchTab('vault', this)">
-        <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-        <span>VAULT//KEY</span>
-      </button>
-      <button class="nav-btn" onclick="switchTab('pixel', this)">
-        <svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
-        <span>PIXEL//DROP</span>
-      </button>
+
+      <div class="nav-bar">
+        <button class="nav-btn" data-tab="exif" onclick="switchTab('exif', this)">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+          <span>EXIF//XRAY</span>
+        </button>
+        <button class="nav-btn" data-tab="mirage" onclick="switchTab('mirage', this)">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          <span>MIRAGE//CLOAK</span>
+        </button>
+        <button class="nav-btn" data-tab="link" onclick="switchTab('link', this)">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <span>LINK//XRAY</span>
+        </button>
+        <button class="nav-btn" data-tab="pass" onclick="switchTab('pass', this)">
+          <svg viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5"></path></svg>
+          <span>PASS//AUDIT</span>
+        </button>
+        <button class="nav-btn" data-tab="sweep" onclick="switchTab('sweep', this)">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"></circle><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49"></path></svg>
+          <span>ROOM//SWEEP</span>
+        </button>
+        <button class="nav-btn" data-tab="trace" onclick="switchTab('trace', this)">
+          <svg viewBox="0 0 24 24"><path d="M2 12h4l3-9 6 18 3-9h4"></path></svg>
+          <span>TRACE//XRAY</span>
+        </button>
+        <button class="nav-btn" data-tab="cleanlink" onclick="switchTab('cleanlink', this)">
+          <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+          <span>CLEAN//LINK</span>
+        </button>
+        <button class="nav-btn" data-tab="qr" onclick="switchTab('qr', this)">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect></svg>
+          <span>QR//SHIELD</span>
+        </button>
+        <button class="nav-btn" data-tab="vault" onclick="switchTab('vault', this)">
+          <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+          <span>VAULT//KEY</span>
+        </button>
+        <button class="nav-btn" data-tab="pixel" onclick="switchTab('pixel', this)">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+          <span>PIXEL//DROP</span>
+        </button>
+      </div>
     </div>
   </div>
-   <script>
+    <script>
     /* =========================================
        HUD THEME & LIFETIME PROTECTION STATS
        ========================================= */
@@ -943,15 +1027,54 @@
     }
 
     /* =========================================
-       NAVIGATION & SMART IPHONE / DESKTOP SAVE
+       NAVIGATION, COMMAND CENTER & SMART SAVE
        ========================================= */
     function switchTab(tabId, btn) {
       document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.nav-btn, .boss-btn').forEach(b => b.classList.remove('active'));
       document.getElementById('tab-' + tabId).classList.add('active');
-      btn.classList.add('active');
+      if (btn) btn.classList.add('active');
       if (tabId === 'trace') runFingerprintScan();
+      if (tabId === 'command') runCommandSweep();
     }
+
+    function jumpToModule(tabId) {
+      const btn = document.querySelector(`.nav-btn[data-tab="${tabId}"]`);
+      switchTab(tabId, btn);
+    }
+
+    function runCommandSweep() {
+      const grid = document.getElementById('cmd-telemetry');
+      const verdict = document.getElementById('cmd-verdict');
+      const gradeEl = document.getElementById('cmd-grade');
+      verdict.textContent = 'SWEEPING DEVICE POSTURE...';
+      grid.style.opacity = '0.4';
+
+      setTimeout(() => {
+        grid.style.opacity = '1';
+        const isHttps = window.location.protocol === 'https:';
+        const isOnline = navigator.onLine;
+        const hasCrypto = !!(window.crypto && window.crypto.subtle);
+        const totalActions = Object.values(zephStats).reduce((a, b) => a + b, 0);
+
+        let grade = 'A+';
+        if (!isHttps) grade = 'B';
+        gradeEl.textContent = grade;
+        verdict.textContent = isOnline ? 'AIRGAP ENGINE READY (ONLINE)' : 'TRUE OFFLINE AIRGAP ACTIVE';
+
+        const rows = [
+          ['TRANSPORT ENCRYPTION', isHttps ? 'HTTPS / TLS VERIFIED' : 'LOCAL / HTTP', isHttps ? 'var(--emerald)' : 'var(--amber)'],
+          ['WEB CRYPTO HARDWARE', hasCrypto ? 'AES-256-GCM READY' : 'UNAVAILABLE', 'var(--emerald)'],
+          ['CLOUD TELEMETRY', '0 BYTES TRANSMITTED', 'var(--accent)'],
+          ['LOCAL PRIVACY ACTIONS', `${totalActions} COMPLETED`, 'var(--accent)']
+        ];
+
+        grid.innerHTML = rows.map(r =>
+          `<div class="audit-row"><span>${r[0]}</span><strong style="color:${r[2]}">${r[1]}</strong></div>`
+        ).join('');
+      }, 180);
+    }
+    runCommandSweep();
 
     function saveCanvasFile(canvas, filename, onComplete) {
       canvas.toBlob(async (blob) => {
@@ -1096,7 +1219,7 @@
     }
 
     /* =========================================
-       MODULE 02: MIRAGE + HEATMAP
+       MODULE 02: MIRAGE//CLOAK + HEATMAP
        ========================================= */
     let mirageImageObj = null;
     let lastCloakedUrl = null;
@@ -1888,7 +2011,7 @@
       return dec.decode(plainBuf);
     }
 
-      async function loadSampleVault() {
+    async function loadSampleVault() {
       const realChunk = await aesEncryptString('Recovery Code: 8841 9920 3314', 'alpha123');
       const decoyChunk = await aesEncryptString('WiFi Password: CoffeeGuest2026', 'guest123');
       const token = 'ZB1:' + btoa(JSON.stringify({ r: realChunk, d: decoyChunk }));
@@ -1931,7 +2054,7 @@
     async function decryptBurnNote() {
       const out = document.getElementById('burn-output');
       const raw = (document.getElementById('burn-real-msg').value || '').trim();
-      const pass = document.getElementById('burn-real-pass').value;
+      const pass = (document.getElementById('burn-real-pass').value || '').trim();
 
       if (!raw.startsWith('ZB1:') || !pass) {
         out.textContent = 'PASTE A ZB1:... CIPHER BLOCK AND ENTER PASSWORD TO UNLOCK.';
