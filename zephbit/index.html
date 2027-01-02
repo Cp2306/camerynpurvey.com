@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#04070f" />
-  <title>ZEPH//BIT | Air-Gap Privacy Suite</title>
+  <title>ZEPH//BIT | AirGap Privacy Suite</title>
 
   <style>
     :root {
@@ -235,12 +235,6 @@
       color: var(--amber);
     }
 
-    .btn-danger {
-      border-color: var(--crimson);
-      background: rgba(255, 42, 75, 0.2);
-      color: #ff6b81;
-    }
-
     .img-drop {
       border: 1.5px dashed rgba(0, 229, 255, 0.4);
       border-radius: 12px;
@@ -318,7 +312,7 @@
       font-weight: 900;
     }
 
-    /* ECHO//SWEEP Optical Visor */
+    /* ROOM//SWEEP Optical Visor */
     #visor-video, #visor-proc { display: none; }
     #visor-canvas {
       width: 100%;
@@ -412,11 +406,11 @@
       <div id="tab-exif" class="tab-pane active">
         <div class="card">
           <div class="card-header-row">
-            <span class="card-tag">MODULE 01 // METADATA &amp; GPS X-RAY</span>
+            <span class="card-tag">MODULE 01 // METADATA &amp; GPS XRAY</span>
             <button class="sample-btn" onclick="loadExifSample()">LOAD SAMPLE PHOTO</button>
           </div>
           <h2>Photo Tracker &amp; EXIF Stripper</h2>
-          <p>Inspect any photo for embedded GPS house coordinates, camera serial tags, and timestamps—then export a clean, zero-metadata copy before posting online.</p>
+          <p>Inspect any photo for embedded GPS house coordinates, camera serial tags, and timestamps, then export a clean, zero metadata copy before posting online.</p>
 
           <label class="img-drop" for="exif-file">
             <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
@@ -445,7 +439,7 @@
       </div>
 
       <!-- =====================================
-           TAB 2: MIRAGE (ANTI-AI PHOTO CLOAK)
+           TAB 2: MIRAGE (ANTI AI PHOTO CLOAK)
            ===================================== -->
       <div id="tab-mirage" class="tab-pane">
         <div class="card">
@@ -453,8 +447,8 @@
             <span class="card-tag">MODULE 02 // ADVERSARIAL PIXEL SHIELD</span>
             <button class="sample-btn" onclick="loadMirageSample()">LOAD SAMPLE PORTRAIT</button>
           </div>
-          <h2>Mirage Anti-AI Photo Cloak</h2>
-          <p>Applies high-frequency adversarial pixel perturbations to personal photos so facial-recognition scrapers and deepfake generators fail to clone your likeness.</p>
+          <h2>Mirage Anti AI Photo Cloak</h2>
+          <p>Applies high frequency adversarial pixel perturbations to personal photos so facial recognition scrapers and deepfake generators fail to clone your likeness.</p>
 
           <label class="img-drop" for="mirage-file">
             <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
@@ -489,11 +483,11 @@
       <div id="tab-link" class="tab-pane">
         <div class="card">
           <div class="card-header-row">
-            <span class="card-tag">MODULE 03 // ZERO-VISIT THREAT DISSECTOR</span>
+            <span class="card-tag">MODULE 03 // ZERO VISIT THREAT DISSECTOR</span>
             <button class="sample-btn" onclick="loadSampleScam()">LOAD SAMPLE SCAM</button>
           </div>
           <h2>Link &amp; Text Threat Detonator</h2>
-          <p>Paste any suspicious SMS, email, or URL. Dissects lookalike domains, hidden trackers, raw IP hosts, and social-engineering triggers locally without visiting the link.</p>
+          <p>Paste any suspicious SMS, email, or URL. Dissects lookalike domains, hidden trackers, raw IP hosts, and social engineering triggers locally without visiting the link.</p>
 
           <textarea id="link-input" rows="3" placeholder="Paste sketchy text message or URL here..."></textarea>
 
@@ -516,7 +510,7 @@
               <div style="font-size:0.64rem;color:var(--muted)">RISK VERDICT</div>
               <div id="link-verdict" style="font-size:0.88rem;font-weight:800;color:var(--cyan)">AWAITING INPUT</div>
             </div>
-            <div class="score-num" id="link-score" style="color:var(--cyan)">--/100</div>
+            <div class="score-num" id="link-score" style="color:var(--cyan)">0/100</div>
           </div>
           <div id="link-findings" class="terminal-out">Paste a message or tap LOAD SAMPLE SCAM to inspect red flags offline.</div>
         </div>
@@ -531,8 +525,8 @@
             <span class="card-tag">MODULE 04 // OFFLINE ENTROPY &amp; KEY FORGE</span>
             <button class="sample-btn" onclick="forgePassphrase()">FORGE STRONG KEY</button>
           </div>
-          <h2>Password Crack-Time Auditor</h2>
-          <p>Tests any sample password locally in RAM to calculate bit entropy and offline GPU crack time—or generates a high-entropy passphrase in one tap.</p>
+          <h2>Password Crack Time Auditor</h2>
+          <p>Tests any sample password locally in RAM to calculate bit entropy and offline GPU crack time, or generates a high entropy passphrase in one tap.</p>
 
           <input type="text" id="pass-input" placeholder="Type test password or tap FORGE STRONG KEY..." oninput="auditPasswordLive()" />
 
@@ -559,16 +553,16 @@
       </div>
 
       <!-- =====================================
-           TAB 5: ECHO//SWEEP (OPTICAL VISOR & WI-FI)
+           TAB 5: ROOM//SWEEP (OPTICAL VISOR & WI FI)
            ===================================== -->
       <div id="tab-sweep" class="tab-pane">
         <div class="card">
           <div class="card-header-row">
-            <span class="card-tag">MODULE 05 // OPTICAL VISOR &amp; WI-FI AUDIT</span>
+            <span class="card-tag">MODULE 05 // ROOM VISOR &amp; WI FI CHECK</span>
             <button class="sample-btn" onclick="captureVisorSnapshot()">SAVE SNAPSHOT</button>
           </div>
-          <h2>EchoSweep Optical &amp; RF Visor</h2>
-          <p>Switch between live <strong>NetHack Wireframe, Sonar Pulse, Thermal Heat, and IR Lens Glint</strong> modes—or audit your current Wi-Fi connection.</p>
+          <h2>Room Optical &amp; Wi Fi Sweeper</h2>
+          <p>Switch between live <strong>NetHack Wireframe, Sonar Pulse, Thermal Heat, and IR Lens</strong> modes to sweep dark rooms, or check your current Wi Fi connection.</p>
 
           <video id="visor-video" playsinline autoplay muted></video>
           <canvas id="visor-proc"></canvas>
@@ -588,7 +582,7 @@
             </button>
             <button class="btn" onclick="runNetworkSweep()">
               <svg viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"></path><path d="M1.42 9a16 16 0 0 1 21.16 0"></path><path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path><line x1="12" y1="20" x2="12.01" y2="20"></line></svg>
-              <span>AUDIT WI-FI</span>
+              <span>CHECK WI FI</span>
             </button>
           </div>
         </div>
@@ -597,7 +591,7 @@
           <div class="card-tag">NETWORK &amp; SENSOR DIAGNOSTICS</div>
           <div class="audit-grid">
             <div class="audit-row"><span>TRANSPORT SECURITY</span><strong id="tls-stat" style="color:var(--cyan)">VERIFIED HTTPS</strong></div>
-            <div class="audit-row"><span>WEBRTC IP EXPOSURE</span><strong id="rtc-stat" style="color:var(--amber)">TAP AUDIT WI-FI</strong></div>
+            <div class="audit-row"><span>WEBRTC IP EXPOSURE</span><strong id="rtc-stat" style="color:var(--amber)">TAP CHECK WI FI</strong></div>
             <div class="audit-row"><span>GATEWAY JITTER</span><strong id="lat-stat" style="color:var(--muted)">READY</strong></div>
           </div>
         </div>
@@ -625,7 +619,7 @@
       </button>
       <button class="nav-btn" onclick="switchTab('sweep', this)">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"></circle><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"></path></svg>
-        <span>ECHO//SWEEP</span>
+        <span>ROOM//SWEEP</span>
       </button>
     </div>
   </div>
@@ -650,11 +644,10 @@
       const file = e.target.files[0];
       if (!file) return;
 
-      // Read raw binary bytes to inspect JPEG APP1/EXIF & GPS markers
       const binReader = new FileReader();
       binReader.onload = ev => {
         const view = new DataView(ev.target.result);
-        inspectBinaryExif(view, file.name);
+        inspectBinaryExif(view);
       };
       binReader.readAsArrayBuffer(file);
 
@@ -672,7 +665,7 @@
       urlReader.readAsDataURL(file);
     }
 
-    function inspectBinaryExif(view, fileName) {
+    function inspectBinaryExif(view) {
       let hasExif = false;
       let hasGps = false;
       let asciiDump = '';
@@ -683,14 +676,11 @@
         if (b >= 32 && b <= 126) asciiDump += String.fromCharCode(b);
         else asciiDump += ' ';
 
-        // Check for JPEG APP1 marker 0xFFE1 ("Exif")
         if (view.getUint16(i, false) === 0xFFE1) hasExif = true;
       }
 
       if (/GPS|Latitude|Longitude/i.test(asciiDump)) hasGps = true;
-
-      // Extract common camera/device strings if present
-      const devMatch = asciiDump.match(/(Apple|iPhone|Samsung|Pixel|Canon|Nikon|Sony|Google)[\sA-Za-z0-9\-]{2,22}/);
+      const devMatch = asciiDump.match(/(Apple|iPhone|Samsung|Pixel|Canon|Nikon|Sony|Google)[\sA-Za-z0-9]{2,22}/);
 
       document.getElementById('exif-gps').textContent = hasGps ? 'EXPOSED (GPS TAG FOUND)' : 'NONE DETECTED';
       document.getElementById('exif-gps').style.color = hasGps ? 'var(--crimson)' : 'var(--emerald)';
@@ -704,7 +694,6 @@
     }
 
     function loadExifSample() {
-      // Generate a realistic sample photo canvas + simulated exposed metadata report
       const c = document.createElement('canvas');
       c.width = 480; c.height = 300;
       const ctx = c.getContext('2d');
@@ -747,7 +736,6 @@
         document.getElementById('exif-clean').textContent = 'SELECT OR LOAD PHOTO FIRST';
         return;
       }
-      // Re-rendering raw pixel matrix onto a fresh canvas strips 100% of binary EXIF/GPS headers
       const canvas = document.getElementById('exif-canvas');
       const ctx = canvas.getContext('2d');
       canvas.width = exifImageObj.width;
@@ -755,7 +743,7 @@
       ctx.drawImage(exifImageObj, 0, 0);
 
       const link = document.createElement('a');
-      link.download = 'zephbit-scrubbed.png';
+      link.download = 'zephbit_scrubbed.png';
       link.href = canvas.toDataURL('image/png');
       link.click();
 
@@ -765,11 +753,11 @@
       document.getElementById('exif-dev').style.color = 'var(--emerald)';
       document.getElementById('exif-seg').textContent = 'PURGED';
       document.getElementById('exif-seg').style.color = 'var(--emerald)';
-      document.getElementById('exif-clean').textContent = 'SAVED zephbit-scrubbed.png';
+      document.getElementById('exif-clean').textContent = 'SAVED zephbit_scrubbed.png';
     }
 
     /* =========================================
-       MODULE 2: MIRAGE ANTI-AI PHOTO CLOAK
+       MODULE 2: MIRAGE ANTI AI PHOTO CLOAK
        ========================================= */
     let mirageImageObj = null;
 
@@ -784,7 +772,7 @@
           const prev = document.getElementById('mirage-preview');
           prev.src = ev.target.result;
           prev.style.display = 'block';
-          document.getElementById('mirage-output').textContent = `LOADED (${img.width}x${img.height}px) — SELECT STEALTH CLOAK OR MAX AI POISON.`;
+          document.getElementById('mirage-output').textContent = `LOADED (${img.width}x${img.height}px). SELECT STEALTH CLOAK OR MAX AI POISON.`;
         };
         img.src = ev.target.result;
       };
@@ -817,7 +805,7 @@
         const prev = document.getElementById('mirage-preview');
         prev.src = dataUrl;
         prev.style.display = 'block';
-        document.getElementById('mirage-output').textContent = 'SAMPLE PORTRAIT LOADED — TAP STEALTH CLOAK OR MAX AI POISON.';
+        document.getElementById('mirage-output').textContent = 'SAMPLE PORTRAIT LOADED. TAP STEALTH CLOAK OR MAX AI POISON.';
       };
       img.src = dataUrl;
     }
@@ -852,12 +840,12 @@
       document.getElementById('mirage-preview').src = outUrl;
 
       const link = document.createElement('a');
-      link.download = `zephbit-cloaked-${level}.png`;
+      link.download = `zephbit_cloaked_${level}.png`;
       link.href = outUrl;
       link.click();
 
       document.getElementById('mirage-output').textContent =
-        `APPLIED ${level.toUpperCase()} ADVERSARIAL PERTURBATION (+/-${amp} RGB SHIFT) & EXPORTED CLEAN PNG.`;
+        `APPLIED ${level.toUpperCase()} ADVERSARIAL PERTURBATION (${amp} RGB SHIFT) & EXPORTED CLEAN PNG.`;
     }
 
     /* =========================================
@@ -865,7 +853,7 @@
        ========================================= */
     function loadSampleScam() {
       document.getElementById('link-input').value =
-        'URGENT: Your USPS package delivery failed due to incomplete address. Verify immediately within 12 hours or parcel returns: http://usps-redelivery-track.top';
+        'URGENT: Your USPS package delivery failed due to incomplete address. Verify immediately within 12 hours or parcel returns: http://uspsdeliverytrack.top';
       analyzeSuspiciousInput();
     }
 
@@ -873,7 +861,7 @@
       document.getElementById('link-input').value = '';
       document.getElementById('link-verdict').textContent = 'AWAITING INPUT';
       document.getElementById('link-verdict').style.color = 'var(--cyan)';
-      document.getElementById('link-score').textContent = '--/100';
+      document.getElementById('link-score').textContent = '0/100';
       document.getElementById('link-score').style.color = 'var(--cyan)';
       document.getElementById('link-findings').textContent = 'Paste a message or tap LOAD SAMPLE SCAM to inspect red flags offline.';
     }
@@ -885,17 +873,14 @@
       let risk = 0;
       const flags = [];
 
-      // 1. Psychological urgency & social engineering triggers
       if (/urgent|immediately|suspended|locked|verify|within \d+ hours|action required|unauthorized/i.test(raw)) {
         risk += 28;
-        flags.push('[SOCIAL ENG] Artificial urgency / fear trigger detected.');
+        flags.push('[SOCIAL ENG] Artificial urgency or fear trigger detected.');
       }
 
-      // 2. Brand impersonation keywords
       const brands = ['usps', 'fedex', 'ups', 'paypal', 'apple', 'chase', 'bank of america', 'irs', 'amazon', 'netflix', 'coinbase'];
       const foundBrand = brands.find(b => raw.toLowerCase().includes(b));
 
-      // 3. Extract URLs for structural dissection
       const urlMatch = raw.match(/https?:\/\/[^\s]+/i);
       if (urlMatch) {
         try {
@@ -910,7 +895,7 @@
           }
           if (/\.(top|xyz|click|gq|tk|ml|cf|work|zip|mov)$/i.test(u.hostname)) {
             risk += 25;
-            flags.push(`[TLD RISK] High-abuse domain extension (${u.hostname}).`);
+            flags.push(`[TLD RISK] High abuse domain extension (${u.hostname}).`);
           }
           if (foundBrand && !u.hostname.endsWith(foundBrand.replace(/\s+/g, '') + '.com')) {
             risk += 35;
@@ -937,10 +922,10 @@
 
       scoreEl.textContent = `${risk}/100`;
       if (risk >= 60) {
-        verdictEl.textContent = 'HIGH-RISK SCAM / PHISHING';
+        verdictEl.textContent = 'HIGH RISK SCAM / PHISHING';
         verdictEl.style.color = scoreEl.style.color = 'var(--crimson)';
       } else if (risk >= 25) {
-        verdictEl.textContent = 'SUSPICIOUS — VERIFY FIRST';
+        verdictEl.textContent = 'SUSPICIOUS / VERIFY FIRST';
         verdictEl.style.color = scoreEl.style.color = 'var(--amber)';
       } else {
         verdictEl.textContent = 'LOW RISK / NO OBVIOUS TRAPS';
@@ -968,7 +953,7 @@
         picks.push(WORD_BANK[rnd[i] % WORD_BANK.length]);
       }
       const num = (rnd[3] % 90) + 10;
-      const forged = `${picks[0]}-${picks[1]}-${picks[2]}-${num}`;
+      const forged = `${picks[0]}_${picks[1]}_${picks[2]}_${num}`;
       document.getElementById('pass-input').value = forged;
       auditPasswordLive();
     }
@@ -1000,7 +985,6 @@
       const bits = Math.round(pw.length * Math.log2(Math.max(1, pool)));
       document.getElementById('pass-bits').textContent = `${bits} BITS`;
 
-      // Estimate against 100 billion guesses/sec offline GPU rig
       const guesses = Math.pow(2, bits);
       const secs = guesses / 1e11;
 
@@ -1028,7 +1012,7 @@
     }
 
     /* =========================================
-       MODULE 5: ECHO//SWEEP OPTICAL VISOR & WI-FI
+       MODULE 5: ROOM//SWEEP OPTICAL VISOR & WI FI
        ========================================= */
     const visorVideo = document.getElementById('visor-video');
     const visorProc = document.getElementById('visor-proc');
@@ -1051,7 +1035,7 @@
       visorCtx.fillStyle = '#00e676';
       visorCtx.font = 'bold 12px monospace';
       visorCtx.textAlign = 'center';
-      visorCtx.fillText('OPTICAL VISOR STANDBY — TAP ACTIVATE VISOR', visorCanvas.width / 2, visorCanvas.height / 2);
+      visorCtx.fillText('VISOR STANDBY // TAP ACTIVATE VISOR', visorCanvas.width / 2, visorCanvas.height / 2);
       visorCtx.textAlign = 'left';
     }
     drawStandbyVisor();
@@ -1184,13 +1168,13 @@
         }
         requestAnimationFrame(sweepLoop);
       } catch (e) {
-        alert('Camera permission is required for the Optical Visor.');
+        alert('Camera permission is required for the Room Visor.');
       }
     }
 
     function captureVisorSnapshot() {
       const link = document.createElement('a');
-      link.download = `zephbit-${sweepFilter}-visor.png`;
+      link.download = `zephbit_${sweepFilter}_visor.png`;
       link.href = visorCanvas.toDataURL('image/png');
       link.click();
     }
@@ -1206,7 +1190,7 @@
         document.getElementById('lat-stat').textContent = `${ms}ms (${ms < 180 ? 'CLEAN' : 'HIGH JITTER'})`;
         document.getElementById('lat-stat').style.color = ms < 180 ? 'var(--emerald)' : 'var(--amber)';
       } catch (e) {
-        document.getElementById('lat-stat').textContent = 'OFFLINE / AIR-GAPPED';
+        document.getElementById('lat-stat').textContent = 'OFFLINE / AIRGAPPED';
       }
 
       const hasRTC = !!(window.RTCPeerConnection);
